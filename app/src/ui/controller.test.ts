@@ -514,6 +514,69 @@ describe('RunController, the level starting again (D75)', () => {
     await vi.waitFor(() => expect(controller.snapshot.outcome).not.toBeNull());
   });
 
+  it("can be stopped between Python's answer and the playback's start (D371)", async () => {
+    const runtime = new FakeRuntime();
+    const scene = new RestartingScene();
+    const controller = new RunController({ runtime, level: LEVEL, speed: 1 });
+    controller.attach(scene);
+    controller.run('wizard.move_right(2)');
+    expect(controller.snapshot.canStop).toBe(true);
+    runtime.answer(world('won', moves(2), 2));
+    await scene.ready;
+    // Python has answered, and the level is still shown starting again: Stop is offered.
+    expect(runtime.status).toBe('ready');
+    expect(controller.snapshot.restarting).toBe(true);
+    expect(controller.snapshot.canStop).toBe(true);
+    controller.stop();
+    expect(runtime.interrupted).toBe(0);
+    scene.finish?.();
+    // The run ends once the level is shown at its start: no outcome, no card, no playback.
+    await vi.waitFor(() => expect(controller.snapshot.canStop).toBe(false));
+    expect(controller.snapshot.state).toBe('ready');
+    expect(controller.snapshot.outcome).toBeNull();
+    expect(controller.snapshot.world).toBeNull();
+    expect(scene.played).toBe(0);
+    expect(controller.snapshot.canRun).toBe(true);
+  });
+
+  it('plays a run not stopped in that moment, with Stop offered all through (D371)', async () => {
+    const runtime = new FakeRuntime();
+    const scene = new RestartingScene();
+    const controller = new RunController({ runtime, level: LEVEL, speed: 1 });
+    const stoppable: boolean[] = [];
+    controller.onChange((snapshot) => stoppable.push(snapshot.canStop));
+    controller.attach(scene);
+    controller.run('wizard.move_right(2)');
+    runtime.answer(world('won', moves(2), 2));
+    await scene.ready;
+    expect(controller.snapshot.canStop).toBe(true);
+    scene.finish?.();
+    await vi.waitFor(() => expect(controller.snapshot.state).toBe('playing'));
+    expect(controller.snapshot.canStop).toBe(true);
+    expect(scene.played).toBe(1);
+    // From the click on Run to the playback, Stop never went grey.
+    const since = stoppable.indexOf(true);
+    expect(since).toBeGreaterThanOrEqual(0);
+    expect(stoppable.slice(since)).not.toContain(false);
+  });
+
+  it('offers no Stop once Restart is pressed in that moment (D371)', async () => {
+    const runtime = new FakeRuntime();
+    const scene = new RestartingScene();
+    const controller = new RunController({ runtime, level: LEVEL, speed: 1 });
+    controller.attach(scene);
+    controller.run('wizard.move_right(2)');
+    runtime.answer(world('won', moves(2), 2));
+    await scene.ready;
+    controller.restart();
+    expect(controller.snapshot.canStop).toBe(false);
+    scene.finish?.();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(controller.snapshot.canStop).toBe(false);
+    expect(scene.played).toBe(0);
+  });
+
   it('shows it on Restart too', () => {
     const runtime = new FakeRuntime();
     const scene = new RestartingScene();

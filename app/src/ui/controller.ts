@@ -122,6 +122,9 @@ export class RunController {
   private generation = 0;
   /** Whether the scene is showing the level starting again (D75). */
   private restarting = false;
+  /** Whether a run is between the click on Run and its playback's start, or its end
+   * without one (D371): Python working, and the level shown starting again. */
+  private pending = false;
   /** Whether the child stopped this run with Stop: it ends with no outcome (D177). */
   private stopped = false;
   /** Whether this run's end has sounded, when its playback ended (D247). */
@@ -179,7 +182,9 @@ export class RunController {
       length: this.scene?.playback.length ?? 0,
       speed: this.speed,
       canRun: this.scene !== null && this.runtime.status === 'ready' && !this.restarting,
-      canStop: state === 'running' || state === 'playing',
+      // A run can be stopped from the click on Run on, the moment between Python's
+      // answer and the playback's start included (D371).
+      canStop: this.pending || state === 'running' || state === 'playing',
       canPlay: state === 'paused',
       canSeek:
         this.world !== null &&
@@ -196,6 +201,7 @@ export class RunController {
     if (!scene || this.runtime.status !== 'ready') return;
     if (scene.playback.state === 'playing') scene.playback.stop();
     this.clear();
+    this.pending = true;
     const generation = ++this.generation;
     const ran = this.runtime.run(code, this.level.level);
     // The level starts again on the scene while Python runs, and stays out of sight
@@ -212,6 +218,7 @@ export class RunController {
     Promise.all([ran, shown]).then(
       ([result]) => {
         if (generation !== this.generation) return;
+        this.pending = false;
         if (this.stoppedBy(result)) {
           this.halt();
           return;
@@ -224,7 +231,12 @@ export class RunController {
         this.start();
       },
       (error: unknown) => {
-        if (generation !== this.generation || this.runtime.status === 'failed') return;
+        if (generation !== this.generation) return;
+        this.pending = false;
+        if (this.runtime.status === 'failed') {
+          this.changed();
+          return;
+        }
         // The worker could not run the code at all: its message is shown as an
         // error, and Run is ready again.
         const message = error instanceof Error ? error.message : String(error);
@@ -252,15 +264,18 @@ export class RunController {
   }
 
   /** Stop, pressed by the child: the program interrupted, or the playback ended where
-   * it is, with no outcome either way (D177). */
+   * it is, with no outcome either way (D177). Pressed between Python's answer and the
+   * playback's start there is no playback to stop: the run ends with no outcome once
+   * the level is shown at its start (D371). */
   stop(): void {
     this.stopped = true;
     if (this.runtime.status === 'running') this.runtime.interrupt('child');
-    else this.scene?.playback.stop();
+    else if (!this.pending) this.scene?.playback.stop();
   }
 
   restart(): void {
     this.generation += 1;
+    this.pending = false;
     // Started over, the level is on its first way again (D204).
     this.onScreenWay = null;
     this.scene?.firstWay?.();
@@ -355,6 +370,7 @@ export class RunController {
 
   destroy(): void {
     this.generation += 1;
+    this.pending = false;
     for (const stop of this.unsubscribe) stop();
     this.unsubscribe = [];
     this.listeners = [];

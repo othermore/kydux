@@ -6022,3 +6022,112 @@ one overturns stays, marked as superseded.
   `told` holds the playback until read (D264), and one of Orla's orders its command
   aside (D303). Rules out a child who has understood where the key lies waiting five
   seconds for the wizard to set off.
+- **D368 — The welcome page is a page of plain HTML for each language, made at the build
+  from the catalogues.** Decided 2026-11-30 by the owner, at the designer's proposal (*no
+  sé si sería mejor que esa página fuese un html estático separado, por cuestión de
+  posicionamiento en buscadores*). The welcome page (D193) is what a parent reads before
+  the game and what a search engine gives for it, so its words are in the page a server
+  sends, and each language has an address of its own: `/` in English, the language a
+  browser with no catalogue reads, and `/<lang>/` in every other (`/es/`). The build
+  writes them (`welcomePages`, `app/vite.config.ts`) from one shell (`app/index.html`)
+  and one function, `src/welcome/page.ts`, which is given a language's catalogue and
+  gives back the page's head and body as text; it is pure, under a unit test, and a key
+  the catalogue lacks stops the build. The texts are the catalogues' own `about.*` keys:
+  a language added to `i18n/` has its welcome page with no code changed, and a text
+  corrected is corrected in both places a visitor reads it, since there is one. A text
+  with a choice for the wizard is read at its first side, as a child with no wizard reads
+  it: the page is one file for every visitor. The page is drawn by the game's stylesheet
+  with the game's header and foot around it, and its languages are two links in the
+  header, each an address.
+
+  The head says what the game is to who does not open it: a title (`about.page_title`)
+  and a description (`about.description`), the page's canonical address, each language's
+  page named to the others (`hreflang`, with the root as `x-default`), the words and the
+  picture of a link shared (Open Graph; `about/share.jpg`, 1200 × 630, cut from the
+  welcome painting), and the game described as a `VideoGame` of schema.org, free, in the
+  browser, from eight years old. The build also writes `robots.txt` and `sitemap.xml`.
+  The addresses in the head are the published host's (`src/analytics/site.ts`) on every
+  host. The game itself has no welcome screen: its header's link leads to the welcome
+  page of the game's language (`src/welcome/address.ts`). `e2e/welcome.spec.ts` reads
+  the pages with JavaScript off. Rules out a welcome page drawn by the game's script
+  into an empty page, one address whose language the browser decides, a copy of the
+  texts kept by hand beside the catalogues, and a page made by opening the game in a
+  browser at the build.
+- **D369 — The game is at `/play/`, and the root sends on.** Decided 2026-11-30 by the
+  owner (*Juego a play está OK*). The site's root is the address a search engine gives
+  and a person shares, so the welcome page is there (D368) and the game is under it:
+  `/play/`, with every screen at its `#` address (`/play/#map`, `/play/#level/<id>`).
+  The game's files (`assets/`, `world.zip`, `content/`, `pyodide/`, `isolate.js`) stay at
+  the root, and the service worker's scope is the whole site (D329). `/play/` with no
+  address opens the letter for a child who has never played (D61) and the start screen
+  for one who has. Its shell (`app/play/index.html`) carries the same policy as the
+  welcome page's (D329) and nothing that keeps a search engine out (owner: */Play se
+  puede indexar*): `robots.txt` lets in the whole site, and `sitemap.xml` names the
+  welcome pages, which are the pages written to be found.
+
+  The welcome page sends on who did not come to read it, before it is drawn
+  (`app/public/first.js`, a plain script in the head, which reads the saved games as
+  `src/progress/games.ts` keeps them and writes nothing): any address with a `#` other
+  than `#about` goes to the same address under `/play/`, with its `?`, so every address
+  given before the game moved still opens its screen; a child who has played goes to
+  the game's start, and so does the tester's mode; a first visit at the root goes to
+  the page of the language the game was last played in or, with none, of the browser's
+  first language that has a page. `#about` asks for the page itself, whoever asks: the
+  links between the languages and the game's own link carry it. A page of a language
+  asked for by its address is shown in that language whatever the browser's. The
+  language read goes on with the visitor: the page keeps it when *Start playing* or a
+  language's link is pressed (`src/welcome.ts`), so the game opens in it. Sending on is
+  a replacement of the address, so *Back* leaves the site. `src/welcome/first.test.ts`
+  holds each case against saved games written by the game's own store. Rules out the
+  game at the root with the welcome page under a name, an address of before that opens
+  the welcome page, a child who has played made to cross the welcome page at every
+  visit, and a redirect only a server of the game's own could make.
+- **D370 — The welcome page is silent, and holds nothing of the game.** Decided
+  2026-11-30 by the owner (*En la página de about no debería haber música de fondo*; *El
+  silencio con lo demás*; *Aviso de cookies también en la bienvenida, y analytics*). The
+  page is read by a parent, often with the sound on and a
+  child asleep: it makes no sound and no `AudioContext`, and listens for no gesture.
+  Its script (`src/welcome.ts`) imports no catalogue, no course, no music and nothing of
+  Python; the page registers no service worker and fetches nothing ahead for the game,
+  so a visitor who only reads is sent the page, its stylesheet, its pictures and a
+  script of a few kilobytes. What it does: it keeps the language read (D369), it shows
+  the note for a hand-held device and keeps it closed for the tab on both pages
+  (`src/ui/device.ts`), and it counts itself on the published host as the page `/about`
+  (`welcomed`, `src/analytics/analytics.ts`), which is `start` for one page. Where the
+  browser holds no answer, the notice about the cookies (D328) comes before that: the
+  game's own notice, by the game's own code (`cookieNotice`, `src/ui/notice.ts`), in
+  the page's language, in a layer over the page (`.cookie-overlay`). The page under it
+  is the page the server sent, whole in the document and with its own title, so a
+  search engine and a browser without scripts get the page; the notice's words come as
+  data the build writes from the catalogue (`#cookie-words`), and its languages are
+  links to the other welcome pages. A browser that answered on one page of the site is
+  not asked on another. The game's settings, the size of
+  its letters and its look among them, are the game's: the welcome page is drawn at the
+  stylesheet's own. `e2e/welcome.spec.ts` holds that nothing of the game is asked for
+  and that no sound is made ready, and `e2e/published.spec.ts` the counting. Rules out
+  a theme behind a page of reading, the game's first load (D11) sent to who has not
+  chosen to play, a notice that takes the page's place in the document, and a second
+  notice with words and code of its own.
+- **D371 — A run is one thing from *Run* to the end of what it shows.** Decided
+  2026-11-30 by the designer, from a test that failed once in a while. A run has three
+  moments: Python works, the level is shown starting again (D75), and the playback
+  plays. The controller (`src/ui/controller.ts`) holds them as one run (`pending`, from
+  the click on *Run* until the playback starts or the run ends without one): through
+  all of it, and through the playback, *Stop* is offered and leaving by the map asks
+  first (D364). A stop in the moment between Python's answer and the playback ends the
+  run with no outcome, as a stop at any other moment does (D177). Rules out a *Stop*
+  that goes grey for a third of a second in the middle of a run, and a level left
+  without its question because the click fell in that moment.
+- **D372 — The music plays from the game's first screen where the browser lets sound
+  start with a page.** Decided 2026-11-30 by the designer, with D369 and D370. A child
+  who presses *Start playing* on the welcome page has made their gesture there, and the
+  letter (D61) is a page of its own, with its chapter's theme (D192). When the game
+  starts, it makes its `AudioContext` and looks at it (`listenForMusic`,
+  `src/engine/music.ts`): one that runs is taken as the gesture made, and the music
+  asked for starts; one the browser holds is left alone, with nothing said, and the
+  first click or key on the page starts the music, as on a page opened by its address.
+  A context nothing sounds on goes to sleep by the rule of every sound. The game asks
+  the browser nothing else and remembers nothing between pages. Rules out a letter read
+  in silence after the click that opened it where the browser would have let it sound,
+  a gesture carried from one page to the next in the tab's storage, and a message on
+  the console of a browser that keeps the sound for a click.

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   bowed,
   cueOf,
@@ -408,5 +408,100 @@ describe('a theme told in movements (D316)', () => {
     expect(() => readTheme({ ...theme, movements: [{ id: 'empty', round: [] }] })).toThrow(/over and over/);
     expect(() => readTheme({ ...theme, movements: [{ id: 'lost', round: ['nowhere'] }] })).toThrow(/has not/);
     expect(() => readTheme({ ...theme, movements: [{ id: 'odd', round: ['still'], enters: 'now' }] })).toThrow(/bar/);
+  });
+});
+
+describe('the music where the browser lets sound start with the page (D372)', () => {
+  /** A theme of one bar, as content/music/<id>.json holds it. */
+  const RAW = {
+    id: 'test',
+    tempo: 120,
+    metre: [3, 4],
+    voices: { tune: { kind: 'celesta', volume: 0.8 } },
+    sections: [{ id: 'a', bars: 1, notes: { tune: [[72, 0, 3, 0.6]] } }],
+    order: ['a'],
+  };
+
+  /** A node of the sound graph, and anything of it, that takes every call and sounds
+   * nothing: connected, it passes along what it is connected to. */
+  const anything: unknown = new Proxy(function () {}, {
+    get: (_target, key) => (key === 'then' ? undefined : key === 'connect' ? <T>(to: T) => to : anything),
+    apply: () => anything,
+    set: () => true,
+  });
+
+  /** The page around the music: the browser's sound context in the state given as the page
+   * starts, the theme's file, the root element, and the document's listeners. */
+  async function page(state: 'running' | 'suspended') {
+    vi.resetModules();
+    vi.useFakeTimers();
+    const root = { dataset: {} as Record<string, string | undefined> };
+    vi.stubGlobal('document', { documentElement: root });
+    vi.stubGlobal(
+      'AudioContext',
+      class {
+        state = state;
+        sampleRate = 8000;
+        currentTime = 0;
+        destination = anything;
+        createGain = () => anything;
+        createConvolver = () => anything;
+        createOscillator = () => anything;
+        createBiquadFilter = () => anything;
+        createBufferSource = () => anything;
+        createStereoPanner = () => anything;
+        createBuffer = (_channels: number, length: number) => ({ getChannelData: () => new Float32Array(length) });
+        resume = () => {
+          this.state = 'running';
+          return Promise.resolve();
+        };
+        suspend = () => {
+          this.state = 'suspended';
+          return Promise.resolve();
+        };
+      },
+    );
+    vi.stubGlobal('fetch', () => Promise.resolve({ ok: true, json: () => Promise.resolve(RAW) }));
+    const listeners = new Map<string, () => void>();
+    const target = {
+      visibilityState: 'visible',
+      addEventListener: (type: string, listener: () => void) => listeners.set(type, listener),
+      removeEventListener: (type: string) => listeners.delete(type),
+    };
+    const { listenForMusic, music } = await import('./music');
+    return { listenForMusic: () => listenForMusic(target as unknown as Document), music, root, listeners };
+  }
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('plays the music asked for with no gesture, where the context runs as the game starts', async () => {
+    const { listenForMusic, music, root, listeners } = await page('running');
+    listenForMusic();
+    // Taken as the gesture made: the page listens for none.
+    expect([...listeners.keys()]).toEqual(['visibilitychange']);
+    expect(root.dataset.audio).toBe('awake');
+    music.play('test', 'story');
+    await vi.waitFor(() => expect(music.state.music).toBe('playing'));
+    expect(root.dataset.music).toBe('playing');
+    music.dispose();
+  });
+
+  it('waits for the first gesture where the browser holds the context, saying nothing of it', async () => {
+    const { listenForMusic, music, root, listeners } = await page('suspended');
+    listenForMusic();
+    expect(root.dataset.audio).toBeUndefined();
+    music.play('test', 'story');
+    await vi.advanceTimersByTimeAsync(100);
+    expect(music.state.music).toBe('waiting');
+    expect(root.dataset.music).toBe('waiting');
+    expect(root.dataset.audio).toBeUndefined();
+    // The first click starts it.
+    listeners.get('pointerdown')?.();
+    await vi.waitFor(() => expect(music.state.music).toBe('playing'));
+    expect(root.dataset.audio).toBe('awake');
+    music.dispose();
   });
 });

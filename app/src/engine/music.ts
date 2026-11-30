@@ -12,8 +12,8 @@
 // next without a breath between them. The notes are scheduled a little ahead on the
 // audio clock, through a reverb made of decaying noise, under the music's volume in the
 // settings; a change of loudness or of theme fades over two seconds. The music starts at
-// the first gesture on the page, as a browser asks, and is still while the tab is
-// hidden. A voice's volume may be set by hand while its theme plays (D203), and the
+// the first gesture on the page, as a browser asks, or with the page where the browser
+// lets it (D372), and is still while the tab is hidden. A voice's volume may be set by hand while its theme plays (D203), and the
 // theme taken to any moment of its loop (D312). While a theme plays or fades, the music
 // keeps the sound context awake (D231, sfx.ts).
 //
@@ -1089,8 +1089,8 @@ class Music {
 
 export const music = new Music();
 
-/** The music let start at the first gesture on the page, and still while the tab is
- * hidden. */
+/** The music let start at the first gesture on the page, or at once where the browser
+ * lets sound start with the page (D372), and still while the tab is hidden. */
 export function listenForMusic(target: Document = document): void {
   const unlock = () => {
     music.unlock();
@@ -1100,4 +1100,11 @@ export function listenForMusic(target: Document = document): void {
   target.addEventListener('pointerdown', unlock, true);
   target.addEventListener('keydown', unlock, true);
   target.addEventListener('visibilitychange', () => music.setHidden(target.visibilityState === 'hidden'));
+  // Where the browser lets sound start with the page (it was reached by a click on the
+  // site's own welcome page, D372), the music does: no gesture is waited for.
+  const ctx = audio();
+  if (ctx?.state === 'running') {
+    unlock();
+    wake(ctx);
+  }
 }

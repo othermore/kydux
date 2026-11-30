@@ -4,11 +4,11 @@
 // reads a tip with its picture at the visit's first wait and at a scene other than the
 // last shown, at once, and the screen opens by itself once the tip has been read; a
 // screen of the same scene that loads quickly shows none; a newcomer reads the letter
-// over the castle's painting, with the music playing, while the field loads; and a level
-// shows while Python is still loading, its card read and its program written. The start
-// screen comes first (D341): no tip over it, and nothing fetched for the screens after it
-// until its own pictures are in. The welcome page fetches nothing of the game at all
-// (welcome.spec.ts).
+// over the castle's painting, with the music playing from the click that opened it
+// (D372), while the field loads; and a level shows while Python is still loading, its
+// card read and its program written. The start screen comes first (D341): no tip over
+// it, and nothing fetched for the screens after it until its own pictures are in. The
+// welcome page fetches nothing of the game at all (welcome.spec.ts).
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -299,8 +299,8 @@ test('a newcomer reads the letter over the castle, with the music, while the fie
   await expect(page.locator('#story-still')).toBeVisible();
   await expect(page.locator('#story-still')).toHaveAttribute('src', /welcome-castle\.webp$/);
   await expect(page.locator('#scene')).toHaveAttribute('data-state', 'loading');
-  // The music starts at the first gesture on the game's page.
-  await page.locator('.tagline').click();
+  // The click that opened the game lets its music start with the letter, with no click
+  // on the game's page (D372).
   await expect(page.locator('html')).toHaveAttribute('data-music', 'playing', { timeout: ciTimes(10_000) });
   await expect(page.locator('html')).toHaveAttribute('data-music-theme', 'arrival');
   await page.screenshot({ path: `${SHOTS}letter-over-the-castle.png` });

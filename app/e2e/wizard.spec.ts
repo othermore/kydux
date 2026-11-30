@@ -13,12 +13,11 @@ async function makeWizard(page: Page, name: string, gender: 'girl' | 'boy', look
   await page.locator('#wizard-looks .radio').nth(look).click();
 }
 
-test('a first visit opens on the welcome page, whose Start playing begins the story, which leads to the creator (D61, D193)', async ({ page }) => {
+test('a first visit opens on the welcome page, whose Start playing begins the story, which leads to the creator (D61, D369)', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveURL(/#about$/);
-  await expect(page.locator('#about-play')).toHaveText('Start playing');
+  await expect(page.locator('#about-play span:visible')).toHaveText('Start playing');
   await page.locator('#about-play').click();
-  await expect(page).toHaveURL(/#story\/the-letter$/);
+  await expect(page).toHaveURL(/\/play\/#story\/the-letter$/);
   await expect(page.locator('#story-title')).toHaveText('The letter');
   // No code in the opening: the story comes first, told on the scene (D74).
   await expect(page.locator('.cm-content')).toHaveCount(0);
@@ -26,7 +25,7 @@ test('a first visit opens on the welcome page, whose Start playing begins the st
   await finishStory(page);
   await expect(page).toHaveURL(/#wizard$/);
   // The start screen, reached on purpose, begins the story too.
-  await page.goto('/#start');
+  await page.goto('/play/#start');
   await expect(page.locator('#continue')).toHaveText('Start game');
   await expect(page.locator('#continue')).toHaveAttribute('href', '#story/the-letter');
   // The same screen as with a wizard, with no map yet and no game to play (D293).
@@ -36,7 +35,7 @@ test('a first visit opens on the welcome page, whose Start playing begins the st
 });
 
 test('the creator, and Done opens the first lesson by name', async ({ page }) => {
-  await page.goto('/#wizard');
+  await page.goto('/play/#wizard');
   await expect(page.locator('.wizard-screen h2')).toHaveText('Your wizard');
   // A name to start from (D61); the looks wait for the gender.
   await expect(page.locator('#wizard-name')).toHaveValue('Kydux');
@@ -77,7 +76,7 @@ test('the creator, and Done opens the first lesson by name', async ({ page }) =>
 });
 
 test('a name of the game\'s own is refused, and a boy\'s looks are a boy\'s', async ({ page }) => {
-  await page.goto('/#wizard');
+  await page.goto('/play/#wizard');
   await page.locator('#wizard-gender [data-value="boy"]').click();
   await expect(page.locator('#wizard-looks .radio')).toHaveCount(4);
   expect(await portraitShown(page, '#wizard-preview')).toBe('wizard-moss');
@@ -92,7 +91,7 @@ test('a name of the game\'s own is refused, and a boy\'s looks are a boy\'s', as
 });
 
 test('a name keeps only the characters a name may have, and says so', async ({ page }) => {
-  await page.goto('/#wizard');
+  await page.goto('/play/#wizard');
   await expect(page.locator('#wizard-name-rule')).toBeHidden();
   // Typing in the field replaces the name it starts with.
   await page.locator('#wizard-name').click();
@@ -105,7 +104,7 @@ test('a name keeps only the characters a name may have, and says so', async ({ p
 });
 
 test('the arrow keys move through the looks', async ({ page }) => {
-  await page.goto('/#wizard');
+  await page.goto('/play/#wizard');
   await page.locator('#wizard-gender [data-value="girl"]').click();
   const looks = page.locator('#wizard-looks .radio');
   await looks.nth(0).focus();
@@ -120,14 +119,14 @@ test('the arrow keys move through the looks', async ({ page }) => {
 test('the scene draws the look chosen, and the words follow a girl in Spanish', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'es-ES' });
   const page = await context.newPage();
-  await page.goto('/#wizard');
+  await page.goto('/play/#wizard');
   await makeWizard(page, 'Lucía', 'girl', 2);
   await page.locator('#wizard-done').click();
   await expect(page).toHaveURL(/#story\/at-the-gate$/);
-  await page.goto('/#lesson/what-a-program-is');
+  await page.goto('/play/#lesson/what-a-program-is');
   await nextLessonPage(page);
   await expect(page.locator('.lesson-page')).toContainText('a tu maga');
-  await page.goto('/#level/the-corridor');
+  await page.goto('/play/#level/the-corridor');
   await page.locator('#start').click();
   await expect(page.locator('#scene')).toHaveAttribute('data-look', 'sky');
   await context.close();
@@ -135,7 +134,7 @@ test('the scene draws the look chosen, and the words follow a girl in Spanish', 
 
 test('the pencil opens the wizard with both names; Back and Escape leave both so (D290)', async ({ page }) => {
   await seedWizard(page);
-  await page.goto('/');
+  await page.goto('/play/');
   // The pencil beside the two names (D293).
   await expect(page.locator('#change-wizard')).toHaveAttribute('aria-label', 'Change the names');
   await page.locator('#change-wizard').click();
@@ -181,10 +180,10 @@ test("a new game's name follows its wizard's until it is written, with a number 
   page,
 }) => {
   await seedWizard(page);
-  await page.goto('/');
+  await page.goto('/play/');
   await page.locator('#new').click();
   await expect(page).toHaveURL(/#story\/the-letter$/);
-  await page.goto('/#wizard');
+  await page.goto('/play/#wizard');
   const game = page.locator('#game-name');
   await expect(game).toHaveValue('Kydux');
   await page.locator('#wizard-name').fill('Mar');
@@ -221,14 +220,14 @@ test("a new game's name follows its wizard's until it is written, with a number 
 
 test('the wizard goes with exported progress to another browser', async ({ page, browser }) => {
   await seedWizard(page);
-  await page.goto('/');
+  await page.goto('/play/');
   const downloading = page.waitForEvent('download');
   await page.locator('#games .game .export').click();
   const file = await (await downloading).path();
 
   const other = await browser.newContext({ locale: 'en-US' });
   const elsewhere = await other.newPage();
-  await elsewhere.goto('/#start');
+  await elsewhere.goto('/play/#start');
   await expect(elsewhere.locator('#continue')).toHaveText('Start game');
   // With no saved game there is no box: Import stands beside the big button (D293).
   await expect(elsewhere.locator('#games')).toHaveCount(0);
@@ -245,7 +244,7 @@ test('the wizard goes with exported progress to another browser', async ({ page,
 });
 
 test("the creator shows each gender's four looks as their portraits, eight in all (D194)", async ({ page }) => {
-  await page.goto('/#wizard');
+  await page.goto('/play/#wizard');
   const shown: string[] = [];
   for (const gender of ['girl', 'boy'] as const) {
     await page.locator(`#wizard-gender [data-value="${gender}"]`).click();

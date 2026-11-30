@@ -41,7 +41,7 @@ test("every start card's height and its scroll, in each language, at three scree
       const context = await browser.newContext({ locale, viewport: { width, height } });
       const page = await context.newPage();
       await seedWizard(page);
-      await page.goto('/#start');
+      await page.goto('/play/#start');
       for (const id of courseLevels()) {
         await page.evaluate((hash) => {
           location.hash = hash;
@@ -83,7 +83,7 @@ test("every level's goals box: the shape taken, folded or not, and what each sha
     const context = await browser.newContext({ locale: 'es-ES', viewport: { width, height } });
     const page = await context.newPage();
     await seedWizard(page);
-    await page.goto('/#start');
+    await page.goto('/play/#start');
     for (const id of courseLevels()) {
       await page.evaluate((hash) => {
         location.hash = hash;

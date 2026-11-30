@@ -9,7 +9,7 @@ test.use({ locale: 'en-US' });
 
 test('a run shows the level starting again before it plays, and Restart does too', async ({ page }) => {
   await seedWizard(page);
-  await page.goto('/#level/the-gate');
+  await page.goto('/play/#level/the-gate');
   await skipGuide(page);
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });

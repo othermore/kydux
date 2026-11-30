@@ -51,7 +51,7 @@ const scene = (page: Page) => page.locator('#scene');
 async function open(page: Page, id: string, speed = '4'): Promise<void> {
   // A level with ways is opened under ?debug, whose select alone shows them (D204).
   if (waysOf(id).length > 0) await gotoTesting(page, `#level/${id}`);
-  else await page.goto(`/#level/${id}`);
+  else await page.goto(`/play/#level/${id}`);
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption(speed);
@@ -156,7 +156,7 @@ test.describe('the familiar kept from level to level (D265, D266)', () => {
     expect((await kept(page))?.draft).toEqual({ kind: 'Crow', name: 'Nabi', color: 'white' });
 
     // The next level starts from the draft: its class and its name.
-    await page.goto('/#level/one-line-in-the-book');
+    await page.goto('/play/#level/one-line-in-the-book');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     expect(await editorText(page)).toContain('class Crow(Familiar):');
@@ -166,7 +166,7 @@ test.describe('the familiar kept from level to level (D265, D266)', () => {
     await expect(scene(page)).toHaveAttribute('data-book-band', 'line:Crow("Nabi", "white")');
 
     // The slate copies the crow; the room-mate's is black.
-    await page.goto('/#level/the-slate');
+    await page.goto('/play/#level/the-slate');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     expect(await editorText(page)).toContain('kesi = Crow("Kesi", "black")');
@@ -181,7 +181,7 @@ test.describe('the familiar kept from level to level (D265, D266)', () => {
     await page.screenshot({ path: `${SHOTS}nabi-born.png` });
 
     // Taught go_to: the class kept with it.
-    await page.goto('/#level/orlas-orders');
+    await page.goto('/play/#level/orlas-orders');
     await expect(page.locator('#card-intro')).toBeVisible({ timeout: ciTimes(90_000) });
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
@@ -192,7 +192,7 @@ test.describe('the familiar kept from level to level (D265, D266)', () => {
     expect((await kept(page))?.living?.learned).toContain('def go_to(self, x, y):');
 
     // Sent through the passage, by its name.
-    await page.goto('/#level/the-small-passage');
+    await page.goto('/play/#level/the-small-passage');
     await expect(page.locator('#card-intro')).toContainText('Manda a Nabi', { timeout: ciTimes(90_000) });
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
@@ -254,7 +254,7 @@ test.describe('the trials (D261, D263)', () => {
   });
 
   test("the slate as given stops at __init__, with the explanation of a missing self (D271)", async ({ page }) => {
-    await page.goto('/#level/the-slate');
+    await page.goto('/play/#level/the-slate');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('#run').click();
@@ -346,7 +346,7 @@ test.describe('the trials that hold and those that fade (D276)', () => {
 
   test("the circle's hare with no colour is seen ten seconds after the card at any speed, and the child's fox fades while Orla speaks", async ({ page }) => {
     test.setTimeout(ciTimes(180_000));
-    await page.goto('/#level/the-circle');
+    await page.goto('/play/#level/the-circle');
     // Behind the card, the friend's trial alone, a drawing with no colour.
     await expect(scene(page)).toHaveAttribute('data-trials', /^friend_familiar:pale:Hare:[^;]*$/, { timeout: ciTimes(90_000) });
     await expect(page.locator('#start')).toBeVisible();
@@ -563,7 +563,7 @@ test.describe('the living familiar (D267, D269, D270)', () => {
   });
 
   test('the card recalls pick_up, and a familiar sent to the pieces without it comes back with nothing (D278)', async ({ page }) => {
-    await page.goto('/#level/the-forgotten-room');
+    await page.goto('/play/#level/the-forgotten-room');
     await expect(page.locator('#card-intro')).toContainText('también tiene pick_up', { timeout: ciTimes(90_000) });
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
@@ -589,7 +589,7 @@ test.describe('the stories', () => {
   for (const id of STORIES) {
     test(`${id} is told to its end`, async ({ page }) => {
       await seedWizard(page, MARTA);
-      await page.goto(`/#story/${id}`);
+      await page.goto(`/play/#story/${id}`);
       await expect(scene(page)).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
       await page.screenshot({ path: `${SHOTS}story-${id}-1.png` });
       const parts = new Set([await scene(page).getAttribute('data-story-part')]);
@@ -615,7 +615,7 @@ test.describe('the debug view of chapter 5', () => {
   test.beforeEach(({ page }) => seedWizard(page, MARTA));
 
   test('with ?debug, the passage is marked as small and the room is framed', async ({ page }) => {
-    await page.goto('/?debug#level/the-forgotten-room');
+    await page.goto('/play/?debug#level/the-forgotten-room');
     await page.locator('#start').click();
     await expect(scene(page)).toHaveAttribute('data-debug', 'true', { timeout: ciTimes(90_000) });
     await page.locator('#debug-cells').click();
@@ -627,7 +627,7 @@ test.describe('the debug view of chapter 5', () => {
   test("with ?debug, the solution is written with the game's own familiar (D265)", async ({ page }) => {
     await open(page, 'the-name-and-the-colour');
     await run(page, asNabi(solution('the-name-and-the-colour')));
-    await page.goto('/?debug#level/the-slate');
+    await page.goto('/play/?debug#level/the-slate');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('#debug-solution').click();
@@ -642,7 +642,7 @@ for (const [scenery, level] of [
 ] as const) {
   test(`${scenery} zoomed out`, async ({ page }) => {
     await seedWizard(page, MARTA);
-    await page.goto(`/#level/${level}`);
+    await page.goto(`/play/#level/${level}`);
     await page.locator('#start').click();
     await expect(scene(page)).toHaveAttribute('data-state', /./, { timeout: ciTimes(90_000) });
     while ((await page.locator('#zoom-out').count()) > 0 && (await page.locator('#zoom-out').isEnabled())) {
@@ -655,7 +655,7 @@ for (const [scenery, level] of [
 
 test('the map shows chapter 5 in its order', async ({ page }) => {
   await seedWizard(page, MARTA);
-  await page.goto('/?debug#map');
+  await page.goto('/play/?debug#map');
   const stops = page.locator('.map-chapter').nth(4).locator('.stop');
   await expect(stops).toHaveCount(ITEMS.length);
   for (const [index, item] of ITEMS.entries()) {

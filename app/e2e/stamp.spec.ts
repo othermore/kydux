@@ -6,7 +6,7 @@ test.use({ locale: 'en-US' });
 
 test('the page says its build, and runs the world it was built with (the stamp in ?debug)', async ({ page }) => {
   await seedWizard(page);
-  await page.goto('/?debug#level/the-gate');
+  await page.goto('/play/?debug#level/the-gate');
   await skipGuide(page);
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });

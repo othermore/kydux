@@ -31,7 +31,7 @@ for (const [width, height] of [
 ] as const) {
   test(`at ${width}×${height}, the level screen shows all it needs without scrolling`, async ({ page }) => {
     await page.setViewportSize({ width, height });
-    await page.goto('/#level/the-hidden-key');
+    await page.goto('/play/#level/the-hidden-key');
     const view: Box = { x: 0, y: 0, width, height };
     // The start card lies over the whole window, inside it, and does not scroll (D228).
     expect(inside(await box(page, '.start-card'), view)).toBe(true);
@@ -55,7 +55,7 @@ for (const [width, height] of [
 
 test('the heading keeps its parts apart with the longest title, at 1024', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 700 });
-  await page.goto('/#level/past-the-teacher');
+  await page.goto('/play/#level/past-the-teacher');
   await page.locator('#start').click();
   const parts = await Promise.all(['.level-title', '#about', '#level-map', '#level-settings'].map((s) => box(page, s)));
   for (let i = 0; i < parts.length; i += 1) {
@@ -71,7 +71,7 @@ test('the heading in two lines held close, the longest title in Spanish at 1024 
   const context = await browser.newContext({ locale: 'es-ES', viewport: { width: 1024, height: 700 } });
   const page = await context.newPage();
   await seedWizard(page);
-  await page.goto('/#level/eldras-room');
+  await page.goto('/play/#level/eldras-room');
   await page.locator('#start').click();
   await expect(page.locator('#level-number')).toHaveText('Cap. 2 · Práctica 8');
   const label = await box(page, '#level-number');
@@ -95,7 +95,7 @@ test('the heading in two lines held close, the longest title in Spanish at 1024 
 
 test('on a phone, the panes stack and nothing scrolls sideways', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await expect(page.locator('#split')).toBeHidden();
@@ -104,7 +104,7 @@ test('on a phone, the panes stack and nothing scrolls sideways', async ({ page }
 });
 
 test('the goals fold away from the scene, and open again', async ({ page }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   const toggle = page.locator('#goals-toggle');
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
@@ -127,7 +127,7 @@ test.describe("the goals box's two shapes, taken once the start is drawn (D227)"
     }));
 
   test('the list where it covers nothing, still open after four seconds', async ({ page }) => {
-    await page.goto('/#level/the-long-corridor');
+    await page.goto('/play/#level/the-long-corridor');
     await page.locator('#start').click();
     await expect(page.locator('.goals')).toHaveAttribute('data-revealed', 'true');
     await page.waitForTimeout(4000);
@@ -137,7 +137,7 @@ test.describe("the goals box's two shapes, taken once the start is drawn (D227)"
 
   for (const id of ['the-rings', 'the-race']) {
     test(`${id}: the strip, over no ring and no figure, still open after four seconds`, async ({ page }) => {
-      await page.goto(`/#level/${id}`);
+      await page.goto(`/play/#level/${id}`);
       await page.locator('#start').click();
       await expect(page.locator('.goals')).toHaveAttribute('data-revealed', 'true');
       await page.waitForTimeout(4000);
@@ -153,7 +153,7 @@ test.describe("the goals box's two shapes, taken once the start is drawn (D227)"
   test('where both cover something, open two seconds after the start card closes, folded within four; its heading opens it again', async ({
     page,
   }) => {
-    await page.goto('/#level/the-sealed-door');
+    await page.goto('/play/#level/the-sealed-door');
     await page.locator('#start').click();
     const goals = page.locator('.goals');
     await expect(goals).toHaveAttribute('data-revealed', 'true');
@@ -170,7 +170,7 @@ test.describe("the goals box's two shapes, taken once the start is drawn (D227)"
   });
 
   test('a heading clicked twice inside the three seconds keeps the page from folding the box', async ({ page }) => {
-    await page.goto('/#level/the-sealed-door');
+    await page.goto('/play/#level/the-sealed-door');
     await page.locator('#start').click();
     const goals = page.locator('.goals');
     await expect(goals).toHaveAttribute('data-revealed', 'true');
@@ -183,7 +183,7 @@ test.describe("the goals box's two shapes, taken once the start is drawn (D227)"
 
 test.describe('the keys', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/#level/the-long-corridor');
+    await page.goto('/play/#level/the-long-corridor');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('.cm-content').click();
@@ -220,7 +220,7 @@ test.describe('the keys', () => {
   });
 
   test('the settings list the keys', async ({ page }) => {
-    await page.goto('/#settings');
+    await page.goto('/play/#settings');
     await expect(page.locator('#settings-keys h3')).toHaveText('Teclas');
     await expect(page.locator('#settings-keys dt')).toHaveCount(6);
     await expect(page.locator('#settings-keys')).toContainText('Ctrl+Intro o Alt+R');
@@ -229,7 +229,7 @@ test.describe('the keys', () => {
 
 /** A level opened with Python ready, its start card closed and the speed at 4. */
 async function openReady(page: Page, id: string): Promise<void> {
-  await page.goto(`/#level/${id}`);
+  await page.goto(`/play/#level/${id}`);
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('4');
@@ -333,7 +333,7 @@ test.describe('the code stays in sight under the hints and the answer (D363)', (
 
   test('with the code at its largest letter, 24 px, at 1024×700', async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 700 });
-    await page.goto('/#settings');
+    await page.goto('/play/#settings');
     await page.locator('#settings-font-size').selectOption('24');
     await openReady(page, 'the-check');
     await runAndAnswer(page);
@@ -421,7 +421,7 @@ test.describe('the code stays in sight under the hints and the answer (D363)', (
 
   test('on the narrow page, both boxes fold and unfold by their buttons', async ({ page }) => {
     await page.setViewportSize({ width: 700, height: 800 });
-    await page.goto('/#level/the-gate');
+    await page.goto('/play/#level/the-gate');
     await skipGuide(page);
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });

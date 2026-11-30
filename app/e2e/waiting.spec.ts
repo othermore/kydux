@@ -6,8 +6,9 @@
 // screen of the same scene that loads quickly shows none; a newcomer reads the letter
 // over the castle's painting, with the music playing, while the field loads; and a level
 // shows while Python is still loading, its card read and its program written. The start
-// screen and the welcome page come first (D341): no tip over them, and nothing fetched
-// for the screens after them until their own pictures are in.
+// screen comes first (D341): no tip over it, and nothing fetched for the screens after it
+// until its own pictures are in. The welcome page fetches nothing of the game at all
+// (welcome.spec.ts).
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -95,9 +96,9 @@ test.describe('a tip while a screen loads', () => {
           // The tip before the tallest was the last shown: the tallest comes next.
           await page.addInitScript((last) => localStorage.setItem('kydux.tip', String(last)), keys.indexOf(tallest) - 1);
           // The start screen first, which knows the course: the game's tips are all there.
-          await page.goto('/#start');
+          await page.goto('/play/#start');
           await expect(page.locator('#continue')).toBeVisible();
-          await page.goto('/#level/the-moving-key');
+          await page.goto('/play/#level/the-moving-key');
           await expect(page.locator('#waiting')).toHaveAttribute('data-tip', tallest, { timeout: ciTimes(1_500) });
           const picture = page.locator('.waiting-tip-picture');
           await expect.poll(() => picture.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBe(960);
@@ -117,7 +118,7 @@ test.describe('a tip while a screen loads', () => {
 
   test('a tip up and the screen ready: the bar fills over the time the tip has left (D249)', async ({ page }) => {
     await seedWizard(page, MARTA, { tips: true });
-    await page.goto('/#level/the-moving-key');
+    await page.goto('/play/#level/the-moving-key');
     await expect(page.locator('#waiting')).toHaveAttribute('data-tip', /./, { timeout: ciTimes(5_000) });
     await expect(page.locator('#waiting')).toHaveAttribute('data-hold', /^\d+$/, { timeout: ciTimes(10_000) });
     const fill = page.locator('.waiting-bar-fill');
@@ -143,7 +144,7 @@ test.describe('a tip while a screen loads', () => {
       if (/\/content\/tips\//.test(request.url())) asked.push(new URL(request.url()).pathname);
     });
     // Not waiting for the page's load, which a picture asked for holds back.
-    await page.goto('/#level/the-moving-key', { waitUntil: 'commit' });
+    await page.goto('/play/#level/the-moving-key', { waitUntil: 'commit' });
     const box = page.locator('.waiting-tip-box');
     await expect(page.locator('#waiting .waiting-loading')).toBeVisible();
     await expect(page.locator('#waiting')).not.toHaveAttribute('data-tip', /./);
@@ -161,7 +162,7 @@ test.describe('a tip while a screen loads', () => {
     await seedWizard(page, MARTA, { tips: true });
     await page.route('**/content/tips/**', (route) => route.abort());
     await delay(page, '**/assets/scene-*.js', ciTimes(6_000));
-    await page.goto('/#level/the-moving-key');
+    await page.goto('/play/#level/the-moving-key');
     await expect(page.locator('#waiting')).toHaveAttribute('data-tip', /./, { timeout: ciTimes(5_000) });
     await expect(page.locator('#waiting-tip')).toBeVisible();
     await expect(page.locator('.waiting-tip-box img')).toHaveCount(0);
@@ -175,7 +176,7 @@ test.describe('a tip while a screen loads', () => {
     await page.addInitScript(() => localStorage.setItem('kydux.tip', '2'));
     // The scene's code held back: the first tip stays up, and the next comes after it.
     await delay(page, '**/assets/scene-*.js', ciTimes(14_000));
-    await page.goto('/#level/the-moving-key');
+    await page.goto('/play/#level/the-moving-key');
     const waiting = page.locator('#waiting');
     await expect(waiting).toHaveAttribute('data-tip', 'dot', { timeout: ciTimes(1_500) });
     const photo = page.locator('.tip-photo');
@@ -203,7 +204,7 @@ test.describe('a tip while a screen loads', () => {
     page,
   }) => {
     await seedWizard(page, MARTA, { tips: true });
-    await page.goto('/#level/the-moving-key');
+    await page.goto('/play/#level/the-moving-key');
     await expect(page.locator('#waiting .waiting-loading')).toHaveText('Cargando…');
     await tipShown(page);
     await page.screenshot({ path: `${SHOTS}tip.png` });
@@ -217,7 +218,7 @@ test.describe('a tip while a screen loads', () => {
     page,
   }) => {
     await seedWizard(page, MARTA, { tips: true });
-    await page.goto('/#level/the-moving-key');
+    await page.goto('/play/#level/the-moving-key');
     await expect(page.locator('#start')).toBeVisible({ timeout: ciTimes(15_000) });
     // The library again: a quick load, no tip, nothing held.
     await page.evaluate(() => {
@@ -238,7 +239,7 @@ test.describe('a tip while a screen loads', () => {
 
   test('a lesson, of no scene, keeps the grace: a quick load shows no tip', async ({ page }) => {
     await seedWizard(page, MARTA, { tips: true });
-    await page.goto('/#level/the-moving-key');
+    await page.goto('/play/#level/the-moving-key');
     await expect(page.locator('#start')).toBeVisible({ timeout: ciTimes(15_000) });
     await page.evaluate(() => {
       location.hash = '#lesson/the-distance';
@@ -263,7 +264,7 @@ test.describe('Loading… large beside the mark, and a bar that moves (D249)', (
     }));
 
   test('Loading… at 28 px beside the mark, and a band that sweeps along the bar', async ({ page }) => {
-    await page.goto('/#level/the-moving-key');
+    await page.goto('/play/#level/the-moving-key');
     const words = page.locator('#waiting .waiting-loading');
     await expect(words).toHaveText('Cargando…');
     expect(await words.evaluate((node) => getComputedStyle(node).fontSize)).toBe('28px');
@@ -282,7 +283,7 @@ test.describe('Loading… large beside the mark, and a bar that moves (D249)', (
 
   test('under reduced motion the band is still and fades', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/#level/the-moving-key');
+    await page.goto('/play/#level/the-moving-key');
     await expect(page.locator('#waiting .waiting-loading')).toBeVisible();
     expect(await fillAnimation(page)).toEqual({ name: 'waiting-pulse', running: true });
   });
@@ -293,11 +294,13 @@ test('a newcomer reads the letter over the castle, with the music, while the fie
   await delay(page, '**/assets/scene-*.js', ciTimes(6_000));
   await page.goto('/');
   await page.locator('#about-play').click();
-  await expect(page).toHaveURL(/#story\/the-letter$/);
+  await expect(page).toHaveURL(/\/play\/#story\/the-letter$/);
   await expect(page.locator('#story-voice')).toHaveText(LETTER[0] as string, { timeout: ciTimes(5_000) });
   await expect(page.locator('#story-still')).toBeVisible();
   await expect(page.locator('#story-still')).toHaveAttribute('src', /welcome-castle\.webp$/);
   await expect(page.locator('#scene')).toHaveAttribute('data-state', 'loading');
+  // The music starts at the first gesture on the game's page.
+  await page.locator('.tagline').click();
   await expect(page.locator('html')).toHaveAttribute('data-music', 'playing', { timeout: ciTimes(10_000) });
   await expect(page.locator('html')).toHaveAttribute('data-music-theme', 'arrival');
   await page.screenshot({ path: `${SHOTS}letter-over-the-castle.png` });
@@ -318,7 +321,7 @@ test('a level shows while Python is still loading: its card is read and its prog
 }) => {
   await seedWizard(page, MARTA);
   await delay(page, '**/pyodide/**', ciTimes(8_000));
-  await page.goto('/#level/the-moving-key');
+  await page.goto('/play/#level/the-moving-key');
   await expect(page.locator('#start')).toBeVisible({ timeout: ciTimes(10_000) });
   await page.locator('#start').click();
   await expect(page.locator('#status')).toHaveText('Preparando Python…');
@@ -331,7 +334,7 @@ test('a level shows while Python is still loading: its card is read and its prog
   await expect(page.locator('#status')).toHaveAttribute('data-status', 'ready', { timeout: ciTimes(60_000) });
 });
 
-test.describe('the start screen and the welcome page come first (D341)', () => {
+test.describe('the start screen comes first (D341)', () => {
   // The tips on, as for a child, where every other spec turns them off.
   test.use({ storageState: { cookies: [], origins: [] } });
 
@@ -382,7 +385,7 @@ test.describe('the start screen and the welcome page come first (D341)', () => {
     page.on('request', (request) => {
       if (new URL(request.url()).pathname.endsWith('/content/course.json')) course += 1;
     });
-    await page.goto('/');
+    await page.goto('/play/');
     await expect(page.locator('#waiting .waiting-loading')).toHaveText('Cargando…');
     await expect(page.locator('#continue')).toBeVisible({ timeout: ciTimes(5_000) });
     expect(await tipSeen()).toBe(false);
@@ -393,7 +396,7 @@ test.describe('the start screen and the welcome page come first (D341)', () => {
   test('the start screen comes at once with its file there, where a level reads a tip first', async ({ page }) => {
     await seedWizard(page, MARTA, { tips: true });
     const tipSeen = await watchTips(page);
-    await page.goto('/');
+    await page.goto('/play/');
     // A tip due at once would hold the screen for its reading time, some seconds.
     await expect(page.locator('#continue')).toBeVisible({ timeout: ciTimes(1_500) });
     expect(await tipSeen()).toBe(false);
@@ -405,33 +408,31 @@ test.describe('the start screen and the welcome page come first (D341)', () => {
     await expect(page.locator('#waiting')).toHaveAttribute('data-tip', /./, { timeout: ciTimes(5_000) });
   });
 
-  test('the welcome page shows with no waiting view and no tip, for a child who has begun and for a newcomer', async ({
-    page,
+  test('the start screen shows with no tip for a newcomer too, and a first visit to the game opens the letter with no start screen before it', async ({
     browser,
   }) => {
-    await seedWizard(page, MARTA, { tips: true });
-    const tipSeen = await watchTips(page);
-    await page.goto('/#about');
-    await expect(page.locator('.about-screen')).toBeVisible({ timeout: ciTimes(1_500) });
-    await expect(page.locator('#waiting')).toHaveCount(0);
-    expect(await tipSeen()).toBe(false);
-    // A first visit, with no address: the welcome page with no start screen before it.
     const context = await browser.newContext({ locale: 'es-ES', storageState: { cookies: [], origins: [] } });
     const first = await context.newPage();
-    await first.addInitScript(() => {
-      const kept = window as unknown as { kyduxWaited: boolean };
-      kept.kyduxWaited = false;
-      new MutationObserver((changes) => {
-        for (const change of changes)
-          for (const node of change.addedNodes)
-            if (node instanceof Element && (node.id === 'waiting' || node.querySelector('#waiting'))) kept.kyduxWaited = true;
+    const tipSeen = await watchTips(first);
+    await first.goto('/play/#start');
+    await expect(first.locator('#continue')).toHaveText('Iniciar partida', { timeout: ciTimes(1_500) });
+    expect(await tipSeen()).toBe(false);
+    await context.close();
+    // The game with no address: the letter, with nothing of the start screen drawn first.
+    const other = await browser.newContext({ locale: 'es-ES', storageState: { cookies: [], origins: [] } });
+    const fresh = await other.newPage();
+    await fresh.addInitScript(() => {
+      const kept = window as unknown as { kyduxStarted: boolean };
+      kept.kyduxStarted = false;
+      new MutationObserver(() => {
+        if (document.querySelector('.start-screen')) kept.kyduxStarted = true;
       }).observe(document, { childList: true, subtree: true });
     });
-    await first.goto('/');
-    await expect(first.locator('.about-screen')).toBeVisible({ timeout: ciTimes(1_500) });
-    await expect(first).toHaveURL(/#about$/);
-    expect(await first.evaluate(() => (window as unknown as { kyduxWaited: boolean }).kyduxWaited)).toBe(false);
-    await context.close();
+    await fresh.goto('/play/');
+    await expect(fresh).toHaveURL(/\/play\/#story\/the-letter$/);
+    await expect(fresh.locator('.story-screen')).toBeVisible({ timeout: ciTimes(10_000) });
+    expect(await fresh.evaluate(() => (window as unknown as { kyduxStarted: boolean }).kyduxStarted)).toBe(false);
+    await other.close();
   });
 
   test("Python, the tips' pictures and the other screens' code wait for the start screen's pictures", async ({
@@ -440,7 +441,7 @@ test.describe('the start screen and the welcome page come first (D341)', () => {
     await seedWizard(page, MARTA, { tips: true });
     const asked = askedBehind(page);
     const painting = await holdPicture(page, '**/decor/backdrop.webp', 2500);
-    await page.goto('/', { waitUntil: 'commit' });
+    await page.goto('/play/', { waitUntil: 'commit' });
     await expect(page.locator('#continue')).toBeVisible({ timeout: ciTimes(2_000) });
     // The painting in: all of it on its way, and none of it before.
     const has = (wanted: RegExp) => asked.some((one) => wanted.test(one.path));
@@ -451,20 +452,21 @@ test.describe('the start screen and the welcome page come first (D341)', () => {
     expect(Math.min(...asked.map((one) => one.at))).toBeGreaterThanOrEqual(painting.at ?? 0);
   });
 
-  test("they wait for the welcome page's pictures too, and no longer once another screen is asked for", async ({
-    page,
-  }) => {
+  test('they wait no longer once another screen is asked for', async ({ page }) => {
+    await seedWizard(page, MARTA, { tips: true });
     const asked = askedBehind(page);
-    const castle = await holdPicture(page, '**/about/welcome-castle.webp', ciTimes(4_000));
-    await page.goto('/', { waitUntil: 'commit' });
-    await expect(page.locator('#about-play')).toBeVisible({ timeout: ciTimes(2_000) });
+    const painting = await holdPicture(page, '**/decor/backdrop.webp', ciTimes(4_000));
+    await page.goto('/play/', { waitUntil: 'commit' });
+    await expect(page.locator('#continue')).toBeVisible({ timeout: ciTimes(2_000) });
     await page.waitForTimeout(1000);
     expect(asked).toEqual([]);
-    // Start playing: the story is asked for, and Python is on its way with it, the
-    // castle's painting still to come.
-    await page.locator('#about-play').click();
+    // The map asked for: Python is on its way with it, the start screen's painting still
+    // to come.
+    await page.evaluate(() => {
+      location.hash = '#map';
+    });
     await expect.poll(() => asked.some((one) => one.path.includes('/pyodide/')), { timeout: ciTimes(2_000) }).toBe(true);
-    expect(castle.at).toBeNull();
+    expect(painting.at).toBeNull();
   });
 
   test('a level asked for by its address has Python on its way from the first moment', async ({ page }) => {
@@ -472,7 +474,7 @@ test.describe('the start screen and the welcome page come first (D341)', () => {
     const asked = askedBehind(page);
     // The level's own code held back: Python does not wait for the screen.
     await delay(page, '**/assets/scene-*.js', ciTimes(4_000));
-    await page.goto('/#level/the-moving-key', { waitUntil: 'commit' });
+    await page.goto('/play/#level/the-moving-key', { waitUntil: 'commit' });
     await expect.poll(() => asked.some((one) => one.path.includes('/pyodide/')), { timeout: ciTimes(2_000) }).toBe(true);
     await expect(page.locator('#waiting')).toBeVisible();
   });

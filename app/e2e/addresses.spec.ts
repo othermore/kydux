@@ -23,7 +23,7 @@ test("every file of the content is asked for with the world's stamp, and Python'
   const { stamp } = (await (await page.request.get('/world-stamp.json')).json()) as { stamp: string };
   expect(stamp).toMatch(/^[0-9a-f]{12}$/);
 
-  await page.goto('/#start');
+  await page.goto('/play/#start');
   await expect(page.locator('#continue')).toBeVisible();
   await page.locator('h1, header').first().click();
   await expect(page.locator('html')).toHaveAttribute('data-music', 'playing', { timeout: ciTimes(10_000) });

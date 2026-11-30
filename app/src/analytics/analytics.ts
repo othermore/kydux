@@ -30,7 +30,6 @@ let goatFirst = true;
 let lastPath: string | null = null;
 let visit: LevelVisit | null = null;
 let language: () => string = () => '';
-let newcomer: () => boolean = () => false;
 
 /** Google's tag is a queue its script reads; each entry is an `arguments` object, which
  * the script tells from an array. Where the cookies are refused there is no queue, and
@@ -43,6 +42,17 @@ function origin(): string {
   return `https://${SITE.hosts[0]}`;
 }
 
+/** Whether the page was opened from another site: the game opened from the welcome page
+ * came from the site itself. */
+function cameFromOutside(): boolean {
+  if (!document.referrer) return false;
+  try {
+    return new URL(document.referrer).origin !== location.origin;
+  } catch {
+    return false;
+  }
+}
+
 /** A hit to GoatCounter: a page seen or, as an event, a thing that happened. */
 export function goat(page: Pick<Page, 'path' | 'title'>, event = false): void {
   if (!published()) return;
@@ -50,9 +60,9 @@ export function goat(page: Pick<Page, 'path' | 'title'>, event = false): void {
   picture.src = goatUrl(SITE, {
     ...page,
     event,
-    // The first page says where the visitor came from; the pages after it came from
-    // the game itself.
-    ...(goatFirst && document.referrer ? { referrer: document.referrer } : {}),
+    // The first page says where the visitor came from, unless it came from the site; the
+    // pages after it came from the page itself.
+    ...(goatFirst && cameFromOutside() ? { referrer: document.referrer } : {}),
     screen: [window.screen.width, window.screen.height, window.devicePixelRatio || 1],
     random: Math.random().toString(36).slice(2),
   });
@@ -72,8 +82,8 @@ function leave(): void {
   if (told) tell('level_left', told);
 }
 
-function see(hash: string): void {
-  const page = pageOf(hash, newcomer());
+/** A page seen: the level left told, and the page counted, once until another is. */
+function count(page: Page): void {
   if (page.path === lastPath) return;
   leave();
   lastPath = page.path;
@@ -84,6 +94,11 @@ function see(hash: string): void {
   gtag('event', 'page_view', { ...named, game_language: language() });
   goat(page);
   if (page.level) visit = new LevelVisit(page.level);
+}
+
+/** A screen of the game seen, by its address. */
+function see(hash: string): void {
+  count(pageOf(hash));
 }
 
 function loadGoogle(): void {
@@ -105,13 +120,11 @@ function loadGoogle(): void {
 
 /** Starts the counting, once the notice about cookies is answered: the screen on the
  * page is counted, and every screen after it; with a yes, Google's tag is loaded first.
- * `gameLanguage` says the language the game is read in, `isNewcomer` whether the child
- * has never played: the start screen is the welcome page then. */
-export function start(gameLanguage: () => string, isNewcomer: () => boolean): void {
+ * `gameLanguage` says the language the game is read in. */
+export function start(gameLanguage: () => string): void {
   if (started || !published()) return;
   started = true;
   language = gameLanguage;
-  newcomer = isNewcomer;
   if (accepted()) loadGoogle();
   window.addEventListener('hashchange', () => see(location.hash));
   // A page that is left tells the level it was on; one that comes back is seen again.
@@ -122,6 +135,23 @@ export function start(gameLanguage: () => string, isNewcomer: () => boolean): vo
     see(location.hash);
   });
   see(location.hash);
+}
+
+/** The counting started on the welcome page (D370), a page of one screen, once the notice
+ * about cookies is answered: it is counted as /about, in the page's language, and again
+ * when the browser brings it back from its history. */
+export function welcomed(pageLanguage: string): void {
+  if (started || !published()) return;
+  started = true;
+  language = () => pageLanguage;
+  if (accepted()) loadGoogle();
+  const page = { path: '/about', title: 'about' };
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    lastPath = null;
+    count(page);
+  });
+  count(page);
 }
 
 /** Seconds played, by the page's own count of play time. */

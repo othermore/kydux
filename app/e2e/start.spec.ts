@@ -26,7 +26,7 @@ async function winTheCorridor(page: Page): Promise<void> {
 test('the start screen opens the game, and Continue opens the first lesson', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/play/');
   const go = page.locator('#continue');
   await expect(go).toHaveText('Continue game');
   await expect(go).toHaveAttribute('href', '#story/at-the-gate');
@@ -37,14 +37,14 @@ test('the start screen opens the game, and Continue opens the first lesson', asy
 });
 
 test('after a win, Continue goes to what comes next, and the title leads home', async ({ page }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await winTheCorridor(page);
   await page.locator('#home').click();
   await expect(page.locator('#continue')).toHaveAttribute('href', '#level/the-stairs');
 });
 
 test('a game exported comes back, imported as one more game', async ({ page }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await winTheCorridor(page);
   await page.locator('#home').click();
   // The box of the saved games is there as soon as there is one, and says how they are kept (D293).
@@ -82,7 +82,7 @@ test('a game exported comes back, imported as one more game', async ({ page }) =
 });
 
 test('Cancel and Escape on the name of a game brought bring nothing (D291)', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/play/');
   const downloading = page.waitForEvent('download');
   await page.locator('#games .game .export').click();
   const file = (await (await downloading).path()) as string;
@@ -99,14 +99,14 @@ test('Cancel and Escape on the name of a game brought bring nothing (D291)', asy
 });
 
 test('a new game begins the story for a new wizard; the games are played by name (D70, D293)', async ({ page }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await winTheCorridor(page);
   await page.locator('#home').click();
 
   // New game: the letter, the creator, a second wizard; the first game stays.
   await page.locator('#new').click();
   await expect(page).toHaveURL(/#story\/the-letter$/);
-  await page.goto('/#wizard');
+  await page.goto('/play/#wizard');
   await page.locator('#wizard-name').fill('Leo');
   await page.locator('#wizard-gender [data-value="boy"]').click();
   await page.locator('#wizard-done').click();
@@ -165,9 +165,9 @@ test('a new game begins the story for a new wizard; the games are played by name
 });
 
 test('with saved games and no game being played, the start screen offers them', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/play/');
   await page.locator('#new').click();
-  await page.goto('/');
+  await page.goto('/play/');
   await expect(page).not.toHaveURL(/#story/);
   await expect(page.locator('#continue')).toHaveText('Start game');
   await expect(page.locator('#games .game')).toHaveCount(1);
@@ -177,7 +177,7 @@ test('with saved games and no game being played, the start screen offers them', 
 });
 
 test('a file that is not progress is refused, and nothing changes', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/play/');
   await page.locator('#import-file').setInputFiles({
     name: 'notes.json',
     mimeType: 'application/json',
@@ -193,7 +193,7 @@ test('a painting lies behind the start screen, with the school\'s people at its 
   page,
 }) => {
   await page.setViewportSize({ width: 1366, height: 700 });
-  await page.goto('/');
+  await page.goto('/play/');
   const backdrop = page.locator('.start-screen .backdrop');
   await expect(backdrop).toHaveAttribute('aria-hidden', 'true');
   for (const picture of await backdrop.locator('img').all()) {
@@ -220,7 +220,7 @@ test('the start screen in Spanish', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'es-ES' });
   await seedWizard(context);
   const page = await context.newPage();
-  await page.goto('/');
+  await page.goto('/play/');
   await expect(page.locator('#continue')).toHaveText('Continuar partida');
   await expect(page.locator('#new')).toHaveText('Partida nueva');
   await expect(page.locator('#import')).toHaveText('Importar una partida');
@@ -277,7 +277,7 @@ test('a game saved on the course before chapter 2 grew goes on where it was, and
   await page.addInitScript((document) => {
     if (!localStorage.getItem('kydux.games')) localStorage.setItem('kydux.progress', document);
   }, kept);
-  await page.goto('/');
+  await page.goto('/play/');
   await expect(page.locator('#continue')).toHaveAttribute('href', '#level/the-shed');
   await page.locator('#map-link').click();
   await expect(page.locator('.map-chapter[data-chapter="04-the-broom"]')).toHaveAttribute('data-current', 'true');

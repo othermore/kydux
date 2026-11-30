@@ -29,7 +29,7 @@ const expectFirstCard = async (page: Page) => {
 test("a new game at the gate: the guide first, over the scene drawn; the card after it; its card offers it again, and no other level's does (D258, D248)", async ({
   page,
 }) => {
-  await page.goto('/#level/the-gate');
+  await page.goto('/play/#level/the-gate');
   // The first time, no card opens with the page: the guide opens by itself once the
   // scene has drawn the level and the goals box is shown.
   const guide = page.locator('.guide');
@@ -93,7 +93,7 @@ test("a new game at the gate: the guide first, over the scene drawn; the card af
   await expect(page.locator('.start-card')).toBeHidden();
 
   // Another level's card has no such button, opened by itself or with ?.
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await expect(page.locator('.start-card')).toBeVisible();
   await expect(page.locator('#show-screen')).toHaveCount(0);
   await page.locator('#start').click();
@@ -104,7 +104,7 @@ test("a new game at the gate: the guide first, over the scene drawn; the card af
 });
 
 test('the guide skipped at its first step gives way to the card (D258)', async ({ page }) => {
-  await page.goto('/#level/the-gate');
+  await page.goto('/play/#level/the-gate');
   await expect(page.locator('.guide')).toHaveAttribute('data-step', 'scene', { timeout: 30_000 });
   await page.locator('#guide-skip').click();
   await expect(page.locator('.guide')).toHaveCount(0);
@@ -125,7 +125,7 @@ test('while the scene is not drawn there is no guide and no card; drawn, the gui
       await route.continue();
     });
   }
-  await page.goto('/#level/the-gate');
+  await page.goto('/play/#level/the-gate');
   await expect(page.locator('#scene')).toBeAttached();
   await page.waitForTimeout(2500);
   await expect(page.locator('.guide')).toHaveCount(0);
@@ -141,7 +141,7 @@ test("the guide's words not read: no guide, the card opens and the level plays; 
   page,
 }) => {
   await page.route('**/content/guide/**', (route) => route.abort());
-  await page.goto('/#level/the-gate');
+  await page.goto('/play/#level/the-gate');
   await expectFirstCard(page);
   await expect(page.locator('.guide')).toHaveCount(0);
   await page.locator('#start').click();
@@ -161,7 +161,7 @@ test("the guide's words not read: no guide, the card opens and the level plays; 
 test('the guide is in the child\'s language', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'es-ES' });
   const page = await context.newPage();
-  await page.goto('/#level/the-gate');
+  await page.goto('/play/#level/the-gate');
   await expect(page.locator('#guide-title')).toHaveText('La escena del juego', { timeout: 30_000 });
   // The owner's own words open the step (sprint 13, section 2).
   await expect(page.locator('#guide-text')).toContainText('Aquí ves el juego y los personajes del juego.');

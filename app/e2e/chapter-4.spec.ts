@@ -81,7 +81,7 @@ const scene = (page: Page) => page.locator('#scene');
 async function open(page: Page, id: string, speed = '4'): Promise<void> {
   // A level with ways is opened under ?debug, whose select alone shows them (D204).
   if (waysOf(id).length > 0) await gotoTesting(page, `#level/${id}`);
-  else await page.goto(`/#level/${id}`);
+  else await page.goto(`/play/#level/${id}`);
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption(speed);
@@ -737,7 +737,7 @@ test.describe('the landing as the wind switched off (D255)', () => {
   });
 
   test('with the sound off in the settings, the same', async ({ page }) => {
-    await page.goto('/#settings');
+    await page.goto('/play/#settings');
     await page.locator('#settings-sound').selectOption('off');
     await open(page, 'the-first-flight', '1');
     await landsAsTheWindSwitchedOff(page);
@@ -818,7 +818,7 @@ test.describe('the hover (D235, D242)', () => {
   });
 
   test('in a story the hover runs while the words are read', async ({ page }) => {
-    await page.goto('/#story/the-flying-lesson');
+    await page.goto('/play/#story/the-flying-lesson');
     await expect(scene(page)).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
     // The fourth step: Zarek comes flying over the lake.
     await storyNext(page, 3);
@@ -898,7 +898,7 @@ test.describe('the wind, a gust for each flown command (D243)', () => {
   });
 
   test('with the sound off in the settings the gusts are counted the same', async ({ page }) => {
-    await page.goto('/#settings');
+    await page.goto('/play/#settings');
     await page.locator('#settings-sound').selectOption('off');
     await open(page, 'the-rings', '1');
     await start(page, ZIGZAG);
@@ -1231,7 +1231,7 @@ test.describe('the stories', () => {
   for (const id of STORIES) {
     test(`${id} is told to its end`, async ({ page }) => {
       await seedWizard(page, MARTA);
-      await page.goto(`/#story/${id}`);
+      await page.goto(`/play/#story/${id}`);
       await expect(page.locator('#scene')).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
       await page.screenshot({ path: `${SHOTS}story-${id}-1.png` });
       // The flying lesson opens in the shed, every peg with its broom, the floor and the
@@ -1282,7 +1282,7 @@ test.describe('the debug view of chapter 4', () => {
   test.beforeEach(({ page }) => seedWizard(page, MARTA));
 
   test("with ?debug, the shed's zones are framed and named (D196)", async ({ page }) => {
-    await page.goto('/?debug#level/the-brooms-on-the-wall');
+    await page.goto('/play/?debug#level/the-brooms-on-the-wall');
     await page.locator('#start').click();
     await expect(scene(page)).toHaveAttribute('data-debug', 'true', { timeout: ciTimes(90_000) });
     await page.locator('#debug-cells').click();
@@ -1293,7 +1293,7 @@ test.describe('the debug view of chapter 4', () => {
 
   for (const id of ['the-first-flight', 'the-rings']) {
     test(`with ?debug, ${id}'s low cells are named and its rings numbered`, async ({ page }) => {
-      await page.goto(`/?debug#level/${id}`);
+      await page.goto(`/play/?debug#level/${id}`);
       await page.locator('#start').click();
       await expect(scene(page)).toHaveAttribute('data-debug', 'true', { timeout: ciTimes(90_000) });
       await page.locator('#debug-cells').click();
@@ -1312,7 +1312,7 @@ for (const [scenery, level] of [
 ] as const) {
   test(`${scenery} zoomed out`, async ({ page }) => {
     await seedWizard(page, MARTA);
-    await page.goto(`/#level/${level}`);
+    await page.goto(`/play/#level/${level}`);
     await page.locator('#start').click();
     await expect(page.locator('#scene')).toHaveAttribute('data-state', /./, { timeout: ciTimes(90_000) });
     while ((await page.locator('#zoom-out').count()) > 0 && (await page.locator('#zoom-out').isEnabled())) {
@@ -1325,7 +1325,7 @@ for (const [scenery, level] of [
 
 test('the map shows chapter 4 in its order', async ({ page }) => {
   await seedWizard(page, MARTA);
-  await page.goto('/?debug#map');
+  await page.goto('/play/?debug#map');
   const stops = page.locator('.map-chapter').nth(3).locator('.stop');
   await expect(stops).toHaveCount(ITEMS.length);
   for (const [index, item] of ITEMS.entries()) {

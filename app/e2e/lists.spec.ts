@@ -13,7 +13,7 @@ test.use({ locale: 'es-ES', viewport: { width: 1280, height: 800 } });
 test.beforeEach(({ page }) => seedWizard(page, MARTA));
 
 async function open(page: Page, id: string): Promise<void> {
-  await page.goto(`/#level/${id}`);
+  await page.goto(`/play/#level/${id}`);
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
 }
@@ -109,7 +109,7 @@ test("a chip opens the notebook at its object's page, written with its variable;
 test('no lists in chapter 1, nor in a lesson code box', async ({ page }) => {
   await open(page, 'the-corridor');
   await expect(page.locator('#program-lists')).toHaveCount(0);
-  await page.goto('/#lesson/a-name-for-a-value');
+  await page.goto('/play/#lesson/a-name-for-a-value');
   await expect(page.locator('.lesson-run')).toHaveCount(1);
   await expect(page.locator('#program-lists')).toHaveCount(0);
 });

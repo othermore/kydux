@@ -10,7 +10,8 @@ import { ciTimes } from './support';
 // the game's own, under the published host's name. The browser is told that the name
 // is this machine and that its plain HTTP is a secure context, as the real host's HTTPS
 // is. Nothing reaches Google or GoatCounter: every request to them is answered here and
-// kept, and the test reads what the game sent.
+// kept, and the test reads what the game sent. The welcome page (D370) asks about the
+// cookies as the game does, over itself, and counts itself as /about.
 
 const HOST = 'kydux.kidux.org';
 const PORT = 4175;
@@ -27,6 +28,9 @@ const TYPES: Record<string, string> = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml',
   '.woff2': 'font/woff2',
   '.zip': 'application/zip',
 };
@@ -38,11 +42,12 @@ function words(lang: 'en' | 'es'): Record<string, Record<string, string>> {
 const EN = words('en');
 const ES = words('es');
 
-/** A server of plain files, as a host of static pages is: a type, a 404, no more. */
+/** A server of plain files, as a host of static pages is: a folder's address answered
+ * with its index.html, a type, a 404, no more. */
 function plainServer(): Server {
   return createServer((request, response) => {
     const path = decodeURIComponent(new URL(request.url ?? '/', ORIGIN).pathname);
-    const file = join(DIST, normalize(path === '/' ? '/index.html' : path));
+    const file = join(DIST, normalize(path.endsWith('/') ? `${path}index.html` : path));
     if (!file.startsWith(DIST) || !existsSync(file) || !statSync(file).isFile()) {
       response.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
       return;
@@ -138,7 +143,7 @@ test.describe('on the published host, served as plain files', () => {
 
   test('the page isolates itself, and the notice comes before the game', async ({ page, context }) => {
     const sent = await catchCounting(context);
-    await page.goto('/');
+    await page.goto('/play/');
     await expect(page.locator('#cookie-notice')).toBeVisible();
     // The service worker gave the page the headers the host does not send (D329).
     expect(await page.evaluate(() => globalThis.crossOriginIsolated)).toBe(true);
@@ -146,7 +151,7 @@ test.describe('on the published host, served as plain files', () => {
     await expect(page.locator('#cookies-title')).toHaveText(EN.cookies?.title ?? '');
     // Nothing of the game is on the page, and Google has not been asked for anything.
     await expect(page.locator('#app > *')).toHaveCount(1);
-    await expect(page.locator('.about-screen')).toHaveCount(0);
+    await expect(page.locator('.story-screen')).toHaveCount(0);
     expect(sent.tag).toEqual([]);
     expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();
     await expect.poll(() => goatPaths(sent)).toEqual(['/kydux/cookies']);
@@ -172,18 +177,19 @@ test.describe('on the published host, served as plain files', () => {
     await expect(page.locator('#cookies-refuse')).toHaveText(EN.cookies?.refuse_sure ?? '');
     await expect.poll(() => goatPaths(sent, true)).toEqual(['/kydux/cookies/why']);
 
-    // The second press is the no: the game opens, and Google is never asked.
+    // The second press is the no: the game opens, on the letter for a child who has never
+    // played, and Google is never asked.
     await page.locator('#cookies-refuse').click();
     await expect(page.locator('#cookie-notice')).toHaveCount(0);
-    await expect(page.locator('.about-screen')).toBeVisible();
+    await expect(page.locator('.story-screen')).toBeVisible();
     await expect.poll(() => goatPaths(sent, true)).toEqual(['/kydux/cookies/why', '/kydux/cookies/refused']);
-    await expect.poll(() => goatPaths(sent)).toEqual(['/kydux/cookies', '/kydux/about']);
+    await expect.poll(() => goatPaths(sent)).toEqual(['/kydux/cookies', '/kydux/story/the-letter']);
     expect(await page.evaluate(() => localStorage.getItem('kydux.cookies'))).toMatch(/^no@\d+$/);
 
     // The no is kept for now: the game opens at once the next time, and counts without
     // cookies.
     await page.reload();
-    await expect(page.locator('.about-screen')).toBeVisible();
+    await expect(page.locator('.story-screen')).toBeVisible();
     await expect(page.locator('#cookie-notice')).toHaveCount(0);
     await page.locator('#settings-link').click();
     await expect(page.locator('.settings-screen')).toBeVisible();
@@ -202,13 +208,131 @@ test.describe('on the published host, served as plain files', () => {
     expect(await page.evaluate(() => localStorage.getItem('kydux.cookies'))).toBe('yes');
   });
 
-  test('once accepted, the game opens and counts each screen as a page', async ({ page, context }) => {
-    const sent = await catchCounting(context);
+  for (const [at, other, said, otherSaid, lang] of [
+    ['/', '/es/', EN, ES, 'en'],
+    ['/es/', '/', ES, EN, 'es'],
+  ] as const) {
+    test(`the welcome page at ${at} asks about the cookies over itself, and counts itself as /about (D370)`, async ({
+      page,
+      context,
+    }) => {
+      const sent = await catchCounting(context);
+      await page.goto(at);
+      // The notice is in its layer, over the page as the server sent it: the page's
+      // words are under it, and its title is the page's own.
+      const layer = page.locator('.cookie-overlay');
+      await expect(layer.locator('#cookie-notice')).toBeVisible();
+      await expect(layer).toHaveAttribute('role', 'dialog');
+      await expect(page.locator('#app')).toHaveAttribute('inert');
+      await expect(page.locator('html')).toHaveClass(/\basking\b/);
+      await expect(page.locator('#app #about-what h3')).toHaveText(said.about?.what_title ?? '');
+      await expect(page).toHaveTitle(said.about?.page_title ?? '');
+      await expect(page.locator('#cookies-title')).toHaveText(said.cookies?.title ?? '');
+      expect(sent.tag).toEqual([]);
+      expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();
+      await expect.poll(() => goatPaths(sent)).toEqual(['/kydux/cookies']);
+
+      // The notice's other language is that language's welcome page, the notice in it.
+      await page.locator(`.cookie-languages a[data-language="${lang === 'en' ? 'es' : 'en'}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`:${PORT}${other.replace(/\//g, '\\/')}#about$`));
+      await expect(page.locator('.cookie-overlay #cookies-title')).toHaveText(otherSaid.cookies?.title ?? '');
+      await expect(page.locator('#app #about-what h3')).toHaveText(otherSaid.about?.what_title ?? '');
+      await page.locator(`.cookie-languages a[data-language="${lang}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`:${PORT}${at.replace(/\//g, '\\/')}#about$`));
+      await expect(page.locator('.cookie-languages button[data-language="' + lang + '"]')).toBeDisabled();
+
+      // The notice is one line and two buttons.
+      await expect(page.locator('.cookie-words p:not(.cookie-buttons)')).toHaveCount(0);
+      await expect(page.locator('#cookies-accept')).toHaveText(said.cookies?.accept ?? '');
+      await expect(page.locator('#cookies-refuse')).toHaveText(said.cookies?.refuse ?? '');
+
+      // Refuse brings the whole of why, and asks whether the reader is sure.
+      await page.locator('#cookies-refuse').click();
+      await expect(page.locator('#cookies-title')).toHaveText(said.cookies?.why_title ?? '');
+      await expect(page.locator('.cookie-words')).toContainText(said.cookies?.text ?? '');
+      await expect(page.locator('.cookie-words')).toContainText(said.cookies?.detail ?? '');
+      await expect(page.locator('#cookies-sure')).toHaveText(said.cookies?.sure ?? '');
+      await expect(page.locator('#cookies-accept')).toHaveText(said.cookies?.accept_them ?? '');
+      await expect(page.locator('#cookies-accept')).toBeFocused();
+      await expect(page.locator('#cookies-refuse')).toHaveText(said.cookies?.refuse_sure ?? '');
+      await expect.poll(() => goatPaths(sent, true)).toEqual(['/kydux/cookies/why']);
+
+      // The second press is the no: the layer goes, the page takes clicks again, and it
+      // is counted as /about; Google is never asked.
+      await page.locator('#cookies-refuse').click();
+      await expect(page.locator('.cookie-overlay')).toHaveCount(0);
+      await expect(page.locator('#app')).not.toHaveAttribute('inert');
+      await expect(page.locator('html')).not.toHaveClass(/\basking\b/);
+      await expect.poll(() => goatPaths(sent, true)).toEqual(['/kydux/cookies/why', '/kydux/cookies/refused']);
+      await expect.poll(() => goatPaths(sent)).toEqual(['/kydux/cookies', '/kydux/cookies', '/kydux/cookies', '/kydux/about']);
+      expect(await page.evaluate(() => localStorage.getItem('kydux.cookies'))).toMatch(/^no@\d+$/);
+
+      // The no is kept: the page is counted at once the next time, without cookies.
+      await page.reload();
+      await expect(page.locator('#about-what h3')).toBeVisible();
+      await expect(page.locator('.cookie-overlay')).toHaveCount(0);
+      await expect.poll(() => goatPaths(sent).at(-1)).toBe('/kydux/about');
+      expect(goatPaths(sent)).toHaveLength(5);
+      expect(sent.tag).toEqual([]);
+      expect(sent.google).toEqual([]);
+      expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();
+      expect(await context.cookies()).toEqual([]);
+    });
+  }
+
+  test('the notice over the welcome page in Spanish (D370)', async ({ browser }) => {
+    const context = await browser.newContext({
+      locale: 'es-ES',
+      viewport: { width: 1280, height: 800 },
+      baseURL: `${ORIGIN}/`,
+      storageState: { cookies: [], origins: [{ origin: ORIGIN, localStorage: [{ name: TIPS_OFF, value: '1' }] }] },
+    });
+    await catchCounting(context);
+    const page = await context.newPage();
+    await page.goto('/es/');
+    await expect(page.locator('.cookie-overlay #cookie-notice')).toBeVisible();
+    const picture = page.locator('.cookie-picture');
+    await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    // The card whole, in the middle of the window.
+    const card = await page.locator('.cookie-card').boundingBox();
+    expect(card!.y).toBeGreaterThanOrEqual(0);
+    expect(card!.y + card!.height).toBeLessThanOrEqual(800);
+    expect(Math.abs(card!.x + card!.width / 2 - 640)).toBeLessThan(10);
+    await page.screenshot({ path: 'e2e/shots/welcome-notice-es-ES.png' });
+    await context.close();
+  });
+
+  test('a browser that answered on one page of the site is not asked on another', async ({ page, context }) => {
+    await catchCounting(context);
+    // Answered on the welcome page: the game its button opens asks nothing.
     await page.goto('/');
     await page.locator('#cookies-accept').click();
+    await expect(page.locator('.cookie-overlay')).toHaveCount(0);
+    await page.locator('#about-play').click();
+    await expect(page).toHaveURL(/\/play\/#story\/the-letter$/);
+    await expect(page.locator('.story-screen')).toBeVisible();
     await expect(page.locator('#cookie-notice')).toHaveCount(0);
-    // A child who has never played is shown the welcome page.
-    await expect(page.locator('.about-screen')).toBeVisible();
+    // Answered in the game: the welcome page asks nothing.
+    await page.evaluate(() => localStorage.removeItem('kydux.cookies'));
+    await page.reload();
+    await expect(page.locator('#cookie-notice')).toBeVisible();
+    await page.locator('#cookies-refuse').click();
+    await page.locator('#cookies-refuse').click();
+    await expect(page.locator('.story-screen')).toBeVisible();
+    await page.goto('/#about');
+    await expect(page.locator('#about-what h3')).toBeVisible();
+    await expect(page.locator('.cookie-overlay')).toHaveCount(0);
+    await expect(page.locator('#app')).not.toHaveAttribute('inert');
+  });
+
+  test('once accepted on the welcome page, it is counted as /about, as a screen of the game is', async ({
+    page,
+    context,
+  }) => {
+    const sent = await catchCounting(context);
+    await page.goto('/es/');
+    await page.locator('#cookies-accept').click();
+    await expect(page.locator('.cookie-overlay')).toHaveCount(0);
     await expect.poll(() => sent.tag).toEqual(['https://www.googletagmanager.com/gtag/js?id=G-LHD6DKXB9P']);
     const queue = await queued(page);
     expect(queue[0]).toEqual([
@@ -219,14 +343,54 @@ test.describe('on the published host, served as plain files', () => {
     expect(queue).toContainEqual(['config', 'G-LHD6DKXB9P', { send_page_view: false }]);
     expect(queue).toContainEqual(['set', { page_location: `https://${HOST}/about`, page_title: 'about' }]);
     expect(await events(page, 'page_view')).toEqual([
-      { page_location: `https://${HOST}/about`, page_title: 'about', game_language: 'en' },
+      { page_location: `https://${HOST}/about`, page_title: 'about', game_language: 'es' },
     ]);
     await expect.poll(() => goatPaths(sent)).toEqual(['/kydux/cookies', '/kydux/about']);
+    // The yes is kept: the page is counted at once the next time, Google's tag with it.
+    await page.reload();
+    await expect(page.locator('.cookie-overlay')).toHaveCount(0);
+    await expect.poll(() => sent.tag).toHaveLength(2);
+    expect(await events(page, 'page_view')).toEqual([
+      { page_location: `https://${HOST}/about`, page_title: 'about', game_language: 'es' },
+    ]);
+  });
+
+  test('a game opened from the welcome page sends GoatCounter no referrer', async ({ page, context }) => {
+    const sent = await catchCounting(context);
+    await acceptedBefore(context);
+    await page.goto('/', { referer: 'https://kidux.org/' });
+    await expect.poll(() => goatPaths(sent)).toEqual(['/kydux/about']);
+    expect(sent.goat[0]?.searchParams.get('r')).toBe('https://kidux.org/');
+    await page.locator('#about-play').click();
+    await expect(page.locator('.story-screen')).toBeVisible();
+    await expect.poll(() => goatPaths(sent)).toEqual(['/kydux/about', '/kydux/story/the-letter']);
+    expect(sent.goat[1]?.searchParams.has('r')).toBe(false);
+  });
+
+  test('once accepted, the game opens and counts each screen as a page', async ({ page, context }) => {
+    const sent = await catchCounting(context);
+    await page.goto('/play/');
+    await page.locator('#cookies-accept').click();
+    await expect(page.locator('#cookie-notice')).toHaveCount(0);
+    // A child who has never played is shown the letter.
+    await expect(page.locator('.story-screen')).toBeVisible();
+    await expect.poll(() => sent.tag).toEqual(['https://www.googletagmanager.com/gtag/js?id=G-LHD6DKXB9P']);
+    const queue = await queued(page);
+    expect(queue[0]).toEqual([
+      'consent',
+      'default',
+      { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' },
+    ]);
+    expect(queue).toContainEqual(['config', 'G-LHD6DKXB9P', { send_page_view: false }]);
+    const letter = { page_location: `https://${HOST}/story/the-letter`, page_title: 'story the-letter' };
+    expect(queue).toContainEqual(['set', letter]);
+    expect(await events(page, 'page_view')).toEqual([{ ...letter, game_language: 'en' }]);
+    await expect.poll(() => goatPaths(sent)).toEqual(['/kydux/cookies', '/kydux/story/the-letter']);
 
     await page.locator('#settings-link').click();
     await expect(page.locator('.settings-screen')).toBeVisible();
     expect((await events(page, 'page_view')).map((view) => view.page_location)).toEqual([
-      `https://${HOST}/about`,
+      `https://${HOST}/story/the-letter`,
       `https://${HOST}/settings`,
     ]);
     await expect.poll(() => goatPaths(sent).at(-1)).toBe('/kydux/settings');
@@ -240,7 +404,7 @@ test.describe('on the published host, served as plain files', () => {
   test('a level runs Python there, and a win is told with its seconds, runs and stars', async ({ page, context }) => {
     const sent = await catchCounting(context);
     await acceptedBefore(context);
-    await page.goto('/#level/the-long-corridor');
+    await page.goto('/play/#level/the-long-corridor');
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     expect(await page.evaluate(() => globalThis.crossOriginIsolated)).toBe(true);
     await expect(page.locator('#status')).toHaveText(/^Python 3\.14\.\d+ ready$/);
@@ -275,7 +439,7 @@ test.describe('on the published host, served as plain files', () => {
   test('each run is told with how it ended, and each hint read', async ({ page, context }) => {
     const sent = await catchCounting(context);
     await acceptedBefore(context);
-    await page.goto('/#level/the-long-corridor');
+    await page.goto('/play/#level/the-long-corridor');
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('#speed').selectOption('4');
     const run = async (program: string) => {
@@ -315,11 +479,11 @@ test.describe('on the published host, served as plain files', () => {
     await catchCounting(context);
     await acceptedBefore(context);
     // A newcomer's map keeps its locked stops closed: the mode would make each a link.
-    await page.goto('/?debug#map');
+    await page.goto('/play/?debug#map');
     await expect(page.locator('.map-screen a.stop-body').first()).toBeAttached({ timeout: ciTimes(90_000) });
     expect(await page.locator('.map-screen span.stop-body').count()).toBeGreaterThan(0);
     // A level has no button for its solution.
-    await page.goto('/?debug#level/the-long-corridor');
+    await page.goto('/play/?debug#level/the-long-corridor');
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await expect(page.locator('#debug-solution')).toHaveCount(0);
   });
@@ -327,7 +491,7 @@ test.describe('on the published host, served as plain files', () => {
   test('a level left without a win is told as left', async ({ page, context }) => {
     await catchCounting(context);
     await acceptedBefore(context);
-    await page.goto('/#level/the-long-corridor');
+    await page.goto('/play/#level/the-long-corridor');
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('#home').click();
     await expect(page.locator('.start-screen')).toBeVisible();
@@ -339,27 +503,27 @@ test.describe('on the published host, served as plain files', () => {
   test('a no is asked again after a day and a half, and a yes never', async ({ page }) => {
     const HOUR = 3600 * 1000;
     const kept = (answer: string) => page.evaluate((value) => localStorage.setItem('kydux.cookies', value), answer);
-    await page.goto('/');
+    await page.goto('/play/');
     await expect(page.locator('#cookie-notice')).toBeVisible();
     await kept(`no@${Date.now() - 35 * HOUR}`);
     await page.reload();
-    await expect(page.locator('.about-screen')).toBeVisible();
+    await expect(page.locator('.story-screen')).toBeVisible();
     await expect(page.locator('#cookie-notice')).toHaveCount(0);
     await kept(`no@${Date.now() - 37 * HOUR}`);
     await page.reload();
     await expect(page.locator('#cookie-notice')).toBeVisible();
-    await expect(page.locator('.about-screen')).toHaveCount(0);
+    await expect(page.locator('.story-screen')).toHaveCount(0);
     // A yes given long ago still holds: nothing about it says when.
     await kept('yes');
     await page.reload();
-    await expect(page.locator('.about-screen')).toBeVisible();
+    await expect(page.locator('.story-screen')).toBeVisible();
     await expect(page.locator('#cookie-notice')).toHaveCount(0);
   });
 
   test('the settings take the yes back, and the counting cookies with it', async ({ page, context }) => {
     const sent = await catchCounting(context);
     await context.addCookies([{ name: '_ga', value: 'GA1.1.1.1', domain: '.kidux.org', path: '/' }]);
-    await page.goto('/#settings');
+    await page.goto('/play/#settings');
     await page.locator('#cookies-accept').click();
     await expect(page.locator('#settings-cookies h3')).toHaveText(EN.cookies?.settings_title ?? '');
     await expect(page.locator('#settings-cookies p')).toHaveText(EN.cookies?.settings_accepted ?? '');
@@ -384,8 +548,14 @@ test.describe('on any other host', () => {
     page.on('request', (request) => {
       if (new URL(request.url()).hostname !== 'localhost') outside.push(request.url());
     });
+    // The welcome page, as the game, asks nothing and counts nothing.
     await page.goto('/');
-    await expect(page.locator('.about-screen')).toBeVisible();
+    await expect(page.locator('#about-what h3')).toBeVisible();
+    await expect(page.locator('#cookie-notice')).toHaveCount(0);
+    await expect(page.locator('.cookie-overlay')).toHaveCount(0);
+    await expect(page.locator('#app')).not.toHaveAttribute('inert');
+    await page.goto('/play/');
+    await expect(page.locator('.story-screen')).toBeVisible();
     await expect(page.locator('#cookie-notice')).toHaveCount(0);
     await page.locator('#settings-link').click();
     await expect(page.locator('.settings-screen')).toBeVisible();

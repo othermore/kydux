@@ -13,19 +13,19 @@ export interface Page {
   level?: string;
 }
 
-const SCREENS = ['map', 'settings', 'wizard', 'about'];
+const SCREENS = ['map', 'settings', 'wizard'];
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 
-/** The page an address is counted as: `#level/<id>` as `/level/<id>`, a lesson read
- * again from a level as the lesson, any address that names no screen as `/start`, or
- * as `/about` for a `newcomer`, who is shown the welcome page there. */
-export function pageOf(hash: string, newcomer = false): Page {
+/** The page an address of the game is counted as: `#level/<id>` as `/level/<id>`, a
+ * lesson read again from a level as the lesson, and any address that names no screen as
+ * `/start`. The welcome page, a page of its own, is counted as `/about` (D370). */
+export function pageOf(hash: string): Page {
   const [name = '', id = ''] = hash.replace(/^#/, '').split('/');
   if ((name === 'level' || name === 'lesson' || name === 'story') && ID.test(id)) {
     const path = `/${name}/${id}`;
     return { path, title: `${name} ${id}`, ...(name === 'level' ? { level: id } : {}) };
   }
-  const screen = SCREENS.includes(name) && id === '' ? name : newcomer ? 'about' : 'start';
+  const screen = SCREENS.includes(name) && id === '' ? name : 'start';
   return { path: `/${screen}`, title: screen };
 }
 

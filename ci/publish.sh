@@ -7,8 +7,8 @@
 #   ci/publish.sh --dry-run   build and make the commit, push nothing, and say
 #                             where the commit is
 #
-# The branch holds the built files alone: app/dist without its source maps and
-# without the levels' solutions (__debug/, which the tester's mode reads on a
+# The branch holds the built files alone: app/dist, the welcome pages at its root and
+# the game under play/, without its source maps and without the levels' solutions (__debug/, which the tester's mode reads on a
 # computer of one's own and on a server of trials), CNAME, the name the site
 # answers to, and .nojekyll, which has GitHub serve the files as they are. Each
 # publication is one commit on top of the branch's last; nothing of
@@ -54,7 +54,8 @@ else
     (cd app && npm run --silent build)
     dist=app/dist
 fi
-if [ ! -f "$dist/index.html" ]; then
+# The welcome page at the root and the game under it (D369): a build holds both.
+if [ ! -f "$dist/index.html" ] || [ ! -f "$dist/play/index.html" ]; then
     echo "$0: $dist holds no built game" >&2
     exit 2
 fi

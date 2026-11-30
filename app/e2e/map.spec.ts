@@ -11,7 +11,7 @@ const CONTENT = fileURLToPath(new URL('../../content/', import.meta.url));
 const SHOTS = fileURLToPath(new URL('./shots/', import.meta.url));
 
 test('the map shows the course in order: the first stop open, the rest locked', async ({ page }) => {
-  await page.goto('/#map');
+  await page.goto('/play/#map');
   await expect(page.locator('.map-chapter h2')).toHaveText(['Arrival', 'The library', 'The passages', 'The broom', 'The familiar']);
   const first = page.locator('.stop').first();
   // The opening is chapter 1's first story, numbered like the rest (D78).
@@ -35,7 +35,7 @@ test('the map shows the course in order: the first stop open, the rest locked', 
 });
 
 test('a level won and opened again from the map opens on the program that won (D351)', async ({ page }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('4');
@@ -54,7 +54,7 @@ test('a level won and opened again from the map opens on the program that won (D
 });
 
 test('a won level is done with its stars, and opens the next stop', async ({ page }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('4');
@@ -75,14 +75,14 @@ test('a won level is done with its stars, and opens the next stop', async ({ pag
 test('the map in Spanish', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'es-ES' });
   const page = await context.newPage();
-  await page.goto('/#map');
+  await page.goto('/play/#map');
   await expect(page.locator('.map-chapter h2').first()).toHaveText('La llegada');
   await expect(stop(page, 'level:the-hidden-key').locator('.stop-number')).toHaveText('Práctica 7');
   await context.close();
 });
 
 test('from a level, the map opens over it, says where you are, and closes back to it (D71)', async ({ page }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('.cm-content').click();
@@ -115,7 +115,7 @@ for (const [width, height] of [
     page,
   }) => {
     await page.setViewportSize({ width, height });
-    await page.goto('/#level/the-long-corridor');
+    await page.goto('/play/#level/the-long-corridor');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('.cm-content').click();
@@ -163,7 +163,7 @@ test('leaving by the map while a program runs asks in the game\'s own dialog (D3
   page.on('dialog', () => {
     throw new Error('no browser dialog');
   });
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('1');
@@ -206,7 +206,7 @@ test('in Spanish, the question about leaving and its two answers (D364)', async 
   const context = await browser.newContext({ locale: 'es-ES' });
   const page = await context.newPage();
   await seedWizard(page);
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('1');
@@ -226,7 +226,7 @@ test('in Spanish, the question about leaving and its two answers (D364)', async 
 
 test('from the start screen, the map is a whole screen that leads back home (D352)', async ({ page }) => {
   await seedWizard(page, MARTA);
-  await page.goto('/#start');
+  await page.goto('/play/#start');
   await page.locator('#map-link').click();
   await expect(page.locator('.map-screen')).toBeVisible();
   await expect(page.locator('#map-window')).toHaveCount(0);
@@ -234,7 +234,7 @@ test('from the start screen, the map is a whole screen that leads back home (D35
 });
 
 test('a level offers its lesson again, which goes back to the level (D71)', async ({ page }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await page.locator('#level-lesson').click();
   await expect(page).toHaveURL(/#lesson\/how-much\/from\/the-long-corridor$/);
@@ -244,7 +244,7 @@ test('a level offers its lesson again, which goes back to the level (D71)', asyn
 });
 
 test('with ?debug every stop opens and is named, for a tester to go straight to it', async ({ page }) => {
-  await page.goto('/?debug#map');
+  await page.goto('/play/?debug#map');
   const last = stop(page, 'level:the-tunnel-exit');
   await expect(last).toHaveAttribute('data-state', 'locked');
   await expect(last).not.toHaveAttribute('data-unnamed', /./);
@@ -261,7 +261,7 @@ test('with ?debug every stop opens and is named, for a tester to go straight to 
 
 test('without ?debug no level has the button that writes the solution', async ({ page }) => {
   await seedWizard(page);
-  await page.goto('/#level/the-tunnel-exit');
+  await page.goto('/play/#level/the-tunnel-exit');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeVisible({ timeout: ciTimes(90_000) });
   await expect(page.locator('#debug-solution')).toHaveCount(0);
@@ -270,19 +270,19 @@ test('without ?debug no level has the button that writes the solution', async ({
 test('opened by itself, the map opens at the item last opened, marked (D122)', async ({ page }) => {
   await seedWizard(page);
   // A story opened is the item last opened, as a lesson and a level are.
-  await page.goto('/#story/the-morning');
+  await page.goto('/play/#story/the-morning');
   await expect(page.locator('#scene')).toBeVisible();
-  await page.goto('/#map');
+  await page.goto('/play/#map');
   const here = page.locator('.stop[data-here="true"]');
   await expect(here).toHaveAttribute('data-item', 'story:the-morning');
   await expect(here).toBeInViewport();
-  await page.goto('/#lesson/the-distance');
+  await page.goto('/play/#lesson/the-distance');
   await expect(page.locator('.lesson-page h1')).toBeVisible();
-  await page.goto('/#map');
+  await page.goto('/play/#map');
   await expect(here).toHaveAttribute('data-item', 'lesson:the-distance');
   await expect(here).toBeInViewport();
   // From the start screen too.
-  await page.goto('/#');
+  await page.goto('/play/#');
   await page.locator('#map-link').click();
   await expect(here).toHaveAttribute('data-item', 'lesson:the-distance');
   await expect(here).toBeInViewport();
@@ -303,7 +303,7 @@ test("a finished chapter folds under its card with its stars; Unfold opens it, a
     (kept) => localStorage.setItem('kydux.progress', kept),
     JSON.stringify({ version: 1, wizard: MARTA, stories: done.story, lessons: done.lesson, levels: done.level }),
   );
-  await page.goto('/#map');
+  await page.goto('/play/#map');
   const chapter = (n: number) => page.locator('.map-chapter').nth(n);
   await expect(chapter(0)).toHaveAttribute('data-finished', 'true');
   await expect(chapter(0)).toHaveAttribute('data-folded', 'true');

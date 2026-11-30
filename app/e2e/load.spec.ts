@@ -93,8 +93,12 @@ async function answer(request: Http2ServerRequest, response: Http2ServerResponse
   const url = new URL(request.url, 'https://localhost');
   let path = normalize(join(ROOT, decodeURIComponent(url.pathname)));
   if (!path.startsWith(ROOT)) path = join(ROOT, 'index.html');
-  // As the server's file: a file of the content or of Python's that is not there is a
-  // 404, and any other address that is no file is the page.
+  // As the server's file: a folder's address is its index.html, the game's at /play/; a
+  // file of the content or of Python's that is not there is a 404, and any other address
+  // that is no file is the page.
+  if (existsSync(path) && statSync(path).isDirectory() && existsSync(join(path, 'index.html'))) {
+    path = join(path, 'index.html');
+  }
   const missing = !existsSync(path) || statSync(path).isDirectory();
   if (missing && /^\/(content|pyodide)\//.test(url.pathname)) {
     served.requests += 1;
@@ -200,7 +204,7 @@ async function measure(page: Page, screen: (typeof SCREENS)[number], cache: Meas
   served.notModified = 0;
   served.bytes = 0;
   served.slow = network === 'slow';
-  await page.goto(`/${screen.hash}`);
+  await page.goto(`/play/${screen.hash}`);
   await expect(page.locator(screen.shown).first()).toBeVisible({ timeout: 300_000 });
   const shownMs = Date.now() - origin;
   let pythonReadyMs: number | null = null;
@@ -282,7 +286,7 @@ for (const network of ['fast', 'slow'] as const) {
       const context = await freshContext(browser);
       const first = await context.newPage();
       await seedWizard(first, MARTA);
-      await first.goto(`/${screen.hash}`);
+      await first.goto(`/play/${screen.hash}`);
       await expect(first.locator(screen.shown).first()).toBeVisible({ timeout: 600_000 });
       await first.waitForLoadState('networkidle', { timeout: 600_000 }).catch(() => {});
       // Python's files, fetched by its worker behind the screen, kept in the cache too.
@@ -311,7 +315,7 @@ test("the processor's time at rest, ten seconds: on the map with its theme playi
   };
   const tenSeconds = async (what: string, settle = 2000, where = 'map') => {
     if (where === 'map') {
-      await page.goto('/#map');
+      await page.goto('/play/#map');
       await expect(page.locator('.map-screen')).toBeVisible({ timeout: 120_000 });
       // A key pressed: a browser plays sound only after one.
       await page.keyboard.press('Shift');
@@ -341,7 +345,7 @@ test("the processor's time at rest, ten seconds: on the map with its theme playi
   };
   await tenSeconds('as it is');
   // The music turned off in the settings, where there are some.
-  await page.goto('/#settings');
+  await page.goto('/play/#settings');
   const slider = page.locator('#settings-music');
   if ((await slider.count()) > 0) {
     await slider.fill('0');
@@ -351,7 +355,7 @@ test("the processor's time at rest, ten seconds: on the map with its theme playi
     await page.reload();
     await tenSeconds('nothing sounded', 2000);
     // A level with the music off: a run's sounds, then rest.
-    await page.goto('/#level/the-long-corridor');
+    await page.goto('/play/#level/the-long-corridor');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: 120_000 });
     await tenSeconds('before any run', 2000, 'level');

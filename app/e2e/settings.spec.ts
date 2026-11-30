@@ -4,7 +4,7 @@ test.use({ locale: 'en-US' });
 
 /** The level opened, its start card waited for and closed: the card lies over the
  * whole window (D228), the handle between the panes under it. */
-async function openTheCorridor(page: Page, address = '/#level/the-long-corridor'): Promise<void> {
+async function openTheCorridor(page: Page, address = '/play/#level/the-long-corridor'): Promise<void> {
   await page.goto(address);
   await page.locator('#start').click();
   await expect(page.locator('.card-overlay')).toHaveCount(0);
@@ -32,7 +32,7 @@ const loaded = (page: Page, family: string) =>
 const stageWidth = async (page: Page) => (await page.locator('.stage').boundingBox())?.width ?? 0;
 
 test('the settings open from the gear in the header, and Back returns to the start screen', async ({ page }) => {
-  await page.goto('/#start');
+  await page.goto('/play/#start');
   await page.locator('#settings-link').click();
   await expect(page).toHaveURL(/#settings$/);
   await expect(page.locator('.settings-screen h2')).toHaveText('Settings');
@@ -61,7 +61,7 @@ test('the text size chosen shows in the editor at once, and after a reload', asy
 });
 
 test('the speed chosen in the settings is the level screen speed', async ({ page }) => {
-  await page.goto('/#settings');
+  await page.goto('/play/#settings');
   await page.locator('#settings-speed').selectOption('4');
   await openTheCorridor(page);
   await expect(page.locator('#speed')).toHaveValue('4');
@@ -112,7 +112,7 @@ test('the handle keeps the scene between its least and its most', async ({ page 
 test('the settings in Spanish, and a language chosen there', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'es-ES' });
   const page = await context.newPage();
-  await page.goto('/#settings');
+  await page.goto('/play/#settings');
   await expect(page.locator('.settings-screen h2')).toHaveText('Ajustes');
   await expect(page.locator('#settings-back')).toHaveText('Volver');
   await page.locator('#settings-language').selectOption('en');
@@ -121,7 +121,7 @@ test('the settings in Spanish, and a language chosen there', async ({ browser })
 });
 
 test("the editor's sizes are 14, 16, 20 and 24, and 16 where nothing is chosen (D223, D238)", async ({ page }) => {
-  await page.goto('/#settings');
+  await page.goto('/play/#settings');
   const sizes = await page.locator('#settings-font-size option').evaluateAll((options) =>
     options.map((option) => (option as HTMLOptionElement).value),
   );
@@ -144,7 +144,7 @@ test("the code is set in the bundled Inconsolata at 16, no other face is asked f
 });
 
 test('the settings offer no letter to choose, with ?debug or without (D238)', async ({ page }) => {
-  for (const address of ['/#settings', '/?debug#settings']) {
+  for (const address of ['/play/#settings', '/play/?debug#settings']) {
     await page.goto(address);
     await expect(page.locator('#settings-font-size')).toBeVisible();
     await expect(page.locator('#settings-code-font')).toHaveCount(0);

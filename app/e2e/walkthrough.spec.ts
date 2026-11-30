@@ -54,7 +54,7 @@ async function whilePlaying(page: Page, id: string, step: number): Promise<void>
 }
 
 async function story(page: Page, id: string): Promise<void> {
-  await page.goto(`/#story/${id}`);
+  await page.goto(`/play/#story/${id}`);
   await page.locator('#scene').waitFor({ timeout: ciTimes(90_000) });
   let step = 1;
   await whilePlaying(page, id, step);
@@ -96,7 +96,7 @@ async function lessonPage(page: Page, id: string, number: number): Promise<void>
 }
 
 async function lesson(page: Page, id: string): Promise<void> {
-  await page.goto(`/#lesson/${id}`);
+  await page.goto(`/play/#lesson/${id}`);
   await page.locator('.lesson-page').waitFor({ timeout: ciTimes(60_000) });
   let number = 1;
   await lessonPage(page, id, number);
@@ -168,7 +168,7 @@ async function level(page: Page, id: string): Promise<void> {
   const ways: string[] = (spec.ways ?? []).map((way: { id: string }) => way.id);
   // The child never sees a level's ways (D204): only ?debug draws their select. A level
   // with ways is opened so, with the tester's panel and buttons kept out of the pictures.
-  await page.goto(ways.length > 0 ? `/?debug#level/${id}` : `/#level/${id}`);
+  await page.goto(ways.length > 0 ? `/play/?debug#level/${id}` : `/play/#level/${id}`);
   if (ways.length > 0) {
     await page.addStyleTag({ content: '.debug-box, .debug-legend, .debug-numbers, #debug-solution, .way { display: none !important; }' });
   }

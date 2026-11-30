@@ -6,7 +6,7 @@ import { ciTimes } from './support';
 test.use({ locale: 'en-US' });
 
 async function open(page: Page, id: string): Promise<void> {
-  await page.goto(`/#level/${id}`);
+  await page.goto(`/play/#level/${id}`);
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
 }
@@ -73,7 +73,7 @@ test('the notebook in Spanish', async ({ browser }) => {
 test('a level\'s notebook has what the course has taught so far, for what is in the level (D40)', async ({
   page,
 }) => {
-  await page.goto('/#level/past-the-teacher');
+  await page.goto('/play/#level/past-the-teacher');
   await page.locator('#start').click();
   await page.locator('#notebook-open').click();
   const notebook = page.locator('#notebook');
@@ -88,7 +88,7 @@ test('a level\'s notebook has what the course has taught so far, for what is in 
 });
 
 test('a level\'s notebook has nothing the course has not taught yet', async ({ page }) => {
-  await page.goto('/#level/the-hidden-key');
+  await page.goto('/play/#level/the-hidden-key');
   await page.locator('#start').click();
   await page.locator('#notebook-open').click();
   const notebook = page.locator('#notebook');
@@ -147,7 +147,7 @@ test.describe("the notebook's page of Python (D256)", () => {
     );
 
   test("the course's first level has no bar of tabs", async ({ page }) => {
-    await page.goto('/#level/the-gate');
+    await page.goto('/play/#level/the-gate');
     await skipGuide(page);
     await page.locator('#start').click();
     await page.locator('#notebook-open').click();

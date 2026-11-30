@@ -7,7 +7,7 @@ test.use({ locale: 'en-US' });
 test('a lesson turns its pages, theory first, and Try it opens the level, its editor its own', async ({
   page,
 }) => {
-  await page.goto('/#lesson/what-a-program-is');
+  await page.goto('/play/#lesson/what-a-program-is');
   await expect(page.locator('.lesson-page h1')).toHaveText('What a program is');
   await expect(page.locator('#lesson-page')).toHaveText('Page 1 of 3');
   await expect(page.locator('#lesson-back')).toBeDisabled();
@@ -48,7 +48,7 @@ for (const [locale, tryIt, goOn] of [
     };
     // True or false comes before If: its example is shown, and its button goes on to
     // the next lesson.
-    await page.goto('/#lesson/true-or-false');
+    await page.goto('/play/#lesson/true-or-false');
     await toLastPage();
     await expect(page.locator('.lesson-run')).toHaveCount(1);
     await expect(page.locator('#lesson-try')).toHaveText(goOn);
@@ -57,7 +57,7 @@ for (const [locale, tryIt, goOn] of [
     await expect(page).toHaveURL(/#lesson\/if$/);
     // Finding things comes before The fallen book: one Try button, on its last page, the
     // fifth.
-    await page.goto('/#lesson/finding-things');
+    await page.goto('/play/#lesson/finding-things');
     await expect(page.locator('.lesson-page')).toBeVisible();
     for (let turn = 0; turn < 4; turn += 1) {
       await expect(page.getByRole('button', { name: tryIt })).toHaveCount(0);
@@ -81,7 +81,7 @@ for (const [locale, title, pageTwo, tryIt, goOn] of [
   }) => {
     const context = await browser.newContext({ locale });
     const page = await context.newPage();
-    await page.goto('/#lesson/the-right-place');
+    await page.goto('/play/#lesson/the-right-place');
     await expect(page.locator('.lesson-page h1')).toHaveText(title);
     await nextLessonPage(page);
     await expect(page.locator('#lesson-page')).toHaveText(pageTwo);
@@ -96,7 +96,7 @@ for (const [locale, title, pageTwo, tryIt, goOn] of [
 }
 
 test('things-to-carry has one page and no block, and goes on to the-wand (D174)', async ({ page }) => {
-  await page.goto('/#lesson/things-to-carry');
+  await page.goto('/play/#lesson/things-to-carry');
   await expect(page.locator('#lesson-page')).toHaveText('Page 1 of 1');
   await expect(page.locator('.lesson-run')).toHaveCount(0);
   await expect(page.locator('#lesson-try')).toHaveText('Go on');
@@ -110,7 +110,7 @@ for (const [lesson, level] of [
   ['the-portal', 'the-night-walk'],
 ] as const) {
   test(`${lesson} has two pages and no block, and goes on to ${level} (D174)`, async ({ page }) => {
-    await page.goto(`/#lesson/${lesson}`);
+    await page.goto(`/play/#lesson/${lesson}`);
     await expect(page.locator('#lesson-page')).toHaveText('Page 1 of 2');
     await nextLessonPage(page);
     await expect(page.locator('#lesson-page')).toHaveText('Page 2 of 2');
@@ -126,7 +126,7 @@ test.describe('a page taller than the window', () => {
   test.use({ viewport: { width: 1280, height: 600 } });
 
   test('is read from its top, its button holding the focus below', async ({ page }) => {
-    await page.goto('/#lesson/if');
+    await page.goto('/play/#lesson/if');
     await nextLessonPage(page);
     await nextLessonPage(page);
     await expect(page.locator('#lesson-page')).toHaveText('Page 3 of 3');
@@ -143,7 +143,7 @@ test.describe('a page taller than the window', () => {
 });
 
 test('a lesson read shows as done on the map, and opens its level', async ({ page }) => {
-  await page.goto('/#lesson/what-a-program-is');
+  await page.goto('/play/#lesson/what-a-program-is');
   for (let turn = 0; turn < 2; turn += 1) await nextLessonPage(page);
   // Read once its last page's test is done (D354).
   await doLessonTest(page);
@@ -158,14 +158,14 @@ test('a lesson read shows as done on the map, and opens its level', async ({ pag
 test('a lesson in Spanish', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'es-ES' });
   const page = await context.newPage();
-  await page.goto('/#lesson/words');
+  await page.goto('/play/#lesson/words');
   await expect(page.locator('.lesson-page h1')).toHaveText('Palabras');
   await expect(page.locator('#lesson-next')).toHaveText('Página siguiente');
   await context.close();
 });
 
 test('a lesson shows who teaches it; a story is told on its scene instead (D67, D74)', async ({ page }) => {
-  await page.goto('/#lesson/what-a-program-is');
+  await page.goto('/play/#lesson/what-a-program-is');
   await expect(page.locator('.lesson-screen')).toHaveClass(/taught/);
   await expect(page.locator('#lesson-teacher figcaption')).toHaveText('Nuri');
   // The teacher's portrait, the friend as the wizard's gender makes them (D194).
@@ -174,9 +174,9 @@ test('a lesson shows who teaches it; a story is told on its scene instead (D67, 
   await expect
     .poll(() => page.locator('#lesson-teacher img.portrait').evaluate((img: HTMLImageElement) => img.naturalWidth))
     .toBe(512);
-  await page.goto('/#lesson/a-name-for-a-value');
+  await page.goto('/play/#lesson/a-name-for-a-value');
   await expect(page.locator('#lesson-teacher figcaption')).toHaveText('Wenna');
-  await page.goto('/#story/at-the-gate');
+  await page.goto('/play/#story/at-the-gate');
   await expect(page.locator('.story-screen #scene canvas')).toBeVisible();
   await expect(page.locator('.lesson-screen')).toHaveCount(0);
   await expect(page.locator('#lesson-teacher')).toHaveCount(0);
@@ -185,7 +185,7 @@ test('a lesson shows who teaches it; a story is told on its scene instead (D67, 
 test.describe('a page runs its code (D142)', () => {
   test('a block prints on the page, in the level after the lesson, and can be changed', async ({ page }) => {
     // Where I am's third page: the wizard's cell, in the dark tunnel.
-    await page.goto('/#lesson/where-i-am');
+    await page.goto('/play/#lesson/where-i-am');
     await expect(page.locator('#lesson-page')).toHaveText('Page 1 of 4');
     await nextLessonPage(page);
     await nextLessonPage(page);
@@ -208,7 +208,7 @@ test.describe('a page runs its code (D142)', () => {
   });
 
   test("true-or-false's first page prints Dask's facing, and its next ones compare", async ({ page }) => {
-    await page.goto('/#lesson/true-or-false');
+    await page.goto('/play/#lesson/true-or-false');
     await expect(page.locator('#lesson-page')).toHaveText('Page 1 of 5');
     await page.locator('.lesson-run button').click();
     await expect(page.locator('.lesson-printed')).toHaveText('up', { timeout: ciTimes(90_000) });
@@ -226,7 +226,7 @@ test.describe('a page runs its code (D142)', () => {
   test('the block of if prints both lines while Dask looks up, and the cell alone once its condition says down (D174)', async ({
     page,
   }) => {
-    await page.goto('/#lesson/if');
+    await page.goto('/play/#lesson/if');
     await nextLessonPage(page);
     await expect(page.locator('#lesson-page')).toHaveText('Page 2 of 3');
     await page.locator('.lesson-run button').click();
@@ -248,7 +248,7 @@ test.describe('a page runs its code (D142)', () => {
       test('Tab moves the last line in, the delete key brings it out, and Enter after the colon starts the line moved in', async ({
         page,
       }) => {
-        await page.goto('/#lesson/if');
+        await page.goto('/play/#lesson/if');
         await nextLessonPage(page);
         await nextLessonPage(page);
         await expect(page.locator('#lesson-page')).toHaveText(pageLabel);
@@ -290,7 +290,7 @@ test.describe('a page runs its code (D142)', () => {
   test('less-or-greater compares, tells left from right, and takes the smaller from the greater (D212)', async ({
     page,
   }) => {
-    await page.goto('/#lesson/less-or-greater');
+    await page.goto('/play/#lesson/less-or-greater');
     await expect(page.locator('#lesson-page')).toHaveText('Page 1 of 3');
     await page.locator('.lesson-run button').click();
     await expect(page.locator('.lesson-printed')).toHaveText('True\nFalse\nTrue\nFalse', { timeout: ciTimes(90_000) });
@@ -324,7 +324,7 @@ test.describe('a page runs its code (D142)', () => {
   });
 
   test("the two coordinates print the cell's two numbers (D174)", async ({ page }) => {
-    await page.goto('/#lesson/the-two-coordinates');
+    await page.goto('/play/#lesson/the-two-coordinates');
     for (let turn = 0; turn < 2; turn += 1) await nextLessonPage(page);
     await page.locator('.lesson-run button').click();
     await expect(page.locator('.lesson-printed')).toHaveText('5\n7', { timeout: ciTimes(90_000) });
@@ -334,7 +334,7 @@ test.describe('a page runs its code (D142)', () => {
     page,
   }) => {
     // No block walks (D174), but the child may type one that does, in If's block.
-    await page.goto('/#lesson/if');
+    await page.goto('/play/#lesson/if');
     await nextLessonPage(page);
     await page.locator('.lesson-run .cm-content').click();
     await page.keyboard.press('ControlOrMeta+A');
@@ -360,7 +360,7 @@ test.describe('a page runs its code (D142)', () => {
   });
 
   test('a program typed that casts the map opens the plan, closed with its button', async ({ page }) => {
-    await page.goto('/#lesson/if');
+    await page.goto('/play/#lesson/if');
     await nextLessonPage(page);
     await page.locator('.lesson-run .cm-content').click();
     await page.keyboard.press('ControlOrMeta+A');
@@ -377,7 +377,7 @@ test.describe('a page runs its code (D142)', () => {
   test('a walk is said in Spanish too, and a walk back says it came back (D180)', async ({ browser }) => {
     const context = await browser.newContext({ locale: 'es-ES' });
     const page = await context.newPage();
-    await page.goto('/#lesson/if');
+    await page.goto('/play/#lesson/if');
     await nextLessonPage(page);
     await page.locator('.lesson-run .cm-content').click();
     await page.keyboard.press('ControlOrMeta+A');
@@ -396,7 +396,7 @@ test.describe('a page runs its code (D142)', () => {
   test('its button says Run in Spanish too', async ({ browser }) => {
     const context = await browser.newContext({ locale: 'es-ES' });
     const page = await context.newPage();
-    await page.goto('/#lesson/where-i-am');
+    await page.goto('/play/#lesson/where-i-am');
     await expect(page.locator('.lesson-page')).toBeVisible();
     // Its block is on its third page.
     await nextLessonPage(page);
@@ -439,7 +439,7 @@ test.describe("a lesson's page is passed by trying it (D354)", () => {
     }) => {
       const context = await browser.newContext({ locale });
       const page = await context.newPage();
-      await page.goto('/#lesson/a-name-for-a-value');
+      await page.goto('/play/#lesson/a-name-for-a-value');
       await expect(page.locator('.lesson-page')).toBeVisible();
       // Page 1, a block to run: the button stays, never disabled, and says why.
       await expect(page.locator('#lesson-next')).toBeEnabled();
@@ -468,7 +468,7 @@ test.describe("a lesson's page is passed by trying it (D354)", () => {
   }
 
   test('a page to rename waits until the variable is renamed in a run with no error', async ({ page }) => {
-    await page.goto('/#lesson/finding-things');
+    await page.goto('/play/#lesson/finding-things');
     await expect(page.locator('.lesson-page')).toBeVisible();
     for (let turn = 0; turn < 4; turn += 1) await page.locator('#lesson-next').click();
     await expect(page.locator('.lesson-run')).toHaveAttribute('data-test', 'rename');
@@ -486,7 +486,7 @@ test.describe("a lesson's page is passed by trying it (D354)", () => {
 
   for (const order of ['rename first', 'error first'] as const) {
     test(`the page that asks for the error goes on after the rename and the error (${order})`, async ({ page }) => {
-      await page.goto('/#lesson/a-name-for-a-value');
+      await page.goto('/play/#lesson/a-name-for-a-value');
       await expect(page.locator('.lesson-page')).toBeVisible();
       for (let turn = 0; turn < 3; turn += 1) await nextLessonPage(page);
       await expect(page.locator('.lesson-run')).toHaveAttribute('data-test', 'rename_error');
@@ -511,19 +511,19 @@ test.describe("a lesson's page is passed by trying it (D354)", () => {
   }
 
   test('a lesson read once asks nothing, nor one read again from a level', async ({ page }) => {
-    await page.goto('/#lesson/a-name-for-a-value');
+    await page.goto('/play/#lesson/a-name-for-a-value');
     await expect(page.locator('.lesson-page')).toBeVisible();
     for (let turn = 0; turn < 5; turn += 1) await nextLessonPage(page);
     await expect(page).toHaveURL(/#level\/the-reading-room$/);
     // Read: every page goes on with nothing tried.
-    await page.goto('/#start');
-    await page.goto('/#lesson/a-name-for-a-value');
+    await page.goto('/play/#start');
+    await page.goto('/play/#lesson/a-name-for-a-value');
     await expect(page.locator('#lesson-page')).toHaveText('Page 1 of 5');
     for (let turn = 0; turn < 4; turn += 1) await page.locator('#lesson-next').click();
     await expect(page.locator('#lesson-page')).toHaveText('Page 5 of 5');
     // Never read, opened again from its level: nothing asked.
-    await page.goto('/#start');
-    await page.goto('/#lesson/finding-things/from/the-fallen-book');
+    await page.goto('/play/#start');
+    await page.goto('/play/#lesson/finding-things/from/the-fallen-book');
     await expect(page.locator('.lesson-page h1')).toHaveText('Finding things');
     for (let turn = 0; turn < 4; turn += 1) await page.locator('#lesson-next').click();
     await expect(page.locator('#lesson-page')).toHaveText('Page 5 of 5');
@@ -531,7 +531,7 @@ test.describe("a lesson's page is passed by trying it (D354)", () => {
   });
 
   test("the tester's mode passes every page", async ({ page }) => {
-    await page.goto('/?debug#lesson/a-name-for-a-value');
+    await page.goto('/play/?debug#lesson/a-name-for-a-value');
     await expect(page.locator('.lesson-page')).toBeVisible();
     for (let turn = 0; turn < 4; turn += 1) await page.locator('#lesson-next').click();
     await expect(page.locator('#lesson-page')).toHaveText('Page 5 of 5');

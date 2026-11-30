@@ -50,7 +50,6 @@ import { handheldNote } from './ui/handheld';
 import { markSvg } from './ui/mark';
 import type { LessonRunner } from './ui/lessonrun';
 import type { MapScreenParts } from './ui/map';
-import { aboutScreen } from './ui/about';
 import { showCookieNotice } from './ui/cookies';
 import { pictured } from './ui/pictured';
 import type { Screen } from './ui/screen';
@@ -66,6 +65,7 @@ import { startScreen } from './ui/start';
 import { themesScreen } from './ui/themes';
 import { wizardScreen } from './ui/wizard';
 import { contentUrl } from './content/address';
+import { welcomeAddress } from './welcome/address';
 
 let screen: Screen | null = null;
 /** The address of the screen shown, so that a hash change to it again is ignored. */
@@ -77,8 +77,8 @@ let shownContent: HTMLElement | null = null;
 document.documentElement.dataset.pageStamp = __WORLD_STAMP__;
 
 /** Python, which loads in its worker from the moment it is made (D214): made when the
- * first screen that is neither the start screen nor the welcome page is asked for, and
- * behind those two once their pictures are in (D341). The world running, once it has
+ * first screen other than the start screen is asked for, and behind the start screen
+ * once its pictures are in (D341). The world running, once it has
  * loaded, is on the root element beside the page's; a world that is not the page's runs
  * no level: the level shown gives way to the message to reload. */
 let runtime: Runtime | null = null;
@@ -102,7 +102,6 @@ type Route =
   | { name: 'settings' }
   | { name: 'wizard' }
   | { name: 'music' }
-  | { name: 'about' }
   | { name: 'level'; id: string }
   | { name: 'lesson'; id: string; from?: string }
   | { name: 'story'; id: string };
@@ -123,7 +122,6 @@ function parseRoute(hash: string): Route {
   if (hash === '#settings') return { name: 'settings' };
   if (hash === '#wizard') return { name: 'wizard' };
   if (hash === '#music' && debugging()) return { name: 'music' };
-  if (hash === '#about') return { name: 'about' };
   return { name: 'start' };
 }
 
@@ -445,7 +443,9 @@ function chrome(root: HTMLElement, content: HTMLElement): void {
         element('span', { className: 'tagline' }, [t('app.tagline')]),
       ]),
       element('div', { className: 'top-links' }, [
-        element('a', { href: '#about', id: 'about-link' }, [t('about.link')]),
+        // The welcome page of the game's language, a page of its own (D368): leaving by
+        // it is leaving the game.
+        element('a', { href: `${welcomeAddress(currentLanguage())}#about`, id: 'about-link' }, [t('about.link')]),
         kiduxLink(),
         languagePicker(),
         ...settingsGear(),
@@ -479,11 +479,11 @@ function sceneOfRoute(course: Course | null, wanted: Route): string | null {
 
 /** Puts a screen in the page in place of the one before: at once, or, where a tip is
  * up while it loaded, once the tip has had its reading time (D214, D221). The start
- * screen and the welcome page shown, what the page fetches for the screens after them
- * waits for their pictures (D341). */
+ * screen shown, what the page fetches for the screens after it waits for its pictures
+ * (D341). */
 function show(content: HTMLElement, next: Screen): void {
   const scene = waiting?.content === content ? waiting.scene : null;
-  const first = shownRoute === 'start' || shownRoute === 'about';
+  const first = shownRoute === 'start';
   const open = () => {
     screen?.destroy();
     screen = next;
@@ -766,10 +766,11 @@ function playMusicFor(wanted: Route): void {
 
 function route(): void {
   if (!root) return;
-  // A first visit, with no wizard, no saved game and no address, opens on the welcome
-  // page, whose Start playing begins the story (D61, D193), with nothing of the start
-  // screen drawn before it (D341); with saved games, the start screen offers them (D70).
-  if (location.hash === '' && newcomer()) location.replace('#about');
+  // The game with no address opens the story for a child who has never played, with
+  // nothing of the start screen drawn before it (D61, D369); with saved games, the start
+  // screen offers them (D70). The address is put in place of the one asked, with no
+  // hashchange to route the story a second time while it loads.
+  if (location.hash === '' && newcomer()) history.replaceState(history.state, '', OPENING);
   const wanted = parseRoute(location.hash);
   const key =
     wanted.name === 'level' || wanted.name === 'lesson' || wanted.name === 'story'
@@ -787,10 +788,10 @@ function route(): void {
   playMusicFor(wanted);
   screen?.destroy();
   screen = null;
-  // The start screen and the welcome page come first (D341): no tip is put up over
-  // them, and Python and the next tip's picture are fetched behind them once their own
-  // pictures are in; any other screen has both on their way from here.
-  const first = wanted.name === 'start' || wanted.name === 'about';
+  // The start screen comes first (D341): no tip is put up over it, and Python and the
+  // next tip's picture are fetched behind it once its own pictures are in; any other
+  // screen has both on their way from here.
+  const first = wanted.name === 'start';
   if (!first) fetchBehind();
   // While the screen loads, the waiting view, with a tip for a child who has begun
   // (D214): at once at the visit's first wait and at a scene other than the last shown
@@ -831,13 +832,6 @@ function route(): void {
   }
   if (wanted.name === 'music') {
     void loadCourse().then((course) => show(content, themesScreen(course.themes ?? [])));
-    return;
-  }
-  if (wanted.name === 'about') {
-    // A child who has never played starts the story from it; one who has goes back
-    // to the start screen and its Continue.
-    const first = newcomer();
-    show(content, aboutScreen({ play: first ? OPENING : '#start', newcomer: first }));
     return;
   }
   if (wanted.name === 'wizard') {
@@ -931,7 +925,7 @@ function begin(page: HTMLElement): void {
   });
   route();
   // The published game counts its screens from here on (D328).
-  analytics.start(currentLanguage, newcomer);
+  analytics.start(currentLanguage);
 }
 
 /** Opens the page: on the published game the notice about cookies first, where it has

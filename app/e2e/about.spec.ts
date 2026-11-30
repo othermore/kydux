@@ -1,96 +1,44 @@
-// The welcome page and the page's look (D193): #about in both languages with its
-// painting, the school's people on it (D294), for whom, its three pictures of the game in
-// their order and Play; the start screen before a wizard is made leads to it from the
-// header; a button is drawn in the look's moss green; the header has the mark and the
-// link; the header of every screen has the link to Kidux OS, as the welcome page has its
-// own, each in a window of its own (D339), and the foot of every screen says the version
-// and the build and holds no link (D365); the map's chapters have their cards, a locked
-// one greyed.
+// The page's look in the game (D193): the start screen before a wizard is made leads to
+// the welcome page of the game's language from the header, a page of its own (D368); a
+// button is drawn in the look's moss green; the header has the mark and the link; the
+// header of every screen has the link to Kidux OS, in a window of its own (D339), and the
+// foot of every screen says the version and the build and holds no link (D365); the map's
+// chapters have their cards, a locked one greyed. The welcome page itself is
+// welcome.spec.ts's.
 
-import { expect, type Page, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { MARTA, seedWizard } from './helpers';
-
-async function picturesShown(page: Page): Promise<void> {
-  // The painting and the three pictures of the game, and the school's people (D294).
-  await expect(page.locator('.about-screen img:not(.figure)')).toHaveCount(4);
-  await expect(page.locator('.about-hero-figures .figure')).toHaveCount(3);
-  await expect(page.locator('.about-section .figure')).toHaveCount(7);
-  for (const people of await page.locator('.about-screen .figures').all()) {
-    await expect(people).toHaveAttribute('aria-hidden', 'true');
-  }
-  const pictures = page.locator('.about-screen img');
-  for (const picture of await pictures.all()) {
-    await picture.scrollIntoViewIfNeeded();
-    await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
-  }
-}
-
-for (const [locale, title, play, parts] of [
-  ['es-ES', 'Qué es Kydux', 'Empieza a jugar', ['El juego.', 'La historia.', 'Las lecciones.']],
-  ['en-US', 'What Kydux is', 'Start playing', ['The game.', 'The story.', 'The lessons.']],
-] as const) {
-  test.describe(`the welcome page in ${locale}`, () => {
-    test.use({ locale, viewport: { width: 1280, height: 800 } });
-
-    test('a first visit opens on it: its painting, what Kydux is, its three pictures, and Start playing begins the story', async ({ page }) => {
-      await page.goto('/');
-      await expect(page).toHaveURL(/#about$/);
-      await expect(page.locator('#about-what h3')).toHaveText(title);
-      await expect(page.locator('#about-play')).toHaveText(play);
-      // How it is played: the game first, then its story, then its lessons (D193).
-      await expect(page.locator('#about-how figcaption strong')).toHaveText([...parts]);
-      await expect(page.locator('#about-who p')).toContainText(locale === 'es-ES' ? 'a partir de ocho años' : 'from eight years old');
-      await picturesShown(page);
-      await page.screenshot({ path: `e2e/shots/about-${locale}.png`, fullPage: true });
-      await expect(page.locator('#about-play-end')).toHaveText(play);
-      await page.locator('#about-play').click();
-      await expect(page).toHaveURL(/#story\/the-letter$/);
-    });
-  });
-}
-
-test.describe('the welcome page for a child who has played', () => {
-  test.use({ locale: 'es-ES' });
-
-  test('a wizard made: the page opens on the start screen, and the welcome\'s button goes back to it', async ({ page }) => {
-    await seedWizard(page, MARTA);
-    await page.goto('/');
-    await expect(page.locator('#continue')).toHaveText('Continuar partida');
-    await page.goto('/#about');
-    await expect(page.locator('#about-play')).toHaveText('Jugar');
-    await page.locator('#about-play').click();
-    await expect(page).toHaveURL(/#start$/);
-  });
-});
 
 test.describe('the look', () => {
   test.use({ locale: 'es-ES' });
 
-  test('the start screen before a wizard is made leads to the welcome page from the header', async ({ page }) => {
-    await page.goto('/#start');
+  test("the start screen before a wizard is made leads to the welcome page of the game's language from the header (D368)", async ({ page }) => {
+    await page.goto('/play/#start');
     await expect(page.locator('#continue')).toHaveText('Iniciar partida');
+    await expect(page.locator('#about-link')).toHaveAttribute('href', '/es/#about');
     await page.locator('#about-link').click();
-    await expect(page).toHaveURL(/#about$/);
+    await expect(page).toHaveURL(/\/es\/#about$/);
+    await expect(page.locator('#about-what h3')).toHaveText('Qué es Kydux');
   });
 
   test('a button is drawn in moss green, and the header has the mark and the link', async ({ page }) => {
-    await page.goto('/#about');
+    await page.goto('/play/#start');
     const moss = await page.evaluate(() => {
       const probe = document.createElement('span');
       probe.style.color = 'var(--moss)';
       document.body.append(probe);
       return getComputedStyle(probe).color;
     });
-    await expect(page.locator('#about-play')).toHaveCSS('background-color', moss);
+    await expect(page.locator('#continue')).toHaveCSS('background-color', moss);
     await expect(page.locator('#home svg.mark')).toBeVisible();
-    await expect(page.locator('#about-link')).toHaveAttribute('href', '#about');
+    await expect(page.locator('#about-link')).toHaveAttribute('href', '/es/#about');
     await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /favicon\.svg$/);
   });
 
   test('the foot of every screen says the version and the build, and holds no link (D365)', async ({ page }) => {
     await seedWizard(page, MARTA);
-    for (const screen of ['#start', '#map', '#about', '#settings', '#lesson/how-much', '#story/at-the-gate', '#level/the-gate']) {
-      await page.goto(`/${screen}`);
+    for (const screen of ['#start', '#map', '#settings', '#lesson/how-much', '#story/at-the-gate', '#level/the-gate']) {
+      await page.goto(`/play/${screen}`);
       const foot = page.locator('footer');
       await expect(foot, screen).toContainText(/Versión \d+\.\d+\.\d+/);
       await expect(foot.locator('#build'), screen).toBeVisible();
@@ -108,8 +56,8 @@ test.describe('the look', () => {
 
   test('the header of every screen leads to Kidux OS, beside the welcome page\'s link (D339)', async ({ page }) => {
     await seedWizard(page, MARTA);
-    for (const screen of ['#start', '#map', '#about', '#settings', '#lesson/how-much', '#story/at-the-gate', '#level/the-gate']) {
-      await page.goto(`/${screen}`);
+    for (const screen of ['#start', '#map', '#settings', '#lesson/how-much', '#story/at-the-gate', '#level/the-gate']) {
+      await page.goto(`/play/${screen}`);
       const kidux = page.locator('header.top #kidux-link');
       await expect(kidux, screen).toHaveText('Conoce Kidux OS');
       await expect(kidux, screen).toHaveAttribute('href', 'https://kidux.org/es/');
@@ -123,20 +71,17 @@ test.describe('the look', () => {
       expect(link!.x, screen).toBeGreaterThan(about!.x + about!.width);
       expect(Math.abs(link!.y - about!.y), screen).toBeLessThan(6);
     }
-    // The welcome page's own link opens a window of its own too.
-    await page.goto('/#about');
-    const own = page.locator('#about-free a');
-    await expect(own).toHaveText('Conoce Kidux');
-    await expect(own).toHaveAttribute('target', '_blank');
-    await expect(own).toHaveAttribute('rel', 'noopener');
+    // In the other language, both links say it and lead to its pages.
+    await page.goto('/play/#map');
     await page.locator('#language').selectOption('en');
     await expect(page.locator('#kidux-link')).toHaveText('Meet Kidux OS');
     await expect(page.locator('#kidux-link')).toHaveAttribute('href', 'https://kidux.org');
+    await expect(page.locator('#about-link')).toHaveAttribute('href', '/#about');
   });
 
   test("the map's chapters have their cards, a chapter not reached greyed", async ({ page }) => {
     await seedWizard(page, MARTA);
-    await page.goto('/#map');
+    await page.goto('/play/#map');
     const cards = page.locator('.map-chapter .chapter-card');
     await expect(cards).toHaveCount(5);
     await expect(cards.first()).toHaveCSS('background-image', /chapters\/01-arrival\/card\.webp/);

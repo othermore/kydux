@@ -22,7 +22,7 @@ async function winTheGate(page: Page): Promise<void> {
 
 test('the words speak of a girl as a girl: the notebook and a level\'s outro', async ({ browser }) => {
   const page = await withWizard(browser, 'es-ES', 'girl');
-  await page.goto('/#level/the-gate');
+  await page.goto('/play/#level/the-gate');
   await winTheGate(page);
   await expect(page.locator('#card-outro')).toContainText('Has aprendido a mover a tu maga');
   await page.locator('#again').click();
@@ -33,7 +33,7 @@ test('the words speak of a girl as a girl: the notebook and a level\'s outro', a
 
 test('the words speak of a boy as a boy', async ({ browser }) => {
   const page = await withWizard(browser, 'es-ES', 'boy');
-  await page.goto('/#level/the-gate');
+  await page.goto('/play/#level/the-gate');
   await winTheGate(page);
   await expect(page.locator('#card-outro')).toContainText('Has aprendido a mover a tu mago');
   await page.context().close();
@@ -47,7 +47,7 @@ test('a story greets the wizard by name, and the friend is of the other gender (
     ['en-US', 'girl', 'I am Marta.'],
   ] as const) {
     const page = await withWizard(browser, locale, gender);
-    await page.goto('/#story/at-the-gate');
+    await page.goto('/play/#story/at-the-gate');
     // The friend's greeting, reached again with Back; then the wizard's answer, by name.
     await storyNext(page, 4);
     await page.locator('#story-back').click();
@@ -60,7 +60,7 @@ test('a story greets the wizard by name, and the friend is of the other gender (
 });
 
 test('with no wizard yet, a story says the word for one', async ({ page }) => {
-  await page.goto('/#story/at-the-gate');
+  await page.goto('/play/#story/at-the-gate');
   await storyNext(page, 4);
   await expect(storySaid(page)).toContainText('I am Kydux.');
 });
@@ -84,7 +84,7 @@ const bumpSeen = (page: Page) =>
 
 async function openTheLongCorridor(page: Page): Promise<void> {
   await seedWizard(page, MARTA);
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('.cm-content').click();
@@ -131,7 +131,7 @@ test("a friend's portrait wears the colours the friend wears in the scene (D283)
     const context = await browser.newContext({ locale: 'es-ES' });
     await seedWizard(context, { ...MARTA, look });
     const page = await context.newPage();
-    await page.goto('/#story/at-the-gate');
+    await page.goto('/play/#story/at-the-gate');
     await storyNext(page, 3);
     await expect(page.locator('#scene')).toHaveAttribute('data-friend-figure', portrait === 'teku' ? 'teku-a' : 'teku-b');
     await expect(page.locator('#story-speaker img')).toHaveAttribute('data-portrait', portrait);

@@ -26,7 +26,7 @@ export const MARTA: SeededWizard = { name: 'Marta', gender: 'girl', look: 'teal'
 /** A page opened under ?debug, which draws the select of a level's ways that the child
  * never sees (D204), with the tester's panel and buttons kept out of the pictures. */
 export async function gotoTesting(page: Page, hash: string): Promise<void> {
-  await page.goto(`/?debug${hash}`);
+  await page.goto(`/play/?debug${hash}`);
   await page.addStyleTag({ content: '.debug-box, .debug-legend, #debug-solution { display: none !important; }' });
 }
 

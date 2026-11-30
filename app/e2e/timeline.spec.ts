@@ -6,7 +6,7 @@ test.use({ locale: 'en-US' });
 test('the timeline goes back to any tick of a run, and Play goes on from there', async ({
   page,
 }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   const timeline = page.locator('#timeline');

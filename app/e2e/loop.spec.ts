@@ -62,8 +62,8 @@ for (const [lang, words] of Object.entries(WORDS)) {
     });
     const page = await context.newPage();
 
-    // A fresh visit: the welcome page, whose Start playing begins the story's
-    // opening, then the creator (D61, D193).
+    // A fresh visit: the welcome page, whose Start playing opens the game on the
+    // story's opening, then the creator (D61, D368, D369).
     await page.goto('/');
     await expect(page.locator('#about-play')).toBeVisible();
     await shoot(page, 'welcome');

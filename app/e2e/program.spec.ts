@@ -15,8 +15,8 @@ test.beforeEach(({ page }) => seedWizard(page));
 
 async function open(page: Page, id: string): Promise<void> {
   // Through the start screen, so that a level opened again is opened anew.
-  await page.goto('/#start');
-  await page.goto(`/#level/${id}`);
+  await page.goto('/play/#start');
+  await page.goto(`/play/#level/${id}`);
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
 }
@@ -44,7 +44,7 @@ test('the program typed is there again after the map, a reload, and back and for
   await page.locator('#start').click();
   await expect(code(page)).toContainText(TYPED);
   // Left by a link, then back and forward in the browser's history.
-  await page.goto('/#map');
+  await page.goto('/play/#map');
   await expect(page.locator('.map-screen')).toBeVisible();
   await page.goBack();
   await page.locator('#start').click();
@@ -79,7 +79,7 @@ test("another level's code changed takes the program's place; a level won opens 
 test('a saved game exported and imported carries its program', async ({ page }) => {
   await open(page, 'the-long-corridor');
   await typeLine(page, TYPED);
-  await page.goto('/');
+  await page.goto('/play/');
   const downloading = page.waitForEvent('download');
   await page.locator('#games .game .export').click();
   const file = (await (await downloading).path()) as string;

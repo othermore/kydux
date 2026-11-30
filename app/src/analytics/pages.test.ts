@@ -16,16 +16,14 @@ describe('the page a screen is counted as (D328)', () => {
   it('names the other screens, and the start for an address that names none', () => {
     expect(pageOf('#map').path).toBe('/map');
     expect(pageOf('#settings').path).toBe('/settings');
-    expect(pageOf('#about').path).toBe('/about');
     expect(pageOf('').path).toBe('/start');
     expect(pageOf('#music').path).toBe('/start');
   });
 
-  it('counts the start of a child who has never played as the welcome page', () => {
-    expect(pageOf('', true)).toEqual({ path: '/about', title: 'about' });
-    expect(pageOf('#start', true).path).toBe('/about');
-    expect(pageOf('#map', true).path).toBe('/map');
-    expect(pageOf('#level/the-gate', true).path).toBe('/level/the-gate');
+  it('counts #about as the start: the welcome page is a page of its own (D370)', () => {
+    expect(pageOf('#about')).toEqual({ path: '/start', title: 'start' });
+    expect(pageOf('')).toEqual({ path: '/start', title: 'start' });
+    expect(pageOf('#start')).toEqual({ path: '/start', title: 'start' });
   });
 
   it('never counts words that are not an id of the course', () => {

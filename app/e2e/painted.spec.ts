@@ -17,7 +17,7 @@ test('chapter 1 plays on the painted field', async ({ page }) => {
   await seedWizard(page);
   const art = await page.request.get('/content/art/scenes/the-field/art.json');
   expect(art.ok()).toBe(true);
-  await page.goto('/#level/the-password');
+  await page.goto('/play/#level/the-password');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('2');
@@ -48,7 +48,7 @@ test('chapter 1 plays on the painted field', async ({ page }) => {
 
 test('the castle door opens onto the dark', async ({ page }) => {
   await seedWizard(page);
-  await page.goto('/#level/the-way-in');
+  await page.goto('/play/#level/the-way-in');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('2');
@@ -63,7 +63,7 @@ test('the castle door opens onto the dark', async ({ page }) => {
 
 test('the story at the gate is told on the field', async ({ page }) => {
   await seedWizard(page);
-  await page.goto('/#story/at-the-gate');
+  await page.goto('/play/#story/at-the-gate');
   await expect(page.locator('#scene')).toHaveAttribute('data-state', 'done');
   await storyNext(page, 3);
   await expect(page.locator('#scene')).toHaveAttribute('data-actors', 'friend:8,21,up');
@@ -81,7 +81,7 @@ test('the wizard is drawn in the look chosen, and the friend is of the other gen
     const context = await browser.newContext({ locale: 'en-US' });
     await seedWizard(context, { name: 'Ana', gender, look });
     const page = await context.newPage();
-    await page.goto('/#level/the-corridor');
+    await page.goto('/play/#level/the-corridor');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await expect(page.locator('#scene')).toHaveAttribute('data-wizard-figure', `wizard-${look}`);
@@ -95,7 +95,7 @@ test('a spell is cast with the wand, the seal breaks, a door opens through its h
   page,
 }) => {
   await seedWizard(page);
-  await page.goto('/#level/the-sealed-door');
+  await page.goto('/play/#level/the-sealed-door');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('1');
@@ -111,7 +111,7 @@ test('a spell is cast with the wand, the seal breaks, a door opens through its h
   await expect(scene).toHaveAttribute('data-doors', 'gate,seal_gate');
 
   // The gate, opened by its word, is seen half open first.
-  await page.goto('/#level/the-password');
+  await page.goto('/play/#level/the-password');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('1');
@@ -126,7 +126,7 @@ test('a spell is cast with the wand, the seal breaks, a door opens through its h
   // The castle's door hears no word while its seal holds: said first, it is not
   // heard; the spell, then the word, open it. The mark in its doorway lies on the
   // ground under the shut door, its ring drawn over the door (D160).
-  await page.goto('/#level/the-way-in');
+  await page.goto('/play/#level/the-way-in');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await expect(scene).toHaveAttribute('data-marks-covered', '8,6');
@@ -152,7 +152,7 @@ for (const locale of ['en-US', 'es-ES']) {
     const page = await context.newPage();
     await seedWizard(page);
     const scene = page.locator('#scene');
-    await page.goto('/#level/the-way-in');
+    await page.goto('/play/#level/the-way-in');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     // Shut, the door's picture is over the mark, its ring drawn thin over the door.
@@ -173,7 +173,7 @@ for (const locale of ['en-US', 'es-ES']) {
 
 test('with ?debug the scene shows its cells, for a tester to name one', async ({ page }) => {
   await seedWizard(page);
-  await page.goto('/?debug#level/the-sealed-door');
+  await page.goto('/play/?debug#level/the-sealed-door');
   await page.locator('#start').click();
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-debug', 'true', { timeout: ciTimes(90_000) });
@@ -189,7 +189,7 @@ test('with ?debug the scene shows its cells, for a tester to name one', async ({
   await page.screenshot({ path: `${SHOTS}11-debug-cells.png` });
   await page.locator('#debug-masks').click();
   await expect(scene).toHaveAttribute('data-debug-layers', 'numbers,cells');
-  await page.goto('/#level/the-gate');
+  await page.goto('/play/#level/the-gate');
   await skipGuide(page);
   await page.locator('#start').click();
   await expect(page.locator('#scene')).toHaveAttribute('data-state', /./, { timeout: ciTimes(90_000) });
@@ -200,7 +200,7 @@ test("with ?debug the numbers' layer draws the cells' borders, and each number a
   page,
 }) => {
   await seedWizard(page);
-  await page.goto('/?debug#level/the-sealed-door');
+  await page.goto('/play/?debug#level/the-sealed-door');
   await page.locator('#start').click();
   await expect(page.locator('#scene')).toHaveAttribute('data-debug', 'true', { timeout: ciTimes(90_000) });
   const numbers = page.locator('canvas.debug-numbers');
@@ -240,7 +240,7 @@ test("with ?debug the numbers' layer draws the cells' borders, and each number a
 
 test('the outline shows only where more than a quarter of the wizard is hidden', async ({ page }) => {
   await seedWizard(page);
-  await page.goto('/#level/the-corridor');
+  await page.goto('/play/#level/the-corridor');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   const scene = page.locator('#scene');
@@ -260,7 +260,7 @@ test('the outline shows only where more than a quarter of the wizard is hidden',
 
 test('the wizard bends to pick the wand up, and celebrates a win (14.3)', async ({ page }) => {
   await seedWizard(page);
-  await page.goto('/#level/the-wand');
+  await page.goto('/play/#level/the-wand');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('1');

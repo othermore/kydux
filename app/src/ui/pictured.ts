@@ -1,5 +1,5 @@
-// When a screen's pictures are in (D341): the start screen and the welcome page fetch
-// their own pictures before the page fetches anything for the screens after them. A
+// When a screen's pictures are in (D341): the start screen fetches its own pictures
+// before the page fetches anything for the screens after it. A
 // picture that fails counts as come, one the browser fetches only when it is scrolled
 // to is not waited for, and the wait is never longer than PICTURES_MS.
 

@@ -108,7 +108,7 @@ async function seedFewStops(page: Page, wizard: SeededWizard): Promise<void> {
 }
 
 async function openLevel(page: Page, id: string): Promise<void> {
-  await page.goto(`/#level/${id}`);
+  await page.goto(`/play/#level/${id}`);
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: 90_000 });
   await page.locator('#speed').selectOption('4');
@@ -181,7 +181,7 @@ for (const [lang, locale, wizard] of [
       }
       await expect(page.locator('#find-wizard')).toBeVisible();
       await picture(page, lang, 'zoom', [frame]);
-      await page.goto('/#settings');
+      await page.goto('/play/#settings');
       await picture(page, lang, 'keys', [page.locator('#settings-keys')]);
     });
 
@@ -211,7 +211,7 @@ for (const [lang, locale, wizard] of [
     test('the map, and a lesson whose example is run on its page', async ({ page }) => {
       // The map of a child on the second practice: no stop further on is uncovered.
       await seedFewStops(page, wizard);
-      await page.goto('/#map');
+      await page.goto('/play/#map');
       await expect(page.locator('.map-screen')).toBeVisible();
       const chapter = page.locator('.map-chapter').first();
       const stops = chapter.locator('.stop');
@@ -221,7 +221,7 @@ for (const [lang, locale, wizard] of [
       await picture(page, lang, 'map', [chapter.locator('h3, h2').first(), ...[0, 1, 2, 3, 4, 5, 6].map((n) => stops.nth(n))]);
       // how-much's third page holds its block, a walk that prints nothing: the page
       // says what the walk did.
-      await page.goto('/#lesson/how-much');
+      await page.goto('/play/#lesson/how-much');
       await nextLessonPage(page);
       await nextLessonPage(page);
       const run = page.locator('.lesson-run-button').first();

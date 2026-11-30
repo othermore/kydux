@@ -12,7 +12,7 @@ test.use({ locale: 'en-US' });
 
 test('the camera zooms, is dragged, and comes back to the wizard on a run', async ({ page }) => {
   // The field and its margin are larger than the camera's window, zoomed out too.
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   const scene = page.locator('#scene');
@@ -56,7 +56,7 @@ test('the camera never zooms out past a scene that does not fill the frame', asy
   // The three doors are fifteen rows high: in a tall frame, zoomed out a step, the
   // window would be taller than they are, and the step is refused.
   await page.setViewportSize({ width: 1000, height: 1000 });
-  await page.goto('/#level/the-three-doors');
+  await page.goto('/play/#level/the-three-doors');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await expect(page.locator('#scene')).toHaveAttribute('data-zoom', '1');
@@ -69,7 +69,7 @@ test('on a window wider than a painted scene, the camera zooms in until the pain
   // The library is fifteen cells wide and three more on each side; a window this
   // wide shows more than twenty-one across at the zoom of fifteen by nine.
   await page.setViewportSize({ width: 1900, height: 650 });
-  await page.goto('/#story/at-the-library');
+  await page.goto('/play/#story/at-the-library');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await expect(scene).toHaveAttribute('data-bounds', '21.00×24.00');
@@ -83,7 +83,7 @@ test('on a window wider than a painted scene, the camera zooms in until the pain
 test('a shaky press does not let go of the wizard; Find my wizard brings the camera back (12.6)', async ({
   page,
 }) => {
-  await page.goto('/#level/the-three-doors');
+  await page.goto('/play/#level/the-three-doors');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   const scene = page.locator('#scene');
@@ -119,7 +119,7 @@ test('a shaky press does not let go of the wizard; Find my wizard brings the cam
 test('a story has the zoom box, opens at zoom 1, and its words keep their size zoomed out (D106)', async ({
   page,
 }) => {
-  await page.goto('/#story/the-first-night');
+  await page.goto('/play/#story/the-first-night');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await expect(page.locator('#zoom-in')).toBeVisible();
@@ -139,7 +139,7 @@ test('a story has the zoom box, opens at zoom 1, and its words keep their size z
 });
 
 test('in a story, the camera stays where it is dragged until the next step (D106)', async ({ page }) => {
-  await page.goto('/#story/the-first-night');
+  await page.goto('/play/#story/the-first-night');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await page.locator('#story-title').click();

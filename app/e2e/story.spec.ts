@@ -69,7 +69,7 @@ function inView(box: number[], world: string): boolean {
 }
 
 test('the voice tells a step under the scene; a figure says its own in a bubble', async ({ page }) => {
-  await page.goto('/#story/at-the-gate');
+  await page.goto('/play/#story/at-the-gate');
   const scene = page.locator('#scene');
   await expect(page.locator('#story-title')).toHaveText('At the gate');
   await expect(page.locator('#story-voice')).toContainText('You are at the gate');
@@ -108,7 +108,7 @@ test('the voice tells a step under the scene; a figure says its own in a bubble'
 });
 
 test('Enter and Space go on; Go on ends the story, read, at what comes next', async ({ page }) => {
-  await page.goto('/#story/at-the-gate');
+  await page.goto('/play/#story/at-the-gate');
   await expect(page.locator('#story-step')).toHaveText(/^1 /);
   await page.locator('#story-title').click();
   await page.keyboard.press('Enter');
@@ -122,12 +122,12 @@ test('Enter and Space go on; Go on ends the story, read, at what comes next', as
   await expect(page.locator('#story-go-on')).toHaveText('Go on');
   await page.locator('#story-go-on').click();
   await expect(page).toHaveURL(/#lesson\/what-a-program-is$/);
-  await page.goto('/#map');
+  await page.goto('/play/#map');
   await expect(page.locator('.stop[data-item="story:at-the-gate"]')).toHaveAttribute('data-state', 'done');
 });
 
 test('Ilda goes out by the door and shuts it as the friend goes to the other dormitory (D103)', async ({ page }) => {
-  await page.goto('/#story/the-first-night');
+  await page.goto('/play/#story/the-first-night');
   const scene = page.locator('#scene');
   // The three stand before the door; the mate waits in the wizard's dormitory.
   await expect(scene).toHaveAttribute('data-actors', /ilda:12,11/);
@@ -143,7 +143,7 @@ test('Ilda goes out by the door and shuts it as the friend goes to the other dor
 });
 
 test('Again plays a step once more, as R does; Skip goes to the end (14.4)', async ({ page }) => {
-  await page.goto('/#story/at-the-gate');
+  await page.goto('/play/#story/at-the-gate');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   // The step where the friend walks up the path.
@@ -166,7 +166,7 @@ test('Again plays a step once more, as R does; Skip goes to the end (14.4)', asy
 });
 
 test('a change of language says the whole page again: its number, its title and its buttons', async ({ page }) => {
-  await page.goto('/#story/at-the-gate');
+  await page.goto('/play/#story/at-the-gate');
   await expect(page.locator('#story-number')).toHaveText('Ch. 1 · Story 2');
   await expect(page.locator('#story-map')).toHaveText('Map');
   await page.locator('#language').selectOption('es');
@@ -188,7 +188,7 @@ test.describe('the opening told over the painting of the castle (D251)', () => {
   test('its first two steps over the still, the scene from the third; Back shows the still again; Skip on the scene', async ({
     page,
   }) => {
-    await page.goto('/#story/the-letter');
+    await page.goto('/play/#story/the-letter');
     const frame = page.locator('.story-frame');
     const still = page.locator('#story-still');
     const zoom = page.locator('.story-frame .zoom-box');
@@ -223,7 +223,7 @@ test.describe('the opening told over the painting of the castle (D251)', () => {
   });
 
   test("a chapter's story shows no still once its scene has come", async ({ page }) => {
-    await page.goto('/#story/at-the-gate');
+    await page.goto('/play/#story/at-the-gate');
     await expect(page.locator('#scene')).toHaveAttribute('data-state', 'done', { timeout: ciTimes(30_000) });
     await expect(page.locator('.story-frame')).toHaveAttribute('data-still', 'off');
     await expect(page.locator('#story-still')).toBeHidden({ timeout: ciTimes(2_000) });
@@ -404,7 +404,7 @@ test.describe('the letter held before the castle (D257)', () => {
         test('before the castle at the first step; lowered at Next; raised at Back; hidden on the scene', async ({
           page,
         }) => {
-          await page.goto('/#story/the-letter');
+          await page.goto('/play/#story/the-letter');
           await expect(page.locator('#scene')).toHaveAttribute('data-state', 'done', { timeout: ciTimes(30_000) });
           const frame = page.locator('.story-frame');
           const letter = page.locator('#story-letter');
@@ -434,7 +434,7 @@ test.describe('the letter held before the castle (D257)', () => {
     test.use({ locale: 'es-ES' });
 
     test('Skip from the first step lowers it under the scene', async ({ page }) => {
-      await page.goto('/#story/the-letter');
+      await page.goto('/play/#story/the-letter');
       await expect(page.locator('#scene')).toHaveAttribute('data-state', 'done', { timeout: ciTimes(30_000) });
       await expect(page.locator('.story-frame')).toHaveAttribute('data-letter', 'front');
       await page.locator('#story-skip').click();
@@ -445,7 +445,7 @@ test.describe('the letter held before the castle (D257)', () => {
 
     test('with motion reduced it is there or gone at once', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.goto('/#story/the-letter');
+      await page.goto('/play/#story/the-letter');
       await expect(page.locator('#scene')).toHaveAttribute('data-state', 'done', { timeout: ciTimes(30_000) });
       const letter = page.locator('#story-letter');
       await expect(letter).toBeVisible();
@@ -459,7 +459,7 @@ test.describe('the letter held before the castle (D257)', () => {
     });
 
     test("a chapter's story has no letter", async ({ page }) => {
-      await page.goto('/#story/at-the-gate');
+      await page.goto('/play/#story/at-the-gate');
       await expect(page.locator('#scene')).toHaveAttribute('data-state', 'done', { timeout: ciTimes(30_000) });
       await expect(page.locator('#story-letter')).toHaveCount(0);
       await expect(page.locator('.story-frame')).not.toHaveAttribute('data-letter', /.*/);
@@ -469,7 +469,7 @@ test.describe('the letter held before the castle (D257)', () => {
 
 test('Rinlo stands, stamps where he is, throws the three pieces at once, and sits again (D279, D324)', async ({ page }) => {
   test.setTimeout(ciTimes(180_000));
-  await page.goto('/#story/the-voice-in-the-tunnel');
+  await page.goto('/play/#story/the-voice-in-the-tunnel');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await expect(scene).toHaveAttribute('data-seated', 'rinlo');
@@ -517,7 +517,7 @@ test('Rinlo stands, stamps where he is, throws the three pieces at once, and sit
 
 test('Rinlo opens the side door and goes down the back stairs and through the arch, walking (D289, D307)', async ({ page }) => {
   test.setTimeout(ciTimes(180_000));
-  await page.goto('/#story/what-the-familiar-brought');
+  await page.goto('/play/#story/what-the-familiar-brought');
   const scene = page.locator('#scene');
   await scene.waitFor({ timeout: ciTimes(90_000) });
   // Every place Rinlo is drawn on while the first step plays.
@@ -554,7 +554,7 @@ test('Rinlo opens the side door and goes down the back stairs and through the ar
 
 test("the camera travels between the passage's two halves, and the bubble waits for it to arrive (D321)", async ({ page }) => {
   test.setTimeout(ciTimes(180_000));
-  await page.goto('/#story/the-voice-in-the-tunnel');
+  await page.goto('/play/#story/the-voice-in-the-tunnel');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await expect(scene).toHaveAttribute('data-camera-fit', '0,5,19,14');
@@ -597,7 +597,7 @@ test('Orla goes down the stairs and out by the foot of the picture, solid to the
   page,
 }) => {
   test.setTimeout(ciTimes(180_000));
-  await page.goto('/#story/the-trail');
+  await page.goto('/play/#story/the-trail');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await storyNext(page, 4);
@@ -643,7 +643,7 @@ test('in The tower Zarek goes into the middle archway and out of sight behind th
   page,
 }) => {
   test.setTimeout(ciTimes(240_000));
-  await page.goto('/#story/the-tower');
+  await page.goto('/play/#story/the-tower');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await storyNext(page, 6);
@@ -672,7 +672,7 @@ for (const [name, size] of [
   }) => {
     test.setTimeout(ciTimes(180_000));
     await page.setViewportSize(size);
-    await page.goto('/#story/the-tower');
+    await page.goto('/play/#story/the-tower');
     const scene = page.locator('#scene');
     await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
     await storyNext(page, 4);
@@ -698,7 +698,7 @@ for (const [name, size] of [
 
 test('in Caught Dask walks in from past the foot of the picture, solid all the way (D322)', async ({ page }) => {
   test.setTimeout(ciTimes(180_000));
-  await page.goto('/#story/caught');
+  await page.goto('/play/#story/caught');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await recordFrames(page);
@@ -725,7 +725,7 @@ test('in The flying lesson Ilda and two pupils come up the path one behind anoth
   page,
 }) => {
   test.setTimeout(ciTimes(180_000));
-  await page.goto('/#story/the-flying-lesson');
+  await page.goto('/play/#story/the-flying-lesson');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await recordFrames(page);
@@ -767,7 +767,7 @@ test('at the gate the friend comes up the path from its foot, the camera down to
   page,
 }) => {
   test.setTimeout(ciTimes(180_000));
-  await page.goto('/#story/at-the-gate');
+  await page.goto('/play/#story/at-the-gate');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await expect(scene).toHaveAttribute('data-actors', 'friend:8,29,up');
@@ -804,7 +804,7 @@ test('at the gate the friend comes up the path from its foot, the camera down to
   await storyNext(page);
   await expect(scene).toHaveAttribute('data-camera-fit', '4,17,12,23');
   await expect(scene).toHaveAttribute('data-actors', 'friend:8,21,up', { timeout: ciTimes(30_000) });
-  await page.goto('/#story/after-dark');
+  await page.goto('/play/#story/after-dark');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await expect(scene).toHaveAttribute('data-actors', /(^|;)friend:12,15,up/);
 });
@@ -813,7 +813,7 @@ test('The end of the year goes on from What the familiar brought on its live sce
   page,
 }) => {
   test.setTimeout(ciTimes(240_000));
-  await page.goto('/#story/what-the-familiar-brought');
+  await page.goto('/play/#story/what-the-familiar-brought');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await page.locator('#story-skip').click();
@@ -882,7 +882,7 @@ test('The end of the year goes on from What the familiar brought on its live sce
 
 test("the hall goes dark while the children tell Orla, and comes back in the evening (D280)", async ({ page }) => {
   test.setTimeout(ciTimes(180_000));
-  await page.goto('/#story/what-the-familiar-brought');
+  await page.goto('/play/#story/what-the-familiar-brought');
   const scene = page.locator('#scene');
   const frame = page.locator('.story-frame');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
@@ -941,7 +941,7 @@ test("a story draws the game's own familiar, a white crow, and the mate's copy o
     if (!localStorage.getItem('kydux.games')) localStorage.setItem('kydux.progress', kept);
     localStorage.setItem('kydux.tips-off', '1');
   }, JSON.stringify(game));
-  await page.goto('/#story/the-trail');
+  await page.goto('/play/#story/the-trail');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-creatures', /(^|;)familiar:[^:;]*:Crow:white:/, { timeout: ciTimes(90_000) });
   await expect(scene).not.toHaveAttribute('data-creatures', /(^|;)familiar:[^:;]*:Fox:/);
@@ -951,7 +951,7 @@ test("a story draws the game's own familiar, a white crow, and the mate's copy o
 
 test("the trail's step 8: the friend's bubble has its tail over her head (D306)", async ({ page }) => {
   await seedWizard(page);
-  await page.goto('/#story/the-trail');
+  await page.goto('/play/#story/the-trail');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await storyNext(page, 7);
@@ -977,7 +977,7 @@ test('the wizard faces Orla from the first frame of the hall parts and of The en
       }).observe(node, { attributes: true, attributeFilter: ['data-wizard-facing'] });
     });
   const facings = () => page.evaluate(() => (window as unknown as { facings: string[] }).facings);
-  await page.goto('/#story/what-the-familiar-brought');
+  await page.goto('/play/#story/what-the-familiar-brought');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   // Step 11 opens the hall: the wizard faces up as it is drawn, and turns no more.
@@ -988,7 +988,7 @@ test('the wizard faces Orla from the first frame of the hall parts and of The en
   await watch();
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(30_000) });
   expect(await facings()).not.toContain('down');
-  await page.goto('/#story/the-end-of-the-year');
+  await page.goto('/play/#story/the-end-of-the-year');
   await expect(scene).toHaveAttribute('data-wizard-facing', 'up', { timeout: ciTimes(90_000) });
   await watch();
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
@@ -1000,7 +1000,7 @@ test("in The tower the three leave the dormitory by the left, and go into the ar
 }) => {
   test.setTimeout(ciTimes(240_000));
   await seedWizard(page);
-  await page.goto('/#story/the-tower');
+  await page.goto('/play/#story/the-tower');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await expect(scene).not.toHaveAttribute('data-actors', /classmate/);
@@ -1020,7 +1020,7 @@ test("in The tower the three leave the dormitory by the left, and go into the ar
 test("in The trail the familiar walks up into the hall's tunnel and comes out of it (D307)", async ({ page }) => {
   test.setTimeout(ciTimes(240_000));
   await seedWizard(page);
-  await page.goto('/#story/the-trail');
+  await page.goto('/play/#story/the-trail');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   // Step 9: up the column to the tunnel's far cell, behind its wall, never faded.
@@ -1039,7 +1039,7 @@ test('a story with parts is read to its end with no page error, the zoom box ask
   test.setTimeout(ciTimes(300_000));
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/#story/what-the-familiar-brought');
+  await page.goto('/play/#story/what-the-familiar-brought');
   await expect(page.locator('#scene')).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await finishStory(page);
   // Go on opens the next story, on its own scene.
@@ -1055,7 +1055,7 @@ test.describe('the ending told to The truth, a movement at each turn of the stor
     page,
   }) => {
     test.setTimeout(ciTimes(300_000));
-    await page.goto('/#story/what-the-familiar-brought');
+    await page.goto('/play/#story/what-the-familiar-brought');
     await expect(page.locator('#scene')).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
     await expect(root(page)).toHaveAttribute('data-music-theme', 'the-familiar');
     // Step 11, the four going up to the tower: The truth; back at 10, the familiar's.
@@ -1116,7 +1116,7 @@ test.describe('the ending told to The truth, a movement at each turn of the stor
     page,
   }) => {
     test.setTimeout(ciTimes(180_000));
-    await page.goto('/#story/the-end-of-the-year');
+    await page.goto('/play/#story/the-end-of-the-year');
     await expect(page.locator('#story-step')).toHaveText(/^1 /, { timeout: ciTimes(90_000) });
     await expect(root(page)).toHaveAttribute('data-music-theme', 'the-truth');
     await page.locator('#story-skip').click();

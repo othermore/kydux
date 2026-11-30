@@ -10,7 +10,7 @@ const SHOTS = fileURLToPath(new URL('./shots/levels/', import.meta.url));
 mkdirSync(SHOTS, { recursive: true });
 
 async function open(page: Page, id: string): Promise<void> {
-  await page.goto(`/#level/${id}`);
+  await page.goto(`/play/#level/${id}`);
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('4');
 }
@@ -151,7 +151,7 @@ const CHAPTER_1 = levelsOf('01-arrival');
 test.describe('chapter 1', () => {
   for (const [id, code] of CHAPTER_1) {
     test(`${id} is won by its solution`, async ({ page }) => {
-      await page.goto(`/#level/${id}`);
+      await page.goto(`/play/#level/${id}`);
       // The first level opens the screen's guide first, then its card (D258).
       if (id === 'the-gate') await skipGuide(page);
       await page.locator('#start').click();
@@ -164,7 +164,7 @@ test.describe('chapter 1', () => {
 
 test.describe('the sealed door (D42, D43)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/#level/the-sealed-door');
+    await page.goto('/play/#level/the-sealed-door');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   });
@@ -211,7 +211,7 @@ test.describe('the way in (D171)', () => {
     }) => {
       const context = await browser.newContext({ locale });
       const page = await context.newPage();
-      await page.goto('/#level/the-way-in');
+      await page.goto('/play/#level/the-way-in');
       await page.locator('#start').click();
       await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
       await page.locator('#speed').selectOption('4');
@@ -232,7 +232,7 @@ test.describe('the way in (D171)', () => {
 
 test.describe('the card waits for the words (D175)', () => {
   test("the threshold's words stay until they are read, and the card comes after them", async ({ page }) => {
-    await page.goto('/#level/the-way-in');
+    await page.goto('/play/#level/the-way-in');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('#speed').selectOption('4');
@@ -255,7 +255,7 @@ test.describe('the card waits for the words (D175)', () => {
   });
 
   test('a run won with a word said at its end shows its card once the word is gone', async ({ page }) => {
-    await page.goto('/#level/the-password');
+    await page.goto('/play/#level/the-password');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('#speed').selectOption('4');
@@ -276,7 +276,7 @@ const CHAPTER_2 = levelsOf('02-the-library');
 test.describe('chapter 2', () => {
   for (const [id, code] of CHAPTER_2) {
     test(`${id} is won by its solution`, async ({ page }) => {
-      await page.goto(`/#level/${id}`);
+      await page.goto(`/play/#level/${id}`);
       await page.locator('#start').click();
       await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
       await page.locator('#speed').selectOption('4');
@@ -287,7 +287,7 @@ test.describe('chapter 2', () => {
   test('the book is drawn in its cell by the pile, and Wenna speaks of Eldra on the win card', async ({
     page,
   }) => {
-    await page.goto('/#level/the-lost-book');
+    await page.goto('/play/#level/the-lost-book');
     await expect(page.locator('#card-intro')).toContainText('Eldra');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
@@ -300,7 +300,7 @@ test.describe('chapter 2', () => {
   });
 
   test('the book in hand is asked for with find_item, unseen until it is given (D123)', async ({ page }) => {
-    await page.goto('/#level/the-book-returned');
+    await page.goto('/play/#level/the-book-returned');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await expect(scene(page)).toHaveAttribute('data-carried', 'book,wand');
@@ -313,7 +313,7 @@ test.describe('chapter 2', () => {
   });
 
   test('giving with no one beside the wizard says so', async ({ page }) => {
-    await page.goto('/#level/the-book-returned');
+    await page.goto('/play/#level/the-book-returned');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('#speed').selectOption('4');
@@ -339,7 +339,7 @@ async function watchGive(page: Page, shot: string): Promise<{ from: [number, num
 
 test.describe('a thing given goes to who takes it (D48)', () => {
   test('in The book returned, the book rises from the wizard to Eldra above', async ({ page }) => {
-    await page.goto('/#level/the-book-returned');
+    await page.goto('/play/#level/the-book-returned');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('#speed').selectOption('1');
@@ -356,7 +356,7 @@ test.describe('a thing given goes to who takes it (D48)', () => {
   });
 
   test("in Eldra's room, the book goes sideways to Eldra beside the wizard", async ({ page }) => {
-    await page.goto('/#level/eldras-room');
+    await page.goto('/play/#level/eldras-room');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('#speed').selectOption('1');
@@ -374,7 +374,7 @@ test.describe('a thing given goes to who takes it (D48)', () => {
 
 test.describe("Eldra's room (D46, D47, D49, D129)", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/#level/eldras-room');
+    await page.goto('/play/#level/eldras-room');
     await expect(page.locator('#card-carrying')).toHaveText('You carry the wand.');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
@@ -500,7 +500,7 @@ const CHAPTER_3 = levelsOf('03-passages');
 test.describe('chapter 3', () => {
   for (const [id, code] of CHAPTER_3) {
     test(`${id} is won by its solution`, async ({ page }) => {
-      await page.goto(`/#level/${id}`);
+      await page.goto(`/play/#level/${id}`);
       await page.locator('#start').click();
       await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
       await page.locator('#speed').selectOption('4');
@@ -526,7 +526,7 @@ test.describe('a level played two ways, which the child never sees (D51, D204)',
   test('a program caught where Dask looks down says first what is different this time, and shows no select', async ({
     page,
   }) => {
-    await page.goto('/#level/by-the-statues');
+    await page.goto('/play/#level/by-the-statues');
     await begin(page);
     // Dask looks up as the level opens; looking down, a walk down first is seen.
     await run(page, 'wizard.move_down(2)\nwizard.move_right(4)\nwizard.move_down(2)');
@@ -555,7 +555,7 @@ test.describe('a level played two ways, which the child never sees (D51, D204)',
   });
 
   test('with if, the same program wins every time, and the card says nothing of ways', async ({ page }) => {
-    await page.goto('/#level/by-the-statues');
+    await page.goto('/play/#level/by-the-statues');
     await begin(page);
     await run(page, 'if dask.facing == "up":\n    wizard.move_down(2)\nwizard.move_right(4)\nwizard.move_down(2)');
     await expect(page.locator('.outcome-text')).toHaveText('You did it, Kydux!');
@@ -565,7 +565,7 @@ test.describe('a level played two ways, which the child never sees (D51, D204)',
 
 test.describe('the dark and the holes (D52, D53, D167)', () => {
   test('a dark room is covered until kirra lights it', async ({ page }) => {
-    await page.goto('/#level/the-dark-room');
+    await page.goto('/play/#level/the-dark-room');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await expect(scene(page)).toHaveAttribute('data-dark', 'true');
@@ -575,7 +575,7 @@ test.describe('the dark and the holes (D52, D53, D167)', () => {
   });
 
   test('a hole opens and closes, and a step onto it while it is open bumps', async ({ page }) => {
-    await page.goto('/#level/the-opening-hole');
+    await page.goto('/play/#level/the-opening-hole');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await expect(scene(page)).toHaveAttribute('data-holes', 'hole:closed');
@@ -586,7 +586,7 @@ test.describe('the dark and the holes (D52, D53, D167)', () => {
   });
 
   test('osto beside the hole that never closes holds it closed (D178)', async ({ page }) => {
-    await page.goto('/#level/the-night-walk');
+    await page.goto('/play/#level/the-night-walk');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('#speed').selectOption('4');

@@ -34,7 +34,7 @@ const CELL = 48;
 
 /** The level opened at a speed, 1 unless given, its start card closed. */
 async function open(page: Page, id: string, speed = '1'): Promise<void> {
-  await page.goto(`/#level/${id}`);
+  await page.goto(`/play/#level/${id}`);
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption(speed);

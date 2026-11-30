@@ -1,10 +1,14 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import type { ServerResponse } from 'node:http';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { homedir, hostname } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Plugin } from 'vite';
+import type { Connect, Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { SITE } from './src/analytics/site.ts';
+import { ROOT_LANGUAGE } from './src/welcome/address.ts';
+import { body, head, type Messages, robots, sitemap, words } from './src/welcome/page.ts';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 
@@ -42,6 +46,99 @@ function buildName(): string {
   } catch {
     return 'local';
   }
+}
+
+// The welcome pages (D368): one for each language with a catalogue in i18n/, `/` in
+// English and `/<lang>/` in every other, written from the catalogue into the welcome
+// page's shell, app/index.html, by src/welcome/page.ts. The game's own shell,
+// app/play/index.html, is left as it is. The addresses in a page's head are the
+// published host's on every host.
+const LANGS = readdirSync(join(repoRoot, 'i18n'))
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => file.slice(0, -5))
+  .sort();
+const ORIGIN = `https://${SITE.hosts[0]}`;
+const version = (JSON.parse(readFileSync(new URL('package.json', import.meta.url), 'utf8')) as { version: string })
+  .version;
+
+/** A language's catalogue, read at each page made: in `npm run dev` a text changed shows
+ * at the next load of the page. */
+function catalogue(lang: string): Messages {
+  return JSON.parse(readFileSync(join(repoRoot, 'i18n', `${lang}.json`), 'utf8')) as Messages;
+}
+
+/** The shell with a language's page in it. */
+function fill(shell: string, lang: string): string {
+  const page = { lang, langs: LANGS, origin: ORIGIN, version, build: buildName() };
+  const t = words(catalogue(lang));
+  return shell
+    .replace('<html lang="en">', `<html lang="${lang}">`)
+    .replace('<!--welcome-head-->', head(page, t))
+    .replace('<!--welcome-body-->', body(page, t));
+}
+
+/** The language of the welcome page at an address, or null where there is none. */
+function languageOf(path: string): string | null {
+  if (path === '/' || path === '/index.html') return ROOT_LANGUAGE;
+  const match = /^\/([a-z-]+)\/(?:index\.html)?$/.exec(path);
+  return match && match[1] !== ROOT_LANGUAGE && LANGS.includes(match[1]!) ? match[1]! : null;
+}
+
+/** An address of a folder asked for without its last slash, `/play` or `/es`, is sent on
+ * to the one with it, as the published host answers it (D369). */
+function slashed(request: Connect.IncomingMessage, response: ServerResponse, next: Connect.NextFunction): void {
+  const [path = '', query] = (request.url ?? '').split('?');
+  const folder = path.slice(1);
+  if (folder !== 'play' && (folder === ROOT_LANGUAGE || !LANGS.includes(folder))) {
+    next();
+    return;
+  }
+  response.statusCode = 301;
+  response.setHeader('Location', `${path}/${query === undefined ? '' : `?${query}`}`);
+  response.end();
+}
+
+function welcomePages(): Plugin {
+  let shell = '';
+  return {
+    name: 'kydux-welcome-pages',
+    configureServer(server) {
+      server.middlewares.use(slashed);
+      server.middlewares.use((request, response, next) => {
+        const path = (request.url ?? '').split('?')[0] ?? '';
+        const lang = languageOf(path);
+        if (lang === null || lang === ROOT_LANGUAGE) return next();
+        const raw = readFileSync(fileURLToPath(new URL('index.html', import.meta.url)), 'utf8');
+        server.transformIndexHtml(`/${lang}/index.html`, raw).then((html) => {
+          response.setHeader('Content-Type', 'text/html; charset=utf-8');
+          response.end(html);
+        }, next);
+      });
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(slashed);
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, context) {
+        const lang = languageOf(context.path);
+        if (lang === null) return html; // the game's shell is left as it is
+        if (lang === ROOT_LANGUAGE) shell = html; // kept, with its hashed files, for the others
+        return fill(html, lang);
+      },
+    },
+    generateBundle: {
+      order: 'post', // after Vite has made the pages: the shell is known
+      handler() {
+        for (const lang of LANGS) {
+          if (lang === ROOT_LANGUAGE) continue;
+          this.emitFile({ type: 'asset', fileName: `${lang}/index.html`, source: fill(shell, lang) });
+        }
+        this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots(ORIGIN) });
+        this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(LANGS, ORIGIN) });
+      },
+    },
+  };
 }
 
 // HTTPS with the certificate ci/dev-cert.sh makes, when it exists: from another
@@ -103,7 +200,7 @@ function debugSolutions(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [debugSolutions()],
+  plugins: [debugSolutions(), welcomePages()],
   define: {
     __WORLD_STAMP__: JSON.stringify(worldStamp()),
     __PYODIDE_VERSION__: JSON.stringify(pyodideVersion()),
@@ -135,6 +232,14 @@ export default defineConfig({
     // Phaser is one library of about 1.4 MB that cannot be split; it is loaded
     // on its own, after the page, so the warning would only ever be about it.
     chunkSizeWarningLimit: 1600,
+    // Two pages: the welcome page at the root, made into one for each language
+    // (welcomePages), and the game at /play/ (D369).
+    rollupOptions: {
+      input: {
+        welcome: fileURLToPath(new URL('index.html', import.meta.url)),
+        play: fileURLToPath(new URL('play/index.html', import.meta.url)),
+      },
+    },
   },
   test: { environment: 'node', include: ['src/**/*.test.ts'] },
 });

@@ -1,10 +1,10 @@
-// What decorates the start screen and the welcome page (D294): the school's people
-// painted whole, head to feet, each in the colours the story first gives them, and, on
-// the start screen, a painting of Arvelia on its hill and the village by the lake at
-// dusk, fixed behind the page, with the people standing in two groups at the window's
-// bottom corners, both groups looking at the page. All of it is decoration: it says
-// nothing, takes no click and is hidden from a screen reader. The pictures are in
-// app/public/decor/, with their origin.
+// What decorates the start screen (D294): the school's people painted whole, head to
+// feet, each in the colours the story first gives them, and a painting of Arvelia on its
+// hill and the village by the lake at dusk, fixed behind the page, with the people
+// standing in two groups at the window's bottom corners, both groups looking at the
+// page. All of it is decoration: it says nothing, takes no click and is hidden from a
+// screen reader. The pictures are in app/public/decor/, with their origin; the welcome
+// page draws its own people from them (welcome/page.ts).
 
 import { element } from './dom';
 

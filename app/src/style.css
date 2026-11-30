@@ -274,6 +274,19 @@ h1 {
   font-size: 16px;
 }
 
+/* The welcome page's languages (D368), each a link to its page, in the header's line as
+   its links are; the page's own is bold and not underlined. */
+.languages {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.languages a[aria-current='page'] {
+  font-weight: 700;
+  text-decoration: none;
+}
+
 h1 a {
   color: inherit;
   text-decoration: none;
@@ -3246,11 +3259,18 @@ a.stop-body:focus-visible {
   font-size: clamp(16px, 2vw, 20px);
 }
 
-/* The welcome's button to play, the page's biggest. */
+/* The welcome's button to play, the page's biggest. It holds both its wordings, and
+   shows Play to a child who has played (app/public/first.js) and Start playing to any
+   other. */
 .about-screen .big-button {
   padding: 12px 30px;
   font-size: 24px;
   font-weight: 600;
+}
+
+html[data-played] .for-newcomer,
+html:not([data-played]) .for-player {
+  display: none;
 }
 
 .about-section {
@@ -3802,6 +3822,26 @@ a.stop-body:focus-visible {
     aspect-ratio: auto;
     object-position: 74% 50%;
   }
+}
+
+/* The notice about cookies over the welcome page (D370): the page stays in the
+   document under it, and takes no click and no scroll until the notice has its
+   answer. A notice taller than the window scrolls in the layer. */
+.cookie-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  overflow: auto;
+  background: rgb(43 37 51 / 45%);
+}
+
+.cookie-overlay .cookie-notice {
+  margin: auto;
+}
+
+html.asking {
+  overflow: hidden;
 }
 
 /* The settings' words about the cookies, on the published game (D328). */

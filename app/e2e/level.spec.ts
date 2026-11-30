@@ -27,7 +27,7 @@ test.describe('in English', () => {
   test.use({ locale: 'en-US' });
 
   test.beforeEach(async ({ page }) => {
-    await page.goto('/#level/the-long-corridor');
+    await page.goto('/play/#level/the-long-corridor');
     await waitReady(page);
     await page.locator('#speed').selectOption('4');
   });
@@ -117,7 +117,7 @@ test.describe('in English', () => {
 test('in Spanish, and switching to English keeps the code typed', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'es-ES' });
   const page = await context.newPage();
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await waitReady(page);
   await expect(page.locator('.level-title')).toHaveText(LONG.es.title);
   await expect(page.locator('.goal').first()).toHaveText(LONG.es.goals[0] ?? '');
@@ -144,12 +144,12 @@ test('in Spanish, and switching to English keeps the code typed', async ({ brows
 });
 
 test("the built game does not ship a level's solution or wrong answers", async ({ request }) => {
-  // The preview server answers an unknown path with the page itself, so what
-  // matters is that no Python comes back, not the status.
+  // The preview server answers an unknown path with the welcome page, whose words speak
+  // of a wizard, so what matters is that no Python comes back, not the status.
   const level = await request.get('/content/levels/the-long-corridor/level.json');
   expect(await level.json()).toMatchObject({ id: 'the-long-corridor' });
   for (const path of ['solution.py', 'wrong/too_short.py']) {
     const answer = await request.get(`/content/levels/the-long-corridor/${path}`);
-    expect(await answer.text()).not.toContain('wizard');
+    expect(await answer.text()).not.toMatch(/wizard\.\w+\(/);
   }
 });

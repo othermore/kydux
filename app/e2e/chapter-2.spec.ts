@@ -25,7 +25,7 @@ test.use({ viewport: { width: 1280, height: 800 } });
 
 /** A level opened and ready to run, at speed 4. */
 async function open(page: Page, id: string): Promise<void> {
-  await page.goto(`/#level/${id}`);
+  await page.goto(`/play/#level/${id}`);
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('4');
@@ -197,7 +197,7 @@ test.describe('in the dormitory (D84)', () => {
 
   test('at the first night, the friend and the mate go to bed, each in their dormitory (D96)', async ({ page }) => {
     await seedWizard(page, MARTA);
-    await page.goto('/#story/the-first-night');
+    await page.goto('/play/#story/the-first-night');
     const scene = page.locator('#scene');
     // Every cell the friend and the mate stand on, as they come.
     await scene.evaluate((node) => {
@@ -236,7 +236,7 @@ test.describe('in the dormitory (D84)', () => {
 
   test("at the first night, Ilda opens the door with no one behind its leaf, whose cells ?debug shows (D125)", async ({ page }) => {
     await seedWizard(page, MARTA);
-    await page.goto('/?debug#story/the-first-night');
+    await page.goto('/play/?debug#story/the-first-night');
     const scene = page.locator('#scene');
     await expect(scene).toHaveAttribute('data-debug', 'true', { timeout: ciTimes(90_000) });
     if ((await scene.getAttribute('data-debug-layers'))?.includes('cells') !== true) await page.locator('#debug-cells').click();
@@ -255,7 +255,7 @@ test.describe('in the dormitory (D84)', () => {
 
   test('the mate lies asleep in the morning, and gets up to speak (D91)', async ({ page }) => {
     await seedWizard(page, PABLO);
-    await page.goto('/#story/the-morning');
+    await page.goto('/play/#story/the-morning');
     const scene = page.locator('#scene');
     // Told in the morning (D124) on the scene's picture by morning, whole, from the
     // first step (D126).
@@ -333,8 +333,8 @@ test.describe('in the library (D85, D86, D51)', () => {
   });
 
   test('the lost book: the start card says the second goal whole, the goals box its short form (D362)', async ({ page }) => {
-    await page.goto('/#start');
-    await page.goto('/#level/the-lost-book');
+    await page.goto('/play/#start');
+    await page.goto('/play/#level/the-lost-book');
     const whole = 'Keep the book in a variable with a name of your own, neither book nor treasure.';
     const short = 'Keep the book in a variable with a name of your own.';
     await expect(page.locator('.start-card .start-goals li').nth(1)).toHaveText(whole);
@@ -358,7 +358,7 @@ test.describe('in the library (D85, D86, D51)', () => {
   });
 
   test('the moving key: the given program fails, distance_to wins every time (D133, D204)', async ({ page }) => {
-    await page.goto('/#level/the-moving-key');
+    await page.goto('/play/#level/the-moving-key');
     // The key two, three, four or five steps away, never past the door: the card says it
     // is at a different distance each time, and names no way.
     await expect(page.locator('#card-changes p')).toHaveText([
@@ -377,7 +377,7 @@ test.describe('in the library (D85, D86, D51)', () => {
   test("Eldra's door: the rest of the walk wins every way with the bonus, the return without it (D133)", async ({
     page,
   }) => {
-    await page.goto('/#level/eldras-door');
+    await page.goto('/play/#level/eldras-door');
     await page.locator('#start').click();
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('#speed').selectOption('4');
@@ -406,7 +406,7 @@ test.describe('in the entrance (D100)', () => {
     page,
   }) => {
     await seedWizard(page, MARTA);
-    await page.goto('/#story/the-entrance');
+    await page.goto('/play/#story/the-entrance');
     const scene = page.locator('#scene');
     await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
     await expect(scene).not.toHaveAttribute('data-shade', /./);
@@ -434,7 +434,7 @@ test.describe('at the wand bank (D128)', () => {
 
   test('the friend walks out from behind the high shelf into the gap before the counter', async ({ page }) => {
     await seedWizard(page, MARTA);
-    await page.goto('/#story/the-wand-bank');
+    await page.goto('/play/#story/the-wand-bank');
     const scene = page.locator('#scene');
     await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
     await expect(scene).not.toHaveAttribute('data-actors', /friend:/);
@@ -457,7 +457,7 @@ test.describe('the stories', () => {
   for (const id of STORIES) {
     test(`${id} is told to its end`, async ({ page }) => {
       await seedWizard(page, MARTA);
-      await page.goto(`/#story/${id}`);
+      await page.goto(`/play/#story/${id}`);
       await expect(page.locator('#scene')).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
       await page.screenshot({ path: `${SHOTS}story-${id}-1.png` });
       let step = 1;
@@ -473,7 +473,7 @@ test.describe('the stories', () => {
 
 test('the map shows chapter 2 in its order', async ({ page }) => {
   await seedWizard(page, MARTA);
-  await page.goto('/?debug#map');
+  await page.goto('/play/?debug#map');
   const stops = page.locator('.map-chapter').nth(1).locator('.stop');
   await expect(stops).toHaveCount(ITEMS.length);
   for (const [index, item] of ITEMS.entries()) {
@@ -486,7 +486,7 @@ for (const scene of ['the-entrance', 'the-dormitory', 'the-library']) {
   test(`${scene} zoomed out`, async ({ page }) => {
     await seedWizard(page, MARTA);
     const id = scene === 'the-entrance' ? 'story/the-entrance' : scene === 'the-dormitory' ? 'level/your-bed' : 'level/the-lost-book';
-    await page.goto(`/#${id}`);
+    await page.goto(`/play/#${id}`);
     if (id.startsWith('level')) await page.locator('#start').click();
     await expect(page.locator('#scene')).toHaveAttribute('data-state', /./, { timeout: ciTimes(90_000) });
     // A story's camera is the story's; a level's zooms out as far as it goes.
@@ -520,7 +520,7 @@ test.describe('the lessons run plain Python on their pages (D170)', () => {
     }) => {
       const context = await browser.newContext({ locale, viewport: { width: 1280, height: 800 } });
       const page = await context.newPage();
-      await page.goto('/#lesson/a-name-for-a-value');
+      await page.goto('/play/#lesson/a-name-for-a-value');
       await expect(page.locator('.lesson-page')).toBeVisible();
       await expect(page.locator('#lesson-page')).toHaveText(page1);
       await expect(page.locator('.lesson-run .cm-content')).not.toContainText('wizard');
@@ -538,7 +538,7 @@ test.describe('the lessons run plain Python on their pages (D170)', () => {
   }
 
   test('counting with variables adds two variables into a third (D133)', async ({ page }) => {
-    await page.goto('/#lesson/counting-with-names');
+    await page.goto('/play/#lesson/counting-with-names');
     await expect(page.locator('.lesson-page')).toBeVisible();
     expect(await printed(page)).toBe('7');
     expect(await printed(page, 'a = 4\nb = 3\ntotal = a - b\nprint(total)')).toBe('1');

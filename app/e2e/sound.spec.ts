@@ -9,7 +9,7 @@ import { ciTimes } from './support';
 test.use({ locale: 'en-US' });
 
 test('a step, a bump and a win each have their sound', async ({ page }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption('4');
@@ -30,7 +30,7 @@ test('with the music off, the sound context sleeps after a run, and wakes for th
   page,
 }) => {
   await seedWizard(page);
-  await page.goto('/#settings');
+  await page.goto('/play/#settings');
   await page.locator('#settings-music').fill('0');
   await expect(page.locator('html')).toHaveAttribute('data-music', 'off');
   // Nothing has sounded yet: the root says nothing of the context.
@@ -58,7 +58,7 @@ test('with the music off, the sound context sleeps after a run, and wakes for th
 });
 
 test('the settings turn the sound off, and it stays off', async ({ page }) => {
-  await page.goto('/#settings');
+  await page.goto('/play/#settings');
   const sound = page.locator('#settings-sound');
   await expect(sound).toHaveValue('on');
   await sound.selectOption('off');
@@ -68,7 +68,7 @@ test('the settings turn the sound off, and it stays off', async ({ page }) => {
 
 test("every figure's steps are heard: the wizard's own, a child's, a grown-up's (D132)", async ({ page }) => {
   await seedWizard(page);
-  await page.goto('/#story/the-morning');
+  await page.goto('/play/#story/the-morning');
   const scene = page.locator('#scene');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   // Step 5: the wizard and the mate walk to the door side by side.
@@ -78,7 +78,7 @@ test("every figure's steps are heard: the wizard's own, a child's, a grown-up's 
   expect(sounds, sounds.join(' ')).toContain('step');
   expect(sounds, sounds.join(' ')).toContain('step_child');
   // The first night's step 5: Ilda, a grown-up, walks out as the friend goes.
-  await page.goto('/#story/the-first-night');
+  await page.goto('/play/#story/the-first-night');
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
   await storyNext(page, 4);
   await expect(scene).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
@@ -90,7 +90,7 @@ test("every figure's steps are heard: the wizard's own, a child's, a grown-up's 
 test('with ?debug, a row of buttons plays each step for the owner to tune by ear (D132)', async ({ page }) => {
   await seedWizard(page);
   // Not the course's first level, whose guide opens over the scene.
-  await page.goto('/?debug#level/the-sealed-door');
+  await page.goto('/play/?debug#level/the-sealed-door');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   const scene = page.locator('#scene');

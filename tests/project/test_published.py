@@ -1,8 +1,10 @@
 """The published game: one policy in every place that states it, and ci/publish.sh.
 
 The Content-Security-Policy of the game's own servers is written in three files, and
-the published game's in two (D14, D19, D329): each must say what the others say. A
-publication holds no solution of a level (D333). The
+the published game's in three, the two pages' shells among them (D14, D19, D329): each
+must say what the others say, and neither shell keeps a search engine out (D369). A
+publication is the welcome page and the game under it, and holds no solution of a
+level (D333). The
 script's test makes a scratch repository with a copy of ci/publish.sh, a bare
 repository to publish to and a folder that stands for the build, and runs
 `ci/publish.sh --dry-run`, which pushes nothing and runs at any hour.
@@ -52,12 +54,21 @@ def test_nginx_sends_the_own_policy() -> None:
     assert found.group(1) == own_policy()
 
 
-def test_the_page_states_the_published_policy() -> None:
+SHELLS = ("app/index.html", "app/play/index.html")
+
+
+def test_the_pages_state_the_published_policy() -> None:
     meta = r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">'
-    found = re.search(meta, read("app/index.html"))
-    assert found
-    # A page's own policy cannot say who may frame it: the header alone does.
-    assert found.group(1) + "; frame-ancestors 'none'" == published_policy()
+    for shell in SHELLS:
+        found = re.search(meta, read(shell))
+        assert found, shell
+        # A page's own policy cannot say who may frame it: the header alone does.
+        assert found.group(1) + "; frame-ancestors 'none'" == published_policy(), shell
+
+
+def test_no_page_keeps_a_search_engine_out() -> None:
+    for shell in SHELLS:
+        assert not re.search(r'<meta[^>]+name="robots"', read(shell)), shell
 
 
 def test_the_published_policy_is_the_own_one_and_the_counting_hosts() -> None:
@@ -105,7 +116,14 @@ def scratch(tmp_path: Path) -> Path:
     git(work, "commit", "-q", "-m", "Start")
     built = tmp_path / "dist"
     (built / "assets").mkdir(parents=True)
+    (built / "play").mkdir()
+    (built / "es").mkdir()
     (built / "index.html").write_text("<!doctype html>\n")
+    (built / "play" / "index.html").write_text("<!doctype html>\n")
+    (built / "es" / "index.html").write_text("<!doctype html>\n")
+    (built / "first.js").write_text("// first\n")
+    (built / "robots.txt").write_text("User-agent: *\n")
+    (built / "sitemap.xml").write_text("<urlset/>\n")
     (built / "assets" / "main.js").write_text("// built\n")
     (built / "assets" / "main.js.map").write_text("{}\n")
     (built / "__debug" / "solution").mkdir(parents=True)
@@ -146,7 +164,17 @@ def test_a_publication_is_the_build_with_its_name_and_no_maps_or_solutions(scrat
     assert done.returncode == 0, done.stderr
     site = site_of(done)
     files = sorted(git(site, "ls-files").splitlines())
-    assert files == [".nojekyll", "CNAME", "assets/main.js", "index.html"]
+    assert files == [
+        ".nojekyll",
+        "CNAME",
+        "assets/main.js",
+        "es/index.html",
+        "first.js",
+        "index.html",
+        "play/index.html",
+        "robots.txt",
+        "sitemap.xml",
+    ]
     assert (site / "CNAME").read_text() == f"{HOST}\n"
     assert git(site, "rev-parse", "--abbrev-ref", "HEAD") == "gh-pages"
     head = git(scratch, "rev-parse", "--short", "HEAD")
@@ -169,6 +197,13 @@ def test_a_publication_goes_on_top_of_the_branchs_last(scratch: Path) -> None:
     again = publish(scratch)
     assert again.returncode == 0
     assert "nothing to publish" in again.stdout
+
+
+def test_a_build_without_the_game_is_not_published(scratch: Path) -> None:
+    (scratch.parent / "dist" / "play" / "index.html").unlink()
+    done = publish(scratch)
+    assert done.returncode == 2
+    assert "holds no built game" in done.stderr
 
 
 def test_a_tree_with_changes_is_not_published(scratch: Path) -> None:

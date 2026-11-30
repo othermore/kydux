@@ -33,7 +33,7 @@ const scene = (page: Page) => page.locator('#scene');
 async function open(page: Page, id: string, speed = '4'): Promise<void> {
   // A level with ways is opened under ?debug, whose select alone shows them (D204).
   if (waysOf(id).length > 0) await gotoTesting(page, `#level/${id}`);
-  else await page.goto(`/#level/${id}`);
+  else await page.goto(`/play/#level/${id}`);
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   await page.locator('#speed').selectOption(speed);
@@ -97,14 +97,14 @@ test.describe('a stop is not an outcome (D177)', () => {
     // The wizard stays where the playback was stopped.
     await expect(scene(page)).toHaveAttribute('data-wizard', stoppedAt ?? '');
     await page.screenshot({ path: `${SHOTS}stopped-playback.png` });
-    await page.goto('/#map');
+    await page.goto('/play/#map');
     await expect(page.locator('.stop[data-item="level:the-doors-corridor"]')).not.toHaveAttribute(
       'data-state',
       'done',
     );
     // Back to the level, run again whole: the card says it is won. The level's start
     // card was seen already in this visit, and is not shown again.
-    await page.goto('/#level/the-doors-corridor');
+    await page.goto('/play/#level/the-doors-corridor');
     await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
     await page.locator('#speed').selectOption('4');
     expect(await run(page, solution('the-doors-corridor'))).toMatch(/^You did it/);
@@ -203,7 +203,7 @@ test.describe('the map, opened by its spell (D134)', () => {
   });
 
   test("the first lesson's last button leads to the level, where the map's word opens the plan", async ({ page }) => {
-    await page.goto('/#lesson/the-cells');
+    await page.goto('/play/#lesson/the-cells');
     // The lesson drawn before its pages are counted: a slow load is not its last page.
     await expect(page.locator('.lesson-page')).toBeVisible();
     while ((await page.locator('#lesson-next').count()) > 0) await nextLessonPage(page);
@@ -459,13 +459,13 @@ test.describe('what the page draws of the chapter', () => {
   });
 
   test("a spell's word shows in italics, with no asterisk (D140)", async ({ page }) => {
-    await page.goto('/#level/the-dark-room');
+    await page.goto('/play/#level/the-dark-room');
     await expect(page.locator('#card-intro em')).toHaveText('kirra');
     await expect(page.locator('#card-intro')).not.toContainText('*');
   });
 
   test('with ?debug the enchanted cells are named in the legend (D135)', async ({ page }) => {
-    await page.goto('/?debug#level/the-dark-tunnel');
+    await page.goto('/play/?debug#level/the-dark-tunnel');
     await page.locator('#start').click();
     await expect(page.locator('.debug-legend')).toContainText('Dark tunnel', { timeout: ciTimes(90_000) });
   });
@@ -477,7 +477,7 @@ test.describe('the stories', () => {
   for (const id of STORIES) {
     test(`${id} is told to its end`, async ({ page }) => {
       await seedWizard(page, MARTA);
-      await page.goto(`/#story/${id}`);
+      await page.goto(`/play/#story/${id}`);
       await expect(page.locator('#scene')).toHaveAttribute('data-state', 'done', { timeout: ciTimes(90_000) });
       await page.screenshot({ path: `${SHOTS}story-${id}-1.png` });
       let step = 1;
@@ -493,7 +493,7 @@ test.describe('the stories', () => {
 
 test('the map shows chapter 3 in its order', async ({ page }) => {
   await seedWizard(page, MARTA);
-  await page.goto('/?debug#map');
+  await page.goto('/play/?debug#map');
   const stops = page.locator('.map-chapter').nth(2).locator('.stop');
   await expect(stops).toHaveCount(ITEMS.length);
   for (const [index, item] of ITEMS.entries()) {
@@ -549,7 +549,7 @@ for (const [scenery, level] of [
 ] as const) {
   test(`${scenery} zoomed out`, async ({ page }) => {
     await seedWizard(page, MARTA);
-    await page.goto(`/#level/${level}`);
+    await page.goto(`/play/#level/${level}`);
     await page.locator('#start').click();
     await expect(page.locator('#scene')).toHaveAttribute('data-state', /./, { timeout: ciTimes(90_000) });
     while ((await page.locator('#zoom-out').count()) > 0 && (await page.locator('#zoom-out').isEnabled())) {

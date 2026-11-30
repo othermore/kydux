@@ -19,7 +19,7 @@ async function run(page: Page, code: string): Promise<void> {
 }
 
 test('the start card opens a level every time it opens, and ? brings it back (D248)', async ({ page }) => {
-  await page.goto('/#level/the-hidden-key');
+  await page.goto('/play/#level/the-hidden-key');
   const card = page.locator('.start-card');
   await expect(card).toBeVisible();
   await expect(card.locator('h3')).toHaveText(levelText('the-hidden-key', 'en').title);
@@ -47,12 +47,12 @@ test.describe('the start card at every opening (D248)', () => {
   test("La revisión opened again from the map opens on its card, with its intro's words", async ({ page }) => {
     // A sentence of the intro with no friend's name in it.
     const words = shown(levelText('the-check', 'es').intro ?? '').split('. ')[1] as string;
-    await page.goto('/#level/the-check');
+    await page.goto('/play/#level/the-check');
     const card = page.locator('.start-card');
     await expect(card).toContainText(words);
     await page.locator('#start').click();
     await expect(card).toBeHidden();
-    await page.goto('/?debug#map');
+    await page.goto('/play/?debug#map');
     await page.locator('.stop[data-item="level:the-check"] a').click();
     await expect(page).toHaveURL(/#level\/the-check$/);
     await expect(card).toBeVisible();
@@ -61,7 +61,7 @@ test.describe('the start card at every opening (D248)', () => {
   });
 
   test('a level won and opened again opens on its card', async ({ page }) => {
-    await page.goto('/#level/the-hidden-key');
+    await page.goto('/play/#level/the-hidden-key');
     await page.locator('#start').click();
     await ready(page);
     await page.locator('#speed').selectOption('4');
@@ -74,7 +74,7 @@ test.describe('the start card at every opening (D248)', () => {
 });
 
 test('a won run shows its stars, and Next opens what comes next in the course', async ({ page }) => {
-  await page.goto('/#level/the-hidden-key');
+  await page.goto('/play/#level/the-hidden-key');
   await page.locator('#start').click();
   await ready(page);
   await page.locator('#speed').selectOption('4');
@@ -90,7 +90,7 @@ test('a won run shows its stars, and Next opens what comes next in the course', 
 test('Play again closes the win card; the chapter\'s last level leads to its closing story', async ({
   page,
 }) => {
-  await page.goto('/#level/the-night-walk');
+  await page.goto('/play/#level/the-night-walk');
   await page.locator('#start').click();
   await ready(page);
   await page.locator('#speed').selectOption('4');
@@ -104,7 +104,7 @@ test('Play again closes the win card; the chapter\'s last level leads to its clo
 });
 
 test('the stars say why: a hint and a bump each cost one (D57)', async ({ page }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await ready(page);
   await page.locator('#speed').selectOption('4');
@@ -123,43 +123,43 @@ test('the stars say why: a hint and a bump each cost one (D57)', async ({ page }
 });
 
 test('a level and a lesson say their number in the chapter (D56)', async ({ page }) => {
-  await page.goto('/#level/the-corridor');
+  await page.goto('/play/#level/the-corridor');
   await expect(page.locator('#card-number')).toHaveText('Ch. 1 · Practice 2');
   await page.locator('#start').click();
   await expect(page.locator('#level-number')).toHaveText('Ch. 1 · Practice 2');
-  await page.goto('/#lesson/how-much');
+  await page.goto('/play/#lesson/how-much');
   await expect(page.locator('#lesson-number')).toHaveText('Ch. 1 · Lesson 4');
-  await page.goto('/#map');
+  await page.goto('/play/#map');
   await expect(page.locator('.stop[data-item="level:the-gate"] .stop-number')).toHaveText('Practice 1');
 });
 
 test('a level and a lesson say their number again in the language chosen', async ({ page }) => {
-  await page.goto('/#level/the-corridor');
+  await page.goto('/play/#level/the-corridor');
   await expect(page.locator('#card-number')).toHaveText('Ch. 1 · Practice 2');
   await page.locator('#language').selectOption('es');
   await expect(page.locator('#card-number')).toHaveText('Cap. 1 · Práctica 2');
   await expect(page.locator('#level-number')).toHaveText('Cap. 1 · Práctica 2');
-  await page.goto('/#lesson/how-much');
+  await page.goto('/play/#lesson/how-much');
   await expect(page.locator('#lesson-number')).toHaveText('Cap. 1 · Lección 4');
   await page.locator('#language').selectOption('en');
   await expect(page.locator('#lesson-number')).toHaveText('Ch. 1 · Lesson 4');
 });
 
 test('before arguments are taught, the notebook shows a move with no number (D60)', async ({ page }) => {
-  await page.goto('/#level/the-gate');
+  await page.goto('/play/#level/the-gate');
   await skipGuide(page);
   await page.locator('#start').click();
   await page.locator('#notebook-open').click();
   await expect(page.locator('#notebook [data-example="wizard.move_right()"]')).toHaveCount(1);
   await expect(page.locator('#notebook')).toContainText('Walks one step to the right.');
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await page.locator('#notebook-open').click();
   await expect(page.locator('#notebook [data-example="wizard.move_right(3)"]')).toHaveCount(1);
 });
 
 test('? opens the start card over the notebook, and it says Continue', async ({ page }) => {
-  await page.goto('/#level/the-corridor');
+  await page.goto('/play/#level/the-corridor');
   await expect(page.locator('#start')).toHaveText('Start');
   await page.locator('#start').click();
   await page.locator('#notebook-open').click();
@@ -206,7 +206,7 @@ test.describe('a card in a window 600 px high (D222)', () => {
   test('the start card and the win card show their title when they open, however tall', async ({ page }) => {
     // A window short enough for the start card, over the whole window (D228), to scroll.
     await page.setViewportSize({ width: 1280, height: 380 });
-    await page.goto('/#level/the-brooms-in-the-straw');
+    await page.goto('/play/#level/the-brooms-in-the-straw');
     await expect(page.locator('.start-card')).toBeVisible();
     await expect.poll(() => top(page, '.start-card')).toEqual({ scroll: 0, titleShown: true, taller: true });
     await page.setViewportSize({ width: 1280, height: 600 });
@@ -238,7 +238,7 @@ test.describe('a card at 1024 by 700, the smallest window the game is made for (
   test('with the start card open, a button of the page closes it and does what it does; ? opens and closes it', async ({
     page,
   }) => {
-    await page.goto('/#level/the-long-corridor');
+    await page.goto('/play/#level/the-long-corridor');
     const card = page.locator('.start-card');
     await expect(card).toBeVisible();
     await ready(page);
@@ -291,7 +291,7 @@ test.describe('the start card over the whole window (D228)', () => {
       const context = await browser.newContext({ locale, viewport: { width: 1024, height: 700 } });
       const page = await context.newPage();
       await seedWizard(page);
-      await page.goto('/#start');
+      await page.goto('/play/#start');
       const levels = courseLevels();
       expect(levels.length).toBeGreaterThan(30);
       const scrolled: string[] = [];
@@ -320,7 +320,7 @@ test.describe('the start card over the whole window (D228)', () => {
 
   test('the start card is 760 px wide at most, its text 17 px, over a dim that takes no click', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/#level/the-rings');
+    await page.goto('/play/#level/the-rings');
     const card = page.locator('.start-card');
     await expect(card).toBeVisible();
     await expect(card).toHaveCSS('width', '760px');
@@ -335,7 +335,7 @@ test.describe('the start card over the whole window (D228)', () => {
     test.setTimeout(ciTimes(300_000));
     await page.setViewportSize({ width: 1280, height: 800 });
     for (const id of ['the-check', 'the-race']) {
-      await page.goto(`/?debug#level/${id}`);
+      await page.goto(`/play/?debug#level/${id}`);
       await page.locator('#start').click();
       await ready(page);
       await page.locator('#speed').selectOption('4');

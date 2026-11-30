@@ -19,29 +19,29 @@ function menuOpens(page: Page, selector: string): Promise<boolean> {
 }
 
 test("no browser menu on the scene, the buttons and a lesson's words; one in the editor and a text field", async ({ page }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
   expect(await menuOpens(page, '#scene')).toBe(false);
   expect(await menuOpens(page, '#run')).toBe(false);
   expect(await menuOpens(page, '.cm-content')).toBe(true);
-  await page.goto('/#lesson/how-much');
+  await page.goto('/play/#lesson/how-much');
   await expect(page.locator('.lesson-page')).toBeVisible();
   expect(await menuOpens(page, '.lesson-page p')).toBe(false);
   // The creator's field for the wizard's name.
-  await page.goto('/#wizard');
+  await page.goto('/play/#wizard');
   await expect(page.locator('input[type="text"]').first()).toBeVisible();
   expect(await menuOpens(page, 'input[type="text"]')).toBe(true);
 });
 
 test('a lesson code box has the browser menu', async ({ page }) => {
-  await page.goto('/#lesson/a-name-for-a-value');
+  await page.goto('/play/#lesson/a-name-for-a-value');
   await expect(page.locator('.lesson-run')).toBeVisible();
   expect(await menuOpens(page, '.lesson-run .cm-content')).toBe(true);
 });
 
 test('a sideways swipe does not go back: the page holds its overscroll sideways', async ({ page }) => {
-  await page.goto('/#level/the-long-corridor');
+  await page.goto('/play/#level/the-long-corridor');
   await page.locator('#start').click();
   for (const node of ['html', 'body']) {
     expect(await page.locator(node).evaluate((one) => getComputedStyle(one).overscrollBehaviorX)).toBe('none');

@@ -5,11 +5,11 @@
 // which loads in its worker behind the screens (main.ts); a screen waits for its own code,
 // texts and pictures. A tip is due at once at the visit's first wait and at a screen of a
 // scene other than the one last shown; any other wait shows no tip inside the grace and
-// holds nothing, and after it a tip comes up. The start screen and the welcome page are
-// given no tips (D341). The next tip comes every TIP_TIME. When the screen is ready with a
-// tip up, it opens by itself once the tip has had its reading time (D175), never more than
-// TIP_TIME; there is no button. The tips are shown in their order, from the one after the
-// last shown, which the browser keeps; after the last comes the first. A tip comes up with
+// holds nothing, and after it a tip comes up. The start screen is given no tips (D341).
+// The next tip comes every TIP_TIME. When the screen is ready with a tip up, it opens by
+// itself once the tip has had its reading time (D175), never more than TIP_TIME; there is
+// no button. The tips are shown in their order, from the one after the last shown, which
+// the browser keeps; after the last comes the first. A tip comes up with
 // its picture (D246): the picture is loaded and decoded first, as an element, and the view
 // shows that element under no second request; a tip due waits for it, a screen ready
 // meanwhile opens with no tip and that tip stays the next one, and a picture that fails

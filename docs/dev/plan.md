@@ -797,7 +797,14 @@ What the owner's UAT of 2026-10-22 taught, which every chapter follows
     tip's picture as a photograph pinned up (D358); and, in `sprint-62.md`, the hints
     and the answer that fold, over an editor that keeps five lines (D363), every
     question asked in the game's own dialog (D364), a foot with no link (D365), and
-    an editor that keeps the line that runs in sight (D366).
+    an editor that keeps the line that runs in sight (D366); and, in `sprint-63.md`,
+    the welcome page as a page of plain HTML for each language, made at the build from
+    the catalogues, with a head a search engine reads (D368), the game at `/play/` and
+    the root that sends on a child who has played and every address of before (D369),
+    the welcome page silent, holding nothing of the game, with the game's own notice
+    about the cookies over it and counted as `/about` (D370), a run stopped from *Run*
+    on (D371), the letter's music with its page where the browser lets it (D372), and
+    the description's *joven mago* as the owner wrote it (D373).
 5.8 Challenges: ten levels with no lesson, each combining more, with bonus
     goals, extended over time.
 5.9 Each level with `solution.py`, three or more `wrong/`, hints, both

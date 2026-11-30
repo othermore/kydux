@@ -98,8 +98,10 @@ app/            the web app: Vite, TypeScript, plain DOM for the shell
                 a level's words with their code shown as code (words.ts, D140),
                 the stars (stars.ts), the screen's guide (guide.ts, D68), and
                 the note on a phone or a tablet that the game is made for a
-                computer (handheld.ts), the characters' and the looks' portraits
-                (portraits.ts, D194), the welcome page (about.ts, #about, D193),
+                computer (handheld.ts, with device.ts, which the welcome page
+                reads too, D370), the notice about the cookies, one for the game
+                and the welcome page (notice.ts, cookies.ts, D328, D370), the
+                characters' and the looks' portraits (portraits.ts, D194),
                 Kydux's mark in the header (mark.ts), the pencil and the gear
                 (icons.ts, D293), the start screen's painting and the school's
                 people at a page's sides (decor.ts, D294), what a screen shows while
@@ -114,15 +116,16 @@ app/            the web app: Vite, TypeScript, plain DOM for the shell
                 main.ts shows a screen: it shows the waiting view at once, a tip
                 due with no grace at the visit's first wait and at a screen whose
                 scene, named in the course file, is not the one last shown, and
-                no tip over the start screen and the welcome page, loads the
+                no tip over the start screen, loads the
                 screen's own code, texts and pictures (a story needs no scene
                 code to show its words), puts the screen in when it is ready or,
                 with a tip up, by itself once the tip has had its reading time,
                 and once the first screen shows fetches the other screens' code
                 in idle time; it makes Python and asks for the next tip's
-                picture when a screen is asked for, and for the start screen and
-                the welcome page once their pictures are in (D214, D221, D246,
-                D341); before any of it, a page that is not isolated isolates
+                picture when a screen is asked for, and for the start screen once
+                its pictures are in (D214, D221, D246, D341); the game with no
+                address opens the letter for a child who has never played
+                (D61, D369); before any of it, a page that is not isolated isolates
                 itself
                 (isolation.ts, with public/isolate.js, D329), and the published
                 game asks about the cookies (ui/cookies.ts, D328)
@@ -130,8 +133,21 @@ app/            the web app: Vite, TypeScript, plain DOM for the shell
                 published and counted (site.ts), the page a screen is counted
                 as and what a visit to a level, a run and a hint tell
                 (pages.ts, D334), the answer
-                given to the cookies (consent.ts), and the counting itself
-                (analytics.ts)
+                given to the cookies (consent.ts), and the counting itself, of
+                the game's screens and of the welcome page (analytics.ts, D370)
+  src/welcome/  the welcome pages (D368): the page of a language written from
+                its catalogue, its head, its body, robots.txt and the sitemap
+                (page.ts, run by the build in Node), and where each language's
+                page is (address.ts); src/welcome.ts is the page's script,
+                which keeps the language read, shows the note for a hand-held
+                device, and counts the page, the notice about the cookies over
+                it first (D369, D370)
+  index.html    the welcome page's shell, which the build fills for each
+                language (welcomePages in vite.config.ts, D368); play/index.html
+                is the game's (D369); public/first.js is what the welcome page
+                does before it is drawn: an address of the game sent on to it,
+                a child who has played to the game, and a first visit at the
+                root to the page of its language (D369)
   src/content/  loading a level's level.json and its text.<lang>.json, a lesson
                 and its pages (lessons.ts), a story and its steps as the scene's
                 events, who leaves and who comes in by a way out or in with them,
@@ -1153,10 +1169,10 @@ one overturns stays, marked as superseded.
   UAT (sprint-10.md), built the same day. The game begins with
   `story:the-letter`, the game's opening (`story.json` has `opening: true`,
   and it is in no chapter): the letter of admission, the journey, the shut
-  gate at dusk, and no mechanics. A first visit, with no wizard, no saved game
-  and no address, opens on the welcome page (D193), whose *Start playing*
-  begins it. Its first steps are told over the painting of the castle
-  (D251). Its *Go on* leads
+  gate at dusk, and no mechanics. A first visit reads the welcome page (D368),
+  whose *Start playing* opens the game; the game with no address, for a child
+  with no wizard and no saved game, begins with it (D369). Its first steps
+  are told over the painting of the castle (D251). Its *Go on* leads
   to the creator, or, once a wizard exists, to the course's first item; it
   is never the place *Continue game* returns to. The start screen's big
   button, *Start game*, begins the story while there is no wizard (D293),
@@ -1284,9 +1300,9 @@ one overturns stays, marked as superseded.
   own dialog (D364); the game being played is marked as the open one and has no
   *Play*. *New game*
   and *Import a game* stand at the box's top; an imported file becomes one
-  more game, whose name is asked first (D291). A first visit with no game
-  opens the welcome page (D193), and with saved games and none being played
-  the start screen offers them. Play time is counted every ten
+  more game, whose name is asked first (D291). The game with no address and
+  no game opens the letter (D61, D369), and with saved games and none being
+  played the start screen offers them. Play time is counted every ten
   seconds a level, a lesson or a story is on screen with the tab in sight
   and the child at the page: a key, a click, a scroll or a move of the
   pointer within the last two minutes; a child who walks away is not
@@ -2705,15 +2721,16 @@ one overturns stays, marked as superseded.
   misspelt spell.
 - **D177 — A stop is not an outcome.** Decided 2026-11-09 by the owner (*si hago stop, no
   debe decir que se ha superado el nivel, debe parar ahí y no evaluar*). *Parar* pressed
-  while the program runs interrupts it; pressed while the scene plays it out, it leaves the
-  figures where they are. Neither shows a card, judges a goal, gives a star or marks the
-  level done: the run's result says who asked for the interrupt (`interrupted_by`, the
-  child or the clock), the controller ends a run the child stopped with no outcome and its
-  status ready, and the editor keeps the child's code for *Ejecutar* to run again from the
-  start; such a run is not counted among the runs before a win for the first-try star
-  (D57), never having been judged. The one stop that keeps its card is the clock's, a
-  program that did nothing for its seconds, with the words it has. Rules out a win card
-  after a stop.
+  while the program runs interrupts it; pressed while the scene plays it out, it leaves
+  the figures where they are; pressed in the moment between, while the level is shown
+  starting again, it ends the run once the level is shown (D371). None shows a card,
+  judges a goal, gives a star or marks the level done: the run's result says who asked for
+  the interrupt (`interrupted_by`, the child or the clock), the controller ends a run the
+  child stopped with no outcome and its status ready, and the editor keeps the child's
+  code for *Ejecutar* to run again from the start; such a run is not counted among the
+  runs before a win for the first-try star (D57), never having been judged. The one stop
+  that keeps its card is the clock's, a program that did nothing for its seconds, with the
+  words it has. Rules out a win card after a stop.
 - **D178 — A hole that never closes on its own, and `osto` the only way across, taught
   after the `while`.** Decided 2026-11-09 from the owner's question (*había un sitio donde
   se sujetaba un agujero en el suelo, pero no veo eso en ningún nivel, ¿por qué?*) and their
@@ -2950,7 +2967,9 @@ one overturns stays, marked as superseded.
   written loudness, a lesson and a level every voice of it at 0.4 (D210), the map and the
   start screen in the chapter the child is in; a story may name its own, at its top or in
   a step (D314); the settings and the creator leave what plays. A change of loudness or of theme fades over two seconds. The music starts at the
-  first gesture on the page, as a browser asks, goes on across screens without a break,
+  first gesture on the page, as a browser asks, or with the game's first screen where the
+  browser lets sound start with a page (D372); the welcome page has none (D370). It goes
+  on across screens without a break,
   and is still while the tab is hidden. While a theme plays or fades it keeps the page's
   one sound context awake, which otherwise sleeps three seconds after the last sound
   (D231, `data-audio`: `asleep`, `awake`); Phaser makes no context of its own. The
@@ -2999,21 +3018,21 @@ one overturns stays, marked as superseded.
   has Kydux's mark, a pointed hat and a wand drawn as an inline SVG in ink, wood and gold
   (`ui/mark.ts`, the tab's icon `favicon.svg` the same, D254), and the link to the welcome
   page.
-  The welcome page (`#about`, `ui/about.ts`) opens on a painting of Arvelia on its hill
+  The welcome page, a page of its own for each language (`/`, `/es/`, D368), opens on a
+  painting of Arvelia on its hill
   above the lake at dusk, the village at its foot (Gemini, `welcome-castle.md`), with the
   promise and its big button over it; then what Kydux is, for whom (from eight years
   on), how it is played (the game, the story and the lessons, in that order, each with a
   picture of the game in the page's language, `app/public/about/<lang>/`), that it is
   free software of the Kidux
   family in English and Spanish, and the button again; its words are under `about` in
-  the i18n files. A first visit, with no wizard, no saved game and no address, opens on
-  it (the owner, 2026-11-11: *si nunca ha jugado y acaba de llegar, prefiero que haya una
-  landing page que explique algo*): the button says *Start playing* and begins the story
-  (D61). A child who has played opens on the start screen, where *Continue game* goes
-  on; from the welcome page, reached by the header's link, the button says *Play* and
-  goes back to the start screen, which is one, with or without a wizard (D293). The
-  school's people stand on the welcome page, beside its castle and three of its parts
-  (D294). The map's
+  the i18n files. A first visit reads it (the owner, 2026-11-11: *si nunca ha jugado y
+  acaba de llegar, prefiero que haya una landing page que explique algo*): the button
+  says *Start playing* and opens the game on the story (D61, D369). A child who has
+  played is sent from it to the start screen, where *Continue game* goes on; on the
+  welcome page reached by the game's header, the button says *Play* and goes back to
+  the start screen, which is one, with or without a wizard (D293). The school's people
+  stand on the welcome page, beside its castle and three of its parts (D294). The map's
   chapters each have a card, a band of the chapter's first level's scene cut small by
   `tools/art/chapter_cards.py` into `content/art/chapters/<id>/card.webp`, the title
   over it on a dark veil; a chapter whose first stop is locked is greyed. Rules out a
@@ -3405,7 +3424,7 @@ one overturns stays, marked as superseded.
   tip for a child who has begun.** Decided 2026-11-13 by the owner (*A veces tarda un poco
   en cargar python, sobre todo la primera vez. Estaría bien, mientras eso se carga,
   mostrar algo*). Python loads in its worker behind everything, from the moment a screen
-  is asked for, the start screen and the welcome page shown first (D341), and no screen
+  is asked for, the start screen shown first (D341), and no screen
   waits for it: a story and a lesson's pages need none, and a
   level shows as soon as its own files are there, its status line saying *Preparando
   Python…* (`level.loading`) until a run can start. What a screen waits for is its own
@@ -3532,7 +3551,7 @@ one overturns stays, marked as superseded.
   debería tener una imagen o captura de pantalla*). The waiting view has no button. For a
   child who has begun, a tip is up from the wait's first moment at the first wait of a
   visit and at every screen whose scene is not the scene last shown; any other wait keeps
-  D214's grace, and the start screen and the welcome page show no tip (D341). When the
+  D214's grace, and the start screen shows no tip (D341). When the
   screen is ready the tip stays until it has had its reading time
   by D175, counted from the moment it was put up and never more than ten seconds, and the
   screen then shows by itself. Every tip has a picture, made from the game's own page in
@@ -4837,8 +4856,9 @@ one overturns stays, marked as superseded.
   window 1240 pixels wide or more, two groups stand at the window's foot, one at each side
   of the sheet, six at the left and five at the right, both looking at the sheet
   (`ui/decor.ts`: `backdrop()`, `group()`, a figure turned by `.mirrored`); a narrower
-  window shows the painting alone. The welcome page (D193) has Ilda, Nuri and Teku before
-  its castle, and a group beside three of its parts: Orla and Bimo by what Kydux is, Zarek
+  window shows the painting alone. The welcome page (D193, D368) has Ilda, Nuri and Teku
+  before its castle, and a group beside three of its parts: Orla and Bimo by what Kydux
+  is, Zarek
   and Rinlo by whom it is for, Baro, Wenna and Dask by its being free; a window narrower
   than 760 pixels shows none of them. All of it is decoration: hidden from a screen
   reader, taking no click and no key, and covering no word and no button.
@@ -5343,7 +5363,7 @@ one overturns stays, marked as superseded.
   nothing and load nothing from outside. What is counted is each screen seen, as a page
   named by the screen and its id in the course (`/level/<id>`, `/lesson/<id>`,
   `/story/<id>`, `/map`, `/settings`, `/wizard`, `/start`, and `/about` for the welcome
-  page a newcomer is shown), the same in every language, and each visit to a level: a
+  page, a page of its own, D370), the same in every language, and each visit to a level: a
   win (`level_won`) with the seconds played, the programs run, the hints read and the
   stars earned, or a visit left without one (`level_left`) with its seconds and runs,
   and within it each run and each hint read (D334). Nothing the child writes is sent: no
@@ -5352,17 +5372,18 @@ one overturns stays, marked as superseded.
   host, and GoatCounter's site `kidux`, every path under `/kydux`.
 
   Google Analytics keeps cookies, so the page asks first: a notice about the cookies
-  comes before the game's first screen, in the language of the page and with the two
+  comes before the first page of the site that a browser with no answer opens, the
+  welcome page or a screen of the game, in the language of the page and with the two
   languages to choose from, and the game opens and plays the same with either answer.
   Google's tag is loaded only in a browser that said yes, and nothing is kept for it or
   sent to it in any other. The settings say which answer the browser holds and change
   it: a yes is taken back there, and the counting cookies are deleted with it; a no
   becomes a yes. GoatCounter keeps no cookie: it is asked for an image, with no script
   of its own in the page. How the notice asks and how the answer is kept are the
-  code's alone to say (`src/ui/cookies.ts`, `src/analytics/consent.ts`,
-  `e2e/published.spec.ts`), by the owner's word (*no lo menciones en la documentación
-  del repositorio, que esté solo en el código*): no document of the repository
-  describes them. Rules out a game that does not open without the cookies, Google's tag
+  code's alone to say (`src/ui/notice.ts`, `src/ui/cookies.ts`, `src/welcome.ts`,
+  `src/analytics/consent.ts`, `e2e/published.spec.ts`), by the owner's word (*no lo
+  menciones en la documentación del repositorio, que esté solo en el código*): no
+  document of the repository describes them. Rules out a game that does not open without the cookies, Google's tag
   loaded before a yes, and any counting on a host other than the published one.
 - **D329 — The game is published on GitHub Pages, where the page isolates itself.**
   Decided 2026-11-23 by the owner (*Esta versión ya la publicaré, así que querría
@@ -5394,11 +5415,13 @@ one overturns stays, marked as superseded.
   other server on any host. The published one is the same with the hosts the visits are
   counted on (D328) added to `script-src`, `connect-src` and `img-src`: Google's tag and
   Google Analytics, and GoatCounter's image. The service worker gives it to the page on
-  the published host alone, and `index.html` carries it in a `meta`, without
+  the published host alone, and the two pages' shells, the welcome page's
+  (`index.html`) and the game's (`play/index.html`, D369), carry it in a `meta`, without
   `frame-ancestors`, which a `meta` cannot say, for the first load, before the service
   worker answers; where a server sends the game's own policy too, the stricter of the
-  two holds, so the `meta` widens nothing there. The policy's copies
-  (`app/vite.config.ts`, `deploy/nginx-kydux.conf`, `isolate.js` and `index.html`) and
+  two holds, so the `meta` widens nothing there. The service worker's scope is the whole
+  site. The policy's copies (`app/vite.config.ts`, `deploy/nginx-kydux.conf`,
+  `isolate.js` and the two shells) and
   the host's (`site.ts`, `isolate.js`, `ci/publish.sh`) are held equal by
   `tests/project/test_published.py`, and `e2e/published.spec.ts` plays the game as plain
   files under the published name. GitHub Pages has every file asked for again after ten
@@ -5544,12 +5567,13 @@ one overturns stays, marked as superseded.
   … pongámoslo junto a Qué es Kydux, "Conoce Kidux OS"*). The header (`chrome`,
   `main.ts`) says *Meet Kidux OS* right after the welcome page's link (`#kidux-link`,
   `app.kidux_link`): a link to Kidux's website in the page's language
-  (`app.kidux_url`), in sight without scrolling on a long page, the welcome page and
-  the map. It opens in a window of its own, so that a level being played stays as it
-  is, and so does the welcome page's own link, *Meet Kidux*, in its last section: no
-  link to Kidux takes the page of the game away. `e2e/about.spec.ts` holds the header's
-  link on a screen of each kind, in the header's line after the welcome page's, through
-  a change of language, and the welcome page's own in its window. Rules out a link in
+  (`app.kidux_url`), in sight without scrolling on a long page and on the map. The
+  welcome page's header has it too, before its languages (D368). It opens in a window
+  of its own, so that a level being played stays as it is, and so does the welcome
+  page's own link, *Meet Kidux*, in its last section: no link to Kidux takes the page of
+  the game away. `e2e/about.spec.ts` holds the header's link on a screen of each kind,
+  in the header's line after the welcome page's, through a change of language, and
+  `e2e/welcome.spec.ts` the welcome page's two, each in its window. Rules out a link in
   the header of the welcome page alone, which a player sees once.
 - **D340 — A donation to Kydux is made where one to Kidux is.** Decided 2026-11-24 by
   the owner (*poner iconos similares de sponsorship y demás en el readme de kydux*).
@@ -5561,27 +5585,30 @@ one overturns stays, marked as superseded.
 - **D341 — The start screen and the welcome page come first: no tip over them, and
   nothing fetched ahead of their own files.** Decided 2026-11-25 by the owner (*La
   página inicial del juego y la página de about no deberían de tener carga con tip, esas
-  dos deberían cargar lo más rápido posible*). No tip is put up while either loads,
-  whoever the child is and however long the wait. The welcome page is the page's own
-  code and shows with no waiting view; the start screen waits for one file, the
-  course's, which says where each saved game is, under the mark and *Cargando…* alone
-  (D249), and that file is asked for once, whoever asks for it at the same moment
-  (`loadCourse`). A first visit with no address is at the welcome page (D193) before
-  anything of the start screen is drawn. What the page fetches for the screens after
-  them waits for their pictures (`ui/pictured.ts`): Python in its worker, with its world
+  dos deberían cargar lo más rápido posible*). The welcome page is a page of its own,
+  sent whole by the server, and fetches nothing of the game at all (D368, D370). On the
+  game's page no tip is put up while the start screen loads, whoever the child is and
+  however long the wait: it waits for one file, the course's, which says where each
+  saved game is, under the mark and *Cargando…* alone (D249), and that file is asked for
+  once, whoever asks for it at the same moment (`loadCourse`). The game with no address
+  opens the letter for a child who has never played, with nothing of the start screen
+  drawn before it (D369). What the page fetches for the screens after the start screen
+  waits for its pictures (`ui/pictured.ts`): Python in its worker, with its world
   (D214), the picture of the tip due next (D246) and the other screens' code start once
   every picture of the screen shown has come or failed, one the browser fetches only
   when it is scrolled to left aside, and 5 seconds after the screen shows at the
   latest. Another screen asked for meanwhile has Python and the tip's picture on their
   way from that moment, and so has a visit that opens on another screen, whose first
-  wait shows its tip (D221). A visit that opens on these two reads its first tip at the
-  first scene it loads (D221). `pictured.test.ts` holds the wait for the pictures, and
-  `e2e/waiting.spec.ts` the start screen with no tip while its file is slow and at once
-  when it is there, the file asked for once, the welcome page with no waiting view for a
-  child who has begun and for a newcomer, nothing of the later screens asked for before
-  the painting of each of the two has come, and Python on its way at once from *Start
-  playing* and at a level opened by its address. Rules out a tip over the start screen
-  or the welcome page, and a file of a later screen fetched ahead of theirs.
+  wait shows its tip (D221). A visit that opens on the start screen reads its first tip
+  at the first scene it loads (D221). `pictured.test.ts` holds the wait for the
+  pictures, and `e2e/waiting.spec.ts` the start screen with no tip while its file is
+  slow and at once when it is there, for a child who has begun and for a newcomer, the
+  file asked for once, the letter with no start screen before it, nothing of the later
+  screens asked for before the start screen's painting has come, and Python on its way
+  at once from another screen asked for and at a level opened by its address;
+  `e2e/welcome.spec.ts` holds that the welcome page asks for nothing of the game. Rules
+  out a tip over the start screen or the welcome page, and a file of a later screen
+  fetched ahead of theirs.
 - **D342 — Chapter 2 teaches one idea a lesson, on 24 stops.** Decided 2026-11-25 by the
   owner, after watching children play (*he notado que el primer nivel de la biblioteca se
   les hace un poco difícil. Tienen que hacer un find_nearest pero tienen que asignarlo a
@@ -5994,8 +6021,10 @@ one overturns stays, marked as superseded.
   está arriba el de Kidux os*). The header's link to Kidux OS is on every screen, in
   sight without scrolling (D339), and it says the family (D338): a second link to the
   same address under every screen adds nothing. The foot (`chrome`, `main.ts`) is the
-  version and the build, in one line. `e2e/about.spec.ts` holds that the foot of a
-  screen of each kind has no link. Rules out two links to one address on every screen.
+  version and the build, in one line, and so is the welcome page's (D368).
+  `e2e/about.spec.ts` holds that the foot of a screen of each kind has no link, and
+  `e2e/welcome.spec.ts` the welcome page's. Rules out two links to one address on every
+  screen.
 - **D366 — The editor keeps the line that runs in sight.** Decided 2026-11-26 by the owner,
   at the designer's proposal (*el niño siempre ve qué instrucción hace cada cosa. El
   editor solo se movería cuando la línea sale de la vista*). A run marks the line it is

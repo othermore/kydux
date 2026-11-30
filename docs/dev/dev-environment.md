@@ -164,19 +164,35 @@ stamp of the world the page was made with, and the stamp of the world
 running; the two stamps are the same. The page's footer shows the build
 too, beside the version.
 
-The hash in the address says which screen the page shows. You can type
-one to go straight to a screen:
+The site has two kinds of page. The welcome page says what Kydux is, and
+there is one for each language: `https://localhost:5173/` in English and
+`https://localhost:5173/es/` in Spanish. The game itself is under `/play/`:
+
+```
+https://localhost:5173/play/
+```
+
+The welcome page is plain HTML, written from `i18n/<lang>.json` by
+`app/src/welcome/page.ts`. A text changed there shows at the next load of
+the page. If `https://localhost:5173/es/` shows the page in English after
+`app/vite.config.ts` changes, start the server again.
+
+The hash in the game's address says which screen it shows. You can type
+one after `/play/` to go straight to a screen:
 
 | Address | Screen |
 | --- | --- |
-| `#start` | The start screen. An address the game does not know opens it too, and so does an address with no hash once a wizard is made. |
-| `#story/the-letter` | A story told on its scene, from `content/stories/the-letter/`. This one is the game's opening: an address with no hash opens it while there is no wizard yet. |
-| `#wizard` | The creator, where the player names their wizard, says whether it is a girl or a boy, and picks its look. |
-| `#map` | The map of the course. |
-| `#lesson/what-a-program-is` | A lesson, from `content/lessons/what-a-program-is/`. |
-| `#lesson/how-much/from/the-long-corridor` | A lesson read again from a level. It ends in *Back to the level* instead of *Try it*. |
-| `#level/the-locked-door` | A level, from `content/levels/the-locked-door/`. |
-| `#settings` | The settings: the language, the speed and the editor's text size. |
+| `/play/#start` | The start screen. An address the game does not know opens it too, and so does `/play/` with no hash once a wizard is made. |
+| `/play/#story/the-letter` | A story told on its scene, from `content/stories/the-letter/`. This one is the game's opening: `/play/` with no hash opens it while there is no wizard yet. |
+| `/play/#wizard` | The creator, where the player names their wizard, says whether it is a girl or a boy, and picks its look. |
+| `/play/#map` | The map of the course. |
+| `/play/#lesson/what-a-program-is` | A lesson, from `content/lessons/what-a-program-is/`. |
+| `/play/#lesson/how-much/from/the-long-corridor` | A lesson read again from a level. It ends in *Back to the level* instead of *Try it*. |
+| `/play/#level/the-locked-door` | A level, from `content/levels/the-locked-door/`. |
+| `/play/#settings` | The settings: the language, the speed and the editor's text size. |
+
+An address with a hash at the site's root, such as `/#map` or
+`/?debug#map`, is sent on to the same address under `/play/`.
 
 Some levels are played in several ways: the same map, with a door locked
 in one way and open in another, or the teacher looking another way. The
@@ -187,9 +203,11 @@ The map keeps a locked stop closed. A level's or a lesson's address opens
 it anyway. That is on purpose, so that you can test any level without
 playing the ones before it.
 
-The first time the game opens, it opens on the welcome page. Its *Start
-playing* button begins the story, which leads to the creator. A player who
-has a wizard or a saved game opens on the start screen instead. The course begins once the player has a wizard. A level's or a
+A first visit opens on the welcome page. Its *Start playing* button opens
+the game on the story, which leads to the creator. A player who has a
+wizard or a saved game is sent from the welcome page to the game's start
+screen instead. The game's header leads back to the welcome page, in the
+game's language. The course begins once the player has a wizard. A level's or a
 lesson's address works without one: the texts then call the player
 *apprentice*. The first level of the course shows the screen's guide the
 first time it is played; the `?` card shows it again.
@@ -261,7 +279,7 @@ To say exactly where something looks wrong, open the game with `?debug`
 before the `#`, like this:
 
 ```
-https://localhost:5173/?debug#level/the-sealed-door
+https://localhost:5173/play/?debug#level/the-sealed-door
 ```
 
 The scene then has three more buttons in its lower left corner, each
@@ -291,7 +309,7 @@ Two more things help you test quickly in this mode:
   the map like this:
 
   ```
-  https://localhost:5173/?debug#map
+  https://localhost:5173/play/?debug#map
   ```
 
 - **Solution** is a button under the editor, beside the
@@ -321,7 +339,7 @@ what a movement is.
 To try a story, open its address in the browser, like this one:
 
 ```
-https://localhost:5173/#story/at-the-gate
+https://localhost:5173/play/#story/at-the-gate
 ```
 
 The checks refuse a staging that does not fit its scene, such as a walk
@@ -785,6 +803,12 @@ serves it. GitHub Pages serves the files of one branch of the repository,
 `gh-pages`. That branch holds the built game and nothing else: no source,
 no documents, no solution of a level.
 
+The build is the whole site. The welcome page is at its root in English,
+`index.html`, and in Spanish under `es/`. The game is under `play/`. Beside
+them are `robots.txt` and `sitemap.xml`, which tell a search engine what
+the site has, and `first.js`, which the welcome page runs before it is
+drawn.
+
 One script builds the game and puts the build on that branch. Run it on
 the release's commit, after you have pushed it:
 
@@ -797,7 +821,21 @@ It should end with a line like
 A minute or two later the address shows the new build. A browser that
 holds the old one gets the new one when the page is loaded again.
 
-The script is careful about four things:
+Then look at the site's addresses, to see that each is there:
+
+```
+https://kydux.kidux.org/
+https://kydux.kidux.org/es/
+https://kydux.kidux.org/play/
+https://kydux.kidux.org/robots.txt
+https://kydux.kidux.org/sitemap.xml
+```
+
+The first two show the welcome page, the third the game. Last, open
+`https://kydux.kidux.org/` in a private window: the notice about the
+cookies stands over the welcome page.
+
+The script is careful about five things:
 
 - It publishes a commit's build. So it refuses to run while the tree has
   changes that are not committed, and it lists them.
@@ -807,6 +845,8 @@ The script is careful about four things:
   the last, named `Publish version <version> (<commit>)`.
 - It leaves out what is not for the players. The source maps stay behind,
   and so does `__debug/`, the folder with the levels' solutions.
+- It publishes a whole build. It refuses a build without the welcome page
+  or without the game's page, `play/index.html`.
 
 To see what it would publish without publishing it:
 
@@ -848,9 +888,11 @@ on your machine.
   that as one quick reload on the very first visit. After it, the console
   says `Kydux: cross-origin isolated`.
 - **The game counts its use, and asks about cookies first.** A notice
-  comes before the first screen. With a yes, Google Analytics counts each
-  screen, each level's seconds, runs, hints and stars, each run with how
-  it ended, and each hint read (D328, D334). The settings page shows the
+  comes before the first page a browser opens, the welcome page or a
+  screen of the game. On the welcome page it stands over the page. With a
+  yes, Google Analytics counts each screen and the welcome page, each
+  level's seconds, runs, hints and stars, each run with how it ended, and
+  each hint read (D328, D334, D370). The game's settings page shows the
   answer and changes it.
 
 To try both on `hija` without publishing anything, run the browser test
@@ -862,7 +904,7 @@ npm run build
 npx playwright test e2e/published.spec.ts
 ```
 
-It should say that 9 tests passed. No request leaves the machine: the
+It should say that 15 tests passed. No request leaves the machine: the
 test answers Google's and GoatCounter's addresses itself.
 
 ## 10. Making the art and the sound
@@ -1061,7 +1103,7 @@ It prints each file it wrote. To hear a theme alone, open the game with
 `?debug` at `#music`:
 
 ```
-https://localhost:5173/?debug#music
+https://localhost:5173/play/?debug#music
 ```
 
 Each theme has two buttons. One plays it as a story does. The other plays

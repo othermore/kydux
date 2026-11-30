@@ -8,7 +8,10 @@ top, the theme it opens to, and in a step, the theme from that step on. A theme 
 movements (D316) is asked for a movement at a time, as `the-truth/revelation`, so that
 the music turns where the story does, however fast it is read. A theme has one
 set of voices (D210): a story, the map and the start screen play every one at its written
-loudness; a lesson and a level play every one too, lower.
+loudness; a lesson and a level play every one too, lower. The music starts at the first
+click or key on the game's page, or with the page where the browser lets sound start with
+it, as when the game is opened from the welcome page (D372); the welcome page itself is
+silent (D370).
 
 The themes are Kydux's own, written for the game, and ship under the GNU GPL, version 3
 or later, like the rest of it. They quote no other work.
@@ -74,12 +77,12 @@ A test holds the files to what the score makes, and every theme to its rules.
 
 ## How a theme is heard alone
 
-Open the game with `?debug`, at `#music`: every theme is listed, each with two buttons,
+Open the game with `?debug`, at `/play/?debug#music`: every theme is listed, each with two buttons,
 one to hear it as a story plays it and one as a level plays it: the same music,
 quieter.
 
 ```
-https://localhost:5173/?debug#music
+https://localhost:5173/play/?debug#music
 ```
 
 Over the list are the voices of the theme that plays (D203). Each has a box, which

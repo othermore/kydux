@@ -2,7 +2,13 @@
 
 These tests open the built game in a headless Chromium and use it as a child
 would. Each `*.spec.ts` covers one part of the game: the start screen, the
-creator, a lesson, a level, the map, the settings, the screen sizes.
+creator, a lesson, a level, the map, the settings, the screen sizes. The game
+is at `/play/`, and a test opens a screen by its address there,
+`/play/#level/the-gate`; the site's root is the welcome page (D368, D369).
+
+`welcome.spec.ts` reads the welcome page in each language, with JavaScript off
+too, as a search engine may: its words, its head, where a visit is sent, and
+that it asks for nothing of the game and makes no sound ready (D370).
 
 They run with every other check:
 
@@ -22,7 +28,7 @@ read, and only `npm run walkthrough -- <chapter>` runs it (`docs/dev/dev-environ
 
 ## The loop and its screenshots
 
-`loop.spec.ts` walks the whole game once in each language. It opens the game
+`loop.spec.ts` walks the whole game once in each language. It opens the site
 fresh on the welcome page, starts playing into the story's opening, makes a
 wizard, reads the story page at the
 gate and the first lesson, sees the first step of the screen's guide, fails
@@ -47,8 +53,8 @@ always of the code that was just tested.
 built files served plain, with no header of the game's, under the name
 `kydux.kidux.org`, which the browser is told to find on this machine. It
 checks that the page isolates itself, the notice about the cookies and its
-two answers, what is counted, and that the tester's mode is not there
-(D335). It answers Google's and GoatCounter's
+two answers, on the game's page and over the welcome page, what is counted,
+and that the tester's mode is not there (D335). It answers Google's and GoatCounter's
 addresses itself, so nothing leaves the machine. It runs in the full
 Chromium (`channel: 'chromium'`), since the headless shell does not take a
 plain `http` address under a name for a secure one.

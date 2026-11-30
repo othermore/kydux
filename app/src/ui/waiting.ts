@@ -17,7 +17,7 @@
 // (main.ts), and, as each tip comes up, for the one after it. The browser tests turn the
 // tips off with a key no setting shows, read once as the page opens.
 
-import { type Course, items, LISTS_FROM, stopState } from '../content/course';
+import { type Course, items, stopState } from '../content/course';
 import { readingMs } from '../engine/bubble';
 import type { Progress } from '../progress/store';
 import { currentLanguage, t } from '../i18n';
@@ -47,8 +47,9 @@ export const TIPS = [
   'lists',
 ] as const;
 /** The tips told only from a stop of the course on (D357): among a child's tips when, in
- * the game being played, that stop is open or done. */
-export const TIP_FROM: Readonly<Record<string, string>> = { lists: LISTS_FROM };
+ * the game being played, that stop is open or done. The tip for the two lists speaks of
+ * variables: it is told from the level that follows their lesson. */
+export const TIP_FROM: Readonly<Record<string, string>> = { lists: 'level:the-reading-room' };
 
 /** The tips of the game being played (D357): every tip told always, and each tip told
  * from a stop the game has open or done; none told from a stop where no game is in play

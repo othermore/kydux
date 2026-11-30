@@ -66,14 +66,15 @@ botones *+* y *−*, o la rueda del ratón, la acercan y la alejan, y puedes
 arrastrarla para mirar alrededor; *Buscar a mi maga*, o *a mi mago*, la devuelve a tu
 lado.
 
-En un nivel, escribes Python en el editor, a la derecha. Desde la
-biblioteca, encima del editor hay dos listas. *Tienes* enseña las
-variables que tiene tu programa: las que trae el nivel y las que escribes
-tú. *Por encontrar* enseña las cosas que tienes que encontrar y guardar en
-una variable antes de poder usarlas. Una ficha de cualquiera de las dos
-abre el cuaderno en su página. Tu programa se guarda mientras lo
-escribes: si sales del nivel y vuelves, sigue ahí. Debajo del editor, los
-botones están en dos filas: *Ejecutar*, *Reiniciar*, *Parar* y
+En un nivel, escribes Python en el editor, a la derecha. Encima del
+editor hay dos listas. *Tienes* enseña las variables que tiene tu
+programa: las que trae el nivel y las que escribes tú. *Por encontrar*
+enseña las cosas que tienes que encontrar y guardar en una variable antes
+de poder usarlas. Haz clic en una ficha de cualquiera de las dos y su
+palabra se escribe en tu programa: escribe un punto después del nombre de
+una variable, y el editor te ofrece lo que puede hacer. Tu programa se
+guarda mientras lo escribes: si sales del nivel y vuelves, sigue ahí.
+Debajo del editor, los botones están en dos filas: *Ejecutar*, *Reiniciar*, *Parar* y
 *Original*, y luego *Cuaderno* y *Pista*. *Original* vuelve a poner el
 programa del propio nivel, cuando dices que sí. En una ventana más
 pequeña que 1024 por 700, todo se dibuja un poco más pequeño, para que

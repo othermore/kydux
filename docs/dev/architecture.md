@@ -1269,8 +1269,9 @@ one overturns stays, marked as superseded.
   (`progress.guided`), once its scene is drawn and before its start card
   (D258): `app/src/ui/guide.ts` dims the
   screen but one part at a time, with a card beside it and an arrow to it,
-  *Next* and *Skip*: the scene, the goals, the editor, *Run*, the notebook
-  (opened for its step), *Hint* and *?*, and the way to learn. That level's
+  *Next* and *Skip*: the scene, the goals, the editor, the lists over it
+  (D375), *Run*, the notebook (opened for its step), *Hint* and *?*, and the
+  way to learn. That level's
   start card, once the guide has been seen, offers *Show me the screen*, and
   no other level's card does (D248). The guide's words are
   Gemini's, `content/guide/text.<lang>.json`, and the i18n check holds them
@@ -4117,7 +4118,7 @@ one overturns stays, marked as superseded.
 - **D258 — In the first level the screen's guide comes first, and the start card after it.**
   Decided 2026-11-16 by the owner (*hay que poner el tutorial primero y luego pasar a la
   tarjeta que dice lo que tenemos que hacer en ese nivel*): a child who reads the card and
-  then the guide's eight steps has forgotten the card. The first time the first level opens,
+  then the guide's steps has forgotten the card. The first time the first level opens,
   no start card opens with the page. The guide (D68) opens by itself once the scene has
   drawn the level's start and the goals box has taken its shape and is shown (D227), so that
   every step outlines a part that is there. Ended or skipped, it gives way to the start card
@@ -5698,8 +5699,7 @@ one overturns stays, marked as superseded.
   *Fichas alargadas en vez de cuadrados -> Sí, vamos a intentar no quitar mucho espacio
   al editor […] Puede usarse una fuente más pequeñita*; *Sí, cualquier variable que se
   declare en el programa. Pero quizás necesitamos un método de scroll*; *Un brillo al
-  ejecuta --> No hace falta*). From `the-reading-room` on, a level's editor has two boxes
-  over it, in one row the height of two lines of code: *Tienes* / *You have*, with a
+  ejecuta --> No hace falta*). A level's editor has two boxes over it, in one row the height of two lines of code: *Tienes* / *You have*, with a
   solid border, and *Por encontrar* / *To find*, with a dashed one. *Tienes* holds long
   chips, a picture and a name in a small letter: in green the variables the level gives
   (`wizard`, each variable of D344 that has a page of the notebook, the actor a `give`
@@ -5716,17 +5716,16 @@ one overturns stays, marked as superseded.
   at a moment of a run. A box with more chips than fit scrolls sideways and moves by
   itself to a chip just added. A chip of *Tienes* is never wider than half its box, its
   name cut with `…`; a chip of *Por encontrar*, a short search word, may take the whole of
-  its box, so that its word is read at every width. A chip of *Tienes* opens the notebook
-  at its object's page; one of *Por encontrar*, at the part of what is to find (D347).
+  its box, so that its word is read at every width. A chip pressed writes its word in the
+  program (D375).
   A chip's picture is the art the level has, cropped to what is painted in it
   (`ui/pictures.ts`): the cut-out of a thing of the kind in the level, or the kind's own
   sprite, or a cut-out of the scene named after the kind; a kind with none shows its
   name alone; someone's chip, the wizard's first, shows their face. The chips take the
   owner's design (*las cajas […] en el diseño eran más chulas, creo que más cuadradas*,
   2026-11-26): rectangles with nearly square corners, a marked border and a bold letter,
-  a value in its own grey band. The lists start at `LISTS_FROM`,
-  `level:the-reading-room`, by the course's order (`showsLists`): chapter 1 and a
-  lesson's code box have no lists. Rules out a list that follows the run, a glow at a
+  a value in its own grey band. Every level has the lists, the course's first too
+  (D375); a lesson's code box has none. Rules out a list that follows the run, a glow at a
   run, and squares that take the editor's room.
 - **D347 — The notebook says what the program has and what is to find, and says
   *Objetos* and *Métodos*.** Decided 2026-11-25 by the owner (*en el cuaderno podemos
@@ -5880,9 +5879,10 @@ one overturns stays, marked as superseded.
   explicando lo de TIENES y POR ENCONTRAR y, si no tenemos, uno recordando lo de los
   comentarios*). The tips (D214) are twelve; the last two are `comments`, a line that
   begins with `#` and what a level's comments are for, and `lists`, what *Tienes* and
-  *Por encontrar* show (D346). A tip may be told from a stop (`TIP_FROM`): `lists` is
-  among a child's tips when `the-reading-room`, the first level with the lists, is open
-  or done in the game being played, and is not among them otherwise. A tip told from a
+  *Por encontrar* show (D346). A tip may be told from a stop (`TIP_FROM`): `lists`, which
+  speaks of variables, is among a child's tips when `the-reading-room`, the level that
+  follows the variables' lesson, is open or done in the game being played, and is not
+  among them otherwise. A tip told from a
   stop comes after every tip told always, so that leaving it out moves no other tip's
   number in the order the browser keeps, and a number kept past the game's tips is
   followed by the first; a test holds it. The waiting view reads the game's tips each time
@@ -6199,3 +6199,32 @@ one overturns stays, marked as superseded.
   `#app` outside a `noscript`, which every child would see for a moment before the game; a
   lesson's text in the page, which is the game's to give in its turn; a page of the game
   for each language; and a list of the chapters kept by hand in the shell.
+- **D375 — Every level has the two lists, and a chip pressed writes its word in the
+  program.** Decided 2026-11-30 by the owner (*Que salga también en el nivel 1, aunque
+  solo esté wizard, para que se acostumbren a ello*; *Hacer clic en un objeto de esos no
+  debería llevar al Notebook, sino escribir el objeto para que ellos puedan poner un . y
+  ver sus métodos*; *habría que añadir la zona de la lista de objetos del contexto al
+  tutorial inicial*). The lists of D346 sit over the editor of every level, from the
+  course's first, where *Tienes* holds `wizard` alone and *Por encontrar*, empty, is not
+  shown; a lesson's code box has none. The screen's guide (D68) has a step for them,
+  `lists`, after the editor's: what the box shows, that a name pressed is written in the
+  program, and that a dot after it offers what the wizard can do (D348). A chip of
+  *Tienes* writes its name; a function's chip its call, the cursor between the
+  parentheses when the function takes arguments (`writtenBy`, `editor/variables.ts`). A
+  chip of *Por encontrar* writes its search word in quotes, `"book"`, as the chip shows
+  it (`searchWord`): the argument of a find, which the child writes around it. The line
+  that finds a thing and keeps it is the notebook's to give (D347), where a click writes
+  it whole. The editor writes the word (`insertWord`, `wordChange` in
+  `editor/editor.ts`) in the place of a selection; at the cursor where a value stands,
+  that is after an opening bracket, a comma or an operator, or after a keyword that
+  takes a value and a space, with no word right after the cursor and outside quotes and
+  comments (`takesWord`); and anywhere else on a line of its own, as an example of the
+  notebook's is: on the cursor's line when it is blank, with its indent, and on a new
+  line after it otherwise. So a chip pressed before the cursor is put anywhere, or at
+  the end of a line that says something whole, never glues its word to what is written.
+  The cursor stays after the word, in sight, and the editor takes the keys, so that a dot
+  typed next offers the methods. The tip of the lists (D357) speaks of variables and
+  keeps its stop. Rules out a chip that opens the notebook; a chip of *Por encontrar*
+  that writes the whole line of a find, which would write for the child the step chapter
+  2 teaches, with a variable's name not chosen by them; and a word written where the
+  cursor is whatever stands around it.

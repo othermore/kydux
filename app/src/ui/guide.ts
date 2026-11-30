@@ -20,6 +20,8 @@ export const GUIDE_STEPS: readonly GuideStep[] = [
   { key: 'scene', targets: ['#scene'] },
   { key: 'goals', targets: ['.goals-slot'] },
   { key: 'editor', targets: ['.editor'] },
+  // The lists over the editor: at the first level, `wizard` alone in what the program has.
+  { key: 'lists', targets: ['#program-lists'] },
   { key: 'run', targets: ['#run', '#restart'] },
   // The button that opens the notebook, and its panel, opened for the step.
   { key: 'notebook', targets: ['#notebook-open', '#notebook'] },

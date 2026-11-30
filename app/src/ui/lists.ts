@@ -5,9 +5,11 @@
 // code's; a row with more chips than fit scrolls sideways (wheel, drag, finger), with
 // faded edges and its two arrows, and moves by itself to a chip just added. The lists
 // are read from the code as written (editor/variables.ts), half a second after the last
-// key; nothing glows or moves at a run.
+// key; nothing glows or moves at a run. A chip pressed writes its word in the program
+// (D375): a chip of Tienes its name, a function's with its parentheses; one of Por
+// encontrar its search word in quotes.
 
-import { readVariables, type DeclaredChip } from '../editor/variables';
+import { readVariables, searchWord, writtenBy, type DeclaredChip } from '../editor/variables';
 import { t } from '../i18n';
 import type { LevelJson } from '../runtime/protocol';
 import { element } from './dom';
@@ -31,10 +33,9 @@ export type HaveChip = (GivenChip & { given: true }) | (DeclaredChip & { given: 
 export interface ListsParts {
   level: LevelJson;
   given: GivenChip[];
-  /** A chip of Tienes pressed: the notebook at its object's page. */
-  onHave: (chip: HaveChip) => void;
-  /** A kind of Por encontrar pressed: the notebook at what is to find. */
-  onFind: (kind: string) => void;
+  /** A chip pressed (D375): its word for the program, and how many characters before
+   * the word's end the cursor is left. */
+  onWrite: (text: string, back: number) => void;
   /** The lists read again: what the code keeps has changed or may have. */
   onRead?: () => void;
 }
@@ -174,19 +175,22 @@ export function programLists(parts: ListsParts): ProgramLists {
     if (value !== null) button.dataset.value = value;
     const list = !chip.given && chip.list === true;
     if (chip.thing) button.dataset.thing = list ? `[${chip.thing}]` : chip.thing;
-    button.addEventListener('click', () => parts.onHave(chip));
+    button.addEventListener('click', () => {
+      const written = chip.given ? { text: chip.name, back: 0 } : writtenBy(chip);
+      parts.onWrite(written.text, written.back);
+    });
     return element('li', {}, [button]);
   };
 
   const findChip = (kind: string): HTMLElement => {
-    const word = `"${kind}"`;
+    const word = searchWord(kind);
     const button = element('button', { type: 'button', className: 'chip to-find' }, [
       picture(kind),
       element('span', { className: 'chip-name' }, [word]),
     ]);
     button.title = word;
     button.dataset.name = kind;
-    button.addEventListener('click', () => parts.onFind(kind));
+    button.addEventListener('click', () => parts.onWrite(word, 0));
     return element('li', {}, [button]);
   };
 

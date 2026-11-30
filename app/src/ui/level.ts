@@ -88,9 +88,6 @@ export interface LevelScreenParts {
    * start card opens the guide when closed the first time, and once the guide has been
    * seen offers it again (D248). */
   loadGuide?: () => Promise<GuideText>;
-  /** Whether the editor has the lists of what the program has and what is to find over
-   * it (D346): every level from the reading room on. */
-  lists?: boolean;
 }
 
 /** The variables a level gives, green in Tienes (D346): `wizard`; each other variable of
@@ -245,7 +242,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
   // the development server read from content/ (vite.config.ts). The published game
   // holds no solution (D333) and has no tester's mode (D335).
   const solution = debugging() ? [pictured('debug-solution', 'solution', () => t('debug.solution'))] : [];
-  // The lists over the editor, made after the notebook their chips open.
+  // The lists over the editor, made after the notebook, which reads them.
   let listed: ProgramLists | null = null;
   const notebook = notebookPanel(
     loaded.level,
@@ -314,23 +311,14 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
   handle.setAttribute('aria-orientation', 'vertical');
   handle.setAttribute('aria-valuemin', String(Math.round(SPLIT_MIN * 100)));
   handle.setAttribute('aria-valuemax', String(Math.round(SPLIT_MAX * 100)));
-  // The lists of what the program has and what is to find, over the editor (D346); a
-  // chip opens the notebook.
-  const lists: ProgramLists | null = parts.lists
-    ? programLists({
-        level: loaded.level,
-        given: givenChips(loaded, parts.table),
-        onHave: (chip) => {
-          notebook.showObject(chip.name);
-          notebookButton.setAttribute('aria-expanded', 'true');
-        },
-        onFind: () => {
-          notebook.showToFind();
-          notebookButton.setAttribute('aria-expanded', 'true');
-        },
-        onRead: () => notebook.refresh(),
-      })
-    : null;
+  // The lists of what the program has and what is to find, over the editor of every
+  // level (D346); a chip pressed writes its word in the program (D375).
+  const lists: ProgramLists = programLists({
+    level: loaded.level,
+    given: givenChips(loaded, parts.table),
+    onWrite: (word, back) => editor.insertWord(word, back),
+    onRead: () => notebook.refresh(),
+  });
   listed = lists;
   const node = element('div', { className: 'level-screen' }, [
     element('section', { className: 'stage' }, [
@@ -342,7 +330,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     ]),
     handle,
     element('section', { className: 'workbench' }, [
-      ...(lists ? [lists.node] : []),
+      lists.node,
       editorParent,
       // Two rows (D351): the program's, Run, Restart, Stop and Original; then the
       // notebook, the hint and the speed.
@@ -388,13 +376,13 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     onChange: (doc) => {
       typed = doc !== text.starting_code;
       original.disabled = !typed;
-      lists?.changed(doc);
+      lists.changed(doc);
       if (keepTimer !== null) clearTimeout(keepTimer);
       keepTimer = setTimeout(keep, KEEP_AFTER);
     },
   });
   original.disabled = !typed;
-  lists?.show(editor.getDoc());
+  lists.show(editor.getDoc());
   const onHidden = () => {
     if (document.visibilityState === 'hidden') keep();
   };
@@ -415,7 +403,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
         controller.restart();
         editor.setDoc(text.starting_code);
         progress.dropProgram(loaded.id);
-        lists?.show(text.starting_code);
+        lists.show(text.starting_code);
         editor.focus();
       },
     );
@@ -1016,8 +1004,8 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
       text = await loadLevelText(loaded.id, currentLanguage());
       if (!typed && editor.getDoc() === before.starting_code) editor.setDoc(text.starting_code);
       for (const [labelNode, say] of labels) labelNode.textContent = say();
-      lists?.relabel();
-      lists?.show(editor.getDoc());
+      lists.relabel();
+      lists.show(editor.getDoc());
       zoom.relabel();
       goals = goalsPanel(boxGoals());
       goalsSlot.replaceChildren(goals.node);
@@ -1056,7 +1044,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
       editorSized.disconnect();
       controller.destroy();
       scene?.destroy();
-      lists?.destroy();
+      lists.destroy();
       editor.destroy();
     },
   };

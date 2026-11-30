@@ -804,7 +804,9 @@ What the owner's UAT of 2026-10-22 taught, which every chapter follows
     the welcome page silent, holding nothing of the game, with the game's own notice
     about the cookies over it and counted as `/about` (D370), a run stopped from *Run*
     on (D371), the letter's music with its page where the browser lets it (D372), and
-    the description's *joven mago* as the owner wrote it (D373).
+    the description's *joven mago* as the owner wrote it (D373). After it, the game's
+    page read without JavaScript (D374), and the lists over every level's editor, a
+    chip of theirs writing its word in the program (D375).
 5.8 Challenges: ten levels with no lesson, each combining more, with bonus
     goals, extended over time.
 5.9 Each level with `solution.py`, three or more `wrong/`, hints, both

@@ -10,7 +10,7 @@ import { expect, type Page, test } from '@playwright/test';
 
 test.use({ locale: 'en-US' });
 
-const STEPS = ['scene', 'goals', 'editor', 'run', 'notebook', 'hint', 'about', 'method'];
+const STEPS = ['scene', 'goals', 'editor', 'lists', 'run', 'notebook', 'hint', 'about', 'method'];
 /** How many parts of the screen each step shows. */
 const SHOWN: Record<string, number> = { run: 2, notebook: 2, method: 0 };
 /** The gate's words: its goal and what the friend says on its card. */
@@ -46,6 +46,12 @@ test("a new game at the gate: the guide first, over the scene drawn; the card af
       await expect(page.locator('.goals')).toBeVisible();
       await expect(page.locator('.goals')).toHaveAttribute('data-revealed', 'true');
       await expect(page.locator('.goals')).toContainText(GATE.goals[0] as string);
+    }
+    // The lists' step outlines the box over the editor, `wizard` alone in it (D375).
+    if (step === 'lists') {
+      await expect(page.locator('#have-chips .chip')).toHaveCount(1);
+      await expect(page.locator('#have-chips .chip')).toHaveAttribute('data-name', 'wizard');
+      await page.screenshot({ path: fileURLToPath(new URL('./shots/lists/guide-step.png', import.meta.url)) });
     }
     // The notebook is open for its own step, and only then.
     if (step === 'notebook') await expect(page.locator('#notebook')).toBeVisible();

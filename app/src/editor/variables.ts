@@ -40,6 +40,26 @@ export interface ProgramLists {
   toFind: string[];
 }
 
+/** What a chip pressed writes in the program (D375), and how many characters before its
+ * end the cursor is left. */
+export interface Written {
+  text: string;
+  back: number;
+}
+
+/** What a chip of what the code declares writes (D375): a variable's or a class's name;
+ * a function's call, the cursor between its parentheses when it takes arguments. */
+export function writtenBy(chip: DeclaredChip): Written {
+  if (chip.sort !== 'function') return { text: chip.name, back: 0 };
+  return { text: `${chip.name}()`, back: chip.label === chip.name || chip.label.endsWith('()') ? 0 : 1 };
+}
+
+/** What a chip of a kind to find writes (D375): its search word in quotes, as the chip
+ * shows it. */
+export function searchWord(kind: string): string {
+  return `"${kind}"`;
+}
+
 /** The longest value a chip shows before it is cut (D346). */
 export const VALUE_MOST = 12;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readVariables, shownValue } from './variables';
+import { readVariables, searchWord, shownValue, writtenBy } from './variables';
 
 /** A level with a book to find, a broom and a key, and a book the wizard carries. */
 const LEVEL = {
@@ -140,5 +140,32 @@ describe('a value as a chip shows it (D346)', () => {
   it('keeps the closing quote of a string it cuts', () => {
     expect(shownValue('"Hola, Teku y Nuri"')).toBe('"Hola, Tek…"');
     expect(chips('greeting = "Hola, Teku y Nuri"')[0]).toMatchObject({ value: '"Hola, Tek…"', whole: '"Hola, Teku y Nuri"' });
+  });
+});
+
+describe('what a chip pressed writes (D375)', () => {
+  const chip = (code: string, name: string) => {
+    const found = chips(code).find((one) => one.name === name);
+    if (!found) throw new Error(`no chip ${name}`);
+    return found;
+  };
+
+  it("writes a variable's name, whatever it keeps", () => {
+    expect(writtenBy(chip('steps = 2', 'steps'))).toEqual({ text: 'steps', back: 0 });
+    expect(writtenBy(chip('mine = wizard.find_nearest("book")', 'mine'))).toEqual({ text: 'mine', back: 0 });
+    expect(writtenBy(chip('brooms = wizard.find_all("broom")', 'brooms'))).toEqual({ text: 'brooms', back: 0 });
+  });
+
+  it("writes a function's call, the cursor between its parentheses when it takes arguments", () => {
+    expect(writtenBy(chip('def back():\n    wizard.wait()', 'back'))).toEqual({ text: 'back()', back: 0 });
+    expect(writtenBy(chip('def go(far, side):\n    wizard.wait()', 'go'))).toEqual({ text: 'go()', back: 1 });
+  });
+
+  it("writes a class's name", () => {
+    expect(writtenBy(chip('class Fox:\n    pass', 'Fox'))).toEqual({ text: 'Fox', back: 0 });
+  });
+
+  it('writes a kind to find as its search word in quotes', () => {
+    expect(searchWord('book')).toBe('"book"');
   });
 });

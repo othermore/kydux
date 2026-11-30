@@ -1,10 +1,11 @@
 // The two lists over the editor (D346): Tienes, what the program has, and Por encontrar,
-// what is to find, read from the code half a second after the last key; none in chapter
-// 1 nor in a lesson's code box. A chip opens the notebook.
+// what is to find, read from the code half a second after the last key, over the editor
+// of every level, the first too; none in a lesson's code box. A chip pressed writes its
+// word in the program (D375).
 
 import { fileURLToPath } from 'node:url';
 import { expect, type Page, test } from '@playwright/test';
-import { MARTA, seedWizard } from './helpers';
+import { MARTA, seedWizard, skipGuide } from './helpers';
 import { ciTimes } from './support';
 
 const SHOTS = fileURLToPath(new URL('./shots/lists/', import.meta.url));
@@ -89,26 +90,77 @@ test('a number written by hand shows its value; a row with more chips than fit s
   await page.locator('.workbench').screenshot({ path: `${SHOTS}scrolled.png` });
 });
 
-test("a chip opens the notebook at its object's page, written with its variable; one of Por encontrar at what is to find (D347)", async ({
+test('a chip of Tienes writes its name in the program, and a dot after it offers its methods (D375)', async ({
   page,
 }) => {
   await open(page, 'the-fallen-book');
-  await expect(page.locator('#notebook')).toBeHidden();
+  const lines = page.locator('.cm-line');
+  // Before the child puts the cursor anywhere, the name takes a line of its own.
   await have(page).nth(1).click();
-  const notebook = page.locator('#notebook');
-  await expect(notebook).toBeVisible();
-  const kept = notebook.locator('.notebook-object[data-object="tesoro"]');
-  await expect(kept).toBeInViewport();
-  await expect(kept.locator('[data-example="tesoro.reveal()"]')).toBeVisible();
-  await page.locator('#notebook-close').click();
-  await open(page, 'the-lost-book');
-  await toFind(page).first().click();
-  await expect(notebook.locator('#notebook-to-find')).toBeInViewport();
+  await expect(lines.filter({ hasText: /^tesoro$/ })).toHaveCount(1);
+  await expect(page.locator('#notebook')).toBeHidden();
+  await expect(page.locator('.cm-content')).toBeFocused();
+  await page.keyboard.type('.');
+  const offered = page.locator('.cm-tooltip-autocomplete');
+  await expect(offered).toBeVisible();
+  await expect(offered).toContainText('reveal');
+  await page.keyboard.press('Escape');
+  // Where a value stands, it is written at the cursor.
+  await page.keyboard.press('ControlOrMeta+End');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('otro = ');
+  await have(page).nth(0).click();
+  await expect(lines.filter({ hasText: /^otro = wizard$/ })).toHaveCount(1);
+  // At the end of a line that says something whole, on a line of its own after it.
+  await have(page).nth(0).click();
+  await expect(lines.filter({ hasText: /^wizard$/ })).toHaveCount(1);
+  await expect(page.locator('#notebook')).toBeHidden();
 });
 
-test('no lists in chapter 1, nor in a lesson code box', async ({ page }) => {
-  await open(page, 'the-corridor');
-  await expect(page.locator('#program-lists')).toHaveCount(0);
+test('a chip of Por encontrar writes its search word in quotes where the cursor is (D375)', async ({ page }) => {
+  await open(page, 'the-lost-book');
+  await page.locator('.cm-content').click();
+  await page.keyboard.press('ControlOrMeta+End');
+  await page.keyboard.press('Enter');
+  // The editor closes the parenthesis; the word goes between the two.
+  await page.keyboard.type('mi_libro = wizard.find_nearest(');
+  await toFind(page).first().click();
+  await expect(page.locator('.cm-line').filter({ hasText: /^mi_libro = wizard\.find_nearest\("book"\)$/ })).toHaveCount(1);
+  await expect(page.locator('#notebook')).toBeHidden();
+  await expect(page.locator('#have-chips [data-name="mi_libro"]')).toHaveAttribute('data-thing', 'book');
+  await expect(page.locator('#to-find')).toBeHidden();
+});
+
+test("a chip of a function writes its call, the cursor between its parentheses (D375)", async ({ page }) => {
+  await open(page, 'the-check');
+  await page.locator('.cm-content').click();
+  await page.keyboard.press('ControlOrMeta+A');
+  await page.keyboard.insertText('def volver(lejos):\n    wizard.wait()\n');
+  await page.keyboard.press('ControlOrMeta+End');
+  const chip = page.locator('#have-chips [data-name="volver"]');
+  await expect(chip).toBeVisible();
+  await chip.click();
+  await page.keyboard.type('3');
+  await expect(page.locator('.cm-line').filter({ hasText: /^volver\(3\)$/ })).toHaveCount(1);
+});
+
+test("the first level has the lists, wizard alone in Tienes (D375); a lesson's code box has none", async ({ page }) => {
+  // The first level opens the screen's guide before its card.
+  await page.goto('/play/#level/the-gate');
+  await skipGuide(page);
+  await page.locator('#start').click();
+  await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
+  await expect(page.locator('#have .program-list-title')).toHaveText('Tienes');
+  await expect(have(page)).toHaveCount(1);
+  await expect(have(page).first()).toHaveAttribute('data-name', 'wizard');
+  await expect(page.locator('#to-find')).toBeHidden();
+  // The program is empty: the name is written on its first line, and a dot offers what
+  // the level teaches of the wizard.
+  await have(page).first().click();
+  await expect(page.locator('.cm-line').filter({ hasText: /^wizard$/ })).toHaveCount(1);
+  await page.keyboard.type('.');
+  await expect(page.locator('.cm-tooltip-autocomplete')).toBeVisible();
+  await page.locator('.workbench').screenshot({ path: `${SHOTS}the-gate.png` });
   await page.goto('/play/#lesson/a-name-for-a-value');
   await expect(page.locator('.lesson-run')).toHaveCount(1);
   await expect(page.locator('#program-lists')).toHaveCount(0);

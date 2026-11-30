@@ -374,10 +374,6 @@ export interface NotebookPanel {
   relabel(): void;
   /** Draws it again for what the code keeps now (D347). */
   refresh(): void;
-  /** Opens it at an object's page, at its first tab's top when it has none (D346). */
-  showObject(name: string): void;
-  /** Opens it at what is to find (D346). */
-  showToFind(): void;
 }
 
 /** The panel: each object's actions, then its attributes, each with its example to
@@ -591,17 +587,6 @@ export function notebookPanel(
     node.replaceChildren(header, tabList, shown);
   };
   draw();
-  /** Opens the notebook at its first tab and brings `target` to its top, or its top. */
-  const openAt = (target: () => HTMLElement | null) => {
-    if (tab !== 'actions') {
-      tab = 'actions';
-    }
-    draw();
-    node.hidden = false;
-    const found = target();
-    node.scrollTop = 0;
-    if (found) node.scrollTop = found.getBoundingClientRect().top - node.getBoundingClientRect().top - 8;
-  };
   const panel: NotebookPanel = {
     node,
     get open() {
@@ -615,12 +600,6 @@ export function notebookPanel(
     },
     relabel: draw,
     refresh: draw,
-    showObject(name) {
-      openAt(() => node.querySelector<HTMLElement>(`.notebook-object[data-object="${CSS.escape(name)}"]`));
-    },
-    showToFind() {
-      openAt(() => node.querySelector<HTMLElement>('#notebook-to-find'));
-    },
   };
   return panel;
 }

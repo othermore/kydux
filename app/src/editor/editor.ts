@@ -3,7 +3,9 @@
 // gutter. A line too long for the editor wraps, and its wrapped part hangs under
 // the line's first character that is not a space (D223). A line out of the editor's
 // sight is brought into it on asking, the line that runs and the line an answer
-// names (D363, D366).
+// names (D363, D366). An example of the notebook's is written on a line of its own, and
+// a word of the lists over the editor where the cursor is when a value stands there
+// (D375).
 
 import {
   autocompletion,
@@ -13,7 +15,7 @@ import {
   completionKeymap,
 } from '@codemirror/autocomplete';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
-import { python } from '@codemirror/lang-python';
+import { python, pythonLanguage } from '@codemirror/lang-python';
 import {
   bracketMatching,
   defaultHighlightStyle,
@@ -58,6 +60,9 @@ export interface Editor {
   showLine(line: number): void;
   /** Puts `text` on a line of its own after the cursor's line, and the cursor after it. */
   insertLine(text: string): void;
+  /** Writes a word of the lists over the editor (D375, `wordChange`), the cursor left
+   * `back` characters before its end and in sight, and takes the focus. */
+  insertWord(text: string, back?: number): void;
   focus(): void;
   destroy(): void;
   readonly view: EditorView;
@@ -132,6 +137,57 @@ function wholeInSight(view: EditorView, line: number): boolean {
   const shown = view.scrollDOM.getBoundingClientRect();
   const foot = shown.top + view.scrollDOM.clientHeight;
   return top >= shown.top - 1 && top + block.height + MARK_BELOW <= foot + 1;
+}
+
+/** `text` on a line of its own (an example of the notebook's, a word that does not
+ * stand at the cursor): on the cursor's line when it is blank, after it otherwise, with
+ * that line's indent; the cursor `back` characters before the text's end. */
+export function lineChange(state: EditorState, text: string, back = 0): TransactionSpec {
+  const line = state.doc.lineAt(state.selection.main.head);
+  const blank = line.text.trim() === '';
+  const indent = /^\s*/.exec(line.text)?.[0] ?? '';
+  const insert = blank ? `${indent}${text}` : `\n${indent}${text}`;
+  const from = blank ? line.from : line.to;
+  return { changes: { from, to: line.to, insert }, selection: { anchor: from + insert.length - back } };
+}
+
+/** The words after which a value is written. */
+const BEFORE_A_VALUE = new Set(['if', 'elif', 'while', 'in', 'not', 'and', 'or', 'is', 'return']);
+
+/** Whether a value stands between `before` and `after`, what the cursor's line has at
+ * each side of the cursor (D375): after an opening bracket, a comma, an operator, or a
+ * word such as `if` or `in` and a space, where no name follows glued to it. */
+export function takesWord(before: string, after: string): boolean {
+  if (/^[\p{L}\p{N}_]/u.test(after)) return false;
+  const said = before.trimEnd();
+  if (/[([{,=+\-*/%<>]$/.test(said)) return true;
+  const last = /([\p{L}\p{N}_]+)$/u.exec(said)?.[1] ?? '';
+  return said !== before && BEFORE_A_VALUE.has(last);
+}
+
+/** Whether a place of the code is inside quotes or a comment. */
+function inWords(state: EditorState, at: number): boolean {
+  const tree = pythonLanguage.parser.parse(state.doc.toString());
+  for (let node: { name: string; parent: unknown } | null = tree.resolveInner(at, -1); node; ) {
+    if (/String|Comment/.test(node.name)) return true;
+    node = node.parent as typeof node;
+  }
+  return false;
+}
+
+/** A word of the lists over the editor written in the program (D375): in the place of
+ * what is selected; at the cursor where a value stands (`takesWord`), outside quotes and
+ * comments; on a line of its own otherwise (`lineChange`), so that it is never glued to
+ * what a line has. The cursor is left `back` characters before the word's end. */
+export function wordChange(state: EditorState, text: string, back = 0): TransactionSpec {
+  const { from, to, head } = state.selection.main;
+  if (from !== to) return { changes: { from, to, insert: text }, selection: { anchor: from + text.length - back } };
+  const line = state.doc.lineAt(head);
+  const column = head - line.from;
+  if (!takesWord(line.text.slice(0, column), line.text.slice(column)) || inWords(state, head)) {
+    return lineChange(state, text, back);
+  }
+  return { changes: { from: head, insert: text }, selection: { anchor: head + text.length - back } };
 }
 
 /** How many columns a line's leading spaces take, a tab to the next stop of four. */
@@ -278,13 +334,11 @@ export function createEditor(parent: HTMLElement, options: EditorOptions): Edito
       if (scroll && !wholeInSight(view, line)) view.dispatch(scroll);
     },
     insertLine(text) {
-      const line = view.state.doc.lineAt(view.state.selection.main.head);
-      const blank = line.text.trim() === '';
-      const indent = /^\s*/.exec(line.text)?.[0] ?? '';
-      const insert = blank ? `${indent}${text}` : `\n${indent}${text}`;
-      const from = blank ? line.from : line.to;
-      const to = blank ? line.to : line.to;
-      view.dispatch({ changes: { from, to, insert }, selection: { anchor: from + insert.length } });
+      view.dispatch(lineChange(view.state, text));
+      view.focus();
+    },
+    insertWord(text, back = 0) {
+      view.dispatch({ ...wordChange(view.state, text, back), scrollIntoView: true });
       view.focus();
     },
     focus: () => view.focus(),

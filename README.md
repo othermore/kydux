@@ -62,12 +62,13 @@ The scene follows your wizard as it walks. The *+* and *−* buttons, or the
 mouse wheel, zoom it, and you can drag it to look around; *Find my wizard*
 brings it back.
 
-In a level, you write Python in the editor, on the right. From the library
-on, two lists sit over the editor. *You have* shows the variables your
-program has: the ones the level gives, and the ones you write. *To find*
-shows the things you must find and keep in a variable before you can use
-them. A chip of either list opens the notebook at its page. Your program
-is kept as you write it: leave the level and come back, and it is still
+In a level, you write Python in the editor, on the right. Two lists sit
+over the editor. *You have* shows the variables your program has: the ones
+the level gives, and the ones you write. *To find* shows the things you
+must find and keep in a variable before you can use them. Click a chip of
+either list and its word is written in your program: type a dot after a
+variable's name, and the editor offers what it can do. Your program is
+kept as you write it: leave the level and come back, and it is still
 there. Under the editor, the buttons stand in two rows: *Run*, *Restart*,
 *Stop* and *Original*, then *Notebook* and *Hint*. *Original* puts the
 level's own program back, once you say yes. In a window smaller

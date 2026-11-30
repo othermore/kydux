@@ -57,7 +57,7 @@ export function words(catalogue: Messages): Words {
 }
 
 /** Text made safe in HTML, between tags and in an attribute's quotes. */
-function escaped(text: string): string {
+export function escaped(text: string): string {
   return text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -68,7 +68,7 @@ function escaped(text: string): string {
 
 /** An element as HTML: its attributes escaped, `true` for one with no value; its
  * children HTML already. */
-function el(name: string, attributes: Record<string, string | true | undefined> = {}, children: string[] = []): string {
+export function el(name: string, attributes: Record<string, string | true | undefined> = {}, children: string[] = []): string {
   const said = Object.entries(attributes)
     .filter((entry): entry is [string, string | true] => entry[1] !== undefined)
     .map(([key, value]) => (value === true ? ` ${key}` : ` ${key}="${escaped(value)}"`))
@@ -104,21 +104,15 @@ export function noticeWords(t: Words): NoticeWords {
   };
 }
 
-/** The page's head: its title and description, its address and every language's, the
- * words and the picture of a link shared, the game described for a search engine, and
- * the notice's words as data. */
-export function head(page: WelcomePage, t: Words): string {
-  const title = t('about.page_title');
-  const description = t('about.description');
-  const url = address(page, page.lang);
-  const picture = `${page.origin}/about/share.jpg`;
+/** What a page says of itself to who is given a link to it: its title and description,
+ * its own address, and the words and the picture of a link shared. */
+export function described(title: string, description: string, url: string, origin: string, t: Words): string[] {
+  const picture = `${origin}/about/share.jpg`;
   const property = (name: string, content: string) => el('meta', { property: name, content });
   return [
     el('title', {}, [escaped(title)]),
     el('meta', { name: 'description', content: description }),
     el('link', { rel: 'canonical', href: url }),
-    ...page.langs.map((lang) => el('link', { rel: 'alternate', hreflang: lang, href: address(page, lang) })),
-    el('link', { rel: 'alternate', hreflang: 'x-default', href: address(page, ROOT_LANGUAGE) }),
     property('og:type', 'website'),
     property('og:site_name', t('app.title')),
     property('og:title', title),
@@ -129,13 +123,25 @@ export function head(page: WelcomePage, t: Words): string {
     property('og:image:height', '630'),
     property('og:image:alt', t('about.hero_alt')),
     el('meta', { name: 'twitter:card', content: 'summary_large_image' }),
+  ];
+}
+
+/** The page's head: what it says of itself (`described`), every language's address, the game
+ * described for a search engine, and the notice's words as data. */
+export function head(page: WelcomePage, t: Words): string {
+  const description = t('about.description');
+  const url = address(page, page.lang);
+  return [
+    ...described(t('about.page_title'), description, url, page.origin, t),
+    ...page.langs.map((lang) => el('link', { rel: 'alternate', hreflang: lang, href: address(page, lang) })),
+    el('link', { rel: 'alternate', hreflang: 'x-default', href: address(page, ROOT_LANGUAGE) }),
     data('application/ld+json', {
       '@context': 'https://schema.org',
       '@type': 'VideoGame',
       name: t('app.title'),
       description,
       url,
-      image: picture,
+      image: `${page.origin}/about/share.jpg`,
       inLanguage: page.lang,
       gamePlatform: 'Web browser', // i18n-ignore
       isAccessibleForFree: true,
@@ -148,7 +154,7 @@ export function head(page: WelcomePage, t: Words): string {
 }
 
 /** The mark beside the name (ui/mark.ts), as markSvg(28) draws it. */
-function mark(): string {
+export function mark(): string {
   return el(
     'svg',
     { viewBox: '0 0 34 32', width: '28', height: '28', class: 'mark', 'aria-hidden': 'true' },

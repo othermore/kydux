@@ -19,6 +19,8 @@ Fails, printing file:line: message for each, on:
     played in several ways without `changes` in each text, what may differ at each
     run, or without `changed`, what is different this time, or with `ways`, names
     of its ways, which the child is never told (D204);
+  - a chapter, content/chapters/<id>/, without what is learned in it,
+    shell.learned.<id>, in a language, or those words for a chapter that is not (D374);
   - a choice for the wizard, {boy's words|girl's words}, with other than one bar,
     in any text for the player; and in Spanish, `mago` or `maga` outside a choice,
     so that no text speaks of a girl as a boy by oversight (D37);
@@ -243,6 +245,29 @@ def check_chapters(languages: list[str]) -> list[str]:
     return findings
 
 
+def check_learned(languages: dict[str, dict[str, str]]) -> list[str]:
+    """Every chapter has what is learned in it, shell.learned.<id>, in every language, and
+    no chapter that is not has it (D374)."""
+    prefix = "shell.learned."
+    chapters = REPO / "content" / "chapters"
+    ids = {
+        json.loads(path.read_text(encoding="utf-8")).get("id", path.parent.name)
+        for path in sorted(chapters.glob("*/chapter.json"))
+    }
+    findings = []
+    for lang, catalog in languages.items():
+        said = {key[len(prefix) :] for key in catalog if key.startswith(prefix)}
+        findings.extend(
+            f"i18n/{lang}.json: lacks {prefix}{chapter}, what is learned in the chapter"
+            for chapter in sorted(ids - said)
+        )
+        findings.extend(
+            f"i18n/{lang}.json: {prefix}{chapter} is of no chapter"
+            for chapter in sorted(said - ids)
+        )
+    return findings
+
+
 #: Braces holding a bar: a choice for the wizard, well made or not.
 BRACED_BAR = re.compile(r"\{[^{}\n]*\|[^{}\n]*\}")
 #: The words for the wizard that Spanish genders; they belong inside a choice.
@@ -403,6 +428,7 @@ def check() -> list[str]:
 
     findings.extend(check_levels(list(languages)))
     findings.extend(check_chapters(list(languages)))
+    findings.extend(check_learned(languages))
     findings.extend(check_guide(list(languages)))
     findings.extend(check_speakers(languages))
     findings.extend(check_stories(languages))

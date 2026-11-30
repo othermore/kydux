@@ -9,6 +9,7 @@ import { defineConfig } from 'vitest/config';
 import { SITE } from './src/analytics/site.ts';
 import { ROOT_LANGUAGE } from './src/welcome/address.ts';
 import { body, head, type Messages, robots, sitemap, words } from './src/welcome/page.ts';
+import { type Chapter, shellBody, shellHead } from './src/welcome/shell.ts';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 
@@ -51,8 +52,9 @@ function buildName(): string {
 // The welcome pages (D368): one for each language with a catalogue in i18n/, `/` in
 // English and `/<lang>/` in every other, written from the catalogue into the welcome
 // page's shell, app/index.html, by src/welcome/page.ts. The game's own shell,
-// app/play/index.html, is left as it is. The addresses in a page's head are the
-// published host's on every host.
+// app/play/index.html, is filled once, by src/welcome/shell.ts, with its head and with
+// what it shows where JavaScript does not run, in every language (D374). The addresses
+// in a page's head are the published host's on every host.
 const LANGS = readdirSync(join(repoRoot, 'i18n'))
   .filter((file) => file.endsWith('.json'))
   .map((file) => file.slice(0, -5))
@@ -76,6 +78,30 @@ function fill(shell: string, lang: string): string {
     .replace('<!--welcome-head-->', head(page, t))
     .replace('<!--welcome-body-->', body(page, t));
 }
+
+/** The course's chapters in order, as pack-world.mjs reads them, each with its title in
+ * every language. */
+function chapters(): Chapter[] {
+  const folder = join(repoRoot, 'content', 'chapters');
+  const read = (name: string, file: string) =>
+    JSON.parse(readFileSync(join(folder, name, file), 'utf8')) as { id?: string; title?: string };
+  return readdirSync(folder)
+    .filter((name) => existsSync(join(folder, name, 'chapter.json')))
+    .sort()
+    .map((name) => ({
+      id: read(name, 'chapter.json').id ?? name,
+      titles: Object.fromEntries(LANGS.map((lang) => [lang, read(name, `text.${lang}.json`).title ?? ''])),
+    }));
+}
+
+/** The game's shell with its head and with what it shows without JavaScript. */
+function fillGame(shell: string): string {
+  const game = { langs: LANGS, words: (lang: string) => words(catalogue(lang)), origin: ORIGIN, chapters: chapters() };
+  return shell.replace('<!--game-head-->', shellHead(game)).replace('<!--game-body-->', shellBody(game));
+}
+
+/** The address of the game's page. */
+const GAME = /^\/play\/(?:index\.html)?$/;
 
 /** The language of the welcome page at an address, or null where there is none. */
 function languageOf(path: string): string | null {
@@ -121,8 +147,9 @@ function welcomePages(): Plugin {
     transformIndexHtml: {
       order: 'post',
       handler(html, context) {
+        if (GAME.test(context.path)) return fillGame(html);
         const lang = languageOf(context.path);
-        if (lang === null) return html; // the game's shell is left as it is
+        if (lang === null) return html;
         if (lang === ROOT_LANGUAGE) shell = html; // kept, with its hashed files, for the others
         return fill(html, lang);
       },

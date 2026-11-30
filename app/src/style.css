@@ -3414,6 +3414,47 @@ html:not([data-played]) .for-player {
   }
 }
 
+/* What the game's page shows where JavaScript does not run (D374): the header, and a
+   panel for each language as the welcome page's, with the note that the game needs
+   JavaScript set apart and the chapters as a numbered list. */
+#app > noscript {
+  display: block;
+}
+
+.unscripted h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-story);
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+.unscripted p + p {
+  margin-top: var(--space-3);
+}
+
+.unscripted .needs-script {
+  padding: 8px 12px;
+  border: 1px solid var(--warning);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.unscripted h3 {
+  margin-top: var(--space-5);
+}
+
+.unscripted ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.unscripted li + li {
+  margin-top: 6px;
+}
+
+.unscripted li strong {
+  display: block;
+}
+
 /* While a screen loads (D214): Kydux's mark and Loading… in one row, a bar that moves
    under them (D249), and a tip for a child who has begun. */
 .waiting {

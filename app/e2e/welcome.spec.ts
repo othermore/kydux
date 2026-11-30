@@ -117,6 +117,49 @@ test.describe('with JavaScript off, as a search engine may read it', () => {
       await expect(page.locator('#about-play span:visible')).toHaveText(said.about?.start ?? '');
     });
   }
+
+  test('the game says what it is, that it needs JavaScript, and what is learned in each chapter (D374)', async ({
+    page,
+  }) => {
+    await page.goto('/play/');
+    await expect(page).toHaveTitle(WORDS.en.shell?.title ?? '');
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', WORDS.en.shell?.description ?? '');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://kydux.kidux.org/play/');
+    await expect(page.locator('header.top h1')).toHaveText('Kydux');
+    for (const { lang, at } of PAGES) {
+      const said = WORDS[lang].shell ?? {};
+      const part = page.locator(`#unscripted-${lang}`);
+      await expect(part).toHaveAttribute('lang', lang);
+      await expect(part.locator('h2')).toHaveText(said.title ?? '');
+      await expect(part.locator('.needs-script')).toBeVisible();
+      await expect(part.locator('.needs-script')).toHaveText(said.needs_script ?? '');
+      await expect(part.locator('h3')).toHaveText(said.learned_title ?? '');
+      await expect(part.locator('li')).toHaveCount(5);
+      await expect(part.locator('li code').first()).toBeVisible();
+      await expect(part.locator('p a')).toHaveAttribute('href', at);
+    }
+    await expect(page.locator('#unscripted-en li strong')).toHaveText([
+      'Arrival',
+      'The library',
+      'The passages',
+      'The broom',
+      'The familiar',
+    ]);
+    // A language's link leads to its part, and the link of a part to the welcome page.
+    await page.locator('nav.languages a[lang="es"]').click();
+    await expect(page).toHaveURL(/\/play\/#unscripted-es$/);
+    await page.locator('#unscripted-es p a').click();
+    await expect(page).toHaveURL(/\/es\/$/);
+    await expect(page.locator('#about-what h3')).toHaveText('Qué es Kydux');
+  });
+});
+
+test('the game draws nothing of what it shows without JavaScript (D374)', async ({ page }) => {
+  await seedWizard(page, MARTA);
+  await page.goto('/play/');
+  await expect(page.locator('.start-screen')).toBeVisible();
+  await expect(page.locator('noscript')).toHaveCount(0);
+  await expect(page.locator('.unscripted')).toHaveCount(0);
 });
 
 test.describe('where a visit is sent (D369)', () => {

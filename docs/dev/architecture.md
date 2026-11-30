@@ -137,14 +137,17 @@ app/            the web app: Vite, TypeScript, plain DOM for the shell
                 the game's screens and of the welcome page (analytics.ts, D370)
   src/welcome/  the welcome pages (D368): the page of a language written from
                 its catalogue, its head, its body, robots.txt and the sitemap
-                (page.ts, run by the build in Node), and where each language's
-                page is (address.ts); src/welcome.ts is the page's script,
+                (page.ts, run by the build in Node), where each language's
+                page is (address.ts), and the game's page as the build fills
+                it: its head, and what it shows where JavaScript does not run
+                (shell.ts, D374); src/welcome.ts is the welcome page's script,
                 which keeps the language read, shows the note for a hand-held
                 device, and counts the page, the notice about the cookies over
                 it first (D369, D370)
   index.html    the welcome page's shell, which the build fills for each
                 language (welcomePages in vite.config.ts, D368); play/index.html
-                is the game's (D369); public/first.js is what the welcome page
+                is the game's (D369), which the build fills once, for every
+                language (D374); public/first.js is what the welcome page
                 does before it is drawn: an address of the game sent on to it,
                 a child who has played to the game, and a first visit at the
                 root to the page of its language (D369)
@@ -6169,3 +6172,28 @@ one overturns stays, marked as superseded.
   `tools/i18n_check.py` names them among the texts where *mago* is not the child's wizard
   (`NOT_THE_WIZARD`). Rules out a choice in the catalogue, read at its first side, for
   words that speak of no wizard made.
+- **D374 — The game's page says what the game is, and what is learned in it, where
+  JavaScript does not run.** Decided 2026-11-30 by the owner (*indicar un poco los cinco
+  capítulos y lo que se aprende en cada uno*). The game is drawn by its script: a reader
+  whose browser does not run it, and a program that reads the page as it is sent (a link's
+  preview, a search engine at its first reading), would be given an empty page. The build
+  fills the game's shell (`app/play/index.html`) as it fills the welcome page's
+  (`fillGame` in `vite.config.ts`, `src/welcome/shell.ts`, pure as `page.ts` is). Its head
+  carries a title and a description of its own (`shell.title`, `shell.description`), the
+  page's address as the one to keep, and the words and the picture of a link shared, in
+  the root's language, the page being one address for every language (D369). Its `#app`
+  holds a `noscript` with the mark and the name, a link to each language's part, and the
+  parts, the root's language first, each with its `lang`: the title, the description, a
+  note that the game needs JavaScript, a link to that language's welcome page, and the
+  course's chapters in order, each with its title
+  (`content/chapters/<id>/text.<lang>.json`) and a sentence or two of what is learned in
+  it (`shell.learned.<id>`), in the lessons' own words for each idea. Those words are for
+  a grown-up who reads about the game, not for the child. `tools/i18n_check.py` holds them
+  to the course's chapters, and a chapter without them stops the build. A browser that
+  runs the game draws nothing of the `noscript`, and the game's first screen takes its
+  place; the game names the page for each screen it draws, so the head's title is read
+  where the script is not run. `src/welcome/shell.test.ts` holds the markup and
+  `e2e/welcome.spec.ts` reads the page with JavaScript off. Rules out the words written in
+  `#app` outside a `noscript`, which every child would see for a moment before the game; a
+  lesson's text in the page, which is the game's to give in its turn; a page of the game
+  for each language; and a list of the chapters kept by hand in the shell.

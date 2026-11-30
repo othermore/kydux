@@ -8,7 +8,9 @@ is at `/play/`, and a test opens a screen by its address there,
 
 `welcome.spec.ts` reads the welcome page in each language, with JavaScript off
 too, as a search engine may: its words, its head, where a visit is sent, and
-that it asks for nothing of the game and makes no sound ready (D370).
+that it asks for nothing of the game and makes no sound ready (D370). It reads
+the game's page with JavaScript off as well: what the game is, that it needs
+JavaScript, and what is learned in each chapter, in every language (D374).
 
 They run with every other check:
 

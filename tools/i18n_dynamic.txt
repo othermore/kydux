@@ -76,3 +76,8 @@ told.
 # The friend's orders to her hare in the hall at work, by the way it steps (D300):
 # `ambient.move_${way}`, chosen by app/src/engine/ambient.ts.
 ambient.
+
+# The game's page says what is learned in each chapter by `shell.learned.${chapter.id}`,
+# where JavaScript does not run (D374); tools/i18n_check.py holds those keys to the
+# course's chapters.
+shell.learned.

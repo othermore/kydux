@@ -893,5 +893,18 @@
     "settings_accepted": "The cookies are accepted in this browser, and the game counts how it is played. This button takes the yes back and deletes the cookies; your saved games stay where they are.",
     "settings_refused": "The cookies are refused in this browser.",
     "withdraw": "Withdraw the permission"
+  },
+  "shell": {
+    "title": "Play Kydux — A game for learning Python",
+    "description": "Play Kydux free in your browser, with nothing to install. Chapter by chapter, a child learns Python by writing real programs, from the first instruction to classes of their own.",
+    "needs_script": "The game needs JavaScript, and this browser is not running it. Turn JavaScript on, or open this page in another browser, and load the page again.",
+    "learned_title": "What is learned in each chapter",
+    "learned": {
+      "01-arrival": "What a program is: instructions that the computer follows in order. Objects and their methods, numbers and strings as arguments, comments, and a first spell.",
+      "02-the-library": "Variables: a name for a value. Methods that give a value back, the value `None`, and additions and subtractions with variables.",
+      "03-passages": "An object's attributes, such as its position and its two coordinates. `True` and `False`, comparing with `==`, deciding with `if` and `else`, and loops with `for` and `while`.",
+      "04-the-broom": "Lists: how many elements one has, each element by its index, and a `for` loop that takes them one by one. Comparing with `<` and `>`, and functions of one's own with `def`, with their arguments.",
+      "05-the-familiar": "Classes: a new kind of object, made by the child. Its attributes, `__init__` and `self`, what a class inherits from another, and methods of its own."
+    }
   }
 }

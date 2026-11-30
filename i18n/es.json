@@ -893,5 +893,18 @@
     "settings_accepted": "Las cookies están aceptadas en este navegador y el juego cuenta cómo se juega. Este botón retira el permiso y borra las cookies; tus partidas guardadas se quedan donde están.",
     "settings_refused": "Las cookies están rechazadas en este navegador.",
     "withdraw": "Retirar el permiso"
+  },
+  "shell": {
+    "title": "Jugar a Kydux — Un juego para aprender Python",
+    "description": "Juega a Kydux gratis en el navegador, sin instalar nada. Capítulo a capítulo, se aprende Python escribiendo programas de verdad, desde la primera instrucción hasta las clases propias.",
+    "needs_script": "El juego necesita JavaScript, y este navegador no lo está ejecutando. Activa JavaScript, o abre esta página en otro navegador, y vuelve a cargarla.",
+    "learned_title": "Qué se aprende en cada capítulo",
+    "learned": {
+      "01-arrival": "Qué es un programa: instrucciones que el ordenador sigue en orden. Los objetos y sus métodos, los números y las cadenas como argumentos, los comentarios y un primer hechizo.",
+      "02-the-library": "Las variables: un nombre para un valor. Los métodos que devuelven un valor, el valor `None`, y las sumas y las restas con variables.",
+      "03-passages": "Los atributos de un objeto, como su posición y sus dos coordenadas. `True` y `False`, comparar con `==`, decidir con `if` y `else`, y los bucles con `for` y `while`.",
+      "04-the-broom": "Las listas: cuántos elementos tienen, cada elemento por su índice y un bucle `for` que los toma uno a uno. Comparar con `<` y `>`, y las funciones propias con `def`, con sus argumentos.",
+      "05-the-familiar": "Las clases: un tipo nuevo de objeto, hecho por quien juega. Sus atributos, `__init__` y `self`, lo que una clase hereda de otra y sus métodos propios."
+    }
   }
 }

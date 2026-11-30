@@ -900,11 +900,11 @@
     "needs_script": "El juego necesita JavaScript, y este navegador no lo está ejecutando. Activa JavaScript, o abre esta página en otro navegador, y vuelve a cargarla.",
     "learned_title": "Qué se aprende en cada capítulo",
     "learned": {
-      "01-arrival": "Qué es un programa: instrucciones que el ordenador sigue en orden. Los objetos y sus métodos, los números y las cadenas como argumentos, los comentarios y un primer hechizo.",
-      "02-the-library": "Las variables: un nombre para un valor. Los métodos que devuelven un valor, el valor `None`, y las sumas y las restas con variables.",
-      "03-passages": "Los atributos de un objeto, como su posición y sus dos coordenadas. `True` y `False`, comparar con `==`, decidir con `if` y `else`, y los bucles con `for` y `while`.",
-      "04-the-broom": "Las listas: cuántos elementos tienen, cada elemento por su índice y un bucle `for` que los toma uno a uno. Comparar con `<` y `>`, y las funciones propias con `def`, con sus argumentos.",
-      "05-the-familiar": "Las clases: un tipo nuevo de objeto, hecho por quien juega. Sus atributos, `__init__` y `self`, lo que una clase hereda de otra y sus métodos propios."
+      "01-arrival": "Se introducen los programas y las instrucciones, los objetos y sus métodos, los argumentos, los números, las cadenas de texto y los comentarios.",
+      "02-the-library": "Se introducen las variables, los valores que devuelve un método, el valor `None`, y las sumas y las restas.",
+      "03-passages": "Se introducen los atributos de un objeto, los valores `True` y `False`, las comparaciones con `==`, las condiciones con `if` y `else`, y los bucles `for` y `while`.",
+      "04-the-broom": "Se introducen las listas y sus índices, el bucle `for` sobre una lista, las comparaciones con `<` y `>`, y las funciones con `def` y sus argumentos.",
+      "05-the-familiar": "Se introducen las clases, sus atributos, `__init__` y `self`, la herencia y los métodos propios."
     }
   }
 }

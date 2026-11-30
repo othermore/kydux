@@ -6186,9 +6186,11 @@ one overturns stays, marked as superseded.
   parts, the root's language first, each with its `lang`: the title, the description, a
   note that the game needs JavaScript, a link to that language's welcome page, and the
   course's chapters in order, each with its title
-  (`content/chapters/<id>/text.<lang>.json`) and a sentence or two of what is learned in
-  it (`shell.learned.<id>`), in the lessons' own words for each idea. Those words are for
-  a grown-up who reads about the game, not for the child. `tools/i18n_check.py` holds them
+  (`content/chapters/<id>/text.<lang>.json`) and one sentence that names the ideas of
+  programming the chapter introduces (`shell.learned.<id>`), by their proper names and
+  not by how the game teaches them (the owner, the same day: *los conceptos de
+  programación que se enseñan, no cómo se enseñan*). Those words are for a grown-up who
+  reads about the game, not for the child. `tools/i18n_check.py` holds them
   to the course's chapters, and a chapter without them stops the build. A browser that
   runs the game draws nothing of the `noscript`, and the game's first screen takes its
   place; the game names the page for each screen it draws, so the head's title is read

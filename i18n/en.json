@@ -900,11 +900,11 @@
     "needs_script": "The game needs JavaScript, and this browser is not running it. Turn JavaScript on, or open this page in another browser, and load the page again.",
     "learned_title": "What is learned in each chapter",
     "learned": {
-      "01-arrival": "What a program is: instructions that the computer follows in order. Objects and their methods, numbers and strings as arguments, comments, and a first spell.",
-      "02-the-library": "Variables: a name for a value. Methods that give a value back, the value `None`, and additions and subtractions with variables.",
-      "03-passages": "An object's attributes, such as its position and its two coordinates. `True` and `False`, comparing with `==`, deciding with `if` and `else`, and loops with `for` and `while`.",
-      "04-the-broom": "Lists: how many elements one has, each element by its index, and a `for` loop that takes them one by one. Comparing with `<` and `>`, and functions of one's own with `def`, with their arguments.",
-      "05-the-familiar": "Classes: a new kind of object, made by the child. Its attributes, `__init__` and `self`, what a class inherits from another, and methods of its own."
+      "01-arrival": "Introduces programs and instructions, objects and their methods, arguments, numbers, strings and comments.",
+      "02-the-library": "Introduces variables, the values a method returns, the value `None`, and additions and subtractions.",
+      "03-passages": "Introduces an object's attributes, the values `True` and `False`, comparisons with `==`, conditions with `if` and `else`, and `for` and `while` loops.",
+      "04-the-broom": "Introduces lists and their indexes, the `for` loop over a list, comparisons with `<` and `>`, and functions with `def` and their arguments.",
+      "05-the-familiar": "Introduces classes, their attributes, `__init__` and `self`, inheritance, and methods of one's own."
     }
   }
 }

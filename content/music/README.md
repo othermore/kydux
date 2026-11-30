@@ -77,9 +77,9 @@ A test holds the files to what the score makes, and every theme to its rules.
 
 ## How a theme is heard alone
 
-Open the game with `?debug`, at `/play/?debug#music`: every theme is listed, each with two buttons,
-one to hear it as a story plays it and one as a level plays it: the same music,
-quieter.
+Open the game with `?debug`, at `/play/?debug#music`: every theme is listed,
+each with two buttons, one to hear it as a story plays it and one as a level
+plays it: the same music, quieter.
 
 ```
 https://localhost:5173/play/?debug#music

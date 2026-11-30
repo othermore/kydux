@@ -203,14 +203,14 @@ The map keeps a locked stop closed. A level's or a lesson's address opens
 it anyway. That is on purpose, so that you can test any level without
 playing the ones before it.
 
-A first visit opens on the welcome page. Its *Start playing* button opens
-the game on the story, which leads to the creator. A player who has a
-wizard or a saved game is sent from the welcome page to the game's start
-screen instead. The game's header leads back to the welcome page, in the
-game's language. The course begins once the player has a wizard. A level's or a
-lesson's address works without one: the texts then call the player
-*apprentice*. The first level of the course shows the screen's guide the
-first time it is played; the `?` card shows it again.
+A first visit opens on the welcome page. Its *Start playing* button
+opens the game on the story, which leads to the creator. A player who
+has a wizard or a saved game is sent from the welcome page to the game's
+start screen instead. The game's header leads back to the welcome page,
+in the game's language. The course begins once the player has a wizard.
+A level's or a lesson's address works without one: the texts then call
+the player *apprentice*. The first level of the course shows the
+screen's guide the first time it is played; the `?` card shows it again.
 
 The browser remembers the player's games. Each game is one document in its
 `localStorage`, under the key `kydux.game.` followed by the game's id. The

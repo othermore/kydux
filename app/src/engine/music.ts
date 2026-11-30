@@ -2,20 +2,20 @@
 // the page with Web Audio, as the effects are (sfx.ts): no sound file is loaded. A theme
 // is content/music/<id>.json: its tempo, its metre, its voices, each of a kind the page
 // knows how to sound (a celesta's bell, a bowed string pad, a plucked string, a harp, a
-// flute, a piano's struck tone, a horn, a soft drum, a march's snare, an organ's pipes,
-// a cello's stroke of the bow), and its sections of notes, which follow one another and
+// flute, a piano's struck tone, a horn, a soft drum, a march's snare, an organ's pipes, a
+// cello's stroke of the bow), and its sections of notes, which follow one another and
 // loop without a seam. A section may have a tempo of its own, or speed up or slow down
-// evenly from one tempo to another (D315). A theme has one set of
-// voices (D210): a story and the map play every one at its written loudness, a lesson
-// and a level every one, lower. The bowed pad is the body under the other voices (D203):
-// low in the mix, and one unbroken sound, each of its lines sliding from a note to the
-// next without a breath between them. The notes are scheduled a little ahead on the
-// audio clock, through a reverb made of decaying noise, under the music's volume in the
-// settings; a change of loudness or of theme fades over two seconds. The music starts at
-// the first gesture on the page, as a browser asks, or with the page where the browser
-// lets it (D372), and is still while the tab is hidden. A voice's volume may be set by hand while its theme plays (D203), and the
-// theme taken to any moment of its loop (D312). While a theme plays or fades, the music
-// keeps the sound context awake (D231, sfx.ts).
+// evenly from one tempo to another (D315). A theme has one set of voices (D210): a story
+// and the map play every one at its written loudness, a lesson and a level every one,
+// lower. The bowed pad is the body under the other voices (D203): low in the mix, and one
+// unbroken sound, each of its lines sliding from a note to the next without a breath
+// between them. The notes are scheduled a little ahead on the audio clock, through a
+// reverb made of decaying noise, under the music's volume in the settings; a change of
+// loudness or of theme fades over two seconds. The music starts at the first gesture on
+// the page, as a browser asks, or with the page where the browser lets it (D372), and is
+// still while the tab is hidden. A voice's volume may be set by hand while its theme
+// plays (D203), and the theme taken to any moment of its loop (D312). While a theme plays
+// or fades, the music keeps the sound context awake (D231, sfx.ts).
 //
 // The root element says what plays, for the tests: data-music (`waiting` for the
 // first gesture, `playing`, `off` with the volume at none), data-music-theme and

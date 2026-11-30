@@ -7,14 +7,15 @@
 #   ci/publish.sh --dry-run   build and make the commit, push nothing, and say
 #                             where the commit is
 #
-# The branch holds the built files alone: app/dist, the welcome pages at its root and
-# the game under play/, without its source maps and without the levels' solutions (__debug/, which the tester's mode reads on a
-# computer of one's own and on a server of trials), CNAME, the name the site
-# answers to, and .nojekyll, which has GitHub serve the files as they are. Each
-# publication is one commit on top of the branch's last; nothing of
-# the branch is rewritten. The push is made inside the hours Kydux is seen working
-# on GitHub (ci/hours.py) and refused outside them. The tree holds no change that
-# is not committed, so that what is published is a commit's build.
+# The branch holds the built files alone: app/dist, the welcome pages at its
+# root and the game under play/, without its source maps and without the levels'
+# solutions (__debug/, which the tester's mode reads on a computer of one's own
+# and on a server of trials), CNAME, the name the site answers to, and
+# .nojekyll, which has GitHub serve the files as they are. Each publication is
+# one commit on top of the branch's last; nothing of the branch is rewritten.
+# The push is made inside the hours Kydux is seen working on GitHub
+# (ci/hours.py) and refused outside them. The tree holds no change that is not
+# committed, so that what is published is a commit's build.
 #
 # KYDUX_PAGES_REMOTE names the repository the branch is pushed to, a remote of
 # this one or an address; origin when it is not set. KYDUX_PAGES_DIST names a

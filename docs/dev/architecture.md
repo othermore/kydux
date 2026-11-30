@@ -5371,20 +5371,20 @@ one overturns stays, marked as superseded.
   Analytics' stream `G-LHD6DKXB9P`, whose reports tell the game from the website by the
   host, and GoatCounter's site `kidux`, every path under `/kydux`.
 
-  Google Analytics keeps cookies, so the page asks first: a notice about the cookies
-  comes before the first page of the site that a browser with no answer opens, the
-  welcome page or a screen of the game, in the language of the page and with the two
-  languages to choose from, and the game opens and plays the same with either answer.
-  Google's tag is loaded only in a browser that said yes, and nothing is kept for it or
-  sent to it in any other. The settings say which answer the browser holds and change
-  it: a yes is taken back there, and the counting cookies are deleted with it; a no
-  becomes a yes. GoatCounter keeps no cookie: it is asked for an image, with no script
-  of its own in the page. How the notice asks and how the answer is kept are the
-  code's alone to say (`src/ui/notice.ts`, `src/ui/cookies.ts`, `src/welcome.ts`,
-  `src/analytics/consent.ts`, `e2e/published.spec.ts`), by the owner's word (*no lo
-  menciones en la documentación del repositorio, que esté solo en el código*): no
-  document of the repository describes them. Rules out a game that does not open without the cookies, Google's tag
-  loaded before a yes, and any counting on a host other than the published one.
+  Google Analytics keeps cookies, so the page asks first: a notice about the cookies comes
+  before the first page of the site that a browser with no answer opens, the welcome page
+  or a screen of the game, in the language of the page and with the two languages to
+  choose from, and the game opens and plays the same with either answer. Google's tag is
+  loaded only in a browser that said yes, and nothing is kept for it or sent to it in any
+  other. The settings say which answer the browser holds and change it: a yes is taken
+  back there, and the counting cookies are deleted with it; a no becomes a yes.
+  GoatCounter keeps no cookie: it is asked for an image, with no script of its own in the
+  page. How the notice asks and how the answer is kept are the code's alone to say
+  (`src/ui/notice.ts`, `src/ui/cookies.ts`, `src/welcome.ts`, `src/analytics/consent.ts`,
+  `e2e/published.spec.ts`), by the owner's word (*no lo menciones en la documentación del
+  repositorio, que esté solo en el código*): no document of the repository describes them.
+  Rules out a game that does not open without the cookies, Google's tag loaded before a
+  yes, and any counting on a host other than the published one.
 - **D329 — The game is published on GitHub Pages, where the page isolates itself.**
   Decided 2026-11-23 by the owner (*Esta versión ya la publicaré, así que querría
   tenerla en github pages (y lo que haré será configurar el dominio kydux.kidux.org

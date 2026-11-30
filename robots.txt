@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kydux.kidux.org/sitemap.xml

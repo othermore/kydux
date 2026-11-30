@@ -12,6 +12,10 @@
       "title": "El editor de código",
       "text": "Aquí es donde escribes tu programa para controlar a tu personaje en el juego. Escribes una instrucción en cada línea y con ellas le dices al personaje lo que debe hacer."
     },
+    "lists": {
+      "title": "Lo que tienes",
+      "text": "Esta caja muestra lo que tu programa tiene para usar: por ahora, solo `wizard`, que es tu {mago|maga}. Al hacer clic en un nombre, se escribe en tu programa. Escribe un punto después, y el editor te muestra lo que {el mago|la maga} puede hacer, para elegir."
+    },
     "run": {
       "title": "Ejecutar y Reiniciar",
       "text": "El botón *Ejecutar* hace que {el mago|la maga} haga lo que dice el programa. El botón *Reiniciar* vuelve a poner todo en donde empezó."

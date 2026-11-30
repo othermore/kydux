@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kydux.kidux.org/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/"/>
+  </url>
+</urlset>

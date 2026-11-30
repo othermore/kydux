@@ -1,94 +1,60 @@
-// The notice about cookies (D328): on the published game, the first thing on the page
-// until it is answered. It is one line and two buttons, to accept and to refuse.
-// Refusing takes two presses: the first brings the whole of why, what the game counts
-// and what it never sends, and the question whether the reader is sure; the second is
-// the no, and the game opens without the cookies. A yes is for good; a no lasts a day
-// and a half, and the notice asks again after it. The settings say which answer the
-// browser holds, and hold the button that changes it.
+// The notice about cookies on the game's page (D328), drawn by ui/notice.ts in the
+// game's language with a button for each language, until it has its answer; and the
+// settings' words about the cookies.
 
-import * as analytics from '../analytics/analytics';
-import { accept, accepted, refuse, withdraw } from '../analytics/consent';
+import { accept, accepted, withdraw } from '../analytics/consent';
 import { currentLanguage, languages, setLanguage, t } from '../i18n';
 import { element } from './dom';
+import { cookieNotice, type NoticeWords } from './notice';
+
+/** The notice's words in the game's language. */
+function words(): NoticeWords {
+  return {
+    title: t('cookies.title'),
+    accept: t('cookies.accept'),
+    refuse: t('cookies.refuse'),
+    why_title: t('cookies.why_title'),
+    text: t('cookies.text'),
+    detail: t('cookies.detail'),
+    sure: t('cookies.sure'),
+    accept_them: t('cookies.accept_them'),
+    refuse_sure: t('cookies.refuse_sure'),
+    picture_alt: t('about.hero_alt'),
+  };
+}
+
+/** A button for each language, the game's own not to be pressed. */
+function tongues(): HTMLElement {
+  return element(
+    'p',
+    { className: 'cookie-languages' },
+    languages.map((lang) => {
+      const button = element(
+        'button',
+        { type: 'button', className: 'quiet-button small', lang, disabled: lang === currentLanguage() },
+        [t(`language.${lang}`)],
+      );
+      button.dataset.language = lang;
+      button.addEventListener('click', () => setLanguage(lang));
+      return button;
+    }),
+  );
+}
 
 /** Shows the notice in `page` and calls `onAnswered`, once, when the cookies are
  * accepted or refused: the notice is gone by then. */
 export function showCookieNotice(page: HTMLElement, onAnswered: () => void): void {
-  // Whether the reader has pressed Refuse once, and reads the whole of why.
-  let asked = false;
-  const node = element('div', { className: 'cookie-notice', id: 'cookie-notice' });
-  const close = () => {
-    document.removeEventListener('kydux:language', draw);
-    node.remove();
-    onAnswered();
-  };
-  const yes = () => {
-    accept();
-    close();
-  };
-  const no = () => {
-    if (asked) {
-      refuse();
-      analytics.goat({ path: '/cookies/refused', title: 'cookies refused' }, true);
-      close();
-      return;
-    }
-    asked = true;
-    analytics.goat({ path: '/cookies/why', title: 'cookies why' }, true);
-    draw();
-    node.querySelector<HTMLElement>('#cookies-accept')?.focus();
-  };
-  function draw(): void {
+  const again = () => {
     document.title = t('cookies.page_title');
-    const acceptButton = element('button', { type: 'button', className: 'big-button', id: 'cookies-accept' }, [
-      asked ? t('cookies.accept_them') : t('cookies.accept'),
-    ]);
-    acceptButton.addEventListener('click', yes);
-    const refuseButton = element('button', { type: 'button', className: 'quiet-button', id: 'cookies-refuse' }, [
-      asked ? t('cookies.refuse_sure') : t('cookies.refuse'),
-    ]);
-    refuseButton.addEventListener('click', no);
-    const buttons = element('p', { className: 'cookie-buttons' }, [acceptButton, refuseButton]);
-    const tongues = element(
-      'p',
-      { className: 'cookie-languages' },
-      languages.map((lang) => {
-        const button = element(
-          'button',
-          { type: 'button', className: 'quiet-button small', lang, disabled: lang === currentLanguage() },
-          [t(`language.${lang}`)],
-        );
-        button.dataset.language = lang;
-        button.addEventListener('click', () => setLanguage(lang));
-        return button;
-      }),
-    );
-    const words = asked
-      ? [
-          element('h1', { id: 'cookies-title' }, [t('cookies.why_title')]),
-          element('p', {}, [t('cookies.text')]),
-          element('p', {}, [t('cookies.detail')]),
-          element('p', { id: 'cookies-sure', className: 'cookie-question' }, [t('cookies.sure')]),
-          buttons,
-        ]
-      : [element('h1', { id: 'cookies-title' }, [t('cookies.title')]), buttons];
-    node.dataset.step = asked ? 'why' : 'short';
-    node.replaceChildren(
-      element('section', { className: 'cookie-card panel' }, [
-        element('img', {
-          className: 'cookie-picture',
-          src: `${import.meta.env.BASE_URL}about/welcome-castle.webp`,
-          alt: t('about.hero_alt'),
-        }),
-        element('div', { className: 'cookie-words' }, words),
-      ]),
-      tongues,
-    );
-  }
-  document.addEventListener('kydux:language', draw);
-  draw();
-  page.replaceChildren(node);
-  analytics.goat({ path: '/cookies', title: 'cookies' });
+    notice.draw();
+  };
+  const notice = cookieNotice(words, tongues, () => {
+    document.removeEventListener('kydux:language', again);
+    onAnswered();
+  });
+  document.title = t('cookies.page_title');
+  document.addEventListener('kydux:language', again);
+  page.replaceChildren(notice.node);
 }
 
 /** The settings' words about the cookies: which answer this browser holds, and the

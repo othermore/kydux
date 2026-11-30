@@ -744,7 +744,8 @@
   },
   "about": {
     "link": "Qué es Kydux",
-    "page_title": "Kydux — qué es",
+    "page_title": "Kydux — Un juego para aprender Python",
+    "description": "Aprende a programar mientras juegas. Ayuda a un joven mago a desentrañar los misterios del castillo de Arvelia. Kydux es un juego para niños a partir de 8 años que quieren aprender Python.",
     "hero_alt": "El castillo de Arvelia, en lo alto de su colina junto al lago, al anochecer, con el pueblo a sus pies",
     "hero_title": "Aprende Python con magia",
     "hero_text": "Llegas a un colegio de magia, y cada paso que das allí lo das escribiendo programas de verdad.",

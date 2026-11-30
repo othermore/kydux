@@ -249,12 +249,15 @@ BRACED_BAR = re.compile(r"\{[^{}\n]*\|[^{}\n]*\}")
 GENDERED = {"es": re.compile(r"\bmag[oa]\b", re.IGNORECASE)}
 #: The owner's words where `mago` is someone else, never the wizard: a wizard who was
 #: killed, whose soul's leavings are the black threads (chapter 5, *Lo que trajo el
-#: familiar*), and the author of the book the friend has read (*El rastro*).
+#: familiar*), and the author of the book the friend has read (*El rastro*); and the
+#: welcome page's description, which says what the game is of any child who plays it,
+#: before a wizard is made (D373).
 NOT_THE_WIZARD = {
     "es": (
         "del alma de un mago",
         "Un mago al que debieron matar",
         "del prestigioso mago Juni Tamari",
+        "Ayuda a un joven mago a desentrañar",
     )
 }
 #: The words that choose the wizard's gender, which name it on purpose.

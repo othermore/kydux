@@ -744,7 +744,8 @@
   },
   "about": {
     "link": "About",
-    "page_title": "Kydux — about",
+    "page_title": "Kydux — A game for learning Python",
+    "description": "Learn to program while you play. Help a young wizard unravel the mysteries of the castle of Arvelia. Kydux is a game for children from 8 years old who want to learn Python.",
     "hero_alt": "The castle of Arvelia on top of its hill by the lake at dusk, with the village at its foot",
     "hero_title": "Learn Python with magic",
     "hero_text": "You arrive at a school of magic, and every step you take there, you take by writing real programs.",

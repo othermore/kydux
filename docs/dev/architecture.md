@@ -6131,3 +6131,12 @@ one overturns stays, marked as superseded.
   in silence after the click that opened it where the browser would have let it sound,
   a gesture carried from one page to the next in the tab's storage, and a message on
   the console of a browser that keeps the sound for a click.
+- **D373 — The welcome page's description says *un joven mago*, as the owner wrote it.**
+  Decided 2026-11-30 by the owner, while sprint 63 was built. The description a search
+  engine shows and a link shared carries (`about.description`, D368) is the owner's
+  Spanish word for word: *Ayuda a un joven mago a desentrañar los misterios del castillo
+  de Arvelia*. Its wizard is any child who comes to play, before a wizard is made, and
+  not the one the child makes: the words are no choice for the wizard (D37), and
+  `tools/i18n_check.py` names them among the texts where *mago* is not the child's wizard
+  (`NOT_THE_WIZARD`). Rules out a choice in the catalogue, read at its first side, for
+  words that speak of no wizard made.

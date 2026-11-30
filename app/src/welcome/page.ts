@@ -77,7 +77,7 @@ function el(name: string, attributes: Record<string, string | true | undefined> 
 }
 
 /** Data in a script element, which a browser neither draws nor runs: every `<` written
- * `<`, so that nothing in it ends the element. */
+ * `\u003c`, so that nothing in it ends the element. */
 function data(type: string, value: unknown, id?: string): string {
   return el('script', { type, id }, [JSON.stringify(value).replace(/</g, '\\u003c')]);
 }
@@ -259,7 +259,7 @@ function aboutScreen(page: WelcomePage, t: Words): string {
   ]);
 }
 
-/** The page's body, in `main#app`: the header with the mark, the name, the link to Kidux
+/** The page's body, in `#app`: the header with the mark, the name, the link to Kidux
  * OS and the languages, each a link to its page (D339); the note for a hand-held device,
  * hidden until the page's script shows it (D370); the welcome; and the foot with the
  * version and the build, and no link (D365). The classes and ids are the game's own, so

@@ -6323,3 +6323,120 @@ one overturns stays, marked as superseded.
   door's. Rules out naming an owner the level does not hold, a familiar still to be
   described among them; the wizard's position as an owner; and this answer for a
   familiar's missing method (D271) or in a lesson's code box, which has no lists.
+- **D379 — A lesson has a short form, and a game reads its lessons short or long.**
+  Decided 2026-12-01 by the owner (*reducir mucho las lecciones y los textos
+  explicativos, y, en su lugar, dar esas lecciones de forma reactiva cuando un niño
+  falle al intentar algo*; and on the setting: *que sea un parámetro de configuración,
+  por defecto activado. Así se puede volver al modo estandar en que se muestra la
+  lección entera antes*, *en la partida*, *Lecciones cortas / largas está bien*, and of
+  the games begun before, *pasan al modo rápido*). A lesson's short form is
+  `short.<lang>.md` beside its pages: the lesson's title and one page of 80 words at
+  most outside its code, with one block at most, tried on the page when it is fenced as
+  a page's block to try (D354). It says what the level after it cannot be started
+  without: the idea in a sentence or two and how it is written; what a child needs only
+  after a mistake is a reply's (D380), and the rest is the whole lesson's. A game reads
+  its lessons short or long (`Progress.lessonLength`, *Lecciones: cortas / largas* in
+  the settings): the length is the game's own and not the machine's, short in a new
+  game and in a game begun before. Read short, a lesson's address shows its short form,
+  with *Leer la lección entera* under it and *¡A jugar!* to go on, and the whole lesson,
+  when the child opens it, asks for no block. Read long, a lesson is its pages one
+  after another, each block tried (D354). A lesson with no short form is read whole in
+  both. The whole lesson is also what the level's *Lección* button opens (D71) and what
+  a reply's link opens, at the reply's page. Rules out a short form that takes the
+  place of the lesson's pages, which stay as they are; the length as a setting of the
+  machine, which a brother's game would take; and a short form with more than one page.
+- **D380 — A lesson replies to a failed run, in the answer's card.** Decided 2026-12-01
+  by the owner (the same words, and *Respuesta abierta y luego plegada, y gratis: OK a
+  todo*). A reply is a title and a text of 45 words at most, with code or without, and
+  with one line after the code where the code alone would leave the child without the
+  next thing to do (`replies.<lang>.json`), and `lesson.json` says, for each of its
+  lesson's replies, the signals of a run it answers and the lesson's page it comes from
+  (D381). A run that fails brings one reply at most, picked by the world
+  (`kydux_world.replies`, given back as the run's `reply`): the card shows it under the
+  game's own sentence (D22, D349, D378), which stays the card's first words, with the
+  lesson's name, the reply and a link that opens the lesson at that page and comes back
+  to the level with the program kept. A reply comes unfolded the first time a level shows
+  it and folded after, with a fold of its own (D363), and costs no star and no hint. An
+  error or a told word that has no reply is answered by the game's sentence alone: no
+  reply is looked for further. A member asked of an object that lacks it, answered with
+  who has it (D378), brings the reply for that mistake when one holds. A level takes
+  replies only when a lesson of its own (the lesson before it, and those right before
+  that one with no level between) holds some: the lessons of chapters 1 and 2 hold them,
+  and a level after them is answered as a level with none. Rules out more than one reply
+  a run; a reply in place of the game's sentence; a reply that opens a window over the
+  level; a reply that costs a star; and a reply kept from an earlier lesson in a level
+  whose own lesson has none, where it answers what the level did not ask.
+- **D381 — A reply answers a signal of the run, and the signals are asked in one order.**
+  Decided 2026-12-01. A signal is `family:value`, read by the world from the run alone:
+  `new` (a check of D382), `error` (the kind of the error's explanation, D22), `told`
+  (the key of a word the game told the child), `blocked` (the reason the wizard could not
+  act), `noted` (an event that says something went unheard or the wrong way), `status`
+  (too many steps, caught), `advice` (D349), `goal` (the kind of a goal unmet, a bonus
+  aside), `bump` (what the wizard walked into) and `late` (the program left as given). A
+  value may say more after a dot (`cast_nothing.zelim`, the spell; `collect.found`, a
+  thing to pick up that a find of the program gave; `given_unchanged.notes`, a given
+  program with comments): a reply names such a value whole, so that it answers that case
+  and no other. A reply names its signals, each with a `*` or without: with it, the reply
+  holds in its lesson's levels and in every level after; without, in its lesson's levels
+  alone. The world asks them in this order and stops at the first with a reply: what
+  stopped the program (`new`, `error`, `told`); then what the wizard could not do and
+  what was noted (`blocked`, a word told that did not stop the run, `noted`, `status`,
+  `advice`), in the level's own lessons and in the lessons before, the nearest first;
+  then the goals unmet and the bumps, in the level's own lessons; then the same in the
+  lessons before; and last the program left as given. The order goes from what the run
+  says for certain to what it only lets one guess: an error is the mistake itself, a goal
+  unmet is the mistake of many programs. The star and the order live in the world alone;
+  the page gives a level the lessons before it with their replies as written. Every wrong
+  program of a level with replies says the reply it brings (`wrong/replies.json`), and a
+  test runs them all. Rules out a reply picked by the page; a signal read from the
+  program's text by the page; and the weak signal of the program left as given before any
+  other.
+- **D382 — Nine things a program does are told apart for a reply, and the world keeps
+  what the program's finds gave.** Decided 2026-12-01 by the owner (*Las 11
+  comprobaciones nuevas: OK a las 7 primeras y luego lo demás*; and, on the replies'
+  texts, the two more and what each reply waits for: *Esto también debería decirlo si el
+  niño intenta algo como mi_hallazgo = wizard.find_nearest("mi_hallazgo")*, *Solo en los
+  niveles que tengan comentarios*, *debería ser diferente según el hechizo que se
+  espere*, *Solo diría esto si se ha encontrado algo y lo que se ha encontrado tiene un
+  objetivo que requiera cogerlo*). The world tells apart, for the signals `new` and
+  `late` of D381: an empty program; a spell's name said with `say`; a word said or cast
+  that is one of the level's but for its capitals; a word written without quotes, a name
+  the program never made; a line that gives a name and that Python cannot read (the run
+  ends on a syntax error, and its line holds an `=` before any parenthesis, quote or
+  comment, and begins with no word of a statement); a find asked a word that is no kind
+  of thing nor of actor of the game; a spell cast where it does nothing (its effect acts
+  on nothing, and the `cast` event says so), with the spell in the signal's value, since
+  each spell's reply says its own name and what it needs; a closed door with no seal
+  walked into before it heard its word (the `bump` event says so), in a run where no word
+  went unheard, since a word said to a sealed door is the seal's reply; and the program
+  run as the level gave it, comments aside, with the value saying whether the given
+  program holds comments, since the reply that sends the child to read them comes only
+  where there are some. The world keeps what each find of the run was asked and gave
+  (`World.finds`), in no event and in no result: from it come the find's made-up word,
+  and the goal of a thing to pick up that a find gave (`goal:collect.found`), told apart
+  from the goal of a thing never looked for (`goal:collect`). The four that read the
+  program read its tree (`ast`), as the advice does (D349), and say nothing of a program
+  that does not parse; the line that gives a name is the one check that reads a line's
+  text, a program that does not parse having no tree. Each is a mistake the game answers
+  with *todavía no* alone, or with a sentence that does not say what to change. A check
+  that brings the run's reply stays before who has the member (D378): it says more
+  exactly what went wrong. Rules out any other check that reads the program with a
+  pattern of text; a check that changes what a run does or what the scene shows; one
+  reply for every spell that does nothing, and one for every program left as given; a
+  reply that tells a child to pick up what the program never found; and the checks of
+  mistakes the first two chapters do not hold (an attribute called, one `=` in a
+  condition, a direction without quotes, a function never called), which come with the
+  chapters that hold them.
+- **D383 — A child stuck is offered the lesson, and then the hint.** Decided 2026-12-01
+  by the owner (on the runs no reply fits: the proposal's rule, accepted). The game
+  keeps, for a level, what the last failed run failed on (its reply, the game's own
+  sentence for an error, or nothing) and how many runs in a row failed on it. After two
+  failed runs in a row that nothing answers, or three on the same thing, the answer's
+  card offers *¿Repasamos la lección?*, which opens the level's lesson whole; after
+  three in a row that nothing answers, it also says that the *Pista* button can help,
+  and the button shows a ring until it is pressed or the program runs again. A run won
+  ends the count; a run the child stopped does not count. The runs nothing answers are
+  the programs written well that count the cells wrong, which no rule reads: the offer
+  is their answer. The same in a game that reads its lessons long. Rules out a hint
+  given without the child asking for it (a hint costs a star, D57); the offer at the first
+  failed run; and the lesson opened by itself.

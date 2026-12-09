@@ -1,5 +1,5 @@
-"""A lesson's reply to a failed run (D380 to D382, D389): the signals of a run, their
-order, the choice, the ten checks, what the finds gave; and every wrong program of a level
+"""A lesson's reply to a failed run (D380 to D382, D389, D393 to D395): the signals of a
+run, their order, the choice, the checks, what the finds gave; and every wrong program of a level
 whose lessons reply brings the reply its level's wrong/replies.json says.
 
 A level is built here as the page gives it to the world (app/src/main.ts): with the
@@ -436,7 +436,7 @@ def test_a_blocked_action_gives_its_reason_and_the_status_too_many_steps():
     assert found[:2] == ["blocked:nothing", "status:too_many_ticks"]
 
 
-# The ten checks.
+# The checks.
 
 SEALED = {
     "id": "sealed",
@@ -602,7 +602,7 @@ LIBRARY = {
 @pytest.mark.parametrize("word", ["my_find", "libro", "treasure"])
 def test_a_find_asked_a_word_that_is_no_kind_is_told_apart(word):
     code = f'my_find = wizard.find_nearest("{word}")\nmy_find.reveal()\n'
-    assert new(code, LIBRARY) == ["new:find_unknown_word"]
+    assert new(code, LIBRARY) == ["new:find_unknown_word", "new:empty_variable"]
 
 
 @pytest.mark.parametrize(
@@ -741,3 +741,194 @@ def test_a_failed_run_of_a_level_with_replies_always_says_what_it_failed_on():
     assert result.failure == "a/x"
     assert run_code(level(), "wizard.move_right(1, 2)\n").failure == "own:error:arguments"
     assert run_code(level(entries=[]), "wizard.wait()\n").failure == "none"
+
+
+# The checks of a level to fix run as given, of chapters 3 to 5's mistakes and of a name
+# that does not exist (D393 to D395). A level of chapters 3 to 5 is given the replies it
+# will have once its own lessons hold some.
+
+
+def starting_code(level_id: str, lang: str = "en") -> str:
+    """A level's starting code, as its text gives it."""
+    text = json.loads((LEVELS / level_id / f"text.{lang}.json").read_text(encoding="utf-8"))
+    return text["starting_code"]
+
+
+def test_a_level_to_fix_run_as_given_is_told_apart_first_of_every_check():
+    plain = checked("the-wrong-door", starting_code("the-wrong-door"), always=True)
+    assert plain[0] == "new:fix_unchanged.plain"
+    notes = checked("the-check", starting_code("the-check"), always=True)
+    assert notes[0] == "new:fix_unchanged.notes"
+
+
+def test_a_level_to_improve_run_as_given_is_no_level_to_fix_and_its_last_signal_is_late():
+    found = signals_in(as_given("the-three-doors", always=True), starting_code("the-three-doors"))
+    assert not [one for one in found if one.startswith("new:fix_unchanged")]
+    assert found[-1] == "late:given_unchanged.plain"
+
+
+def test_a_level_to_fix_run_with_one_number_changed_is_not_as_given():
+    given = starting_code("the-wrong-door")
+    changed = given.replace("move_left(3)", "move_left(4)")
+    assert changed != given
+    found = checked("the-wrong-door", changed, always=True)
+    assert not [one for one in found if one.startswith("new:fix_unchanged")]
+
+
+STATUES = (
+    "if dask.facing == {}:\n    wizard.move_down(2)\nwizard.move_right(4)\nwizard.move_down(2)\n"
+)
+
+
+def test_a_direction_without_quotes_in_a_comparison_is_told_apart():
+    assert "new:bare_direction" in checked("by-the-statues", STATUES.format("up"), always=True)
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        'up = "up"\n' + STATUES.format("up"),
+        STATUES.format('"up"'),
+        "wizard.move_up()\n",
+    ],
+)
+def test_a_direction_given_a_value_or_in_quotes_or_a_method_is_not(code):
+    assert "new:bare_direction" not in checked("by-the-statues", code, always=True)
+
+
+def test_a_function_defined_and_never_called_is_told_apart():
+    assert new("def walk():\n    wizard.move_right(6)\n") == ["new:def_never_called"]
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        "def walk():\n    wizard.move_right(6)\nwalk()\n",
+        "class Walker:\n    def walk(self):\n        wizard.move_right(6)\n",
+        "def walk():\n    wizard.move_right(6)\nwizard.move_right(1, 2)\n",
+    ],
+)
+def test_a_function_called_a_method_of_a_class_or_a_run_ended_on_an_error_is_not(code):
+    assert "new:def_never_called" not in new(code)
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        'if dask.facing = "up":\n    wizard.move_down(2)\n',
+        "while x = 1:\n    wizard.move_down(2)\n",
+    ],
+)
+def test_one_equals_in_a_condition_is_told_apart(code):
+    assert checked("by-the-statues", code, always=True) == ["new:single_equals"]
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        'if dask.facing == "up"\n    wizard.move_down(2)\n',
+        "steps = = 2\nwizard.move_right(steps)\n",
+        'if dask.facing == "a=b" wizard.move_down(2)\n',
+    ],
+)
+def test_a_condition_with_no_colon_a_line_that_gives_a_name_or_an_equals_in_a_string_is_not(code):
+    assert "new:single_equals" not in checked("by-the-statues", code, always=True)
+
+
+DOORS = "if left_door.locked:\n    wizard.move_down(2)\n{}\n    wizard.move_down(2)\n"
+
+
+@pytest.mark.parametrize("line", ["else right_door.locked:", "else"])
+def test_an_else_given_a_condition_or_left_without_its_colon_is_told_apart(line):
+    assert checked("left-or-right", DOORS.format(line), always=True) == ["new:else_shape"]
+
+
+def test_an_else_moved_in_too_far_is_an_indentation_and_not_an_else_badly_made():
+    code = DOORS.format("  else:")
+    assert checked("left-or-right", code, always=True) == []
+    assert run_code(as_given("left-or-right"), code).error.explanation["kind"] == "indentation"
+
+
+@pytest.mark.parametrize(
+    ("level", "code"),
+    [
+        ("the-dark-tunnel", "print(wizard.position())\n"),
+        ("left-or-right", "if left_door.locked():\n    wizard.move_down(2)\n"),
+    ],
+)
+def test_an_attribute_of_the_game_called_is_told_apart(level, code):
+    assert checked(level, code, always=True) == ["new:attribute_called"]
+
+
+@pytest.mark.parametrize("code", ["print(wizard.position)\n", "steps = 3\nsteps()\n"])
+def test_an_attribute_read_or_a_number_called_is_not(code):
+    assert "new:attribute_called" not in checked("the-dark-tunnel", code, always=True)
+
+
+RINGS = "def two_rings(to_second, to_next):\n    wizard.move_up(2)\n\n{}\n"
+
+
+@pytest.mark.parametrize("call", ["two_rings(2)", "two_rings(2, 3, 4)"])
+def test_a_function_of_the_program_called_with_another_count_is_told_apart(call):
+    assert checked("the-race", RINGS.format(call), always=True) == ["new:function_arguments"]
+
+
+def test_a_method_of_the_game_or_a_class_made_with_another_count_is_its_error_s():
+    found = signals_in(as_given("the-race", always=True), "wizard.move_up(1, 2)\n")
+    assert "new:function_arguments" not in found
+    assert "error:arguments" in found
+    made = (
+        "class Fox(Familiar):\n    def __init__(self, name, color):\n        self.name = name\n"
+        '        self.color = color\n\npimu = Fox("Pimu")\nwizard.cast("minka")\n'
+    )
+    found = signals_in(as_given("one-line-in-the-book", always=True), made)
+    assert "new:function_arguments" not in found
+    assert "error:object_arguments" in found
+
+
+@pytest.mark.parametrize(
+    ("level", "code", "check"),
+    [
+        ("the-reading-room", "wizard.move_right(steps)\nsteps = 3\n", "used_before_given"),
+        ("the-corridor", "move_down()\n", "action_alone"),
+        ("the-fallen-book", 'book = find_nearest("book")\n', "action_alone"),
+        ("the-corridor", "wizzard.move_down()\n", "unknown_object"),
+        ("wennas-door", "puerta.open()\n", "unknown_object"),
+    ],
+)
+def test_a_name_that_does_not_exist_is_told_apart_by_how_it_is_written(level, code, check):
+    assert checked(level, code) == [f"new:{check}"]
+
+
+@pytest.mark.parametrize("code", ["wizard.move_right(ocho)\n", "g()\n"])
+def test_a_word_of_the_child_s_own_or_an_unknown_function_is_none_of_the_three(code):
+    found = signals_in(as_given("the-corridor"), code)
+    assert "error:unknown_name" in found
+    assert not [one for one in found if one.startswith("new:")]
+
+
+def test_nothing_asked_for_an_attribute_is_told_apart():
+    code = 'k = wizard.find_nearest("key")\nprint(k.position)\n'
+    assert checked("the-shed", code, always=True) == ["new:empty_variable"]
+
+
+def test_a_find_in_the_dark_is_told_apart_and_comes_before_nothing_asked():
+    code = 'k = wizard.find_nearest("key")\nprint(k.position)\n'
+    assert checked("the-dark-room", code, always=True) == [
+        "new:find_in_the_dark",
+        "new:empty_variable",
+    ]
+    lit = 'wizard.cast("kirra")\n' + code
+    assert checked("the-dark-room", lit, always=True) == []
+    assert checked("the-shed", 'k = wizard.find_nearest("key")\n', always=True) == []
+
+
+def test_a_level_to_fix_run_as_given_comes_before_every_other_check():
+    fix = {**ROOM, "kind": "fix"}
+    code = 'wizard.say("zelim")\n'
+    assert new(code, fix, code) == [
+        "new:fix_unchanged.plain",
+        "new:spell_said",
+        "late:given_unchanged.plain",
+    ]
+    assert new(code, ROOM, code) == ["new:spell_said", "late:given_unchanged.plain"]

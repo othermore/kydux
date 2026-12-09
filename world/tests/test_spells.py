@@ -51,12 +51,14 @@ def test_the_spell_breaks_the_seal_of_the_door_beside_the_wizard_and_only_there(
     world.wizard.pick_up()
     world.wizard.move_left()
     world.wizard.cast("zelim")
-    assert last(world) == ("wizard", "cast", {"spell": "zelim", "at": [1, 1]})
+    # Away from the door the spell acts on nothing, and its cast says so (D382).
+    assert last(world) == ("wizard", "cast", {"spell": "zelim", "at": [1, 1], "nothing": True})
     door = world.things["seal"]
     assert door.sealed and not door.is_open
     world.wizard.move_right()
     world.wizard.cast("zelim")
     tick = world.events[-1].tick
+    assert "nothing" not in world.events[-2].data
     assert [(e.actor, e.kind, e.tick) for e in world.events[-2:]] == [
         ("wizard", "cast", tick),
         ("seal", "open", tick),

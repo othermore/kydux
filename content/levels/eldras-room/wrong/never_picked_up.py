@@ -1,0 +1,6 @@
+other_book = wizard.find_nearest("book")
+other_book.reveal()
+wizard.move_up()
+wizard.cast("fendra", other_book)
+wizard.move_down()
+wizard.give(other_book)

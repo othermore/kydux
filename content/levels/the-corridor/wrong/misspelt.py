@@ -1,0 +1,5 @@
+wizard.move_down()
+wizard.move_down()
+wizard.move_down()
+wizard.move_lefft()
+wizard.move_left()

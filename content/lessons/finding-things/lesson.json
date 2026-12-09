@@ -4,5 +4,45 @@
   "teaches": [
     "wizard.find_nearest",
     "thing.reveal"
+  ],
+  "replies": [
+    {
+      "id": "keep",
+      "when": [
+        "advice:found_not_kept*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "game_word",
+      "when": [
+        "new:find_unknown_word*",
+        "error:search_word*",
+        "error:search_word_kept*",
+        "advice:variable_not_own*"
+      ],
+      "page": 3
+    },
+    {
+      "id": "its_methods",
+      "when": [
+        "error:method_elsewhere"
+      ],
+      "page": 4
+    },
+    {
+      "id": "reveal_it",
+      "when": [
+        "goal:uses"
+      ],
+      "page": 4
+    },
+    {
+      "id": "not_carried",
+      "when": [
+        "goal:collect.found*"
+      ],
+      "page": 1
+    }
   ]
 }

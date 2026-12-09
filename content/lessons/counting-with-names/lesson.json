@@ -1,5 +1,21 @@
 {
   "id": "counting-with-names",
   "speaker": "wenna",
-  "teaches": []
+  "teaches": [],
+  "replies": [
+    {
+      "id": "order",
+      "when": [
+        "error:arguments"
+      ],
+      "page": 2
+    },
+    {
+      "id": "rest",
+      "when": [
+        "blocked:far"
+      ],
+      "page": 3
+    }
+  ]
 }

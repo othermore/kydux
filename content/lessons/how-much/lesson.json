@@ -3,5 +3,28 @@
   "speaker": "friend",
   "teaches": [
     "concept:arguments"
+  ],
+  "replies": [
+    {
+      "id": "fewer_lines",
+      "when": [
+        "goal:lines_under"
+      ],
+      "page": 1
+    },
+    {
+      "id": "count",
+      "when": [
+        "goal:no_bumps"
+      ],
+      "page": 2
+    },
+    {
+      "id": "own_arguments",
+      "when": [
+        "error:arguments*"
+      ],
+      "page": 2
+    }
   ]
 }

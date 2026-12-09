@@ -3,5 +3,30 @@
   "speaker": "friend",
   "teaches": [
     "wizard.cast"
+  ],
+  "replies": [
+    {
+      "id": "cast_not_say",
+      "when": [
+        "new:spell_said*"
+      ],
+      "page": 1
+    },
+    {
+      "id": "where",
+      "when": [
+        "new:cast_nothing.zelim*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "sealed",
+      "when": [
+        "blocked:sealed*",
+        "noted:unheard*",
+        "goal:open"
+      ],
+      "page": 2
+    }
   ]
 }

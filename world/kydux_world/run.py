@@ -18,6 +18,7 @@ from .advice import advise
 from .explain import NotCalled, check_called, explain, index_explanation
 from .goals import GoalResult
 from .level import Level
+from .replies import answer
 from .sandbox import child_builtins
 from .world import CHILD, Caught, Event, Refused, TooManyTicks, World
 
@@ -199,6 +200,12 @@ class RunResult:
     #: The game's advice for a run that did not win, each a kind and its parameters, the
     #: first said under the outcome's words (D349).
     advice: list[dict[str, Any]] = field(default_factory=list)
+    #: In a level that carries replies, for a run that failed (D380): the lesson's reply
+    #: picked, `{"lesson", "id", "page", "by"}`; the reply for a member another object
+    #: has (D378); and what the run failed on (kydux_world.replies).
+    reply: dict[str, Any] | None = None
+    reply_elsewhere: dict[str, Any] | None = None
+    failure: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         found: dict[str, Any] = {
@@ -218,6 +225,12 @@ class RunResult:
             found["passes"] = self.passes
         if self.advice:
             found["advice"] = self.advice
+        if self.reply is not None:
+            found["reply"] = self.reply
+        if self.reply_elsewhere is not None:
+            found["reply_elsewhere"] = self.reply_elsewhere
+        if self.failure is not None:
+            found["failure"] = self.failure
         return found
 
 
@@ -313,6 +326,9 @@ def _run_world(level: Level, code: str, verdict: str = "rehearsal") -> RunResult
         )
         for index, spec in enumerate(level.goals)
     ]
+    advice = advise(level, code, status == "won", goals)
+    # A lesson's reply to a run that failed, in a level that carries replies (D380).
+    answered = answer(level, code, world, status, asdict(error) if error else None, goals, advice)
     return RunResult(
         status,
         list(world.events),
@@ -321,7 +337,10 @@ def _run_world(level: Level, code: str, verdict: str = "rehearsal") -> RunResult
         stdout.getvalue(),
         error,
         familiar=world.familiar_result(),
-        advice=advise(level, code, status == "won", goals),
+        advice=advice,
+        reply=answered.reply if answered else None,
+        reply_elsewhere=answered.elsewhere if answered else None,
+        failure=answered.failure if answered else None,
     )
 
 

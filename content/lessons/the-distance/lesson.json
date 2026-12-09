@@ -3,5 +3,14 @@
   "speaker": "wenna",
   "teaches": [
     "thing.distance_to"
+  ],
+  "replies": [
+    {
+      "id": "changes",
+      "when": [
+        "blocked:nothing"
+      ],
+      "page": 4
+    }
   ]
 }

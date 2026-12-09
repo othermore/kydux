@@ -3,5 +3,14 @@
   "speaker": "friend",
   "teaches": [
     "concept:comments"
+  ],
+  "replies": [
+    {
+      "id": "level_notes",
+      "when": [
+        "late:given_unchanged.notes*"
+      ],
+      "page": 3
+    }
   ]
 }

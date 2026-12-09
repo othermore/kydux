@@ -38,8 +38,11 @@ lights (D355); `fault`, the
 explanation a fix level's given program stops with (D272); `to_find`, the kinds of
 thing the child is asked to find, none of which is a variable until the program finds it
 and keeps it (D344), a door, a hole or a bed being one by its id otherwise unless it says
-`"variable": false`; and `ways`, the ways the
-level is played, each one the same program must win (D51). A level may
+`"variable": false`; `ways`, the ways the
+level is played, each one the same program must win (D51); and `replies`, which the page
+writes and no level.json of content/ holds: the level's starting code as shown, its own
+lessons and the replies of the lessons before it, from which the world picks a lesson's
+reply to a failed run (D380, D381). A level may
 come with goals of its own, in a goals.py beside level.json, whose source
 the loader passes as `goals_source`.
 """
@@ -134,6 +137,55 @@ LEVEL_KINDS = ("practice", "fix", "improve", "challenge")
 WAY_FIELDS = ("id", "things", "actors", "carrying", "spells", "dark")
 FACINGS = ("up", "down", "left", "right")
 DEFAULT_SIGHT = 4
+
+
+#: The families of a run's signals a lesson's reply may answer (D381).
+SIGNAL_FAMILIES = (
+    "new",
+    "error",
+    "told",
+    "blocked",
+    "noted",
+    "status",
+    "advice",
+    "goal",
+    "bump",
+    "late",
+)
+#: A reply's signal: its family, a colon, its value, and a `*` where it holds in every
+#: level after its lesson's too (D381).
+_SIGNAL = re.compile(rf"^({'|'.join(SIGNAL_FAMILIES)}):[a-z0-9_.]+\*?$")
+_REPLY_ID = re.compile(r"^[a-z][a-z0-9_]*$")
+_LESSON_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+
+
+@dataclass(frozen=True)
+class ReplySpec:
+    """A lesson's reply as its lesson.json says it (D380): its id, the signals it answers
+    (`when`), and the page of the whole lesson its link opens, counted from 1."""
+
+    id: str
+    when: tuple[str, ...]
+    page: int
+
+
+@dataclass(frozen=True)
+class LessonReplies:
+    """A lesson before the level and its replies, in the order they are asked."""
+
+    lesson: str
+    replies: tuple[ReplySpec, ...]
+
+
+@dataclass(frozen=True)
+class Replies:
+    """What the page gives a level whose own lessons reply (D380, D381): the starting code
+    as the child is shown it, the level's own lessons, and every lesson before the level
+    that holds replies, in the course's order."""
+
+    given: str
+    own: tuple[str, ...]
+    lessons: tuple[LessonReplies, ...]
 
 
 @dataclass(frozen=True)
@@ -390,6 +442,8 @@ class Level:
     facing: str = "down"
     #: The kinds the level asks the child to find, which no thing of is a variable (D344).
     to_find: tuple[str, ...] = ()
+    #: The lessons' replies the page gives the level (D380), or None.
+    replies: Replies | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "Level":
@@ -584,6 +638,7 @@ class Level:
             fault=_fault(data.get("fault"), level_id, kind),
             facing=facing,
             to_find=_to_find(data.get("to_find", []), level_id, things),
+            replies=_replies(data.get("replies"), level_id),
         )
         told = _told(data.get("told"), level)
         level = replace(
@@ -1549,6 +1604,53 @@ def _voices(value: Any, shape: _Shape) -> dict[str, Position]:
             raise LevelError(f"{shape.level_id}: the voice {who} speaks from a cell [x, y]")
         found[who] = Position(*cell)
     return found
+
+
+def _replies(value: Any, level_id: str) -> Replies | None:
+    """The lessons' replies the page writes in the level (D380): `{"given": "<code>",
+    "own": ["<lesson>", ...], "lessons": [{"lesson": "<id>", "replies": [{"id": "<id>",
+    "when": ["<family>:<value>", ...], "page": <n>}, ...]}, ...]}`."""
+    if value is None:
+        return None
+    wrong = f"{level_id}: replies are the given code, the own lessons and the lessons' replies"
+    if not isinstance(value, dict) or set(value) != {"given", "own", "lessons"}:
+        raise LevelError(wrong)
+    given, own, lessons = value["given"], value["own"], value["lessons"]
+    if not isinstance(given, str) or not isinstance(own, list) or not isinstance(lessons, list):
+        raise LevelError(wrong)
+    if not all(isinstance(one, str) and _LESSON_ID.match(one) for one in own):
+        raise LevelError(f"{level_id}: replies' own lessons are lessons' ids")
+    found = []
+    for entry in lessons:
+        if not (
+            isinstance(entry, dict)
+            and set(entry) == {"lesson", "replies"}
+            and isinstance(entry["lesson"], str)
+            and _LESSON_ID.match(entry["lesson"])
+            and isinstance(entry["replies"], list)
+            and entry["replies"]
+        ):
+            raise LevelError(f"{level_id}: a lesson's replies are its id and a list of replies")
+        specs = []
+        for reply in entry["replies"]:
+            if not (
+                isinstance(reply, dict)
+                and set(reply) == {"id", "when", "page"}
+                and isinstance(reply["id"], str)
+                and _REPLY_ID.match(reply["id"])
+                and isinstance(reply["when"], list)
+                and reply["when"]
+                and all(isinstance(one, str) and _SIGNAL.match(one) for one in reply["when"])
+                and isinstance(reply["page"], int)
+                and not isinstance(reply["page"], bool)
+                and reply["page"] >= 1
+            ):
+                raise LevelError(
+                    f"{level_id}: a reply of {entry['lesson']} is an id, its signals and a page"
+                )
+            specs.append(ReplySpec(reply["id"], tuple(reply["when"]), reply["page"]))
+        found.append(LessonReplies(entry["lesson"], tuple(specs)))
+    return Replies(given, tuple(own), tuple(found))
 
 
 def _fault(value: Any, level_id: str, kind: str) -> str | None:

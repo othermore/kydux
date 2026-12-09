@@ -1,5 +1,29 @@
 {
   "id": "fendra",
   "speaker": "wenna",
-  "teaches": []
+  "teaches": [],
+  "replies": [
+    {
+      "id": "reach",
+      "when": [
+        "blocked:out_of_reach*",
+        "blocked:nothing_near*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "high",
+      "when": [
+        "blocked:too_high"
+      ],
+      "page": 1
+    },
+    {
+      "id": "hands",
+      "when": [
+        "blocked:not_carried*"
+      ],
+      "page": 2
+    }
+  ]
 }

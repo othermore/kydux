@@ -1116,3 +1116,37 @@ def test_every_kind_a_level_asks_to_find_has_its_words_in_the_notebook(lang):
     for path in sorted((CONTENT / "levels").glob("*/level.json")):
         for kind in json.loads(path.read_text(encoding="utf-8")).get("to_find", []):
             assert words["notebook"]["find"].get(kind), f"{path.parent.name}: {lang} lacks {kind}"
+
+
+#: A reply's signal in a lesson.json (D381): a family, its value, and a `*` where it
+#: holds after the lesson's levels too.
+SIGNAL = re.compile(
+    r"^(new|error|told|blocked|noted|status|advice|goal|bump|late):[a-z0-9_.]+\*?$"
+)
+
+
+@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.name)
+def test_a_lesson_s_replies_are_well_made(path):
+    """D380, D381: each reply an id of its own in the lesson, the signals it answers, and
+    a page of the whole lesson for its link."""
+    replies = json.loads((path / "lesson.json").read_text(encoding="utf-8")).get("replies")
+    if replies is None:
+        return
+    count = len(pages((path / f"{LANGUAGES[0]}.md").read_text(encoding="utf-8")))
+    ids = [reply["id"] for reply in replies]
+    assert replies and len(ids) == len(set(ids)), f"{path.name}: a reply's id twice"
+    for reply in replies:
+        assert set(reply) == {"id", "when", "page"}, f"{path.name}: {reply}"
+        assert re.match(r"^[a-z][a-z0-9_]*$", reply["id"]), f"{path.name}: {reply['id']}"
+        assert reply["when"], f"{path.name}/{reply['id']} answers no signal"
+        for signal in reply["when"]:
+            assert SIGNAL.match(signal), f"{path.name}/{reply['id']}: {signal}"
+        assert isinstance(reply["page"], int) and 1 <= reply["page"] <= count, (
+            f"{path.name}/{reply['id']}: page {reply['page']} of {count}"
+        )
+
+
+def test_no_level_of_content_holds_replies():
+    """The page writes a level's replies (D380); no level.json holds them."""
+    for path in sorted((CONTENT / "levels").glob("*/level.json")):
+        assert "replies" not in json.loads(path.read_text(encoding="utf-8")), path.parent.name

@@ -4,5 +4,30 @@
   "teaches": [
     "wizard.find_item",
     "wizard.give"
+  ],
+  "replies": [
+    {
+      "id": "new_program",
+      "when": [
+        "error:unknown_name",
+        "error:search_word",
+        "error:search_word_kept"
+      ],
+      "page": 1
+    },
+    {
+      "id": "in_hands",
+      "when": [
+        "error:arguments"
+      ],
+      "page": 2
+    },
+    {
+      "id": "beside",
+      "when": [
+        "blocked:nobody*"
+      ],
+      "page": 3
+    }
   ]
 }

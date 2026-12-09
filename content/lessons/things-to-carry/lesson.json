@@ -3,5 +3,15 @@
   "speaker": "friend",
   "teaches": [
     "wizard.pick_up"
+  ],
+  "replies": [
+    {
+      "id": "beside",
+      "when": [
+        "blocked:nothing*",
+        "blocked:too_high*"
+      ],
+      "page": 1
+    }
   ]
 }

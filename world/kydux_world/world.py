@@ -78,6 +78,16 @@ class Event:
         }
 
 
+@dataclass(frozen=True)
+class Find:
+    """A find of the program's (D382): the method, what it was asked, and the things and
+    actors it gave back, none, one or a list's."""
+
+    method: str
+    asked: object
+    gave: tuple[Child, ...]
+
+
 class RunOver(BaseException):
     """The run has ended; the child's code is stopped. Not an Exception, so that the
     child's `except Exception` lets it through."""
@@ -188,6 +198,9 @@ class World:
         self.penalty = 0
         #: The hidden things the wizard has found, by id (D184).
         self.found: set[str] = set()
+        #: Every find of the program's, in the run's order, a find that ended in an error
+        #: aside (D382): in no event and in no result, read for a lesson's reply.
+        self.finds: list[Find] = []
         #: Every act's first tick and how many ticks it takes: the wizard's, a
         #: familiar's or the world's own after the program (D270).
         self.acts: list[tuple[int, int]] = []
@@ -1212,9 +1225,10 @@ class Wizard(Child):
                 )
                 return
             if not world.is_free(ahead, flying):
+                door = world.door_at(ahead)
                 by = (
                     "door"
-                    if world.door_at(ahead) is not None
+                    if door is not None
                     else "hole"
                     if world.hole_at(ahead) is not None
                     else "high"
@@ -1224,6 +1238,14 @@ class Wizard(Child):
                 bumped = {"at": list(here), "facing": direction.value, "by": by}
                 if ahead in world.level.kinds:
                     bumped["kind"] = world.level.kinds[ahead]
+                if (
+                    door is not None
+                    and door._k_seal is None
+                    and door.password is not None
+                    and not door._k_heard
+                ):
+                    # A door with no seal that has not heard its word (D382).
+                    bumped["wants"] = "word"
                 world.act("bump", bumped)
                 return
             through = self._k_through(direction)
@@ -1351,7 +1373,11 @@ class Wizard(Child):
             if effect.then is not None:
                 effect.then()
             return
-        world.act("cast", {"spell": spell, "at": here}, then=effect.then)
+        cast: dict[str, Any] = {"spell": spell, "at": here}
+        if effect.then is None and effect.after is None:
+            # Cast where it acts on nothing (D382).
+            cast["nothing"] = True
+        world.act("cast", cast, then=effect.then)
         if effect.after is not None:
             effect.after()
 
@@ -1478,18 +1504,22 @@ class Wizard(Child):
         `wizard.find_nearest("key")`"""
         nearby = self._nearby(kind)
         self._k_found(nearby[:1])
+        self._k_world.finds.append(Find("find_nearest", kind, tuple(nearby[:1])))
         return nearby[0] if nearby else None
 
     def find_item(self, kind: str) -> Thing | None:
         """The thing of a kind the wizard carries, or None when it carries none:
         `wizard.find_item("book")`"""
         carried = [item for item in self._k_world.carried() if item.kind == kind]
-        return sorted(carried, key=lambda item: item.name)[0] if carried else None
+        found = sorted(carried, key=lambda item: item.name)[:1]
+        self._k_world.finds.append(Find("find_item", kind, tuple(found)))
+        return found[0] if found else None
 
     def find_all(self, kind: str) -> list[Child]:
         """Every thing of a kind, nearest first, as a list: `wizard.find_all("broom")`"""
         nearby = self._nearby(kind)
         self._k_found(nearby)
+        self._k_world.finds.append(Find("find_all", kind, tuple(nearby)))
         return nearby
 
     def _k_found(self, found: list[Child]) -> None:

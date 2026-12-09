@@ -1,5 +1,14 @@
 {
   "id": "drevo",
   "speaker": "ilda",
-  "teaches": []
+  "teaches": [],
+  "replies": [
+    {
+      "id": "fly_over",
+      "when": [
+        "blocked:no_walk*"
+      ],
+      "page": 1
+    }
+  ]
 }

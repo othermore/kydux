@@ -23,6 +23,10 @@
     "not_carried": {
       "title": "Pick the thing up",
       "text": "`find_nearest` gives you the thing so that the program can use it, but it does not pick it up. To take it with you, walk up to it and use `wizard.pick_up()`."
+    },
+    "found_nothing": {
+      "title": "Nothing to find",
+      "text": "`find_nearest` gives back the nearest thing of the kind you say between the quotes. When there is none, the variable is left empty, with no methods to use. Look at the word between the quotes: is it a kind of thing this level has?"
     }
   }
 }

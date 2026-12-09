@@ -3,6 +3,10 @@
     "level_notes": {
       "title": "Lee los comentarios",
       "text": "Los comentarios que trae el programa de un nivel están ahí para ayudarte. Te dicen qué hay que hacer o qué hay que arreglar. ¡Léelos antes de ejecutar!"
+    },
+    "as_given": {
+      "title": "Arregla el programa",
+      "text": "Este programa no funciona. Arréglalo y ejecútalo. Léelo línea por línea para descubrir qué está mal."
     }
   }
 }

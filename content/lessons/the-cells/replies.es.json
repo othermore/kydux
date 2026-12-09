@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "count": {
+      "title": "Contar los pasos",
+      "text": "Los dos números de cada casilla dan los pasos: lo que la x cambia son los pasos de lado, y lo que la y cambia, arriba o abajo. Un paso a la derecha suma uno a la x, uno abajo suma uno a la y."
+    }
+  }
+}

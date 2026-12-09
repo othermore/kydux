@@ -5,5 +5,22 @@
     "wizard.find_all",
     "concept:lists",
     "concept:len"
+  ],
+  "replies": [
+    {
+      "id": "how_many",
+      "when": [
+        "goal:say",
+        "error:arguments"
+      ],
+      "page": 2
+    },
+    {
+      "id": "index",
+      "when": [
+        "error:index_range"
+      ],
+      "page": 3
+    }
   ]
 }

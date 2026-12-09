@@ -3,5 +3,21 @@
   "speaker": "friend",
   "teaches": [
     "concept:else"
+  ],
+  "replies": [
+    {
+      "id": "shape",
+      "when": [
+        "new:else_shape*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "ask_the_door",
+      "when": [
+        "blocked:locked"
+      ],
+      "page": 3
+    }
   ]
 }

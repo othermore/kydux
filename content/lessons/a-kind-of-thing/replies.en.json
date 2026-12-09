@@ -1,0 +1,18 @@
+{
+  "replies": {
+    "six_kinds": {
+      "title": "The six kinds",
+      "text": "First-years have six allowed kinds, each with its class's name: the fox is `Fox`; the crow, `Crow`; the bat, `Bat`; the hare, `Hare`; the mouse, `Mouse`; and the frog, `Frog`."
+    },
+    "is_a_familiar": {
+      "title": "It is a familiar",
+      "text": "The class says it between its name and the colon: `(Familiar)`. With that, your creature is a familiar of Arvelia.",
+      "code": "class Crow(Familiar):"
+    },
+    "object_not_class": {
+      "title": "Call the object",
+      "text": "*minka* calls a creature, not its description. Make an object with the class's name and parentheses, keep it in a variable, and give the spell that variable.",
+      "code": "vesso = Crow()"
+    }
+  }
+}

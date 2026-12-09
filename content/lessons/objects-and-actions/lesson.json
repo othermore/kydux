@@ -25,7 +25,8 @@
       "id": "shape",
       "when": [
         "error:syntax",
-        "error:unknown_name*"
+        "new:action_alone*",
+        "new:unknown_object*"
       ],
       "page": 2
     },

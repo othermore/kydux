@@ -14,6 +14,11 @@
       "title": "The variable's name",
       "text": "A variable's name uses letters, digits and the underscore `_`, with no spaces, and never begins with a digit. After it comes `=`, and on its right the value.",
       "code": "my_steps = 2"
+    },
+    "before_its_line": {
+      "title": "Define it first",
+      "text": "Python reads the program from the top down, one line after another. A variable exists from the line that defines it, so that line goes above the first line that uses it.",
+      "code": "steps = 3\nwizard.move_up(steps)"
     }
   }
 }

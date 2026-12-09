@@ -182,7 +182,7 @@
     "unknown_spell": "I do not know a spell called “{spell}”.",
     "sealed": "I cannot open {thing} by hand: it is sealed, and needs a spell.",
     "password": "I cannot open {thing} by hand: it wants a word.",
-    "nothing_near": "There is nothing near enough for the spell to bring.",
+    "nothing_near": "There is no hole beside me for the spell to hold shut.",
     "out_of_reach": "The spell cannot reach {thing} from here.",
     "not_carried": "I cannot give {thing}: I am not carrying it.",
     "nobody": "There is no one beside me to give it to.",

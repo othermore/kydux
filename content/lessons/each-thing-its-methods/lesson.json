@@ -26,6 +26,13 @@
         "goal:open"
       ],
       "page": 2
+    },
+    {
+      "id": "its_name",
+      "when": [
+        "new:unknown_object*"
+      ],
+      "page": 2
     }
   ]
 }

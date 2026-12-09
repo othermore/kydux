@@ -27,6 +27,13 @@
         "new:unreadable_assignment*"
       ],
       "page": 4
+    },
+    {
+      "id": "before_its_line",
+      "when": [
+        "new:used_before_given*"
+      ],
+      "page": 2
     }
   ]
 }

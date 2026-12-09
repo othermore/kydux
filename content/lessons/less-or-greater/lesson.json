@@ -3,5 +3,21 @@
   "speaker": "friend",
   "teaches": [
     "concept:less_greater"
+  ],
+  "replies": [
+    {
+      "id": "no_negative",
+      "when": [
+        "error:arguments"
+      ],
+      "page": 3
+    },
+    {
+      "id": "from_positions",
+      "when": [
+        "blocked:too_far"
+      ],
+      "page": 2
+    }
   ]
 }

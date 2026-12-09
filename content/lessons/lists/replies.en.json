@@ -1,0 +1,14 @@
+{
+  "replies": {
+    "how_many": {
+      "title": "How many",
+      "text": "The number is not typed by hand: `len` counts the elements of the list that `find_all` gave, and what `len` gives is the number to say.",
+      "code": "print(len(names))"
+    },
+    "index": {
+      "title": "The element's number",
+      "text": "The elements of a list are counted from 0: the first is `[0]`, and the last one of three is `[2]`.",
+      "code": "print(names[2])"
+    }
+  }
+}

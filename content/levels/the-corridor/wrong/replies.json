@@ -6,5 +6,6 @@
   "no_object": "objects-and-actions/shape",
   "no_parentheses": "objects-and-actions/parens",
   "one_short": null,
-  "only_down": null
+  "only_down": null,
+  "the_object_misspelt": "objects-and-actions/shape"
 }

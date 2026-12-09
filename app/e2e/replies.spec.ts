@@ -1,6 +1,6 @@
-// A lesson read short, and its replies when a run fails (D379 to D383, D389): the pilot of
-// chapters 1 and 2. Each test plays a new game, Marta's, in Spanish unless it says
-// otherwise, the first guide seen and the later steps of the guide seen too but where a
+// A lesson read short, and its replies when a run fails (D379 to D383, D389, D392 to
+// D396), in every chapter of the course. Each test plays a new game, Marta's, in Spanish
+// unless it says otherwise, the first guide seen and the later steps of the guide seen too but where a
 // test is about them, the tips off. The key that keeps the later steps off in the other
 // specs is taken away: these games have seen them, or are about them.
 
@@ -132,6 +132,13 @@ test.describe("a lesson's short form (D379)", () => {
     browser,
   }) => {
     const { context, page } = await newGame(browser);
+    // Every lesson of the course has a short form (D392): the page is served a course in
+    // which where-i-am has none.
+    await context.route(/\/content\/course\.json(\?|$)/, async (route) => {
+      const course = (await (await route.fetch()).json()) as { shorts: string[] };
+      course.shorts = course.shorts.filter((id) => id !== 'where-i-am');
+      await route.fulfill({ json: course });
+    });
     await page.goto('/play/#lesson/where-i-am');
     await expect(page.locator('#lesson-page')).toHaveText(/^Página 1 de \d$/);
     await expect(page.locator('#lesson-whole')).toHaveCount(0);
@@ -297,16 +304,118 @@ test.describe("a lesson's reply in the answer's card (D380)", () => {
       await context.close();
     });
   }
+});
 
-  test('a level of chapter 3 answers a failed run with no reply and no offer', async ({ browser }) => {
+/** A wrong program of a level, as its file under wrong/ holds it. */
+function wrong(level: string, name: string): string {
+  const path = fileURLToPath(new URL(`../../content/levels/${level}/wrong/${name}.py`, import.meta.url));
+  return readFileSync(path, 'utf8').trimEnd();
+}
+
+/** A sentence of the Spanish catalogue, by its key's path. */
+function said(key: string): string {
+  const path = fileURLToPath(new URL('../../i18n/es.json', import.meta.url));
+  const catalogue = JSON.parse(readFileSync(path, 'utf8')) as unknown;
+  return key.split('.').reduce((at, part) => (at as Record<string, unknown>)[part], catalogue) as string;
+}
+
+/** The level's program run as it comes, until this run's answer is shown. */
+async function runAsGiven(page: Page): Promise<void> {
+  const card = page.locator('section.outcome');
+  await card.evaluate((node) => {
+    node.dataset.kind = 'before';
+  });
+  await page.locator('#run').click();
+  await expect(card).not.toHaveAttribute('data-kind', 'before', { timeout: ciTimes(30_000) });
+  await expect(card).toBeVisible({ timeout: ciTimes(30_000) });
+}
+
+/** The reply in the answer's card is a lesson's, by its title, and its code where it has some. */
+async function replied(page: Page, lesson: string, id: string): Promise<void> {
+  const words = replyWords(lesson, id);
+  await expect(reply(page)).toBeVisible();
+  await expect(page.locator('.reply-title')).toHaveText(words.title);
+  if (words.code) await expect(page.locator('.reply-code')).toHaveText(words.code);
+  else await expect(page.locator('.reply-code')).toHaveCount(0);
+}
+
+test.describe("every lesson's short form and replies, chapters 3 to 5 among them (D392 to D396)", () => {
+  test('the-cells opens as its short form: its title, one page, its block, and the whole lesson one press away', async ({
+    browser,
+  }) => {
     const { context, page } = await newGame(browser);
-    await open(page, 'the-doors-corridor');
-    for (let turn = 0; turn < 3; turn += 1) {
-      await run(page, '');
-      await expect(page.locator('.outcome-text')).toContainText('Todavía no');
-      await expect(reply(page)).toHaveCount(0);
-      await expect(page.locator('#outcome-stuck')).toHaveCount(0);
-    }
+    await page.goto('/play/#lesson/the-cells');
+    await expect(page.locator('.lesson-page h1')).toHaveText('Las casillas');
+    await expect(page.locator('#lesson-page')).toHaveCount(0);
+    await expect(page.locator('#lesson-next')).toHaveCount(0);
+    await expect(page.locator('.lesson-page pre')).toHaveCount(1);
+    await expect(page.locator('.lesson-page pre')).toHaveText('wizard.cast("orvim")');
+    await expect(page.locator('.lesson-run')).toHaveCount(0);
+    await expect(page.locator('#lesson-try')).toHaveText('¡A jugar!');
+    await page.locator('#lesson-whole').click();
+    await expect(page).toHaveURL(/#lesson\/the-cells\/whole$/);
+    await expect(page.locator('#lesson-page')).toHaveText('Página 1 de 3');
+    await context.close();
+  });
+
+  test('by-the-statues, one = in the condition: the reply of true-or-false, with its code', async ({ browser }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'by-the-statues');
+    await run(page, wrong('by-the-statues', 'one_equals'));
+    await expect(page.locator('.reply-from')).toHaveText('De la lección «Verdadero o falso»');
+    await replied(page, 'true-or-false', 'two_equals');
+    await context.close();
+  });
+
+  test("the-wrong-door's program run as given: the notes' reply, whose link opens their third page", async ({
+    browser,
+  }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'the-wrong-door');
+    await runAsGiven(page);
+    await replied(page, 'notes', 'as_given');
+    await page.locator('#reply-read').click();
+    await expect(page).toHaveURL(/#lesson\/notes\/page\/3\/from\/the-wrong-door$/);
+    await expect(page.locator('#lesson-page')).toHaveText(/^Página 3 de \d$/);
+    await context.close();
+  });
+
+  test('the-dark-room, a find before kirra: light first', async ({ browser }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'the-dark-room');
+    await run(page, wrong('the-dark-room', 'no_kirra'));
+    await replied(page, 'kirra-and-osto', 'light_first');
+    await context.close();
+  });
+
+  test("the-night-walk, osto cast a cell early: osto's own sentence, and the portal's reply", async ({ browser }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'the-night-walk');
+    await run(page, wrong('the-night-walk', 'osto_a_cell_early'));
+    await expect(page.locator('.outcome-text')).toContainText(said('blocked.nothing_near'));
+    await replied(page, 'the-portal', 'beside');
+    await context.close();
+  });
+
+  test('the-tunnel-exit, stopped short twice: no reply, and the lesson and the screen offered', async ({ browser }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'the-tunnel-exit');
+    const short = wrong('the-tunnel-exit', 'stops_short');
+    await run(page, short);
+    await expect(reply(page)).toHaveCount(0);
+    await expect(page.locator('#outcome-stuck')).toHaveCount(0);
+    await run(page, short);
+    await expect(reply(page)).toHaveCount(0);
+    await expect(page.locator('#stuck-lesson')).toHaveAttribute('href', '#lesson/waiting/from/the-tunnel-exit');
+    await expect(page.locator('#stuck-screen')).toBeVisible();
+    await context.close();
+  });
+
+  test("wennas-door, the door called by a name of the child's own: the exact name", async ({ browser }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'wennas-door');
+    await run(page, wrong('wennas-door', 'the_door_s_own_name'));
+    await replied(page, 'each-thing-its-methods', 'its_name');
     await context.close();
   });
 });

@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "no_negative": {
+      "title": "Pasos bajo cero",
+      "text": "Un movimiento no puede dar menos de cero pasos. Compara primero, con `<`, para saber en qué lado está la escoba, y luego resta el número menor del mayor.",
+      "code": "if escoba_x < mi_x:\n    print(\"izquierda\", mi_x - escoba_x)\nelse:\n    print(\"derecha\", escoba_x - mi_x)"
+    },
+    "from_positions": {
+      "title": "Pasos desde las posiciones",
+      "text": "La escoba está en un lugar distinto cada vez, así que los pasos no se pueden escribir: salen de las dos posiciones, la `x` y la `y` de la escoba contra las de tu {mago|maga}. Y el nudo se quita con tu {mago|maga} sobre ella."
+    }
+  }
+}

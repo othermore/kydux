@@ -23,6 +23,10 @@
     "not_carried": {
       "title": "Recoge la cosa",
       "text": "`find_nearest` te da la cosa para que el programa pueda usarla, pero no la recoge. Para llevártela, camina hasta ella y usa `wizard.pick_up()`."
+    },
+    "found_nothing": {
+      "title": "Nada que encontrar",
+      "text": "`find_nearest` devuelve la cosa más cercana del tipo que dices entre las comillas. Cuando no hay ninguna, la variable se queda vacía, sin métodos que usar. Mira la palabra entre comillas: ¿es el tipo de cosa que hay en este nivel?"
     }
   }
 }

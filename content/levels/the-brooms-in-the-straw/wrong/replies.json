@@ -1,0 +1,7 @@
+{
+  "left_and_down_only": "less-or-greater/no_negative",
+  "only_sideways_compared": "less-or-greater/no_negative",
+  "the_comparison_turned_round": "less-or-greater/no_negative",
+  "the_steps_written_out": "less-or-greater/from_positions",
+  "the_untie_before_the_walk": "less-or-greater/no_negative"
+}

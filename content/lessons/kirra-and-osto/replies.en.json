@@ -1,0 +1,22 @@
+{
+  "replies": {
+    "dark_only": {
+      "title": "Only in the dark",
+      "text": "*kirra* lights the dark room your wizard is in. Where there is light already it does nothing, so it is cast once, on coming into the dark."
+    },
+    "light_first": {
+      "title": "Light first",
+      "text": "In the dark nothing can be found. Light the room first, and look for the thing after.",
+      "code": "wizard.cast(\"kirra\")"
+    },
+    "no_spell_needed": {
+      "title": "No spell needed",
+      "text": "This hole needs no spell: it closes by itself every few ticks. Wait at its edge while it is open, and cross when it closes."
+    },
+    "fell": {
+      "title": "The open hole",
+      "text": "The hole tells how it is: `hole.open` is `True` while it is open. Wait at its edge with a `while`, and take the step as soon as the loop ends.",
+      "code": "while hole.open:\n    wizard.wait()"
+    }
+  }
+}

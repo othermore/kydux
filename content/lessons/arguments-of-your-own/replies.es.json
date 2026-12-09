@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "count_args": {
+      "title": "Cuenta los argumentos",
+      "text": "Una llamada da un valor por cada argumento del `def`, ni más ni menos, y en el mismo orden.",
+      "code": "def saludar(nombre):\n    print(\"Hola\", nombre)\n\nsaludar(\"Teku\")"
+    },
+    "for_every_pair": {
+      "title": "Para cada par",
+      "text": "Cada línea volada cuesta tiempo, y un aro fallado cuesta más. Una sola función vuela cada par, con las dos distancias que cambian como sus argumentos, dados en cada llamada en el orden del `def`."
+    }
+  }
+}

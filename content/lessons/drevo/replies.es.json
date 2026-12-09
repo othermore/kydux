@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "fly_over": {
+      "title": "Vuela por encima",
+      "text": "A pie no hay forma de pasar. Lanza *drevo* primero: la escoba sube, y a partir de entonces los mismos métodos `move_` vuelan por encima.",
+      "code": "wizard.cast(\"drevo\")"
+    }
+  }
+}

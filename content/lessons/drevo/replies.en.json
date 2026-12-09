@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "fly_over": {
+      "title": "Fly over it",
+      "text": "On foot there is no way through. Cast *drevo* first: the broom rises, and from then on the same `move_` methods fly over it.",
+      "code": "wizard.cast(\"drevo\")"
+    }
+  }
+}

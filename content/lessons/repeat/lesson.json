@@ -3,5 +3,21 @@
   "speaker": "friend",
   "teaches": [
     "concept:for_range"
+  ],
+  "replies": [
+    {
+      "id": "same_lines",
+      "when": [
+        "goal:lines_under"
+      ],
+      "page": 2
+    },
+    {
+      "id": "turns",
+      "when": [
+        "goal:reach"
+      ],
+      "page": 2
+    }
   ]
 }

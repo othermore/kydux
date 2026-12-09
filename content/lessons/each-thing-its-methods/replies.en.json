@@ -14,6 +14,10 @@
       "title": "Tell it to open",
       "text": "You cannot cross a door that is closed: you must open it first, with its method `open()`.",
       "code": "door.open()"
+    },
+    "its_name": {
+      "title": "The exact name",
+      "text": "Each object is kept in a variable, and its name is the one the level gave it, written exactly. The *You have* box shows the names your program can use, and clicking one writes it!"
     }
   }
 }

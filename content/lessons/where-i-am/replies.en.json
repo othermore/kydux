@@ -1,0 +1,14 @@
+{
+  "replies": {
+    "no_parens": {
+      "title": "No parentheses",
+      "text": "A method does something, and it is written with parentheses. An attribute is something the object knows, and it is read with no parentheses.",
+      "code": "print(wizard.position)"
+    },
+    "from_here": {
+      "title": "Steps in the dark",
+      "text": "In the dark the steps cannot be counted by looking. Print the cell where your wizard is, look on the map for the exit's cell, and count the steps from one to the other with their two numbers.",
+      "code": "print(wizard.position)"
+    }
+  }
+}

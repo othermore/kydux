@@ -43,6 +43,13 @@
         "goal:collect.found*"
       ],
       "page": 1
+    },
+    {
+      "id": "found_nothing",
+      "when": [
+        "new:empty_variable*"
+      ],
+      "page": 1
     }
   ]
 }

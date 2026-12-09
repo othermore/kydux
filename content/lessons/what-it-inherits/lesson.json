@@ -8,5 +8,22 @@
     "familiar.move_left",
     "familiar.move_right",
     "familiar.pick_up"
+  ],
+  "replies": [
+    {
+      "id": "call_first",
+      "when": [
+        "blocked:not_here"
+      ],
+      "page": 3
+    },
+    {
+      "id": "lead_it_out",
+      "when": [
+        "goal:familiar_at",
+        "goal:born"
+      ],
+      "page": 3
+    }
   ]
 }

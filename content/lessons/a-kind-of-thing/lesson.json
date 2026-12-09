@@ -4,5 +4,28 @@
   "teaches": [
     "concept:class",
     "wizard.cast"
+  ],
+  "replies": [
+    {
+      "id": "six_kinds",
+      "when": [
+        "told:spark*"
+      ],
+      "page": 4
+    },
+    {
+      "id": "is_a_familiar",
+      "when": [
+        "told:not_a_familiar*"
+      ],
+      "page": 5
+    },
+    {
+      "id": "object_not_class",
+      "when": [
+        "error:arguments"
+      ],
+      "page": 5
+    }
   ]
 }

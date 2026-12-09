@@ -8,7 +8,15 @@
     {
       "id": "level_notes",
       "when": [
+        "new:fix_unchanged.notes*",
         "late:given_unchanged.notes*"
+      ],
+      "page": 3
+    },
+    {
+      "id": "as_given",
+      "when": [
+        "new:fix_unchanged.plain*"
       ],
       "page": 3
     }

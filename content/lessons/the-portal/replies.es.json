@@ -1,0 +1,17 @@
+{
+  "replies": {
+    "beside": {
+      "title": "Justo al lado",
+      "text": "*osto* solo alcanza un agujero en la casilla justo al lado de tu {mago|maga}. Camina hasta el mismo borde y lánzalo allí."
+    },
+    "forever": {
+      "title": "Un portal abierto",
+      "text": "Este portal nunca se cierra por sí solo, así que esperarlo no termina nunca. Lo que lo cierra es un hechizo, *osto*, lanzado desde su borde."
+    },
+    "hold": {
+      "title": "Sujeta el suelo",
+      "text": "*osto* sujeta el suelo solo un momento. Lánzalo en el borde del agujero y cruza al instante, sin hacer nada más entre medias.",
+      "code": "wizard.cast(\"osto\")"
+    }
+  }
+}

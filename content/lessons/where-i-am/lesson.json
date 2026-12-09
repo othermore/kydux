@@ -6,5 +6,21 @@
     "door.locked",
     "wizard.position",
     "thing.position"
+  ],
+  "replies": [
+    {
+      "id": "no_parens",
+      "when": [
+        "new:attribute_called*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "from_here",
+      "when": [
+        "goal:reach"
+      ],
+      "page": 3
+    }
   ]
 }

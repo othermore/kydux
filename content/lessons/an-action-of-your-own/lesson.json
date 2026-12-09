@@ -3,5 +3,29 @@
   "speaker": "friend",
   "teaches": [
     "concept:def"
+  ],
+  "replies": [
+    {
+      "id": "call_it",
+      "when": [
+        "new:def_never_called*"
+      ],
+      "page": 1
+    },
+    {
+      "id": "wrong_way",
+      "when": [
+        "noted:wrong_way*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "wherever",
+      "when": [
+        "goal:lines_under",
+        "goal:through_in_order"
+      ],
+      "page": 2
+    }
   ]
 }

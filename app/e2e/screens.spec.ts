@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { expect, type Page, test } from '@playwright/test';
 import { seedWizard, skipGuide } from './helpers';
 import { ciTimes } from './support';
@@ -241,6 +243,24 @@ async function runAndAnswer(page: Page): Promise<void> {
   await expect(page.locator('.outcome')).toBeVisible({ timeout: ciTimes(30_000) });
 }
 
+/** The-check's starting code in Spanish with its last line `escoba.untie(1)`, which Python
+ * refuses in its own words at line 8 (`error:other`): an answer that names a line and that
+ * no lesson answers, the given program's own answer bringing the notes' reply (D393). */
+function untieOne(): string {
+  const path = fileURLToPath(new URL('../../content/levels/the-check/text.es.json', import.meta.url));
+  const given = (JSON.parse(readFileSync(path, 'utf8')) as { starting_code: string }).starting_code;
+  expect(given).toContain('escoba.untie()');
+  return given.replace('escoba.untie()', 'escoba.untie(1)');
+}
+
+/** The-check's program with its last line refused, typed and run, and its answer waited for. */
+async function runUntieOne(page: Page): Promise<void> {
+  await page.locator('.cm-content').click();
+  await page.keyboard.press('ControlOrMeta+A');
+  await page.keyboard.insertText(untieOne());
+  await runAndAnswer(page);
+}
+
 /** How many lines of code the editor shows. */
 function editorLines(page: Page): Promise<number> {
   return page.evaluate(() => {
@@ -296,7 +316,7 @@ test.describe('the code stays in sight under the hints and the answer (D363)', (
     test(`at ${width}×${height}, in the-check, an answer and three hints`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await openReady(page, 'the-check');
-      await runAndAnswer(page);
+      await runUntieOne(page);
       await expect(page.locator('.outcome')).toContainText('(línea 8)');
       await codeInSight(page, width, height);
       const list = page.locator('.hints-list');
@@ -336,7 +356,7 @@ test.describe('the code stays in sight under the hints and the answer (D363)', (
     await page.goto('/play/#settings');
     await page.locator('#settings-font-size').selectOption('24');
     await openReady(page, 'the-check');
-    await runAndAnswer(page);
+    await runUntieOne(page);
     for (let n = 0; n <= 3; n += 1) {
       if (n > 0) {
         await page.locator('#hint').click();
@@ -351,7 +371,7 @@ test.describe('the code stays in sight under the hints and the answer (D363)', (
   test('the hints and the answer fold to one line each, and what is new unfolds', async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 700 });
     await openReady(page, 'the-check');
-    await runAndAnswer(page);
+    await runUntieOne(page);
     await page.locator('#hint').click();
     await page.locator('#hint').click();
     const hints = page.locator('.hints');
@@ -417,6 +437,25 @@ test.describe('the code stays in sight under the hints and the answer (D363)', (
     await expect(page.locator('#run')).toContainText('Run');
     await expect(card).toHaveClass(/folded/);
     await expect(cardFold).toHaveAttribute('title', 'Unfold the answer');
+  });
+
+  test("at 1024×700, in the-check, the given program's answer with its reply", async ({ page }) => {
+    // An answer with its reply is taller than the room a low window leaves it: the code
+    // keeps its five lines, and the editor's column scrolls inside the level (D363).
+    await page.setViewportSize({ width: 1024, height: 700 });
+    await openReady(page, 'the-check');
+    await runAndAnswer(page);
+    await expect(page.locator('#outcome-reply')).toBeVisible();
+    expect(await editorLines(page)).toBeGreaterThanOrEqual(5);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(700);
+    expect(await page.locator('.outcome').evaluate((card) => card.scrollHeight - card.clientHeight)).toBe(0);
+    const column = page.locator('.workbench');
+    expect(await column.evaluate((node) => node.scrollHeight - node.clientHeight)).toBeGreaterThan(0);
+    await column.evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+    });
+    expect(inside(await box(page, '#reply-read'), { x: 0, y: 0, width: 1024, height: 700 })).toBe(true);
+    await page.screenshot({ path: 'e2e/shots/workbench-reply-1024x700.png' });
   });
 
   test('on the narrow page, both boxes fold and unfold by their buttons', async ({ page }) => {
@@ -488,8 +527,8 @@ test.describe('the line that runs stays in sight (D366)', () => {
     expect(await selection(page)).toEqual(before);
   });
 
-  test('at 1280×800 with the eight lines in sight, the editor does not move', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
+  test('at 1280×900 with the eight lines in sight, the editor does not move', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
     await openReady(page, 'the-check');
     await page.locator('#speed').selectOption('2');
     await page.locator('#run').click();

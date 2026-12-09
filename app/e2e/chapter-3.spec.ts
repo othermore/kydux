@@ -10,7 +10,7 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, type Page, test } from '@playwright/test';
-import { gotoTesting, MARTA, nextLessonPage, type SeededWizard, seedWizard, storyNext } from './helpers';
+import { gotoTesting, MARTA, nextLessonPage, readLessonsLong, type SeededWizard, seedWizard, storyNext } from './helpers';
 import { ciTimes } from './support';
 
 const SHOTS = fileURLToPath(new URL('./shots/chapter-3/', import.meta.url));
@@ -203,6 +203,8 @@ test.describe('the map, opened by its spell (D134)', () => {
   });
 
   test("the first lesson's last button leads to the level, where the map's word opens the plan", async ({ page }) => {
+    // The lesson read whole, its pages turned: a game that reads long (D379).
+    await readLessonsLong(page);
     await page.goto('/play/#lesson/the-cells');
     // The lesson drawn before its pages are counted: a slow load is not its last page.
     await expect(page.locator('.lesson-page')).toBeVisible();

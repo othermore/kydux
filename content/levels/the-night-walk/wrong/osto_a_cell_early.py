@@ -1,0 +1,10 @@
+wizard.move_down()
+wizard.pick_up()
+wizard.move_down()
+door.open()
+wizard.move_down()
+wizard.cast("osto")
+wizard.move_down(4)
+while dask.facing == "right":
+    wizard.wait()
+wizard.move_down(4)

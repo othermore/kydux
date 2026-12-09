@@ -1,0 +1,6 @@
+{
+  "always_left_and_up": "less-or-greater/no_negative",
+  "always_up": "less-or-greater/no_negative",
+  "the_comparison_turned_round": "less-or-greater/no_negative",
+  "the_untie_before_the_walk": "less-or-greater/from_positions"
+}

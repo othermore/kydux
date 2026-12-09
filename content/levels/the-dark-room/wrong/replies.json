@@ -1,0 +1,8 @@
+{
+  "kirra_twice": "kirra-and-osto/dark_only",
+  "no_kirra": "kirra-and-osto/light_first",
+  "no_pick_up": "keys-and-doors/locked",
+  "opened_from_afar": "each-thing-its-methods/beside",
+  "the_counts_typed": "the-two-coordinates/computed",
+  "x_and_y_swapped": "the-two-coordinates/computed"
+}

@@ -18,6 +18,7 @@ from kydux_world.level import Level, LevelError, on_scene, read_scene
 from kydux_world.replies import Answer, choose, given_unchanged
 from kydux_world.run import run_code
 from kydux_world.world import World
+from wizard_words import for_wizard
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT = ROOT / "content"
@@ -49,12 +50,13 @@ def own_lessons(level_id: str) -> list[str]:
     return found[::-1]
 
 
-def page_replies(level_id: str, lang: str = "en", always: bool = False) -> dict | None:
-    """The `replies` the page writes in a level, or None where its own lessons hold none;
-    `always`, the replies it would write there once they hold some."""
+def page_replies(level_id: str, lang: str = "en") -> dict | None:
+    """The `replies` the page writes in a level, or None where its own lessons hold none:
+    its starting code as the page gives it, the wizard's words put in (D37), its own
+    lessons, and the lessons before it that hold replies."""
     items = course()
     own = own_lessons(level_id)
-    if not always and not any(lesson_replies(lesson) for lesson in own):
+    if not any(lesson_replies(lesson) for lesson in own):
         return None
     before = items[: items.index(f"level:{level_id}")]
     lessons = [
@@ -63,7 +65,8 @@ def page_replies(level_id: str, lang: str = "en", always: bool = False) -> dict 
         if kind == "lesson" and lesson_replies(item_id)
     ]
     text = json.loads((LEVELS / level_id / f"text.{lang}.json").read_text(encoding="utf-8"))
-    return {"given": text.get("starting_code", ""), "own": own, "lessons": lessons}
+    given = for_wizard(text.get("starting_code", ""), "boy", lang=lang)
+    return {"given": given, "own": own, "lessons": lessons}
 
 
 def known(level_id: str) -> tuple[list[str], list[str]]:
@@ -83,10 +86,9 @@ def known(level_id: str) -> tuple[list[str], list[str]]:
     raise AssertionError(f"{level_id} is in no chapter")
 
 
-def as_given(level_id: str, lang: str = "en", replies: bool = True, always: bool = False) -> Level:
+def as_given(level_id: str, lang: str = "en", replies: bool = True) -> Level:
     """A level as the page gives it to the world: its level.json on its scene, the names
-    and the spells known up to it, and its replies; `always`, the replies it would be given
-    once its own lessons hold some."""
+    and the spells known up to it, and its replies."""
     directory = LEVELS / level_id
     data = json.loads((directory / "level.json").read_text(encoding="utf-8"))
     if "scene" in data:
@@ -94,7 +96,7 @@ def as_given(level_id: str, lang: str = "en", replies: bool = True, always: bool
     if (directory / "goals.py").is_file():
         data["goals_source"] = (directory / "goals.py").read_text(encoding="utf-8")
     data["api"], data["spells"] = known(level_id)
-    made = page_replies(level_id, lang, always) if replies else None
+    made = page_replies(level_id, lang) if replies else None
     if made is not None:
         data["replies"] = made
     return Level.from_dict(data)
@@ -119,13 +121,9 @@ PROGRAMS = [
 ]
 
 
-def test_the_levels_of_chapters_1_and_2_say_their_wrong_programs_replies():
-    pilot = [
-        item.partition(":")[2]
-        for item in course()[: course().index("story:the-wand-bank")]
-        if item.startswith("level:")
-    ]
-    assert REPLIED == sorted(pilot)
+def test_every_level_says_its_wrong_programs_replies():
+    levels = [item.partition(":")[2] for item in course() if item.startswith("level:")]
+    assert REPLIED == sorted(levels)
 
 
 @pytest.mark.parametrize("level", REPLIED)
@@ -135,12 +133,26 @@ def test_every_wrong_program_is_named_and_every_name_is_a_program(level):
     assert named == programs
 
 
+def starting_code(level_id: str, lang: str = "en") -> str:
+    """A level's starting code as the page gives it, the wizard's words put in (D37)."""
+    text = json.loads((LEVELS / level_id / f"text.{lang}.json").read_text(encoding="utf-8"))
+    return for_wizard(text.get("starting_code", ""), "boy", lang=lang)
+
+
+def wrong_program(level: str, name: str, lang: str) -> str:
+    """A wrong program of a level, in a language: the one written in its file, but the
+    level's given program, which is run as the language gives it, its names translated."""
+    code = (LEVELS / level / "wrong" / f"{name}.py").read_text(encoding="utf-8")
+    if given_unchanged(code, starting_code(level)) is not None:
+        return starting_code(level, lang)
+    return code
+
+
 @pytest.mark.parametrize("lang", LANGUAGES)
 @pytest.mark.parametrize(("level", "name"), PROGRAMS)
 def test_a_wrong_program_brings_the_reply_its_level_says(level, name, lang):
     wanted = json.loads((LEVELS / level / "wrong" / "replies.json").read_text())[name]
-    code = (LEVELS / level / "wrong" / f"{name}.py").read_text(encoding="utf-8")
-    result = run_code(as_given(level, lang), code)
+    result = run_code(as_given(level, lang), wrong_program(level, name, lang))
     if isinstance(wanted, dict):
         assert said(result) == wanted, (result.reply, result.failure)
         return
@@ -192,10 +204,9 @@ def test_a_run_won_has_no_answer(level):
     assert not {"reply", "reply_elsewhere", "failure"} & set(result.to_dict())
 
 
-def test_a_level_after_chapter_2_is_given_no_replies():
-    assert page_replies("the-gate") is not None
-    after = [item.partition(":")[2] for item in course() if item.startswith("level:")]
-    assert all(page_replies(level) is None for level in after if level not in REPLIED)
+def test_every_level_of_the_course_is_given_replies():
+    levels = [item.partition(":")[2] for item in course() if item.startswith("level:")]
+    assert levels and all(page_replies(level) is not None for level in levels)
 
 
 def test_an_own_lesson_is_the_last_before_the_level_with_no_level_between():
@@ -474,15 +485,15 @@ def test_an_empty_program_and_one_of_comments_alone_are_empty():
     assert new("wizard.move_right()\n") == []
 
 
-def checked(level_id: str, code: str, always: bool = False) -> list[str]:
+def checked(level_id: str, code: str) -> list[str]:
     """The checks that hold for a run in a level of the course, as signals."""
-    found = signals_in(as_given(level_id, always=always), code)
+    found = signals_in(as_given(level_id), code)
     return [one for one in found if one.startswith("new:")]
 
 
-def answered(level_id: str, code: str, always: bool = False) -> str | None:
+def answered(level_id: str, code: str) -> str | None:
     """The reply a run in a level of the course brings, `<lesson>/<id>`."""
-    return said(run_code(as_given(level_id, always=always), code))
+    return said(run_code(as_given(level_id), code))
 
 
 def test_the_wizard_s_name_alone_at_the_gate_is_told_apart_and_its_lesson_answers_it():
@@ -510,10 +521,8 @@ def test_the_wizard_s_name_alone_in_chapter_2_is_the_second_lesson_s(level):
     ],
 )
 def test_a_name_alone_in_a_for_or_an_if_is_told_apart_once_they_are_taught(code):
-    # The three doors come after the lessons on `if` and on `for`; their own lessons hold
-    # no replies yet, so the level is given the replies it will have once they do.
-    assert checked("the-three-doors", code, always=True) == ["new:bare_object"]
-    assert answered("the-three-doors", code, always=True) == "objects-and-actions/alone"
+    assert checked("the-three-doors", code) == ["new:bare_object"]
+    assert answered("the-three-doors", code) == "objects-and-actions/alone"
 
 
 def test_a_name_the_level_gives_of_its_own_written_alone_is_told_apart():
@@ -744,25 +753,21 @@ def test_a_failed_run_of_a_level_with_replies_always_says_what_it_failed_on():
 
 
 # The checks of a level to fix run as given, of chapters 3 to 5's mistakes and of a name
-# that does not exist (D393 to D395). A level of chapters 3 to 5 is given the replies it
-# will have once its own lessons hold some.
-
-
-def starting_code(level_id: str, lang: str = "en") -> str:
-    """A level's starting code, as its text gives it."""
-    text = json.loads((LEVELS / level_id / f"text.{lang}.json").read_text(encoding="utf-8"))
-    return text["starting_code"]
+# that does not exist (D393 to D395).
 
 
 def test_a_level_to_fix_run_as_given_is_told_apart_first_of_every_check():
-    plain = checked("the-wrong-door", starting_code("the-wrong-door"), always=True)
+    plain = checked("the-wrong-door", starting_code("the-wrong-door"))
     assert plain[0] == "new:fix_unchanged.plain"
-    notes = checked("the-check", starting_code("the-check"), always=True)
+    assert answered("the-wrong-door", starting_code("the-wrong-door")) == "notes/as_given"
+    notes = checked("the-check", starting_code("the-check"))
     assert notes[0] == "new:fix_unchanged.notes"
+    # The given program ends on a broom with no knot, the mistake the level gives.
+    assert answered("the-check", starting_code("the-check")) == "notes/level_notes"
 
 
 def test_a_level_to_improve_run_as_given_is_no_level_to_fix_and_its_last_signal_is_late():
-    found = signals_in(as_given("the-three-doors", always=True), starting_code("the-three-doors"))
+    found = signals_in(as_given("the-three-doors"), starting_code("the-three-doors"))
     assert not [one for one in found if one.startswith("new:fix_unchanged")]
     assert found[-1] == "late:given_unchanged.plain"
 
@@ -771,7 +776,7 @@ def test_a_level_to_fix_run_with_one_number_changed_is_not_as_given():
     given = starting_code("the-wrong-door")
     changed = given.replace("move_left(3)", "move_left(4)")
     assert changed != given
-    found = checked("the-wrong-door", changed, always=True)
+    found = checked("the-wrong-door", changed)
     assert not [one for one in found if one.startswith("new:fix_unchanged")]
 
 
@@ -781,7 +786,7 @@ STATUES = (
 
 
 def test_a_direction_without_quotes_in_a_comparison_is_told_apart():
-    assert "new:bare_direction" in checked("by-the-statues", STATUES.format("up"), always=True)
+    assert "new:bare_direction" in checked("by-the-statues", STATUES.format("up"))
 
 
 @pytest.mark.parametrize(
@@ -793,7 +798,7 @@ def test_a_direction_without_quotes_in_a_comparison_is_told_apart():
     ],
 )
 def test_a_direction_given_a_value_or_in_quotes_or_a_method_is_not(code):
-    assert "new:bare_direction" not in checked("by-the-statues", code, always=True)
+    assert "new:bare_direction" not in checked("by-the-statues", code)
 
 
 def test_a_function_defined_and_never_called_is_told_apart():
@@ -820,7 +825,7 @@ def test_a_function_called_a_method_of_a_class_or_a_run_ended_on_an_error_is_not
     ],
 )
 def test_one_equals_in_a_condition_is_told_apart(code):
-    assert checked("by-the-statues", code, always=True) == ["new:single_equals"]
+    assert checked("by-the-statues", code) == ["new:single_equals"]
 
 
 @pytest.mark.parametrize(
@@ -832,7 +837,7 @@ def test_one_equals_in_a_condition_is_told_apart(code):
     ],
 )
 def test_a_condition_with_no_colon_a_line_that_gives_a_name_or_an_equals_in_a_string_is_not(code):
-    assert "new:single_equals" not in checked("by-the-statues", code, always=True)
+    assert "new:single_equals" not in checked("by-the-statues", code)
 
 
 DOORS = "if left_door.locked:\n    wizard.move_down(2)\n{}\n    wizard.move_down(2)\n"
@@ -840,12 +845,12 @@ DOORS = "if left_door.locked:\n    wizard.move_down(2)\n{}\n    wizard.move_down
 
 @pytest.mark.parametrize("line", ["else right_door.locked:", "else"])
 def test_an_else_given_a_condition_or_left_without_its_colon_is_told_apart(line):
-    assert checked("left-or-right", DOORS.format(line), always=True) == ["new:else_shape"]
+    assert checked("left-or-right", DOORS.format(line)) == ["new:else_shape"]
 
 
 def test_an_else_moved_in_too_far_is_an_indentation_and_not_an_else_badly_made():
     code = DOORS.format("  else:")
-    assert checked("left-or-right", code, always=True) == []
+    assert checked("left-or-right", code) == []
     assert run_code(as_given("left-or-right"), code).error.explanation["kind"] == "indentation"
 
 
@@ -857,12 +862,12 @@ def test_an_else_moved_in_too_far_is_an_indentation_and_not_an_else_badly_made()
     ],
 )
 def test_an_attribute_of_the_game_called_is_told_apart(level, code):
-    assert checked(level, code, always=True) == ["new:attribute_called"]
+    assert checked(level, code) == ["new:attribute_called"]
 
 
 @pytest.mark.parametrize("code", ["print(wizard.position)\n", "steps = 3\nsteps()\n"])
 def test_an_attribute_read_or_a_number_called_is_not(code):
-    assert "new:attribute_called" not in checked("the-dark-tunnel", code, always=True)
+    assert "new:attribute_called" not in checked("the-dark-tunnel", code)
 
 
 RINGS = "def two_rings(to_second, to_next):\n    wizard.move_up(2)\n\n{}\n"
@@ -870,18 +875,18 @@ RINGS = "def two_rings(to_second, to_next):\n    wizard.move_up(2)\n\n{}\n"
 
 @pytest.mark.parametrize("call", ["two_rings(2)", "two_rings(2, 3, 4)"])
 def test_a_function_of_the_program_called_with_another_count_is_told_apart(call):
-    assert checked("the-race", RINGS.format(call), always=True) == ["new:function_arguments"]
+    assert checked("the-race", RINGS.format(call)) == ["new:function_arguments"]
 
 
 def test_a_method_of_the_game_or_a_class_made_with_another_count_is_its_error_s():
-    found = signals_in(as_given("the-race", always=True), "wizard.move_up(1, 2)\n")
+    found = signals_in(as_given("the-race"), "wizard.move_up(1, 2)\n")
     assert "new:function_arguments" not in found
     assert "error:arguments" in found
     made = (
         "class Fox(Familiar):\n    def __init__(self, name, color):\n        self.name = name\n"
         '        self.color = color\n\npimu = Fox("Pimu")\nwizard.cast("minka")\n'
     )
-    found = signals_in(as_given("one-line-in-the-book", always=True), made)
+    found = signals_in(as_given("one-line-in-the-book"), made)
     assert "new:function_arguments" not in found
     assert "error:object_arguments" in found
 
@@ -905,22 +910,24 @@ def test_a_word_of_the_child_s_own_or_an_unknown_function_is_none_of_the_three(c
     found = signals_in(as_given("the-corridor"), code)
     assert "error:unknown_name" in found
     assert not [one for one in found if one.startswith("new:")]
+    # The game's own sentence, which names the word, stands alone.
+    assert run_code(as_given("the-corridor"), code).failure == "own:error:unknown_name"
 
 
 def test_nothing_asked_for_an_attribute_is_told_apart():
     code = 'k = wizard.find_nearest("key")\nprint(k.position)\n'
-    assert checked("the-shed", code, always=True) == ["new:empty_variable"]
+    assert checked("the-shed", code) == ["new:empty_variable"]
 
 
 def test_a_find_in_the_dark_is_told_apart_and_comes_before_nothing_asked():
     code = 'k = wizard.find_nearest("key")\nprint(k.position)\n'
-    assert checked("the-dark-room", code, always=True) == [
+    assert checked("the-dark-room", code) == [
         "new:find_in_the_dark",
         "new:empty_variable",
     ]
     lit = 'wizard.cast("kirra")\n' + code
-    assert checked("the-dark-room", lit, always=True) == []
-    assert checked("the-shed", 'k = wizard.find_nearest("key")\n', always=True) == []
+    assert checked("the-dark-room", lit) == []
+    assert checked("the-shed", 'k = wizard.find_nearest("key")\n') == []
 
 
 def test_a_level_to_fix_run_as_given_comes_before_every_other_check():

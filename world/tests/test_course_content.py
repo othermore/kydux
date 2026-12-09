@@ -1170,6 +1170,17 @@ def test_a_lesson_s_replies_are_well_made(path):
         )
 
 
+@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.name)
+def test_every_lesson_has_its_short_form_and_its_replies(path):
+    """D392: every lesson holds its short form and its replies' words in every language,
+    and in its lesson.json the replies it gives."""
+    replies = json.loads((path / "lesson.json").read_text(encoding="utf-8")).get("replies")
+    assert replies, f"{path.name} gives no replies"
+    for lang in LANGUAGES:
+        assert (path / f"short.{lang}.md").is_file(), f"{path.name} has no short.{lang}.md"
+        assert (path / f"replies.{lang}.json").is_file(), f"{path.name} has no replies.{lang}.json"
+
+
 def test_no_level_of_content_holds_replies():
     """The page writes a level's replies (D380); no level.json holds them."""
     for path in sorted((CONTENT / "levels").glob("*/level.json")):

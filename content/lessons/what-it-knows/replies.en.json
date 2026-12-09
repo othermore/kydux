@@ -1,0 +1,12 @@
+{
+  "replies": {
+    "colours": {
+      "title": "Natural colours",
+      "text": "Each kind has its natural colours, written in English and between quotes: a fox \"red\", \"white\" or \"black\"; a crow or a bat \"black\" or \"white\"; a hare or a mouse \"brown\" or \"white\"; a frog \"green\" or \"red\"."
+    },
+    "before_minka": {
+      "title": "Before minka",
+      "text": "*minka* calls the creature as it is at that moment: give it its `name` and its `color`, each with the dot and `=`, before the line that casts the spell."
+    }
+  }
+}

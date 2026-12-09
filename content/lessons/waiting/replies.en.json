@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "how_long": {
+      "title": "How long to wait",
+      "text": "While your wizard waits, everything else goes on moving. One `wizard.wait()` is one tick, and a number between its parentheses waits that many. Drag the bar under the scene to see how many ticks Dask takes to go by."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "replies": {
+    "inside_the_class": {
+      "title": "Inside the class",
+      "text": "A method is a `def` written inside the class, moved in four spaces like `__init__`, and with `self` first.",
+      "code": "def caw(self, times):"
+    },
+    "its_data": {
+      "title": "Its data",
+      "text": "`go_to` has to know where to go: after `self`, its `def` takes `x` and `y`, and each call gives it the two numbers, the `x` first.",
+      "code": "def go_to(self, x, y):"
+    },
+    "x_then_y": {
+      "title": "One by one",
+      "text": "Your familiar walks one stretch and then the other, in the order the lines of `go_to` are written, and it does not go round a wall: change which stretch goes first, or send it corner by corner, with one `go_to` for each straight stretch."
+    },
+    "pieces_positions": {
+      "title": "The exact position",
+      "text": "The pieces of thread lie in different cells each time, and each piece knows its own: its `position.x` and its `position.y` are the two numbers to give `go_to`.",
+      "code": "print(piece.position.x, piece.position.y)"
+    },
+    "seen_from_the_room": {
+      "title": "From inside",
+      "text": "The pieces are found only once your familiar is in the room: ask `find_all` for the list after the `go_to` that takes it in."
+    },
+    "bring_back": {
+      "title": "Bring them back",
+      "text": "Your familiar picks up a piece with `pick_up()`, standing on its cell; and what it carries reaches you when *minka* calls it back to your side."
+    }
+  }
+}

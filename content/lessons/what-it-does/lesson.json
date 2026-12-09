@@ -4,5 +4,49 @@
   "teaches": [
     "concept:methods",
     "familiar.position"
+  ],
+  "replies": [
+    {
+      "id": "inside_the_class",
+      "when": [
+        "error:no_such_method*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "its_data",
+      "when": [
+        "error:object_arguments"
+      ],
+      "page": 3
+    },
+    {
+      "id": "x_then_y",
+      "when": [
+        "bump:wall"
+      ],
+      "page": 4
+    },
+    {
+      "id": "pieces_positions",
+      "when": [
+        "blocked:nothing"
+      ],
+      "page": 3
+    },
+    {
+      "id": "seen_from_the_room",
+      "when": [
+        "goal:collect"
+      ],
+      "page": 3
+    },
+    {
+      "id": "bring_back",
+      "when": [
+        "goal:collect.found"
+      ],
+      "page": 4
+    }
   ]
 }

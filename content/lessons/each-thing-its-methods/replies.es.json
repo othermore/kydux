@@ -14,6 +14,10 @@
       "title": "Dile que se abra",
       "text": "No puedes cruzar una puerta que está cerrada, debes abrirla primero con su método `open()`.",
       "code": "door.open()"
+    },
+    "its_name": {
+      "title": "El nombre exacto",
+      "text": "Cada objeto se guarda en una variable, y su nombre es el que le dio el nivel, escrito exactamente. La caja *Tienes* muestra los nombres que tu programa puede usar, ¡y al hacer clic en uno se escribe!"
     }
   }
 }

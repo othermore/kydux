@@ -1,0 +1,9 @@
+{
+  "down_two_always": "if/look_first",
+  "no_colon": "if/colon",
+  "one_equals": "true-or-false/two_equals",
+  "the_body_not_moved_in": "if/indent",
+  "the_condition_on_down": "if/look_first",
+  "the_walk_alone": "if/look_first",
+  "up_without_quotes": "true-or-false/quoted"
+}

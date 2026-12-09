@@ -182,7 +182,7 @@
     "unknown_spell": "No conozco ningún hechizo que se llame «{spell}».",
     "sealed": "No puedo abrir {thing} con la mano: está sellada, y necesita un hechizo.",
     "password": "No puedo abrir {thing} con la mano: quiere una palabra.",
-    "nothing_near": "No hay nada lo bastante cerca para que el hechizo lo traiga.",
+    "nothing_near": "No hay ningún agujero a mi lado para que el hechizo lo mantenga cerrado.",
     "out_of_reach": "El hechizo no puede alcanzar {thing} desde aquí.",
     "not_carried": "No puedo dar {thing}: no está entre lo que llevo.",
     "nobody": "No hay nadie a mi lado para dárselo.",

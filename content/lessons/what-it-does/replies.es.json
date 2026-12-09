@@ -1,0 +1,31 @@
+{
+  "replies": {
+    "inside_the_class": {
+      "title": "Dentro de la clase",
+      "text": "Un método es un `def` escrito dentro de la clase, metido hacia dentro cuatro espacios como `__init__`, y con `self` primero.",
+      "code": "def caw(self, times):"
+    },
+    "its_data": {
+      "title": "Sus datos",
+      "text": "`go_to` tiene que saber a dónde ir: después de `self`, su `def` toma `x` e `y`, y cada llamada le da los dos números, la `x` primero.",
+      "code": "def go_to(self, x, y):"
+    },
+    "x_then_y": {
+      "title": "Uno por uno",
+      "text": "Tu familiar anda un tramo y luego el otro, en el orden en que están escritas las líneas de `go_to`, y no rodea las paredes: cambia qué tramo va primero, o mándalo esquina por esquina, con un `go_to` para cada tramo recto."
+    },
+    "pieces_positions": {
+      "title": "La posición exacta",
+      "text": "Los trozos de hilo están en casillas distintas cada vez, y cada trozo sabe la suya: su `position.x` y su `position.y` son los dos números para darle a `go_to`.",
+      "code": "print(trozo.position.x, trozo.position.y)"
+    },
+    "seen_from_the_room": {
+      "title": "Desde dentro",
+      "text": "Los trozos de hilo se encuentran solo una vez que tu familiar está en la habitación. Pídele la lista a `find_all` después del `go_to` que lo mete dentro."
+    },
+    "bring_back": {
+      "title": "Tráelos de vuelta",
+      "text": "Tu familiar recoge un trozo de hilo con `pick_up()`, estando en su casilla; y lo que lleva encima te alcanza cuando *minka* lo llama de vuelta a tu lado."
+    }
+  }
+}

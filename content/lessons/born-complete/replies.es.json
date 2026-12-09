@@ -1,0 +1,28 @@
+{
+  "replies": {
+    "self_first": {
+      "title": "El primer argumento",
+      "text": "`self` es el objeto que está naciendo, y siempre va el primero entre los paréntesis de `__init__`, antes de los datos.",
+      "code": "def __init__(self, name, color):"
+    },
+    "as_many": {
+      "title": "Tantos como pide",
+      "text": "Los datos van entre los paréntesis de la clase, uno por cada argumento de `__init__` después de `self`. `self` no se da: Python lo pone ahí.",
+      "code": "vesso = Crow(\"Vesso\", \"black\")"
+    },
+    "in_order": {
+      "title": "En orden",
+      "text": "Los datos se dan en el orden de los argumentos de `__init__`: primero el nombre, luego el color.",
+      "code": "vesso = Crow(\"Vesso\", \"black\")"
+    },
+    "kept_in_self": {
+      "title": "Guardado en self",
+      "text": "Una variable de `__init__` se olvida cuando el método termina; solo lo que se guarda con `self` y un punto se queda en el objeto.",
+      "code": "self.name = name"
+    },
+    "one_line": {
+      "title": "En una línea",
+      "text": "Con `__init__` en la clase, la criatura se hace en una sola línea, con sus datos entre los paréntesis, y no se escribe ningún atributo después."
+    }
+  }
+}

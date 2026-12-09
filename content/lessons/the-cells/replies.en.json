@@ -1,0 +1,8 @@
+{
+  "replies": {
+    "count": {
+      "title": "Count the steps",
+      "text": "The two numbers of each cell give the steps: what the x changes is the steps sideways, and what the y changes, the steps up or down. A step to the right adds one to x, a step down adds one to y."
+    }
+  }
+}

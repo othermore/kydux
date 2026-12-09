@@ -1,0 +1,12 @@
+{
+  "replies": {
+    "call_first": {
+      "title": "Call it first",
+      "text": "A familiar that has not been called is not anywhere yet. First put the line that casts *minka*, and after it the moves."
+    },
+    "lead_it_out": {
+      "title": "Lead it out",
+      "text": "Your familiar walks with the moves it inherits, each with its number of steps. Count every stretch up to the moon's plate; `print(moon.position)` tells its cell."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "replies": {
+    "indent": {
+      "title": "Spaces matter",
+      "text": "The spaces tell Python which lines belong to the `if`: the ones moved in run only when it is true, and the first line back at the edge runs always.",
+      "code": "if dask.facing == \"up\":\n    print(\"Looking up\")\nprint(\"Position:\", wizard.position)"
+    },
+    "colon": {
+      "title": "The colon",
+      "text": "The colon tells Python that the lines that depend on this one come next, moved in under it.",
+      "code": "if dask.facing == \"up\":"
+    },
+    "look_first": {
+      "title": "Look before walking",
+      "text": "Dask does not look the same way every night, so the program must look before it walks: an `if` with `dask.facing` decides, and the lines moved in under it run only when he looks that way."
+    }
+  }
+}

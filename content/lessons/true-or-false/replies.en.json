@@ -1,0 +1,14 @@
+{
+  "replies": {
+    "two_equals": {
+      "title": "Two equals signs",
+      "text": "One `=` keeps a value in a variable. To ask whether two values are the same, two are written, `==`.",
+      "code": "dask.facing == \"up\""
+    },
+    "quoted": {
+      "title": "Strings take quotes",
+      "text": "`facing` gives a string, and a string always goes between quotes. Without them Python looks for a variable called `up`, and there is none.",
+      "code": "dask.facing == \"up\""
+    }
+  }
+}

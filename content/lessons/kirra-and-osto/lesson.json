@@ -4,5 +4,35 @@
   "teaches": [
     "hole.open",
     "hole.closed"
+  ],
+  "replies": [
+    {
+      "id": "dark_only",
+      "when": [
+        "new:cast_nothing.kirra*"
+      ],
+      "page": 1
+    },
+    {
+      "id": "light_first",
+      "when": [
+        "new:find_in_the_dark*"
+      ],
+      "page": 1
+    },
+    {
+      "id": "no_spell_needed",
+      "when": [
+        "blocked:unknown_spell"
+      ],
+      "page": 2
+    },
+    {
+      "id": "fell",
+      "when": [
+        "bump:hole"
+      ],
+      "page": 2
+    }
   ]
 }

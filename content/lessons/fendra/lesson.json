@@ -6,8 +6,7 @@
     {
       "id": "reach",
       "when": [
-        "blocked:out_of_reach*",
-        "blocked:nothing_near*"
+        "blocked:out_of_reach*"
       ],
       "page": 2
     },

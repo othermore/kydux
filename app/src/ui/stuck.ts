@@ -3,8 +3,10 @@
 // thing as the one before counts one more; a run that won ends the count; a run the child
 // stopped, or one with nothing said of what it failed on, leaves it as it is. After two
 // failed runs in a row that nothing answers, or three on the same thing, the card offers
-// the lesson; after three that nothing answers, the hint too, while the hint can be had.
-// Pure: no DOM.
+// the lesson, and the screen's help beside it (D391); after three that nothing answers,
+// the hint too, while the hint can be had. The second failed run in a row that nothing
+// answers is a child who does not know what to do, whom the guide tells the goals and the
+// level's card once (D390). Pure: no DOM.
 
 /** What the last failed runs of a level failed on (`<lesson>/<id>`, `own:<family>:<value>`
  * or `none`), and how many in a row did. */

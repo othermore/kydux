@@ -1,11 +1,13 @@
 // The screen's guide (D68): the screen dimmed but the parts a step shows, a card
 // beside the first of them with an arrow to it, an arrow from the card to each
 // other part, and Next and Skip. Its first steps are what a child needs before a first
-// line: the first level of the course opens them the first time it is played, once its
-// scene is drawn and before its start card (D258), and that card plays them again
-// (D248). Its later steps are told when the game first has a use for them, over the
-// screen as it stands: a failed run's (D376), then the two lists' (D377). Its words are
-// content/guide/text.<lang>.json; they may hold Markdown's italics and code.
+// line, five (D390): the first level of the course opens them the first time it is
+// played, once its scene is drawn and before its start card (D258), and that card plays
+// them again (D248). Its later steps are told when the game first has a use for them,
+// over the screen as it stands: a failed run's (D376), the goals and the level's card to a
+// child who does not know what to do (D390), then the two lists' (D377). The screen's
+// help is four questions a child stuck asks for from the answer's card (D391). Its words
+// are content/guide/text.<lang>.json; they may hold Markdown's italics and code.
 
 import { marked } from 'marked';
 import { t } from '../i18n';

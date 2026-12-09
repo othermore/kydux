@@ -150,9 +150,9 @@ def given_unchanged(code: str, given: str) -> str | None:
 
 
 def checks(level: Level, code: str, world: World, error: dict[str, Any] | None) -> list[str]:
-    """The checks of D382 and D389 that hold for the run, in their order, but the program
-    left as given; a spell cast where it does nothing once for each such spell, in the
-    run's order, as `cast_nothing.<spell>`."""
+    """Which of the ten checks of D382 and D389 hold for the run, in their order, but the
+    program left as given; a spell cast where it does nothing once for each such spell, in
+    the run's order, as `cast_nothing.<spell>`."""
     found: list[str] = []
     tree = _tree(code)
     if tree is not None:

@@ -4,8 +4,8 @@
 // A member an object lacks is answered with who has it, where the screen says (D378).
 // Under the game's own sentence, a failed run's lesson's reply, with the lesson's name and
 // a link to the lesson's page (D380): a part of the answer, whole in the unfolded card and
-// folded with it (D387); under it, what is offered a child stuck: the lesson, and the hint
-// (D383, D385).
+// folded with it (D387); under it, what is offered a child stuck: the lesson, the screen's
+// help beside it, and the hint (D383, D385, D391).
 
 import { marked } from 'marked';
 import type { ReplyWords } from '../content/lessons';

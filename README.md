@@ -86,9 +86,11 @@ The goals, in the corner, tick themselves off as you reach them. If a run goes w
 why, and *Hint* gives you a clue. In the first two chapters, a lesson often
 adds a short explanation under it, with a link to the page of the lesson it
 comes from. It is a part of the answer, and folds with it. If your runs keep
-failing, the game offers to go over the lesson, and
-then reminds you of *Hint*. The first level shows you each part of
-the screen, one at a time; its start card shows it again. *Notebook*
+failing, the game offers to go over the lesson or the screen, and
+then reminds you of *Hint*. Going over the screen asks four questions,
+each over the part of the screen that answers it. The first level shows
+you the main parts of the screen, one at a time; its start card shows
+them again. *Notebook*
 lists what your wizard can do, each with an example to click. Once you
 have learned some of Python's own words and signs, its tab *Python*
 lists them, each as it is typed, with what it does and an example to

@@ -163,9 +163,11 @@ program of a level of the pilot says in `wrong/replies.json` the reply it brings
 | --- | --- | --- | --- |
 | `what-a-program-is` | `empty` | 1 | `new:empty_program*` |
 | `what-a-program-is` | `exact` | 2 | `bump:wall` |
+| `what-a-program-is` | `alone` | 2 | `new:bare_object` |
 | `objects-and-actions` | `parens` | 2 | `error:not_called*` |
 | `objects-and-actions` | `notebook` | 2 | `error:unknown_action*` |
 | `objects-and-actions` | `shape` | 2 | `error:syntax`, `error:unknown_name*` |
+| `objects-and-actions` | `alone` | 2 | `new:bare_object*` |
 | `notes` | `level_notes` | 3 | `late:given_unchanged.notes*` |
 | `how-much` | `fewer_lines` | 1 | `goal:lines_under` |
 | `how-much` | `count` | 2 | `goal:no_bumps` |
@@ -203,8 +205,10 @@ program of a level of the pilot says in `wrong/replies.json` the reply it brings
 | `fendra` | `hands` | 2 | `blocked:not_carried*` |
 
 A child whose runs fail twice in a row with nothing to answer them, or three times on the
-same thing, is offered the lesson again, and at the third run nothing answers, the hint
-(D383, D385).
+same thing, is offered the lesson again and the screen's help, four questions over the
+parts of the screen that answer them (D391), and at the third run nothing answers, the
+hint (D383, D385). The second such run with nothing to answer it is also when a game that
+has not seen them is told the goals and the level's card, once (D390).
 
 ## Chapter 1 — Arrival (`01-arrival`)
 

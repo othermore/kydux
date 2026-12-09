@@ -71,11 +71,11 @@ A game reads its lessons short where nothing says long (D379): a lesson of chapt
 and 2 opens as its short form at its own address. A spec that reads such a lesson whole
 there calls `readLessonsLong` from `helpers.ts`, which makes the game it loads read long;
 `lesson.spec.ts` does it for each of its tests. `replies.spec.ts` plays new games in
-Spanish: the short form and the whole lesson, the lengths, a lesson's reply in the
-answer's card, folded with the card alone, with its link to the lesson's page (D380,
-D387), and the
-lesson offered to a child stuck, and then the hint (D383, D385). `walkthrough.spec.ts`
-plays the game as a new game is, short.
+Spanish, and in English where a test says so: the short form and the whole lesson, the
+lengths, a lesson's reply in the answer's card, folded with the card alone, with its link
+to the lesson's page (D380, D387), the reply to a name written alone (D389), the lesson
+and the screen's help offered to a child stuck, the help's questions, and then the hint
+(D383, D385, D391). `walkthrough.spec.ts` plays the game as a new game is, short.
 
 While a screen loads, a child who has begun reads tips, and a slow load holds the
 screen for a tip's ten seconds (D214). So the tips are off in every page a spec
@@ -85,12 +85,14 @@ storage, and `seedWizard` sets it too, for a context a spec makes itself.
 true })` and an empty `storageState`.
 
 The screen's guide has later steps, which a failed run opens in a game that
-has not seen them (D376, D377). The specs fail runs on purpose, so these steps
+has not seen them (D376, D377, D390). The specs fail runs on purpose, so these steps
 are off in every page a spec opens too: `playwright.config.ts` sets the key
 `kydux.guides-off` in the browser's storage, and `seedWizard` sets it, unless
-it is called with `{ guides: true }`. The first guide does not read the key.
+it is called with `{ guides: true }`. The first guide does not read the key, and
+nor does the screen's help, which a child asks for (D391).
 `later-guides.spec.ts` turns them on and checks each: the four steps of a new
-game's first failed run, the two lists' steps at a name that does not exist,
-a game begun before them, and the answer that says who has a method. It saves
+game's first failed run, the goals' step at its second failed run in a row that
+nothing answers, the two lists' steps at a name that does not exist, a game
+begun before them, and the answer that says who has a method. It saves
 a screenshot of each step in `shots/guides/`. `loop.spec.ts` turns them on
-for its walk.
+for its walk. `guide.spec.ts` walks the first guide's five steps.

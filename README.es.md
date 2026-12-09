@@ -93,13 +93,15 @@ mal, el juego dice por qué, y *Pista* te da una ayuda. En los dos primeros
 capítulos, una lección suele añadir debajo una explicación corta, con un
 enlace a la página de la lección de la que viene. Es parte de la respuesta,
 y se pliega con ella. Si tus intentos siguen
-fallando, el juego te ofrece repasar la lección, y después te recuerda
-*Pista*. El primer nivel te
-enseña cada parte de la pantalla, una a una; su tarjeta de inicio lo
-enseña otra vez. *Cuaderno* enseña lo que sabe hacer tu personaje, cada
-cosa con un ejemplo que se puede pulsar. Cuando ya has aprendido alguna
-palabra o signo de Python, su pestaña *Python* los enseña, cada uno como
-se escribe, con lo que hace y un ejemplo para leer. Cuando ya sabes un
+fallando, el juego te ofrece repasar la lección o la pantalla, y después
+te recuerda *Pista*. Repasar la pantalla te hace cuatro preguntas, cada
+una sobre la parte de la pantalla que la responde. El primer nivel te
+enseña las partes principales de la pantalla, una a una; su tarjeta de
+inicio las enseña otra vez. *Cuaderno* enseña lo que sabe hacer tu
+personaje, cada cosa con un ejemplo que se puede pulsar. Cuando ya has
+aprendido alguna palabra o signo de Python, su pestaña *Python* los
+enseña, cada uno como se escribe, con lo que hace y un ejemplo para leer.
+Cuando ya sabes un
 hechizo o una contraseña, su pestaña *Hechizos y palabras* los enseña
 también, con lo que hace cada uno. *Lección* vuelve a leer la lección del nivel, y *Mapa* abre el mapa
 en una ventana encima del nivel. *✕ Volver al nivel*, un clic fuera de

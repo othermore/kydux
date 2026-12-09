@@ -26,6 +26,8 @@ const TABLE: ApiTable = {
     broom: role(['distance_to', 'reveal', 'untie'], ['kind', 'name', 'position', 'knotted']),
     teacher: role(['distance_to', 'can_see'], ['kind', 'name', 'position', 'facing']),
     friend: role([], []),
+    familiar: role(['move_up', 'move_down', 'move_left', 'move_right', 'pick_up'], ['name', 'color', 'position']),
+    plate: role([], ['position']),
     position: role([], ['x', 'y']),
   },
   thing_roles: ['thing', 'door', 'key', 'hole', 'broom'],
@@ -119,6 +121,32 @@ describe('who has a member an object lacks (D378)', () => {
       kind: 'action',
       have: [],
       lists: ['bs'],
+      toFind: [],
+    });
+  });
+
+  it('names the familiar once it lives, and before that by the variable it is born into', () => {
+    const FOX = 'class Fox(Familiar):\n    pass\n';
+    // Still to be described: nobody to ask.
+    expect(elsewhere('the-name-and-the-colour', `${FOX}wizard.color`, 'wizard', 'color')).toBeNull();
+    expect(elsewhere('the-name-and-the-colour', `${FOX}f = Fox()\nwizard.color`, 'wizard', 'color')).toEqual({
+      kind: 'attribute',
+      have: ['f'],
+      lists: [],
+      toFind: [],
+    });
+    // Born into the level's own name for it, or into another: one name, the program's.
+    for (const variable of ['pimu', 'zorro']) {
+      expect(
+        elsewhere('out-of-the-circle', `${FOX}${variable} = Fox("Pimu", "red")\nmoon.move_up()`, 'moon', 'move_up'),
+      ).toEqual({ kind: 'action', have: [variable], lists: [], toFind: [] });
+    }
+    expect(elsewhere('out-of-the-circle', `${FOX}moon.move_up()`, 'moon', 'move_up')).toBeNull();
+    // Living: the level gives it, as Tienes shows it.
+    expect(elsewhere('orlas-orders', 'moon.move_up()', 'moon', 'move_up')).toEqual({
+      kind: 'action',
+      have: ['pimu'],
+      lists: [],
       toFind: [],
     });
   });

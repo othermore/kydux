@@ -37,7 +37,14 @@ export function membersElsewhere(
   const api = (level.api as string[] | undefined) ?? [];
   // A role has the member where the level teaches it; the wizard's position is no owner.
   const has = (role: string) => role !== 'position' && allows(api, table, role, name);
-  const have = [...heldObjects(level, table), ...keptObjects(level, table, program)]
+  // The familiar is in Tienes once it lives, and before that as the variable the program
+  // has it born into: a familiar still to be described is nobody to ask.
+  const block = level.familiar as { stage?: string; living?: unknown } | undefined;
+  const lives = block?.stage === 'living' && Boolean(block.living);
+  const born = (variable: string) =>
+    program.declared.some((chip) => chip.sort === 'variable' && chip.name === variable && chip.of !== undefined);
+  const held = heldObjects(level, table).filter((object) => object.role !== 'familiar' || lives || born(object.name));
+  const have = [...held, ...keptObjects(level, table, program)]
     .filter((object) => object.name !== receiver && has(object.role))
     .map((object) => ({ name: object.name, role: object.role }));
   // A list is not its elements: a list asked for the member is answered with them too.

@@ -6304,7 +6304,9 @@ one overturns stays, marked as superseded.
   (`unknown_action` and `no_attribute`, both with `object` and `name`, D22). The page
   looks for the member among what the level's two lists hold (`membersElsewhere`,
   `ui/elsewhere.ts`): the names of *Tienes*, what the level gives and the program's
-  variables, the object itself left out; the variables that keep a list, whose elements
+  variables, the object itself left out, and the familiar once it lives or, before that,
+  as the variable the program has it born into (D266); the variables that keep a list,
+  whose elements
   have it (*cada elemento de `bs`*, also when the list itself was asked); and the kinds
   of *Por encontrar* (*lo que encuentres con `"key"`*). With an owner, the answer is the
   owner's sentence, the owners in that order, and, when none of them is in the program
@@ -6314,6 +6316,6 @@ one overturns stays, marked as superseded.
   when any owner has it as a method, the answer names those; otherwise it is said as an
   attribute read. One rule answers every method: `reveal` and `open` asked of the wizard
   have no answer of their own, and a level with no door never says that `open` is the
-  door's. Rules out naming an owner the level does not hold; the wizard's position as an
-  owner; and this answer for a familiar's missing method (D271) or in a lesson's code
-  box, which has no lists.
+  door's. Rules out naming an owner the level does not hold, a familiar still to be
+  described among them; the wizard's position as an owner; and this answer for a
+  familiar's missing method (D271) or in a lesson's code box, which has no lists.

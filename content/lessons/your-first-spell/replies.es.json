@@ -1,0 +1,17 @@
+{
+  "replies": {
+    "cast_not_say": {
+      "title": "Usa la varita",
+      "text": "Un hechizo es una palabra mágica, pero dicha con `say` es solo una palabra normal. Para que haga algo hay que lanzarlo con la varita, con `cast`.",
+      "code": "wizard.cast(\"zelim\")"
+    },
+    "where": {
+      "title": "Cerca de la puerta",
+      "text": "Lo que hace un hechizo depende de dónde estés y de lo que haya cerca, y podría no hacer nada. *zelim* solo rompe el sello de una puerta que esté justo a tu lado."
+    },
+    "sealed": {
+      "title": "Puerta sellada",
+      "text": "Una puerta sellada muestra una runa brillante. Mientras el sello aguante, no se puede abrir: primero hay que romper el sello con *zelim*."
+    }
+  }
+}

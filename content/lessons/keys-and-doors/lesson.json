@@ -1,5 +1,21 @@
 {
   "id": "keys-and-doors",
   "speaker": "wenna",
-  "teaches": []
+  "teaches": [],
+  "replies": [
+    {
+      "id": "locked",
+      "when": [
+        "blocked:locked*"
+      ],
+      "page": 1
+    },
+    {
+      "id": "hidden",
+      "when": [
+        "goal:collect"
+      ],
+      "page": 2
+    }
+  ]
 }

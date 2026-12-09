@@ -1,0 +1,17 @@
+{
+  "replies": {
+    "reach": {
+      "title": "El alcance del hechizo",
+      "text": "El hechizo alcanza hasta a tres casillas de distancia en línea recta. Vuela sobre estantes y librerías, pero no atraviesa paredes ni puertas cerradas, y no llega más allá de una puerta, aunque esté abierta."
+    },
+    "high": {
+      "title": "Cosas en alto",
+      "text": "Tu mano no llega a un estante alto, pero un hechizo puede cruzar el espacio vacío: *fendra* trae la cosa a tu propia casilla.",
+      "code": "wizard.cast(\"fendra\", otro_libro)"
+    },
+    "hands": {
+      "title": "Usa tus manos",
+      "text": "El hechizo trae las cosas a tus pies, pero luego tienes que cogerlas. Recoge el objeto con `wizard.pick_up()`, una vez que esté a tu lado."
+    }
+  }
+}

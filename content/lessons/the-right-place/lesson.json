@@ -3,5 +3,22 @@
   "speaker": "mate",
   "teaches": [
     "wizard.sleep"
+  ],
+  "replies": [
+    {
+      "id": "place",
+      "when": [
+        "blocked:no_bed"
+      ],
+      "page": 2
+    },
+    {
+      "id": "free",
+      "when": [
+        "blocked:bed_taken",
+        "blocked:not_my_dormitory"
+      ],
+      "page": 2
+    }
   ]
 }

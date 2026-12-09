@@ -3,5 +3,14 @@
   "speaker": "friend",
   "teaches": [
     "wizard.wait"
+  ],
+  "replies": [
+    {
+      "id": "how_long",
+      "when": [
+        "status:caught"
+      ],
+      "page": 1
+    }
   ]
 }

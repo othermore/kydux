@@ -3,5 +3,21 @@
   "speaker": "friend",
   "teaches": [
     "concept:while"
+  ],
+  "replies": [
+    {
+      "id": "not_a_count",
+      "when": [
+        "status:caught*"
+      ],
+      "page": 1
+    },
+    {
+      "id": "never_ends",
+      "when": [
+        "status:too_many_ticks*"
+      ],
+      "page": 2
+    }
   ]
 }

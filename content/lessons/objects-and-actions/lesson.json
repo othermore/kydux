@@ -5,5 +5,37 @@
     "wizard.move_left",
     "wizard.move_up",
     "wizard.move_down"
+  ],
+  "replies": [
+    {
+      "id": "parens",
+      "when": [
+        "error:not_called*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "notebook",
+      "when": [
+        "error:unknown_action*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "shape",
+      "when": [
+        "error:syntax",
+        "new:action_alone*",
+        "new:unknown_object*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "alone",
+      "when": [
+        "new:bare_object*"
+      ],
+      "page": 2
+    }
   ]
 }

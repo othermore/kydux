@@ -3,5 +3,42 @@
   "speaker": "orla",
   "teaches": [
     "concept:init"
+  ],
+  "replies": [
+    {
+      "id": "self_first",
+      "when": [
+        "error:missing_self*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "as_many",
+      "when": [
+        "error:object_arguments*"
+      ],
+      "page": 3
+    },
+    {
+      "id": "in_order",
+      "when": [
+        "told:pale_colour"
+      ],
+      "page": 3
+    },
+    {
+      "id": "kept_in_self",
+      "when": [
+        "goal:trial"
+      ],
+      "page": 2
+    },
+    {
+      "id": "one_line",
+      "when": [
+        "goal:noted"
+      ],
+      "page": 1
+    }
   ]
 }

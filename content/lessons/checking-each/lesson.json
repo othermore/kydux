@@ -3,5 +3,14 @@
   "speaker": "friend",
   "teaches": [
     "broom.knotted"
+  ],
+  "replies": [
+    {
+      "id": "look_first",
+      "when": [
+        "error:no_knot*"
+      ],
+      "page": 1
+    }
   ]
 }

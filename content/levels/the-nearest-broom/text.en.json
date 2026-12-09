@@ -10,7 +10,7 @@
     "Compare its `x` with yours: a smaller `x` is to the left. Take the smaller number from the greater one to know the steps.",
     "Do the same with the `y`: a smaller `y` is higher up. Then use `untie()`."
   ],
-  "intro": "The hanging brooms are done, but the rest are on the floor and some are under the straw. Let's start with the easy part: a single broom, the nearest one, which you can find with `find_nearest`. Since it can be on any side, the program has to look before walking, comparing its `x` and `y` with yours, as you saw in the *Smaller or greater* lesson, and then take its knot off.",
+  "intro": "The hanging brooms are done, but the rest are on the floor, some under the straw. Let's start with the easy part: one broom, the nearest one. Since it can be on any side, the program must look before walking.",
   "outro": "One broom done! You have calculated the exact path using its coordinates. Let's go for the rest.",
   "learned": "Now you know that `if` and `else` with `<` choose which side to walk to, and that the steps are the greater number less the smaller one.",
   "changes": "The nearest broom lies in a different place each time, on any side of you.",

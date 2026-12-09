@@ -1,0 +1,28 @@
+{
+  "replies": {
+    "self_first": {
+      "title": "The first argument",
+      "text": "`self` is the object that is being born, and it always goes first between the parentheses of `__init__`, before the data.",
+      "code": "def __init__(self, name, color):"
+    },
+    "as_many": {
+      "title": "As many as asked",
+      "text": "The data go between the class's parentheses, one for each argument of `__init__` after `self`. `self` is not given: Python puts it there.",
+      "code": "vesso = Crow(\"Vesso\", \"black\")"
+    },
+    "in_order": {
+      "title": "In order",
+      "text": "The data are given in the order of the arguments of `__init__`: first the name, then the colour.",
+      "code": "vesso = Crow(\"Vesso\", \"black\")"
+    },
+    "kept_in_self": {
+      "title": "Kept in self",
+      "text": "A variable of `__init__` is forgotten when the method ends; only what is kept with `self` and a dot stays in the object.",
+      "code": "self.name = name"
+    },
+    "one_line": {
+      "title": "In one line",
+      "text": "With `__init__` in the class, the creature is made in one line, with its data between the parentheses, and no attribute is written after."
+    }
+  }
+}

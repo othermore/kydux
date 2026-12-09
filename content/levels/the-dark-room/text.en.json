@@ -12,7 +12,7 @@
     "Subtract your position's `x` from the key's `x` to know how many steps to walk right. Do the same with the `y` to walk down!",
     "To go to the cell above the door, count the steps to `store_door` and subtract one from its `y`."
   ],
-  "intro": "The storeroom is dark! The key is in another place each night, so we cannot know the steps to it before we enter. We must light up the room with *kirra*, find the key, count the steps with the two numbers and walk there to pick it up. Then we will count the steps the same way to the cell above the door, `store_door`, and open it!",
+  "intro": "The storeroom is dark! The key is in another place each night, so we cannot know the steps. We must light the room, find the key and count the steps to pick it up. Then we will open the door!",
   "outro": "The light showed everything, and the door is open! But wait... can you hear voices?",
   "learned": "Now you know that a position holds two numbers, `x` and `y`, and that their differences say the steps between two cells.",
   "changes": "The key is in a different place in the storeroom each time.",

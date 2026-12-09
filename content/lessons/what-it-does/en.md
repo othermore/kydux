@@ -29,7 +29,7 @@ With `times` we tell him how many caws to give. Then he says how many that makes
 
 You use it with the dot: `vesso.caw(3)`.
 
-What comes before the dot is what Python puts in `self`. That is why there is only one thing between the brackets.
+What comes before the dot is what Python puts in `self`. That is why there is only one thing between the parentheses.
 
 ---
 ## What it is for

@@ -1,0 +1,17 @@
+{
+  "replies": {
+    "beside": {
+      "title": "Right beside",
+      "text": "*osto* only reaches a hole in the cell right beside your wizard. Walk up to the very edge, and cast it there."
+    },
+    "forever": {
+      "title": "An open portal",
+      "text": "This portal never closes by itself, so waiting for it never ends. What shuts it is a spell, *osto*, cast from its edge."
+    },
+    "hold": {
+      "title": "Hold the floor",
+      "text": "*osto* holds the floor for a short while only. Cast it at the hole's edge and cross at once, with nothing in between.",
+      "code": "wizard.cast(\"osto\")"
+    }
+  }
+}

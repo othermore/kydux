@@ -1,0 +1,17 @@
+{
+  "replies": {
+    "call_it": {
+      "title": "Hay que llamarla",
+      "text": "`def` solo enseña la función. Sus líneas se ejecutan cuando el programa escribe su nombre con sus paréntesis, en el borde y después del `def`.",
+      "code": "saludar()"
+    },
+    "wrong_way": {
+      "title": "El sentido correcto",
+      "text": "Cada par se vuela igual: el primer aro hacia arriba y el segundo hacia abajo. Las líneas de la función siguen ese orden, y la función se llama con la escoba justo antes del primer aro del par."
+    },
+    "wherever": {
+      "title": "Donde haga falta",
+      "text": "Las líneas de un par son las mismas cada vez, pero lo que se vuela entre un par y el siguiente cambia, así que un bucle no encaja. Una función se escribe una vez y se llama en cada lugar, con otras líneas en medio."
+    }
+  }
+}

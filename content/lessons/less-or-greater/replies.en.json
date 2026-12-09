@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "no_negative": {
+      "title": "Steps below zero",
+      "text": "A move cannot walk fewer than zero steps. Compare first, with `<`, to know which side the broom is on, and then subtract the smaller number from the greater.",
+      "code": "if broom_x < my_x:\n    print(\"left\", my_x - broom_x)\nelse:\n    print(\"right\", broom_x - my_x)"
+    },
+    "from_positions": {
+      "title": "Steps from positions",
+      "text": "The broom lies in a different place every time, so the steps cannot be typed: they come from the two positions, the broom's `x` and `y` against your wizard's. And the knot comes off once your wizard stands on it."
+    }
+  }
+}

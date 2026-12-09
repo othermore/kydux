@@ -1,0 +1,14 @@
+{
+  "replies": {
+    "how_many": {
+      "title": "Cuántas son",
+      "text": "El número no se escribe a mano: `len` cuenta los elementos de la lista que dio `find_all`, y lo que da `len` es el número que hay que decir.",
+      "code": "print(len(nombres))"
+    },
+    "index": {
+      "title": "El número del elemento",
+      "text": "Los elementos de una lista se cuentan desde el 0: el primero es `[0]`, y el último de tres es `[2]`.",
+      "code": "print(nombres[2])"
+    }
+  }
+}

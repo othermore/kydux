@@ -1,0 +1,18 @@
+{
+  "replies": {
+    "six_kinds": {
+      "title": "Los seis tipos",
+      "text": "Los alumnos de primero tenéis seis tipos permitidos, cada uno con el nombre de su clase: el zorro es `Fox`; el cuervo, `Crow`; el murciélago, `Bat`; la liebre, `Hare`; el ratón, `Mouse`, y la rana, `Frog`."
+    },
+    "is_a_familiar": {
+      "title": "Es un familiar",
+      "text": "La clase lo dice entre su nombre y los dos puntos: `(Familiar)`. Con eso, tu criatura es un familiar de Arvelia.",
+      "code": "class Crow(Familiar):"
+    },
+    "object_not_class": {
+      "title": "Llama al objeto",
+      "text": "*minka* llama a una criatura, no a su descripción. Haz un objeto con el nombre de la clase y paréntesis, guárdalo en una variable, y dale esa variable al hechizo.",
+      "code": "vesso = Crow()"
+    }
+  }
+}

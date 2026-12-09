@@ -3,5 +3,28 @@
   "speaker": "friend",
   "teaches": [
     "wizard.move_right"
+  ],
+  "replies": [
+    {
+      "id": "empty",
+      "when": [
+        "new:empty_program*"
+      ],
+      "page": 1
+    },
+    {
+      "id": "exact",
+      "when": [
+        "bump:wall"
+      ],
+      "page": 2
+    },
+    {
+      "id": "alone",
+      "when": [
+        "new:bare_object"
+      ],
+      "page": 2
+    }
   ]
 }

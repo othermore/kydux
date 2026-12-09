@@ -1,0 +1,14 @@
+{
+  "replies": {
+    "shape": {
+      "title": "La forma del else",
+      "text": "`else` no pregunta nada: se escribe solo con sus dos puntos, en el mismo sitio que su `if`, y sus líneas van metidas hacia dentro debajo de él.",
+      "code": "if left_door.locked:\n    print(\"Vamos por la puerta derecha\")\nelse:\n    print(\"Vamos por la puerta izquierda\")"
+    },
+    "ask_the_door": {
+      "title": "Pregunta a la puerta",
+      "text": "Qué puerta está cerrada cambia cada noche, y cada puerta lo sabe: su atributo `locked` es `True` cuando lo está. El `if` lo mira, y el `else` toma la otra puerta.",
+      "code": "print(left_door.locked)"
+    }
+  }
+}

@@ -1,5 +1,29 @@
 {
   "id": "the-portal",
   "speaker": "friend",
-  "teaches": []
+  "teaches": [],
+  "replies": [
+    {
+      "id": "beside",
+      "when": [
+        "blocked:nothing_near*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "forever",
+      "when": [
+        "status:too_many_ticks"
+      ],
+      "page": 1
+    },
+    {
+      "id": "hold",
+      "when": [
+        "goal:cast",
+        "bump:hole"
+      ],
+      "page": 2
+    }
+  ]
 }

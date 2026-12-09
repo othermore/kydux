@@ -1,0 +1,23 @@
+{
+  "replies": {
+    "whose": {
+      "title": "De quién es el método",
+      "text": "Lo que está antes del punto es el objeto que hace la acción. Por ejemplo, abrirse es algo que hace la puerta, y no funcionará si lo usas con tu {mago|maga}. Funciona así:",
+      "code": "door.open()",
+      "after": "Consulta el cuaderno para ver cada objeto y sus métodos."
+    },
+    "beside": {
+      "title": "Justo a su lado",
+      "text": "Una puerta solo se abre si {el mago|la maga} está a su lado. Camina primero hasta ella y luego haz que se abra."
+    },
+    "ask": {
+      "title": "Dile que se abra",
+      "text": "No puedes cruzar una puerta que está cerrada, debes abrirla primero con su método `open()`.",
+      "code": "door.open()"
+    },
+    "its_name": {
+      "title": "El nombre exacto",
+      "text": "Cada objeto se guarda en una variable, y su nombre es el que le dio el nivel, escrito exactamente. La caja *Tienes* muestra los nombres que tu programa puede usar, ¡y al hacer clic en uno se escribe!"
+    }
+  }
+}

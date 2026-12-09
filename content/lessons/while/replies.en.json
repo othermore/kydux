@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "not_a_count": {
+      "title": "Not a number",
+      "text": "Dask turns when he likes, so no number of ticks is right every night. A `while` waits just as long as it takes: it repeats its line while its expression stays true.",
+      "code": "while dask.facing == \"right\":\n    wizard.wait()"
+    },
+    "never_ends": {
+      "title": "A loop with no end",
+      "text": "A `while` ends only when its expression turns false: look at what it asks, and whether that can change while its lines run."
+    }
+  }
+}

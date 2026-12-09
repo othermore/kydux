@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "same_lines": {
+      "title": "Less work",
+      "text": "Lines that are repeated just the same are written once, moved in under a `for`, and the number in `range` says how many times they run.",
+      "code": "for turn in range(3):"
+    },
+    "turns": {
+      "title": "How many turns",
+      "text": "The number in `range` is how many times the lines run: three doors, three turns. And every line that has to repeat goes moved in under the `for`."
+    }
+  }
+}

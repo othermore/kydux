@@ -4,5 +4,30 @@
   "teaches": [
     "wizard.say",
     "concept:strings"
+  ],
+  "replies": [
+    {
+      "id": "exact",
+      "when": [
+        "new:word_capitals*"
+      ],
+      "page": 1
+    },
+    {
+      "id": "quotes",
+      "when": [
+        "new:bare_word*",
+        "error:unclosed*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "heard",
+      "when": [
+        "blocked:password*",
+        "new:door_wants_word*"
+      ],
+      "page": 2
+    }
   ]
 }

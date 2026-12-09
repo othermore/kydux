@@ -3234,5 +3234,856 @@
   },
   "music": {
     "story:the-end-of-the-year": "the-truth/name"
-  }
+  },
+  "replies": {
+    "what-a-program-is": [
+      {
+        "id": "empty",
+        "when": [
+          "new:empty_program*"
+        ],
+        "page": 1
+      },
+      {
+        "id": "exact",
+        "when": [
+          "bump:wall"
+        ],
+        "page": 2
+      },
+      {
+        "id": "alone",
+        "when": [
+          "new:bare_object"
+        ],
+        "page": 2
+      }
+    ],
+    "objects-and-actions": [
+      {
+        "id": "parens",
+        "when": [
+          "error:not_called*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "notebook",
+        "when": [
+          "error:unknown_action*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "shape",
+        "when": [
+          "error:syntax",
+          "new:action_alone*",
+          "new:unknown_object*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "alone",
+        "when": [
+          "new:bare_object*"
+        ],
+        "page": 2
+      }
+    ],
+    "notes": [
+      {
+        "id": "level_notes",
+        "when": [
+          "new:fix_unchanged.notes*",
+          "late:given_unchanged.notes*"
+        ],
+        "page": 3
+      },
+      {
+        "id": "as_given",
+        "when": [
+          "new:fix_unchanged.plain*"
+        ],
+        "page": 3
+      }
+    ],
+    "how-much": [
+      {
+        "id": "fewer_lines",
+        "when": [
+          "goal:lines_under"
+        ],
+        "page": 1
+      },
+      {
+        "id": "count",
+        "when": [
+          "goal:no_bumps"
+        ],
+        "page": 2
+      },
+      {
+        "id": "own_arguments",
+        "when": [
+          "error:arguments*"
+        ],
+        "page": 2
+      }
+    ],
+    "words": [
+      {
+        "id": "exact",
+        "when": [
+          "new:word_capitals*"
+        ],
+        "page": 1
+      },
+      {
+        "id": "quotes",
+        "when": [
+          "new:bare_word*",
+          "error:unclosed*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "heard",
+        "when": [
+          "blocked:password*",
+          "new:door_wants_word*"
+        ],
+        "page": 2
+      }
+    ],
+    "things-to-carry": [
+      {
+        "id": "beside",
+        "when": [
+          "blocked:nothing*",
+          "blocked:too_high*"
+        ],
+        "page": 1
+      }
+    ],
+    "your-first-spell": [
+      {
+        "id": "cast_not_say",
+        "when": [
+          "new:spell_said*"
+        ],
+        "page": 1
+      },
+      {
+        "id": "where",
+        "when": [
+          "new:cast_nothing.zelim*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "sealed",
+        "when": [
+          "blocked:sealed*",
+          "noted:unheard*",
+          "goal:open"
+        ],
+        "page": 2
+      }
+    ],
+    "the-right-place": [
+      {
+        "id": "place",
+        "when": [
+          "blocked:no_bed"
+        ],
+        "page": 2
+      },
+      {
+        "id": "free",
+        "when": [
+          "blocked:bed_taken",
+          "blocked:not_my_dormitory"
+        ],
+        "page": 2
+      }
+    ],
+    "a-name-for-a-value": [
+      {
+        "id": "once",
+        "when": [
+          "goal:move_by_variable"
+        ],
+        "page": 5
+      },
+      {
+        "id": "same_name",
+        "when": [
+          "error:unknown_name*"
+        ],
+        "page": 4
+      },
+      {
+        "id": "naming",
+        "when": [
+          "new:unreadable_assignment*"
+        ],
+        "page": 4
+      },
+      {
+        "id": "before_its_line",
+        "when": [
+          "new:used_before_given*"
+        ],
+        "page": 2
+      }
+    ],
+    "each-thing-its-methods": [
+      {
+        "id": "whose",
+        "when": [
+          "error:method_elsewhere*",
+          "error:attribute_elsewhere*"
+        ],
+        "page": 3
+      },
+      {
+        "id": "beside",
+        "when": [
+          "blocked:far*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "ask",
+        "when": [
+          "goal:open"
+        ],
+        "page": 2
+      },
+      {
+        "id": "its_name",
+        "when": [
+          "new:unknown_object*"
+        ],
+        "page": 2
+      }
+    ],
+    "finding-things": [
+      {
+        "id": "keep",
+        "when": [
+          "advice:found_not_kept*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "game_word",
+        "when": [
+          "new:find_unknown_word*",
+          "error:search_word*",
+          "error:search_word_kept*",
+          "advice:variable_not_own*"
+        ],
+        "page": 3
+      },
+      {
+        "id": "its_methods",
+        "when": [
+          "error:method_elsewhere"
+        ],
+        "page": 4
+      },
+      {
+        "id": "reveal_it",
+        "when": [
+          "goal:uses"
+        ],
+        "page": 4
+      },
+      {
+        "id": "not_carried",
+        "when": [
+          "goal:collect.found*"
+        ],
+        "page": 1
+      },
+      {
+        "id": "found_nothing",
+        "when": [
+          "new:empty_variable*"
+        ],
+        "page": 1
+      }
+    ],
+    "giving-things": [
+      {
+        "id": "new_program",
+        "when": [
+          "error:unknown_name",
+          "error:search_word",
+          "error:search_word_kept"
+        ],
+        "page": 1
+      },
+      {
+        "id": "in_hands",
+        "when": [
+          "error:arguments"
+        ],
+        "page": 2
+      },
+      {
+        "id": "beside",
+        "when": [
+          "blocked:nobody*"
+        ],
+        "page": 3
+      }
+    ],
+    "keys-and-doors": [
+      {
+        "id": "locked",
+        "when": [
+          "blocked:locked*"
+        ],
+        "page": 1
+      },
+      {
+        "id": "hidden",
+        "when": [
+          "goal:collect"
+        ],
+        "page": 2
+      }
+    ],
+    "the-distance": [
+      {
+        "id": "changes",
+        "when": [
+          "blocked:nothing"
+        ],
+        "page": 4
+      }
+    ],
+    "counting-with-names": [
+      {
+        "id": "order",
+        "when": [
+          "error:arguments"
+        ],
+        "page": 2
+      },
+      {
+        "id": "rest",
+        "when": [
+          "blocked:far"
+        ],
+        "page": 3
+      }
+    ],
+    "fendra": [
+      {
+        "id": "reach",
+        "when": [
+          "blocked:out_of_reach*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "high",
+        "when": [
+          "blocked:too_high"
+        ],
+        "page": 1
+      },
+      {
+        "id": "hands",
+        "when": [
+          "blocked:not_carried*"
+        ],
+        "page": 2
+      }
+    ],
+    "the-cells": [
+      {
+        "id": "count",
+        "when": [
+          "goal:reach"
+        ],
+        "page": 2
+      }
+    ],
+    "where-i-am": [
+      {
+        "id": "no_parens",
+        "when": [
+          "new:attribute_called*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "from_here",
+        "when": [
+          "goal:reach"
+        ],
+        "page": 3
+      }
+    ],
+    "waiting": [
+      {
+        "id": "how_long",
+        "when": [
+          "status:caught"
+        ],
+        "page": 1
+      }
+    ],
+    "true-or-false": [
+      {
+        "id": "two_equals",
+        "when": [
+          "new:single_equals*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "quoted",
+        "when": [
+          "new:bare_direction*"
+        ],
+        "page": 1
+      }
+    ],
+    "if": [
+      {
+        "id": "indent",
+        "when": [
+          "error:indentation*"
+        ],
+        "page": 3
+      },
+      {
+        "id": "colon",
+        "when": [
+          "error:missing_colon*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "look_first",
+        "when": [
+          "status:caught"
+        ],
+        "page": 2
+      }
+    ],
+    "else": [
+      {
+        "id": "shape",
+        "when": [
+          "new:else_shape*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "ask_the_door",
+        "when": [
+          "blocked:locked"
+        ],
+        "page": 3
+      }
+    ],
+    "repeat": [
+      {
+        "id": "same_lines",
+        "when": [
+          "goal:lines_under"
+        ],
+        "page": 2
+      },
+      {
+        "id": "turns",
+        "when": [
+          "goal:reach"
+        ],
+        "page": 2
+      }
+    ],
+    "while": [
+      {
+        "id": "not_a_count",
+        "when": [
+          "status:caught*"
+        ],
+        "page": 1
+      },
+      {
+        "id": "never_ends",
+        "when": [
+          "status:too_many_ticks*"
+        ],
+        "page": 2
+      }
+    ],
+    "kirra-and-osto": [
+      {
+        "id": "dark_only",
+        "when": [
+          "new:cast_nothing.kirra*"
+        ],
+        "page": 1
+      },
+      {
+        "id": "light_first",
+        "when": [
+          "new:find_in_the_dark*"
+        ],
+        "page": 1
+      },
+      {
+        "id": "no_spell_needed",
+        "when": [
+          "blocked:unknown_spell"
+        ],
+        "page": 2
+      },
+      {
+        "id": "fell",
+        "when": [
+          "bump:hole"
+        ],
+        "page": 2
+      }
+    ],
+    "the-two-coordinates": [
+      {
+        "id": "computed",
+        "when": [
+          "blocked:nothing"
+        ],
+        "page": 2
+      }
+    ],
+    "the-portal": [
+      {
+        "id": "beside",
+        "when": [
+          "blocked:nothing_near*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "forever",
+        "when": [
+          "status:too_many_ticks"
+        ],
+        "page": 1
+      },
+      {
+        "id": "hold",
+        "when": [
+          "goal:cast",
+          "bump:hole"
+        ],
+        "page": 2
+      }
+    ],
+    "the-broom": [
+      {
+        "id": "where",
+        "when": [
+          "blocked:too_far"
+        ],
+        "page": 2
+      }
+    ],
+    "lists": [
+      {
+        "id": "how_many",
+        "when": [
+          "goal:say",
+          "error:arguments"
+        ],
+        "page": 2
+      },
+      {
+        "id": "index",
+        "when": [
+          "error:index_range"
+        ],
+        "page": 3
+      }
+    ],
+    "for-each": [
+      {
+        "id": "walk_to_each",
+        "when": [
+          "blocked:too_far*"
+        ],
+        "page": 1
+      },
+      {
+        "id": "as_many_turns",
+        "when": [
+          "error:index_range*"
+        ],
+        "page": 2
+      }
+    ],
+    "checking-each": [
+      {
+        "id": "look_first",
+        "when": [
+          "error:no_knot*"
+        ],
+        "page": 1
+      }
+    ],
+    "less-or-greater": [
+      {
+        "id": "no_negative",
+        "when": [
+          "error:arguments"
+        ],
+        "page": 3
+      },
+      {
+        "id": "from_positions",
+        "when": [
+          "blocked:too_far"
+        ],
+        "page": 2
+      }
+    ],
+    "drevo": [
+      {
+        "id": "fly_over",
+        "when": [
+          "blocked:no_walk*"
+        ],
+        "page": 1
+      }
+    ],
+    "an-action-of-your-own": [
+      {
+        "id": "call_it",
+        "when": [
+          "new:def_never_called*"
+        ],
+        "page": 1
+      },
+      {
+        "id": "wrong_way",
+        "when": [
+          "noted:wrong_way*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "wherever",
+        "when": [
+          "goal:lines_under",
+          "goal:through_in_order"
+        ],
+        "page": 2
+      }
+    ],
+    "arguments-of-your-own": [
+      {
+        "id": "count_args",
+        "when": [
+          "new:function_arguments*"
+        ],
+        "page": 1
+      },
+      {
+        "id": "for_every_pair",
+        "when": [
+          "goal:before"
+        ],
+        "page": 1
+      }
+    ],
+    "a-kind-of-thing": [
+      {
+        "id": "six_kinds",
+        "when": [
+          "told:spark*"
+        ],
+        "page": 4
+      },
+      {
+        "id": "is_a_familiar",
+        "when": [
+          "told:not_a_familiar*"
+        ],
+        "page": 5
+      },
+      {
+        "id": "object_not_class",
+        "when": [
+          "error:arguments"
+        ],
+        "page": 5
+      }
+    ],
+    "what-it-knows": [
+      {
+        "id": "colours",
+        "when": [
+          "told:pale_colour*",
+          "told:pale_grey*"
+        ],
+        "page": 4
+      },
+      {
+        "id": "before_minka",
+        "when": [
+          "goal:trial"
+        ],
+        "page": 2
+      }
+    ],
+    "born-complete": [
+      {
+        "id": "self_first",
+        "when": [
+          "error:missing_self*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "as_many",
+        "when": [
+          "error:object_arguments*"
+        ],
+        "page": 3
+      },
+      {
+        "id": "in_order",
+        "when": [
+          "told:pale_colour"
+        ],
+        "page": 3
+      },
+      {
+        "id": "kept_in_self",
+        "when": [
+          "goal:trial"
+        ],
+        "page": 2
+      },
+      {
+        "id": "one_line",
+        "when": [
+          "goal:noted"
+        ],
+        "page": 1
+      }
+    ],
+    "what-it-inherits": [
+      {
+        "id": "call_first",
+        "when": [
+          "blocked:not_here"
+        ],
+        "page": 3
+      },
+      {
+        "id": "lead_it_out",
+        "when": [
+          "goal:familiar_at",
+          "goal:born"
+        ],
+        "page": 3
+      }
+    ],
+    "what-it-does": [
+      {
+        "id": "inside_the_class",
+        "when": [
+          "error:no_such_method*"
+        ],
+        "page": 2
+      },
+      {
+        "id": "its_data",
+        "when": [
+          "error:object_arguments"
+        ],
+        "page": 3
+      },
+      {
+        "id": "x_then_y",
+        "when": [
+          "bump:wall"
+        ],
+        "page": 4
+      },
+      {
+        "id": "pieces_positions",
+        "when": [
+          "blocked:nothing"
+        ],
+        "page": 3
+      },
+      {
+        "id": "seen_from_the_room",
+        "when": [
+          "goal:collect"
+        ],
+        "page": 3
+      },
+      {
+        "id": "bring_back",
+        "when": [
+          "goal:collect.found"
+        ],
+        "page": 4
+      }
+    ]
+  },
+  "shorts": [
+    "what-a-program-is",
+    "objects-and-actions",
+    "notes",
+    "how-much",
+    "words",
+    "things-to-carry",
+    "your-first-spell",
+    "the-right-place",
+    "a-name-for-a-value",
+    "each-thing-its-methods",
+    "finding-things",
+    "giving-things",
+    "keys-and-doors",
+    "the-distance",
+    "counting-with-names",
+    "fendra",
+    "the-cells",
+    "where-i-am",
+    "waiting",
+    "true-or-false",
+    "if",
+    "else",
+    "repeat",
+    "while",
+    "kirra-and-osto",
+    "the-two-coordinates",
+    "the-portal",
+    "the-broom",
+    "lists",
+    "for-each",
+    "checking-each",
+    "less-or-greater",
+    "drevo",
+    "an-action-of-your-own",
+    "arguments-of-your-own",
+    "a-kind-of-thing",
+    "what-it-knows",
+    "born-complete",
+    "what-it-inherits",
+    "what-it-does"
+  ]
 }

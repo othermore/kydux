@@ -17,7 +17,7 @@ class Crow:
 ---
 ## The object
 
-To have things of a class, we must build them, like conjuring a creature. A thing made with the class is an **object**. You make one by writing the class's name with brackets, and you keep it in a variable, like any value.
+To have things of a class, we must build them, like conjuring a creature. A thing made with the class is an **object**. You make one by writing the class's name with parentheses, and you keep it in a variable, like any value.
 
 ```python try
 class Crow:
@@ -42,6 +42,6 @@ For the first-years we have the description of a familiar, made ready so that de
 ---
 ## Your class and the spell
 
-That is why, when you make your class, its first line also carries `(Familiar)`, like this: `class Fox(Familiar):`. With it you say that your fox is a familiar of Arvelia. What lies behind those brackets I will tell you later.
+That is why, when you make your class, its first line also carries `(Familiar)`, like this: `class Fox(Familiar):`. With it you say that your fox is a familiar of Arvelia. What lies behind those parentheses I will tell you later.
 
 Once your description is written, the spell that calls what you describe into the circle is *minka*: `wizard.cast("minka", ...)`, with the object you want to call.

@@ -3,5 +3,14 @@
   "speaker": "friend",
   "teaches": [
     "broom.untie"
+  ],
+  "replies": [
+    {
+      "id": "where",
+      "when": [
+        "blocked:too_far"
+      ],
+      "page": 2
+    }
   ]
 }

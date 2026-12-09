@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "not_a_count": {
+      "title": "No es un número",
+      "text": "Dask se gira cuando quiere, así que ningún número de ticks es correcto siempre. Un `while` espera justo el tiempo necesario: repite su línea mientras su expresión se mantenga verdadera.",
+      "code": "while dask.facing == \"right\":\n    wizard.wait()"
+    },
+    "never_ends": {
+      "title": "Bucle sin fin",
+      "text": "Un `while` solo termina cuando su expresión se vuelve falsa: fíjate en lo que pregunta, y si eso puede cambiar mientras sus líneas se ejecutan."
+    }
+  }
+}

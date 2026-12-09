@@ -1,0 +1,17 @@
+{
+  "replies": {
+    "reach": {
+      "title": "The spell's reach",
+      "text": "The spell reaches up to three tiles away in a straight line. It flies over shelves and bookcases, but it does not go through walls or closed doors, and it does not reach past a door, even an open one."
+    },
+    "high": {
+      "title": "Things high up",
+      "text": "Your hand does not reach a high shelf, but a spell can cross empty space: *fendra* brings the thing to your own tile.",
+      "code": "wizard.cast(\"fendra\", other_book)"
+    },
+    "hands": {
+      "title": "Use your hands",
+      "text": "The spell brings things to your feet, but then you have to take them. Pick the object up with `wizard.pick_up()`, once it is beside you."
+    }
+  }
+}

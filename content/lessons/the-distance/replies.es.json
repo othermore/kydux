@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "changes": {
+      "title": "Cosas que cambian",
+      "text": "En este juego algunas cosas cambian cada vez que se ejecuta un nivel: la llave no está siempre en el mismo sitio. Por eso, escribir el número a mano no sirve, tienes que mirar la distancia y usarla para llegar.",
+      "code": "pasos = llave_de_eldra.distance_to(wizard)\nwizard.move_left(pasos)"
+    }
+  }
+}

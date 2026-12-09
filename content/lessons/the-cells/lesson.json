@@ -1,5 +1,14 @@
 {
   "id": "the-cells",
   "speaker": "friend",
-  "teaches": []
+  "teaches": [],
+  "replies": [
+    {
+      "id": "count",
+      "when": [
+        "goal:reach"
+      ],
+      "page": 2
+    }
+  ]
 }

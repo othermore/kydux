@@ -23,7 +23,7 @@ Think of a door that is five steps away. If `steps` holds the steps your wizard 
 
 This new number can be kept in a variable of its own, like `rest = 5 - steps`, and used as a move's argument: `wizard.move_left(rest)`.
 
-You can even write it straight into the brackets: `wizard.move_left(5 - steps)`. Both ways will walk the exact same distance!
+You can even write it straight into the parentheses: `wizard.move_left(5 - steps)`. Both ways will walk the exact same distance!
 
 ---
 ## Try it

@@ -1,0 +1,14 @@
+{
+  "replies": {
+    "two_equals": {
+      "title": "Dos signos de igual",
+      "text": "Un solo `=` guarda un valor en una variable. Para preguntar si dos valores son iguales, se escriben dos, `==`.",
+      "code": "dask.facing == \"up\""
+    },
+    "quoted": {
+      "title": "Cadenas entre comillas",
+      "text": "`facing` da una cadena, y una cadena siempre va entre comillas. Sin ellas, Python busca una variable llamada `up`, y no hay ninguna.",
+      "code": "dask.facing == \"up\""
+    }
+  }
+}

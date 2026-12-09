@@ -1,0 +1,17 @@
+{
+  "replies": {
+    "new_program": {
+      "title": "Un programa nuevo",
+      "text": "Cuando empiezas un nivel nuevo, empiezas un programa completamente nuevo. La variable donde guardaste el libro ha desaparecido, aunque tu {mago|maga} todavía lleve el libro: el programa tiene que buscarlo de nuevo."
+    },
+    "in_hands": {
+      "title": "Busca en tus manos",
+      "text": "`find_nearest` busca en el suelo, mientras que `find_item` busca en las manos de tu {mago|maga}. Cuando no encuentra nada, devuelve `None`, la palabra especial de Python para decir nada.",
+      "code": "libro_de_eldra = wizard.find_item(\"book\")"
+    },
+    "beside": {
+      "title": "Justo a tu lado",
+      "text": "Solo puedes entregar una cosa a quien esté justo al lado de tu {mago|maga}. Camina primero hasta la persona."
+    }
+  }
+}

@@ -10,7 +10,7 @@
     "Use `while` with `dask.facing` to wait while he looks right.",
     "When he turns around, walk down 7 cells to the arch!"
   ],
-  "intro": "It is Dask again! His lantern lights up almost the whole corridor. We need to reach the mark in the arch below, but we must cross his path. We do not know how long he will look this way, so we will wait while he looks right. We should walk down to the cell before the crossing and wait.",
+  "intro": "It is Dask again! His lantern lights up almost the whole corridor. We need to reach the mark, across his path. We do not know how long he will look this way, so we will wait while he looks right.",
   "outro": "We got past! Beyond this arch there is a corridor with a hole in its floor.",
   "learned": "Now you know that `while` waits while something remains true, no matter how long.",
   "changes": "Dask starts from a different place each time.",

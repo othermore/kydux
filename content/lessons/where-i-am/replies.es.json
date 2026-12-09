@@ -1,0 +1,14 @@
+{
+  "replies": {
+    "no_parens": {
+      "title": "Sin paréntesis",
+      "text": "Un método hace algo, y se escribe con paréntesis. Un atributo es algo que el objeto sabe, y se lee sin paréntesis.",
+      "code": "print(wizard.position)"
+    },
+    "from_here": {
+      "title": "Pasos en la oscuridad",
+      "text": "En la oscuridad los pasos no se pueden contar mirando. Imprime la casilla donde está tu {mago|maga}, busca la salida en el mapa y cuenta los pasos de una a otra con sus dos números.",
+      "code": "print(wizard.position)"
+    }
+  }
+}

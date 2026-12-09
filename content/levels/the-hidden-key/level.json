@@ -65,7 +65,8 @@
     "revealed": [
       [
         "mate",
-        "revealed"
+        "revealed",
+        "key"
       ]
     ]
   },

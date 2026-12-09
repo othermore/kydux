@@ -21,14 +21,14 @@ class Crow:
 ---
 ## Making the object
 
-Now the object is made by giving it its data between the brackets: `Crow("Vesso", "black")`. Those are the data the function `__init__` receives, and it sees to assigning them to the object.
+Now the object is made by giving it its data between the parentheses: `Crow("Vesso", "black")`. Those are the data the function `__init__` receives, and it sees to assigning them to the object.
 
 `"Vesso"` goes to `name`, and `"black"` to `color`. Nothing is put in the call for `self`: Python puts that one in.
 
 ---
 ## Two whole crows
 
-Here two crows are born, each with its data. Once you have tried it, take a piece of data out from between the brackets and see what Python says.
+Here two crows are born, each with its data. Once you have tried it, take a piece of data out from between the parentheses and see what Python says.
 
 ```python try change
 class Crow:

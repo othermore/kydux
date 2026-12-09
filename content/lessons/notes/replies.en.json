@@ -1,0 +1,12 @@
+{
+  "replies": {
+    "level_notes": {
+      "title": "Read the comments",
+      "text": "The comments a level's program brings are there to help you. They say what there is to do, or what there is to fix. Read them before you run!"
+    },
+    "as_given": {
+      "title": "Fix the program",
+      "text": "This program does not work. Fix it and run it. Read it line by line to find what is wrong."
+    }
+  }
+}

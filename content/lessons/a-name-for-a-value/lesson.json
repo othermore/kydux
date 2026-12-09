@@ -5,5 +5,35 @@
     "concept:print",
     "concept:variables",
     "concept:arithmetic"
+  ],
+  "replies": [
+    {
+      "id": "once",
+      "when": [
+        "goal:move_by_variable"
+      ],
+      "page": 5
+    },
+    {
+      "id": "same_name",
+      "when": [
+        "error:unknown_name*"
+      ],
+      "page": 4
+    },
+    {
+      "id": "naming",
+      "when": [
+        "new:unreadable_assignment*"
+      ],
+      "page": 4
+    },
+    {
+      "id": "before_its_line",
+      "when": [
+        "new:used_before_given*"
+      ],
+      "page": 2
+    }
   ]
 }

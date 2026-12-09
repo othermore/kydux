@@ -1,0 +1,12 @@
+{
+  "replies": {
+    "place": {
+      "title": "The right place",
+      "text": "You cannot sleep if you are not in the right place. Walk to the right place, by the bed's chest, and then use the method."
+    },
+    "free": {
+      "title": "A free bed",
+      "text": "`wizard.sleep()` only puts your wizard to bed in their own bed. Walk to the chest of a bed that is nobody's."
+    }
+  }
+}

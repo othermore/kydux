@@ -7,5 +7,22 @@
     "familiar.color"
   ],
   "try": "error",
-  "error": "no_attribute"
+  "error": "no_attribute",
+  "replies": [
+    {
+      "id": "colours",
+      "when": [
+        "told:pale_colour*",
+        "told:pale_grey*"
+      ],
+      "page": 4
+    },
+    {
+      "id": "before_minka",
+      "when": [
+        "goal:trial"
+      ],
+      "page": 2
+    }
+  ]
 }

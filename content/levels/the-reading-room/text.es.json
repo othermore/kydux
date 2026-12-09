@@ -16,7 +16,7 @@
     "La variable va donde iría el número, entre los paréntesis de cada movimiento.",
     "Los tres tramos son de dos pasos cada uno. Con `pasos = 2` puedes definir una variable `pasos`, y luego usarla en los tres movimientos, como en `wizard.move_left(pasos)`."
   ],
-  "intro": "La puerta está más allá de las mesas. Como ordeno mis mesas con cuidado, el camino tiene tres tramos de la misma longitud, dos pasos cada uno: a la izquierda, arriba y a la derecha. No quiero que escribas el número `2` tres veces: guárdalo en una variable y usa esa variable las veces que te haga falta.",
+  "intro": "Para llegar a la puerta, debes rodear la mesa. El camino tiene tres tramos de dos pasos cada uno. No escribas el número `2` tres veces: guárdalo en una variable y camina con ella.",
   "outro": "¡Muy bien! Ya hemos llegado a la puerta.",
   "learned": "Ahora sabes qué es una variable y que puede ser el argumento de un método."
 }

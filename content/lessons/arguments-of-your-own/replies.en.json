@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "count_args": {
+      "title": "Count the arguments",
+      "text": "A call gives one value for each argument of the `def`, no more and no fewer, and in the same order.",
+      "code": "def greet(name):\n    print(\"Hello\", name)\n\ngreet(\"Teku\")"
+    },
+    "for_every_pair": {
+      "title": "For every pair",
+      "text": "Every line flown costs time, and a ring missed costs more. One function flies every pair, with the two distances that change as its arguments, given in each call in the order of the `def`."
+    }
+  }
+}

@@ -3,5 +3,21 @@
   "speaker": "friend",
   "teaches": [
     "concept:for_each"
+  ],
+  "replies": [
+    {
+      "id": "walk_to_each",
+      "when": [
+        "blocked:too_far*"
+      ],
+      "page": 1
+    },
+    {
+      "id": "as_many_turns",
+      "when": [
+        "error:index_range*"
+      ],
+      "page": 2
+    }
   ]
 }

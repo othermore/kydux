@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "locked": {
+      "title": "The locked door",
+      "text": "A locked door only opens when you carry its key. First the key must be found, walked to and picked up; then you can go to the door and open it."
+    },
+    "hidden": {
+      "title": "Hidden things",
+      "text": "Sometimes an object is hidden and you do not see it, but for the program it is there all the same. `find_nearest` finds it, and `reveal` shows it through whatever hides it.",
+      "code": "my_key = wizard.find_nearest(\"key\")\nmy_key.reveal()"
+    }
+  }
+}

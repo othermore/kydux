@@ -1,0 +1,17 @@
+{
+  "replies": {
+    "exact": {
+      "title": "Cadenas exactas",
+      "text": "El ordenador guarda una cadena exactamente como está escrita, cada letra, mayúscula o minúscula. Para él, `\"Hola\"` y `\"hola\"` son dos cadenas diferentes."
+    },
+    "quotes": {
+      "title": "Faltan las comillas",
+      "text": "El ordenador lee una palabra sin comillas como un nombre del programa, como `wizard`. Las comillas, una antes y otra después, le dicen que solo son palabras.",
+      "code": "wizard.say(\"buenos días\")"
+    },
+    "heard": {
+      "title": "Di la contraseña",
+      "text": "En Arvelia algunas puertas se abren con una contraseña. Para abrirlas, hay que decir la contraseña correcta."
+    }
+  }
+}

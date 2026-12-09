@@ -4,5 +4,14 @@
   "teaches": [
     "position.x",
     "position.y"
+  ],
+  "replies": [
+    {
+      "id": "computed",
+      "when": [
+        "blocked:nothing"
+      ],
+      "page": 2
+    }
   ]
 }

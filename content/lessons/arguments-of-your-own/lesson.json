@@ -3,5 +3,21 @@
   "speaker": "friend",
   "teaches": [
     "concept:def_arguments"
+  ],
+  "replies": [
+    {
+      "id": "count_args",
+      "when": [
+        "new:function_arguments*"
+      ],
+      "page": 1
+    },
+    {
+      "id": "for_every_pair",
+      "when": [
+        "goal:before"
+      ],
+      "page": 1
+    }
   ]
 }

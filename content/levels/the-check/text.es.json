@@ -11,7 +11,7 @@
     "Solo queremos quitar el nudo si la escoba realmente lo tiene. Mira su atributo para ver si está anudada antes de usar el método.",
     "¡Pon un `if` dentro del bucle para mirar `escoba.knotted`, justo antes de quitar el nudo, y no olvides añadir cuatro espacios más antes del método para que esté dentro del `if`!"
   ],
-  "intro": "{mate} se ha dado cuenta de que algunas escobas todavía tienen un nudo encantado. Quizás tenían dos, o quizás se nos escaparon al intentar quitárselos, así que hay que repasarlas. He puesto el programa que usamos para recorrer las escobas en la pared, para ir una por una desatando el nudo. ¡Pero se para en la primera escoba sin nudo, cuelgue donde cuelgue, porque quitar un nudo que no existe es un error! ¿Puedes arreglar el programa con un `if`? Para ver si una escoba tiene nudo, se puede usar su atributo `knotted`.",
+  "intro": "{mate} se ha dado cuenta de que algunas escobas todavía tienen un nudo encantado, así que hay que repasarlas. He puesto el programa que usamos en la pared, pero se para en la primera escoba sin nudo. ¿Puedes arreglarlo?",
   "outro": "¡Todas las escobas de la pared están sin nudos! Ahora tenemos que ocuparnos de las que están tiradas por la paja, que son las siguientes.",
   "learned": "Ahora sabes que un `if` dentro de un `for` decide en cada vuelta, y que antes de usar `untie()` puedes mirar `knotted` para saber si hay nudo.",
   "changes": "Las escobas de la pared y cuáles tienen todavía un nudo cambian cada vez.",

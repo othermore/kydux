@@ -3,5 +3,28 @@
   "speaker": "friend",
   "teaches": [
     "concept:if"
+  ],
+  "replies": [
+    {
+      "id": "indent",
+      "when": [
+        "error:indentation*"
+      ],
+      "page": 3
+    },
+    {
+      "id": "colon",
+      "when": [
+        "error:missing_colon*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "look_first",
+      "when": [
+        "status:caught"
+      ],
+      "page": 2
+    }
   ]
 }

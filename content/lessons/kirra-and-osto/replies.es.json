@@ -1,0 +1,22 @@
+{
+  "replies": {
+    "dark_only": {
+      "title": "Solo en la oscuridad",
+      "text": "*kirra* ilumina la habitación oscura en la que está tu {mago|maga}. Donde ya hay luz no hace nada, así que se lanza una sola vez, al entrar en la oscuridad."
+    },
+    "light_first": {
+      "title": "Ilumina primero",
+      "text": "En la oscuridad no se puede encontrar nada. Ilumina primero la habitación y busca la cosa después.",
+      "code": "wizard.cast(\"kirra\")"
+    },
+    "no_spell_needed": {
+      "title": "Ningún hechizo",
+      "text": "Este agujero no necesita ningún hechizo: se cierra por sí solo cada pocos ticks. Espera en su borde mientras esté abierto y cruza cuando se cierre."
+    },
+    "fell": {
+      "title": "El agujero abierto",
+      "text": "El agujero dice cómo está: `hole.open` es `True` mientras está abierto. Espera en su borde con un `while` y da el paso en cuanto el bucle termine.",
+      "code": "while hole.open:\n    wizard.wait()"
+    }
+  }
+}

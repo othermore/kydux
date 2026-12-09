@@ -16,7 +16,7 @@
     "`reveal` es un método del libro: delante del punto va esa misma variable tuya.",
     "Camina: ve a la derecha por el pasillo hasta el paso del lado, sube a la sala, recórrela hacia la izquierda hasta el final y baja un paso. Junto a la pila de libros, usa `pick_up`."
   ],
-  "intro": "Eldra perdió un libro hace mucho tiempo. Está medio escondido junto a la pila de libros viejos en el rincón, al final del pasillo entre las dos grandes estanterías; llegas a él desde el final de la sala, justo encima. Encuéntralo y guárdalo en una variable, haz que brille, camina hasta él y recógelo.",
+  "intro": "Eldra perdió un libro hace mucho tiempo, y no sabemos dónde estará escondido. Encuéntralo, guárdalo en una variable, haz que brille, camina hasta él y recógelo.",
   "outro": "¡Lo tienes! Eldra espera al otro extremo de la sala, y se alegrará muchísimo de volver a verlo.",
   "learned": "Ahora sabes que el nombre de una variable lo eliges tú, y que la cosa que devuelve un método se usa con la variable donde la guardaste."
 }

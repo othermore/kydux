@@ -3,5 +3,36 @@
   "speaker": "wenna",
   "teaches": [
     "door.open"
+  ],
+  "replies": [
+    {
+      "id": "whose",
+      "when": [
+        "error:method_elsewhere*",
+        "error:attribute_elsewhere*"
+      ],
+      "page": 3
+    },
+    {
+      "id": "beside",
+      "when": [
+        "blocked:far*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "ask",
+      "when": [
+        "goal:open"
+      ],
+      "page": 2
+    },
+    {
+      "id": "its_name",
+      "when": [
+        "new:unknown_object*"
+      ],
+      "page": 2
+    }
   ]
 }

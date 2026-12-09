@@ -1,0 +1,17 @@
+{
+  "replies": {
+    "cast_not_say": {
+      "title": "Use the wand",
+      "text": "A spell is a word of magic, but said with `say` it is only an ordinary word. To make it do something it must be cast with the wand, with `cast`.",
+      "code": "wizard.cast(\"zelim\")"
+    },
+    "where": {
+      "title": "Near the door",
+      "text": "What a spell does depends on where you are and on what is near you, and it may do nothing at all. *zelim* only breaks the seal of a door that is right beside you."
+    },
+    "sealed": {
+      "title": "Sealed door",
+      "text": "A sealed door shows a glowing rune. While the seal holds, it cannot be opened: the seal must be broken first, with *zelim*."
+    }
+  }
+}

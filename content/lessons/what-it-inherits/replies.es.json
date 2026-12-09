@@ -1,0 +1,12 @@
+{
+  "replies": {
+    "call_first": {
+      "title": "Llámalo primero",
+      "text": "Un familiar que no ha sido llamado no está en ningún sitio todavía. Pon primero la línea que lanza *minka*, y después de ella los movimientos."
+    },
+    "lead_it_out": {
+      "title": "Llévalo hasta allí",
+      "text": "Tu familiar anda con los movimientos que hereda, cada uno con su número de pasos. Cuenta cada tramo hasta el plato de la luna; `print(moon.position)` te dice su casilla."
+    }
+  }
+}

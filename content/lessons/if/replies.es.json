@@ -1,0 +1,18 @@
+{
+  "replies": {
+    "indent": {
+      "title": "Los espacios importan",
+      "text": "Los espacios le dicen a Python qué líneas pertenecen al `if`: las que están metidas hacia dentro se ejecutan solo cuando es verdadero, y la primera línea que vuelve al borde se ejecuta siempre.",
+      "code": "if dask.facing == \"up\":\n    print(\"Mirando hacia arriba\")\nprint(\"Posición:\", wizard.position)"
+    },
+    "colon": {
+      "title": "Los dos puntos",
+      "text": "Los dos puntos le dicen a Python que las líneas que dependen de esta vienen a continuación, metidas hacia dentro debajo de ella.",
+      "code": "if dask.facing == \"up\":"
+    },
+    "look_first": {
+      "title": "Mira antes de caminar",
+      "text": "Dask no mira hacia el mismo lado cada noche, así que el programa debe mirar antes de caminar. Un `if` con `dask.facing` decide, y las líneas metidas debajo solo se ejecutan cuando mira hacia ese lado."
+    }
+  }
+}

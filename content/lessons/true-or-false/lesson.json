@@ -6,5 +6,21 @@
     "wizard.facing",
     "concept:equal",
     "concept:not"
+  ],
+  "replies": [
+    {
+      "id": "two_equals",
+      "when": [
+        "new:single_equals*"
+      ],
+      "page": 2
+    },
+    {
+      "id": "quoted",
+      "when": [
+        "new:bare_direction*"
+      ],
+      "page": 1
+    }
   ]
 }

@@ -1,5 +1,6 @@
 // The settings: the language, whether the game's lessons are read short or long (the
-// game's own, D379), the playback speed, the editor's text size (its letter is
+// game's own, D379), with what the length chosen does said under it in small letters
+// (D388), the playback speed, the editor's text size (its letter is
 // Inconsolata, D238), whether the game's sounds play, and how loud the music is (D192);
 // on the published game, the answer given to the cookies and the button that changes it
 // (D328).
@@ -29,15 +30,23 @@ export interface SettingsScreenParts {
   back: string;
 }
 
-/** A labelled select whose options are `[value, words]`. */
+/** What a length of the lessons does, in the game's words (D388). */
+function lessonsNote(length: LessonLength): string {
+  return length === 'long' ? t('settings.lessons_long_note') : t('settings.lessons_short_note');
+}
+
+/** A labelled select whose options are `[value, words]`; `note`, the id of the words
+ * under it that describe what is chosen. */
 function choice(
   id: string,
   label: string,
   options: [string, string][],
   value: string,
   onChange: (value: string) => void,
+  note?: string,
 ): HTMLElement {
   const select = element('select', { id });
+  if (note) select.setAttribute('aria-describedby', note);
   for (const [optionValue, words] of options) {
     select.append(element('option', { value: optionValue, selected: optionValue === value }, [words]));
   }
@@ -80,6 +89,9 @@ export function settingsScreen(parts: SettingsScreenParts): Screen {
   const draw = (): void => {
     document.title = t('settings.page_title');
     const now = progress.settings();
+    const lessons = element('p', { className: 'setting-note', id: 'settings-lessons-note' }, [
+      lessonsNote(progress.lessonLength()),
+    ]);
     node.replaceChildren(
       element('h2', {}, [t('settings.title')]),
       element('div', { className: 'settings-list' }, [
@@ -98,8 +110,13 @@ export function settingsScreen(parts: SettingsScreenParts): Screen {
             ['long', t('settings.lessons_long')],
           ],
           progress.lessonLength(),
-          (length) => progress.setLessonLength(length as LessonLength),
+          (length) => {
+            progress.setLessonLength(length as LessonLength);
+            lessons.textContent = lessonsNote(progress.lessonLength());
+          },
+          lessons.id,
         ),
+        lessons,
         choice(
           'settings-speed',
           t('level.speed'),

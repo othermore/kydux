@@ -473,6 +473,8 @@
     "lessons": "Lessons",
     "lessons_short": "Short",
     "lessons_long": "Long",
+    "lessons_short_note": "Levels will start after a short lesson, and you can read the whole lessons if you get stuck.",
+    "lessons_long_note": "Levels will start after a whole lesson.",
     "font_size": "Text size in the editor",
     "sound": "Sound",
     "sound_on": "On",

@@ -56,7 +56,8 @@ the level that comes next, where you write your own program. From the third
 chapter on, every lesson is read whole, and the first time you read it, it
 goes on once you have tried what each page asks; if you have not, the page
 says what is missing. In the settings, *Lessons: Long* has every lesson of
-your game read whole, in this way, and *Short* brings the short ones back. Most levels are practices, a screen to
+your game read whole, in this way, and *Short* brings the short ones back; under
+it, a sentence says what your choice does. Most levels are practices, a screen to
 solve. A *fix* level gives you a program that does not work, to repair. An
 *improve* level gives you one that works, to make better.
 

@@ -473,6 +473,8 @@
     "lessons": "Lecciones",
     "lessons_short": "Cortas",
     "lessons_long": "Largas",
+    "lessons_short_note": "Los niveles empezarán tras una lección corta, y podrás ver las lecciones completas si te atascas.",
+    "lessons_long_note": "Los niveles empezarán tras una lección completa.",
     "font_size": "Tamaño del texto en el editor",
     "sound": "Sonido",
     "sound_on": "Activado",

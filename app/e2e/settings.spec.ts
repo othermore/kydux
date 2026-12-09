@@ -123,7 +123,26 @@ test("the lessons are read short or long, the game's own, short where nothing sa
   await expect(page.locator('label.setting', { has: page.locator('#settings-lessons') })).toContainText('Lecciones');
   await expect(page.locator('#settings-lessons option')).toHaveText(['Cortas', 'Largas']);
   await expect(page.locator('#settings-lessons')).toHaveValue('short');
+  // Under the choice, in small letters, what the length chosen does (D388).
+  const note = page.locator('#settings-lessons-note');
+  await expect(page.locator('#settings-lessons')).toHaveAttribute('aria-describedby', 'settings-lessons-note');
+  await expect(note).toHaveText(
+    'Los niveles empezarán tras una lección corta, y podrás ver las lecciones completas si te atascas.',
+  );
+  const under = await page.evaluate(() => {
+    const row = document.querySelector('#settings-lessons')?.closest('label')?.getBoundingClientRect();
+    const words = document.querySelector('#settings-lessons-note');
+    const speed = document.querySelector('#settings-speed')?.closest('label')?.getBoundingClientRect();
+    const box = words?.getBoundingClientRect();
+    if (!row || !words || !box || !speed) return null;
+    return {
+      placed: box.top >= row.bottom && box.bottom <= speed.top,
+      small: parseFloat(getComputedStyle(words).fontSize) < parseFloat(getComputedStyle(document.body).fontSize),
+    };
+  });
+  expect(under).toEqual({ placed: true, small: true });
   await page.locator('#settings-lessons').selectOption('long');
+  await expect(note).toHaveText('Los niveles empezarán tras una lección completa.');
   // Kept at once, in the saved game.
   await page.reload();
   await expect(page.locator('#settings-lessons')).toHaveValue('long');

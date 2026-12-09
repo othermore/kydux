@@ -59,7 +59,7 @@ Desde el tercer capítulo, cada lección se lee entera, y la primera vez que
 la lees sigue cuando ya has probado lo que pide cada página; si no, la
 página dice lo que falta. En los ajustes, *Lecciones: Largas* hace que todas
 las lecciones de tu partida se lean enteras, así, y *Cortas* vuelve a traer
-las cortas. La
+las cortas; debajo, una frase dice lo que hace lo que has elegido. La
 mayoría de los niveles son prácticas, una pantalla que resolver. Un
 *arreglo* te da un programa que no funciona, para repararlo. Una *mejora*
 te da uno que funciona, para hacerlo mejor.

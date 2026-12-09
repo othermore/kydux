@@ -2360,6 +2360,13 @@ a.stop-body:focus-visible {
   font-size: 17px;
 }
 
+/* What a setting's choice does, in small letters right under its row (D388). */
+.setting-note {
+  margin: -8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 /* The music's volume: a slider, and its step said beside it (D192). */
 .setting-music input[type='range'] {
   flex: 1;

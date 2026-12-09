@@ -6471,3 +6471,13 @@ one overturns stays, marked as superseded.
   D363 has it. The saved game keeps no reply shown. Rules out a fold inside a fold; a
   reply that comes folded by itself, which hides what the run is answered with; and a
   reply in a box of its own beside the answer, a second thing to fold under the editor.
+- **D388 — The settings say, under the lessons' length, what the length chosen does.**
+  Decided 2026-12-02 by the owner (*en los ajustes, debajo de lecciones cortas/largas
+  debe haber un breve texto en letra pequeña explicando, según lo seleccionado*), in the
+  owner's words: *Los niveles empezarán tras una lección corta, y podrás ver las
+  lecciones completas si te atascas.* for *Cortas*, and *Los niveles empezarán tras una
+  lección completa.* for *Largas* (`settings.lessons_short_note`,
+  `settings.lessons_long_note`). The sentence stands right under the choice (D379), in
+  small letters, is the one of the length chosen and changes with it, and is the
+  choice's description for a screen reader. Rules out both sentences shown at once, and
+  the sentence as a tooltip, which a tablet does not show.

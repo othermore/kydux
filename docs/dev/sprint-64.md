@@ -215,7 +215,7 @@ guide alone; no button plays a later step again.
 
 The words: `content/guide/text.es.json` and `text.en.json` are replaced by the two files
 of section 4. `lists` leaves them; `run` is its first sentence alone, under a title that
-names *Run* alone; `hint` keeps its words and stands among the later steps.
+names *Run* alone; `hint` stands among the later steps.
 
 ### 2.4 The later guides
 
@@ -365,7 +365,7 @@ What a child reads, in Spanish:
 | `wennas-door`, `wizard.open()` | Has intentado usar `open` sobre `wizard`, pero `wizard` no tiene ese método. Ese método está en `door`. (línea 1) |
 | `the-fallen-book`, `wrong/reveal_of_the_wizard.py` | Has intentado usar `reveal` sobre `wizard`, pero `wizard` no tiene ese método. Ese método está en `treasure`. (línea 2) |
 | `the-hidden-key`, `wizard.reveal()` | Has intentado usar `reveal` sobre `wizard`, pero `wizard` no tiene ese método. Ese método está en `door` y lo que encuentres con `"key"`. (línea 1) |
-| `the-three-doors`, `wizard.open()` | Has intentado usar `open` sobre `wizard`, pero `wizard` no tiene ese método. Ese método está en lo que encuentres con `"door"`. Primero encuéntralo y guárdalo en una variable; después, escribe esa variable delante del punto. (línea 1) |
+| `the-three-doors`, `wizard.open()` | Has intentado usar `open` sobre `wizard`, pero `wizard` no tiene ese método. Ese método está en lo que encuentres con `"door"`. Primero encuéntralo y guárdalo en una variable; después, escribe esa variable seguida de un punto. (línea 1) |
 | `the-brooms-in-the-straw`, `bs = wizard.find_all("broom")`, `bs.untie()` | Has intentado usar `untie` sobre `bs`, pero `bs` no tiene ese método. Ese método está en cada elemento de `bs`. (línea 2) |
 | `the-hidden-key`, `k = wizard.find_nearest("key")`, `k.move_up()` | Has intentado usar `move_up` sobre `k`, pero `k` no tiene ese método. Ese método está en `wizard`. (línea 2) |
 | `the-opening-hole`, `wizard.open` | Has intentado leer `open` de `wizard`, pero `wizard` no tiene ese atributo. Ese atributo está en `hole`. (línea 1) |
@@ -514,28 +514,26 @@ copy, before the last commit.
 
 ## 4. The texts, and Gemini
 
-The guide's steps are Gemini's, from `tools/write/briefs/sprint-64-the-later-guides.md`,
-read and corrected by the designer: the two files are
-`drafts/sprint-64-final/content/guide/text.es.json` and `text.en.json`, to be copied as
-they are (64.4). `scene`, `goals`, `editor`, `notebook`, `about`, `method` and `hint` are
-today's words, character for character; `run` is today's first sentence. Two were
-corrected: `have`, which said that a name not in the box does not exist (`print` and
-`range` are not in it), says what the program has, and does not say what the run failed
-on, which the answer above it says; `to_find` lost one exclamation.
+The guide's steps are in two files, `drafts/sprint-64-final/content/guide/text.es.json`
+and `text.en.json`, to be copied as they are (64.4). `scene`, `goals`, `editor`,
+`notebook`, `about` and `method` are today's words, character for character; `run` is
+today's first sentence; `timeline` is Gemini's, from
+`tools/write/briefs/sprint-64-the-later-guides.md`. `again`, `restart`, `hint`, `have`
+and `to_find` are the owner's own words (2026-12-01), and their English follows them.
 
 | key | Spanish | English |
 | --- | --- | --- |
 | `run` | **El botón Ejecutar.** El botón *Ejecutar* hace que {el mago\|la maga} haga lo que dice el programa. | **The Run button.** The *Run* button makes the wizard do what the program says. |
-| `again` | **Intentarlo de nuevo.** El programa aún no ha alcanzado los objetivos, ¡y eso le pasa a todo el mundo que escribe programas! El juego dice aquí lo que pasó. Cambia tu programa y pulsa *Ejecutar* de nuevo: cada vez que se pulsa, el nivel empieza desde el principio y el programa se ejecuta entero, desde su primera línea. | **Try again.** The program has not reached the goals yet, and that happens to everyone who writes programs! The game says here what happened. Change your program and press *Run* again: every time it is pressed, the level starts from the beginning and the program runs whole, from its first line. |
-| `restart` | **Reiniciar y Original.** *Reiniciar* vuelve a poner el nivel como estaba al principio sin ejecutar nada, y deja tu programa tal como lo escribiste. *Original* recupera el programa con el que empezó el nivel y borra lo que has escrito, ¡pero pregunta antes de borrar! | **Restart and Original.** *Restart* puts the level back as it was at the start without running anything, and leaves the program exactly as you wrote it. *Original* brings back the program the level began with, erasing what you have written, but it asks before it erases! |
+| `again` | **Inténtalo otra vez.** ¡No lo has logrado! No te preocupes, cada vez que ejecutes, empiezas desde el principio, hasta que consigas pasarte el nivel. Arregla tu programa y pulsa *Ejecutar* de nuevo. | **Try again.** You did not make it! Don't worry: every time you run, you start from the beginning, until you get through the level. Fix your program and press *Run* again. |
+| `restart` | **Reiniciar y Original.** *Reiniciar* vuelve a poner el nivel como al principio, para que veas el punto de partida. Luego puedes volver a ejecutar tu programa. *Original* vuelve a poner el programa que había al principio, borrando tu programa. | **Restart and Original.** *Restart* puts the level back as it was at the start, so that you can see where it begins. Then you can run your program again. *Original* puts back the program that was there at the start, erasing your program. |
 | `timeline` | **El programa, paso a paso.** Arrastrar esta barra muestra todo lo que hizo el programa, paso a paso, hacia delante y hacia atrás. ¡Úsala para encontrar el momento en el que pasó algo que no querías! | **Your program, step by step.** Dragging this bar shows everything the program did, step by step, forwards and backwards. Use it to find the moment where something happened that you did not want! |
-| `hint` | **El botón Pista.** Después de un intento que no funcionó, el botón *Pista* te da una ayuda. Una pista cuesta una de las estrellas del nivel. | **The Hint button.** After a run that did not work, the *Hint* button gives you a clue. A clue costs one of the level's stars. |
-| `have` | **Lo que tienes.** Esta caja muestra lo que tu programa tiene ahora mismo, cada cosa con su nombre: lo que no está aquí, tu programa todavía no lo tiene. Al hacer clic en un nombre, se escribe en tu programa. Escribe un punto después, y el editor te muestra lo que puede hacer, para elegir. | **What you have.** This box shows what your program has right now, each thing with its name: what is not here, your program does not have yet. Clicking a name writes it in your program. Type a dot after it, and the editor shows you what it can do, to choose from. |
-| `to_find` | **Por encontrar.** Aquí está lo que el nivel tiene para que encuentres, que tu programa aún no tiene. Cada cosa muestra su palabra entre comillas, y al hacer clic en una, se escribe en tu programa. Encuéntrala con esa palabra y guárdala en una variable con un nombre que elijas; a partir de entonces estará en *Tienes* con ese nombre, y tu programa podrá usarla. | **What to find.** Here is what the level holds for you to find, that your program does not have yet. Each one shows its word in quotes, and clicking one writes it in your program. Find it with that word and keep it in a variable with a name you choose; from then on it is in *You have* under that name, and your program can use it. |
+| `hint` | **El botón Pista.** El botón *Pista* te da una ayuda, y se activa solo después de haberlo intentado al menos una vez. | **The Hint button.** The *Hint* button gives you a clue, and it only works after you have tried at least once. |
+| `have` | **Lo que tienes.** Esta caja muestra lo que tu programa tiene ahora mismo. Si algo no está aquí, no puedes usarlo en el programa. Al hacer clic en un nombre, se escribe en tu programa. | **What you have.** This box shows what your program has right now. If something is not here, you cannot use it in the program. Clicking a name writes it in your program. |
+| `to_find` | **Por encontrar.** Aquí están las cosas que puedes encontrar, pero que aún no tienes. Encuéntralas usando su nombre y guárdalas en una variable para poder usarlas en tu programa. | **What to find.** Here are the things you can find, but do not have yet. Find them using their name and keep them in a variable, to be able to use them in your program. |
 
-The answer's sentences are the designer's, too small to brief; the first is the owner's
-own, and the closing one is the sentence of `error.reveal_of_wizard`, which the owner
-corrected on 2026-11-25. They go in `i18n/en.json` and `i18n/es.json`, under `error`:
+The answer's sentences are the designer's, too small to brief, read and corrected by the
+owner (2026-12-01); the first is the owner's own. They go in `i18n/en.json` and
+`i18n/es.json`, under `error`:
 
 | key | Spanish | English |
 | --- | --- | --- |
@@ -543,7 +541,7 @@ corrected on 2026-11-25. They go in `i18n/en.json` and `i18n/es.json`, under `er
 | `attribute_elsewhere` | Has intentado leer \`{name}\` de \`{object}\`, pero \`{object}\` no tiene ese atributo. Ese atributo está en {owners}. | You tried to read \`{name}\` from \`{object}\`, but \`{object}\` does not have that attribute. That attribute belongs to {owners}. |
 | `owner_each` | cada elemento de \`{list}\` | each element of \`{list}\` |
 | `owner_found` | lo que encuentres con \`{word}\` | what you find with \`{word}\` |
-| `find_it_first` | Primero encuéntralo y guárdalo en una variable; después, escribe esa variable delante del punto. | First find it and keep it in a variable; then write that variable before the dot. |
+| `find_it_first` | Primero encuéntralo y guárdalo en una variable; después, escribe esa variable seguida de un punto. | First find it and keep it in a variable; then write that variable followed by a dot. |
 
 The keys that leave `error`: `reveal_of_wizard_kept`, `reveal_of_wizard`, `open_of_wizard`.
 

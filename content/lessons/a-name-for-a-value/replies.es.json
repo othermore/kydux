@@ -1,0 +1,19 @@
+{
+  "replies": {
+    "once": {
+      "title": "Para qué sirve",
+      "text": "Queremos escribir el número solo una vez. Así si tenemos que cambiarlo más adelante, ¡se cambia en un solo lugar!",
+      "code": "pasos = 3\nwizard.move_up(pasos)\nwizard.move_right(pasos)"
+    },
+    "same_name": {
+      "title": "El mismo nombre",
+      "text": "El programa solo conoce un valor por el nombre de la variable que lo guarda. A Python le da igual qué nombre elijas: le importa que la variable esté definida antes de usarla, y que se escriba igual cada vez.",
+      "code": "pasos = 2\nwizard.move_left(pasos)"
+    },
+    "naming": {
+      "title": "El nombre de la variable",
+      "text": "El nombre de una variable usa letras, números y la línea baja `_`, sin espacios, y nunca empieza por un número. Después viene `=`, y a su derecha el valor.",
+      "code": "mis_pasos = 2"
+    }
+  }
+}

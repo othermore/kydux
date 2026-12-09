@@ -231,6 +231,23 @@ for (const chapter of chapters) {
   }));
   titles[`chapter:${chapter.id}`] = words;
 }
+// The lessons' replies (D380): for each lesson that holds some, its replies as its
+// lesson.json says them, which the page gives a level whose own lessons reply (D381);
+// and the lessons that have a short form (D379), read before their level in a game that
+// reads its lessons short.
+const replies = {};
+const shorts = [];
+for (const chapter of chapters) {
+  for (const item of chapter.items) {
+    const [kind, id] = item.split(':');
+    if (kind !== 'lesson') continue;
+    const said = readJson('lessons', id, 'lesson.json').replies;
+    if (Array.isArray(said) && said.length > 0) {
+      replies[id] = said.map(({ id: reply, when, page }) => ({ id: reply, when, page }));
+    }
+    if (languages.some((lang) => readText('lessons', id, `short.${lang}.md`) !== null)) shorts.push(id);
+  }
+}
 // The themes there are (D192), for the page under ?debug that plays any of them.
 const musicDir = join(repo, 'content', 'music');
 const themes = existsSync(musicDir)
@@ -242,7 +259,7 @@ const themes = existsSync(musicDir)
 writeFileSync(
   join(content, 'course.json'),
   `${JSON.stringify(
-    { chapters, themes, known, spells_known: spellsKnown, words_known: wordsKnown, concepts, numbers, titles, opening, scenes, music },
+    { chapters, themes, known, spells_known: spellsKnown, words_known: wordsKnown, concepts, numbers, titles, opening, scenes, music, replies, shorts },
     null,
     2,
   )}\n`,

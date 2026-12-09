@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "beside": {
+      "title": "Get beside it",
+      "text": "`pick_up` only takes what is on your own tile or right beside you. First move to get near, and then pick it up.",
+      "code": "wizard.move_up(3)\nwizard.pick_up()"
+    }
+  }
+}

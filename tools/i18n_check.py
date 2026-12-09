@@ -305,7 +305,8 @@ def strings(value) -> list[str]:
 
 def player_texts(languages: dict[str, dict[str, str]]) -> list[tuple[str, str, str]]:
     """Every text for the player, as (language, where, text): the app's words, the
-    levels', the chapters', the stories' and the lessons'."""
+    levels', the chapters', the stories' and the lessons', a lesson's short form and its
+    replies among them (D379, D380)."""
     texts = []
     for lang, catalog in languages.items():
         texts.extend(
@@ -321,7 +322,14 @@ def player_texts(languages: dict[str, dict[str, str]]) -> list[tuple[str, str, s
         texts.extend((lang, where, text) for text in found)
     for path in sorted(content.glob("lessons/*/*.md")):
         where = path.relative_to(REPO).as_posix()
-        texts.append((path.stem, where, path.read_text(encoding="utf-8")))
+        # `<lang>.md`, and the short form `short.<lang>.md`.
+        lang = path.stem.split(".")[-1]
+        texts.append((lang, where, path.read_text(encoding="utf-8")))
+    for path in sorted(content.glob("lessons/*/replies.*.json")):
+        lang = path.name.split(".")[1]
+        where = path.relative_to(REPO).as_posix()
+        found = strings(json.loads(path.read_text(encoding="utf-8")))
+        texts.extend((lang, where, text) for text in found)
     return texts
 
 

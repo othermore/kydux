@@ -1,0 +1,28 @@
+{
+  "replies": {
+    "keep": {
+      "title": "Guárdalo en una variable",
+      "text": "Una línea que solo encuentra el libro lo olvida al instante, y la siguiente línea no puede usarlo. Para guardarlo, ponemos una variable y `=` delante.",
+      "code": "tesoro = wizard.find_nearest(\"book\")"
+    },
+    "game_word": {
+      "title": "La palabra del juego",
+      "text": "`\"book\"`, entre comillas, es la palabra del juego: dice qué tipo de cosa buscar. La variable es otra cosa: tú eliges su nombre, y a partir de esa línea el libro está en ella.",
+      "code": "mi_hallazgo = wizard.find_nearest(\"book\")"
+    },
+    "its_methods": {
+      "title": "Los métodos del objeto",
+      "text": "Usa `reveal()` para ver dónde está un objeto. El objeto va antes del punto, como en `door.open()`. Por eso no escribimos `wizard.reveal(tesoro)`: `reveal` es el método de la cosa que quieres ver, no de tu {mago|maga}.",
+      "code": "tesoro.reveal()"
+    },
+    "reveal_it": {
+      "title": "Haz que brille",
+      "text": "Usa `reveal()` para ver dónde está un objeto. El objeto va antes del punto, como en `door.open()`: `reveal` es un método del objeto que quieres ver.",
+      "code": "tesoro.reveal()"
+    },
+    "not_carried": {
+      "title": "Recoge la cosa",
+      "text": "`find_nearest` te da la cosa para que el programa pueda usarla, pero no la recoge. Para llevártela, camina hasta ella y usa `wizard.pick_up()`."
+    }
+  }
+}

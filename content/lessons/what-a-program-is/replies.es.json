@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "empty": {
+      "title": "Programa vacío",
+      "text": "Un programa es una lista de instrucciones, y este aún no tiene ninguna, así que {el mago|la maga} no ha hecho nada. Escribe una instrucción en la primera línea.",
+      "code": "wizard.move_right()"
+    },
+    "exact": {
+      "title": "Sigue la instrucción",
+      "text": "El ordenador hace que {el mago|la maga} haga exactamente lo que dice la instrucción, ni más, ni menos. Busca la marca redonda y escribe la instrucción para llegar."
+    }
+  }
+}

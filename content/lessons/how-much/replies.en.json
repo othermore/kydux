@@ -1,0 +1,18 @@
+{
+  "replies": {
+    "fewer_lines": {
+      "title": "Use fewer lines",
+      "text": "Writing the same step on many lines is slow, and it is easy to count wrong. Programmers like to use as few instructions as they can: for example, with an argument the next line does what took four lines before:",
+      "code": "wizard.move_down(4)"
+    },
+    "count": {
+      "title": "Count the tiles",
+      "text": "A move's argument says how many steps to take, and the wizard tries to take them all. If there are things in the way, they will bump. Count the tiles well, so as not to go too far!"
+    },
+    "own_arguments": {
+      "title": "Own arguments",
+      "text": "Each method has its own arguments, each with its meaning. Some methods have no argument at all. For example, a move's argument is a number: how many steps to take.",
+      "code": "wizard.move_left(2)"
+    }
+  }
+}

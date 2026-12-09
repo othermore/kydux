@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "empty": {
+      "title": "Empty program",
+      "text": "A program is a list of instructions, and this one has none yet, so the wizard did nothing. Write an instruction on the first line.",
+      "code": "wizard.move_right()"
+    },
+    "exact": {
+      "title": "Follow the instruction",
+      "text": "The computer makes the wizard do exactly what the instruction says, no more, no less. Look for the round mark, and write the instruction to get there."
+    }
+  }
+}

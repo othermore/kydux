@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "beside": {
+      "title": "Ponte a su lado",
+      "text": "`pick_up` solo recoge lo que está en tu misma casilla o justo a tu lado. Primero muévete para acercarte, y luego recógelo.",
+      "code": "wizard.move_up(3)\nwizard.pick_up()"
+    }
+  }
+}

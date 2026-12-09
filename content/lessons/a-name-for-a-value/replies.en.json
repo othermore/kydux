@@ -1,0 +1,19 @@
+{
+  "replies": {
+    "once": {
+      "title": "What a variable is for",
+      "text": "We want to write the number only once. That way, if we have to change it later, it is changed in one place!",
+      "code": "steps = 3\nwizard.move_up(steps)\nwizard.move_right(steps)"
+    },
+    "same_name": {
+      "title": "The same name",
+      "text": "The program only knows a value by the name of the variable that keeps it. Python does not mind which name you choose: it minds that the variable is defined before it is used, and written the same every time.",
+      "code": "steps = 2\nwizard.move_left(steps)"
+    },
+    "naming": {
+      "title": "The variable's name",
+      "text": "A variable's name uses letters, digits and the underscore `_`, with no spaces, and never begins with a digit. After it comes `=`, and on its right the value.",
+      "code": "my_steps = 2"
+    }
+  }
+}

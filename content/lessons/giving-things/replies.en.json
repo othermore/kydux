@@ -1,0 +1,17 @@
+{
+  "replies": {
+    "new_program": {
+      "title": "A new program",
+      "text": "When you begin a new level, you begin a wholly new program. The variable where you kept the book is gone, though your wizard still carries the book: the program has to look for it again."
+    },
+    "in_hands": {
+      "title": "Look in your hands",
+      "text": "`find_nearest` looks on the floor, while `find_item` looks in your wizard's hands. When it finds nothing, it gives back `None`, Python's special word for nothing.",
+      "code": "eldras_book = wizard.find_item(\"book\")"
+    },
+    "beside": {
+      "title": "Right beside you",
+      "text": "You can only hand a thing to whoever is right beside your wizard. Walk up to the person first."
+    }
+  }
+}

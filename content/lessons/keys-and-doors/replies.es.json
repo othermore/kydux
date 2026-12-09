@@ -1,0 +1,13 @@
+{
+  "replies": {
+    "locked": {
+      "title": "Cerrada con llave",
+      "text": "Una puerta cerrada con llave solo se abre cuando llevas su llave encima. Primero hay que encontrar la llave, caminar hasta ella y recogerla; luego, puedes ir a la puerta y abrirla."
+    },
+    "hidden": {
+      "title": "Cosas ocultas",
+      "text": "A veces un objeto está oculto y no lo ves, pero para el programa está ahí de todos modos. `find_nearest` lo encuentra, y `reveal` lo muestra a través de lo que sea que lo esconda.",
+      "code": "mi_llave = wizard.find_nearest(\"key\")\nmi_llave.reveal()"
+    }
+  }
+}

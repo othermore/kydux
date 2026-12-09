@@ -1,0 +1,9 @@
+{
+  "replies": {
+    "changes": {
+      "title": "Things that change",
+      "text": "In this game some things change every time a level is run: the key is not always in the same place. That is why typing the number by hand does not work: you have to look at the distance and use it to get there.",
+      "code": "steps = eldras_key.distance_to(wizard)\nwizard.move_left(steps)"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "replies": {
+    "parens": {
+      "title": "Faltan los paréntesis",
+      "text": "Después del método siempre van unos paréntesis. Son los que le dicen al ordenador que lo haga ahora: sin ellos {el mago|la maga} no se mueve.",
+      "code": "wizard.move_up()"
+    },
+    "notebook": {
+      "title": "Usa el cuaderno",
+      "text": "Cuando no recuerdes cómo se llama un método, abre tu cuaderno. Muestra una lista con cada método que tu {mago|maga} conoce, cada uno con su ejemplo."
+    },
+    "shape": {
+      "title": "Instrucción completa",
+      "text": "Una instrucción siempre empieza por el objeto. Primero `wizard`, luego un punto, después el método con sus paréntesis, y cada instrucción en su propia línea.",
+      "code": "wizard.move_left()"
+    }
+  }
+}

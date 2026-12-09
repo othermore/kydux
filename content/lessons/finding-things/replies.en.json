@@ -1,0 +1,28 @@
+{
+  "replies": {
+    "keep": {
+      "title": "Keep it in a variable",
+      "text": "A line that only finds the book forgets it at once, and the next line cannot use it. To keep it, we put a variable and `=` before it.",
+      "code": "treasure = wizard.find_nearest(\"book\")"
+    },
+    "game_word": {
+      "title": "The game's word",
+      "text": "`\"book\"`, between quotes, is the game's word: it says what kind of thing to look for. The variable is another thing: you choose its name, and from that line on the book is in it.",
+      "code": "my_find = wizard.find_nearest(\"book\")"
+    },
+    "its_methods": {
+      "title": "The object's methods",
+      "text": "Use `reveal()` to see where an object is. The object goes before the dot, as in `door.open()`. That is why we do not write `wizard.reveal(treasure)`: `reveal` is the method of the thing you want to see, not your wizard's.",
+      "code": "treasure.reveal()"
+    },
+    "reveal_it": {
+      "title": "Make it glow",
+      "text": "Use `reveal()` to see where an object is. The object goes before the dot, as in `door.open()`: `reveal` is a method of the object you want to see.",
+      "code": "treasure.reveal()"
+    },
+    "not_carried": {
+      "title": "Pick the thing up",
+      "text": "`find_nearest` gives you the thing so that the program can use it, but it does not pick it up. To take it with you, walk up to it and use `wizard.pick_up()`."
+    }
+  }
+}

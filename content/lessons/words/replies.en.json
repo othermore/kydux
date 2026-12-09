@@ -1,0 +1,17 @@
+{
+  "replies": {
+    "exact": {
+      "title": "Exact strings",
+      "text": "The computer keeps a string exactly as it is written, every letter, capital or small. For it, `\"Hello\"` and `\"hello\"` are two different strings."
+    },
+    "quotes": {
+      "title": "Missing quotes",
+      "text": "A word written without quotes is read by the computer as a name of the program, like `wizard`. The quotes, one before and one after, tell it that these are only words.",
+      "code": "wizard.say(\"good morning\")"
+    },
+    "heard": {
+      "title": "Say the password",
+      "text": "In Arvelia some doors open with a password. To open them, the right password must be said."
+    }
+  }
+}

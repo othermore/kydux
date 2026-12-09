@@ -5,8 +5,10 @@ a lesson explains is taught by the level after it, its Try it runs there, and in
 chapter with lessons, a level teaches nothing a lesson before it has not explained."""
 
 import ast
+import io
 import json
 import re
+import tokenize
 from pathlib import Path
 
 import pytest
@@ -157,8 +159,12 @@ def test_a_lesson_s_concepts_are_ones_the_game_knows(path):
     ids=lambda v: v.name if isinstance(v, Path) else v,
 )
 def test_a_lesson_s_blocks_run_in_the_level_after_it(path, lang, gender):
-    """Each block of a lesson runs on its page, in the world of the level after it (D142)."""
+    """Each block of a lesson runs on its page, in the world of the level after it (D142),
+    its short form's too (D379)."""
     text = for_wizard((path / f"{lang}.md").read_text(encoding="utf-8"), gender)
+    short = path / f"short.{lang}.md"
+    if short.is_file():
+        text += "\n" + for_wizard(short.read_text(encoding="utf-8"), gender)
     found = TRY.findall(text)
     if not found:
         return
@@ -505,11 +511,14 @@ BLOCK = re.compile(r"```python(?: try(?: change| rename(?: error)?)?)?\n(.*?)```
 )
 def test_a_lesson_s_blocks_need_only_the_concepts_taught_up_to_it(path, known):
     """Every block of a lesson that is whole Python uses nothing a lesson up to it, this
-    one among them, has not marked (D256); a line shown alone that is no whole program
-    is passed over."""
+    one among them, has not marked (D256), its short form's too (D379); a line shown alone
+    that is no whole program is passed over."""
     for lang in LANGUAGES:
         for gender in ("girl", "boy"):
             text = for_wizard((path / f"{lang}.md").read_text(encoding="utf-8"), gender)
+            short = path / f"short.{lang}.md"
+            if short.is_file():
+                text += "\n" + for_wizard(short.read_text(encoding="utf-8"), gender)
             for block in BLOCK.findall(text):
                 try:
                     unknown = concepts_used(block) - known
@@ -1150,3 +1159,131 @@ def test_no_level_of_content_holds_replies():
     """The page writes a level's replies (D380); no level.json holds them."""
     for path in sorted((CONTENT / "levels").glob("*/level.json")):
         assert "replies" not in json.loads(path.read_text(encoding="utf-8")), path.parent.name
+
+
+def words(text: str) -> int:
+    """A text's words, a choice for the wizard counted by its first side (D37)."""
+    return len(re.sub(r"\{([^|{}]*)\|[^{}]*\}", r"\1", text).split())
+
+
+@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.name)
+def test_a_lesson_s_replies_say_their_words_in_every_language(path):
+    """D380: replies.<lang>.json holds the lesson's replies and no other, in every
+    language: a title of 8 words at most, a text of 45 at most in one paragraph, code or
+    none, and one line of 15 words at most after the code, only where there is code."""
+    replies = json.loads((path / "lesson.json").read_text(encoding="utf-8")).get("replies", [])
+    for lang in LANGUAGES:
+        file = path / f"replies.{lang}.json"
+        if not replies:
+            assert not file.is_file(), f"{path.name} has words for replies it does not hold"
+            continue
+        said = json.loads(file.read_text(encoding="utf-8"))
+        assert set(said) == {"replies"}, f"{path.name}/{file.name}"
+        assert list(said["replies"]) == [reply["id"] for reply in replies], f"{file.name}"
+        for reply_id, reply in said["replies"].items():
+            where = f"{path.name}/{file.name}: {reply_id}"
+            assert {"title", "text"} <= set(reply) <= {"title", "text", "code", "after"}, where
+            assert all(isinstance(value, str) and value.strip() for value in reply.values()), where
+            assert words(reply["title"]) <= 8, f"{where}: its title has more than 8 words"
+            assert words(reply["text"]) <= 45, f"{where}: its text has more than 45 words"
+            assert "\n" not in reply["text"].strip(), f"{where}: its text is one paragraph"
+            if "after" in reply:
+                assert "code" in reply, f"{where}: a line after code it does not have"
+                assert words(reply["after"]) <= 15, f"{where}: its line after has more than 15"
+                assert "\n" not in reply["after"].strip(), f"{where}: its line after is one line"
+            prose = INLINE.sub("", " ".join(v for k, v in reply.items() if k != "code"))
+            assert not HTML.search(prose), f"{where} has HTML in it"
+
+
+def short_forms(path: Path) -> dict[str, str]:
+    return {
+        lang: (path / f"short.{lang}.md").read_text(encoding="utf-8")
+        for lang in LANGUAGES
+        if (path / f"short.{lang}.md").is_file()
+    }
+
+
+#: A block of Markdown, with its fence's words.
+FENCE = re.compile(r"```([^\n]*)\n(.*?)```", re.S)
+
+
+@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.name)
+def test_a_lesson_s_short_form_is_one_page_with_the_lesson_s_title(path):
+    """D379: short.<lang>.md in every language or in none: the lesson's own title, one
+    page, 80 words at most outside its code, one block at most, fenced alike in every
+    language, and no HTML."""
+    shorts = short_forms(path)
+    if not shorts:
+        return
+    assert set(shorts) == set(LANGUAGES), f"{path.name} has a short form in {sorted(shorts)}"
+    fences = set()
+    for lang, text in shorts.items():
+        where = f"{path.name}/short.{lang}.md"
+        title = (path / f"{lang}.md").read_text(encoding="utf-8").splitlines()[0]
+        assert text.splitlines()[0] == title, f"{where} is not titled {title!r}"
+        assert not re.search(r"^---$", text, re.M), f"{where} has more than one page"
+        blocks = FENCE.findall(text)
+        assert len(blocks) <= 1, f"{where} has {len(blocks)} blocks"
+        fences.add(tuple(fence for fence, _ in blocks))
+        prose = FENCED.sub("", text).split("\n", 1)[1]
+        assert words(prose) <= 80, f"{where} has {words(prose)} words outside its code"
+        assert not HTML.search(INLINE.sub("", prose)), f"{where} has HTML in it"
+    assert len(fences) == 1, f"{path.name}'s short forms are fenced differently: {fences}"
+
+
+def _code_lines(code: str) -> list[str]:
+    """A program's lines, each stripped, its comments (by tokenize, where it tokenizes)
+    and its empty lines aside."""
+    lines = code.split("\n")
+    try:
+        tokens = list(tokenize.generate_tokens(io.StringIO(code).readline))
+    except (tokenize.TokenError, SyntaxError):
+        tokens = []
+    for token in reversed(tokens):
+        if token.type == tokenize.COMMENT:
+            row, column = token.start
+            lines[row - 1] = lines[row - 1][:column]
+    return [line.strip() for line in lines if line.strip()]
+
+
+def _holds(block: list[str], solution: list[str]) -> bool:
+    """Whether a block holds a solution's lines one after another."""
+    return any(block[at : at + len(solution)] == solution for at in range(len(block)))
+
+
+def levels_of_lessons() -> dict[str, list[str]]:
+    """Each lesson's levels: those it is an own lesson of, the last lesson before them and
+    the lessons right before that one with no level between (D380)."""
+    found: dict[str, list[str]] = {}
+    own: list[str] = []
+    level_seen = True
+    for item in course():
+        kind, _, item_id = item.partition(":")
+        if kind == "lesson":
+            own = [item_id] if level_seen else [*own, item_id]
+            level_seen = False
+        elif kind == "level":
+            level_seen = True
+            for lesson in own:
+                found.setdefault(lesson, []).append(item_id)
+    return found
+
+
+@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.name)
+def test_no_short_form_and_no_reply_holds_a_level_s_solution(path):
+    """None of the blocks of a lesson's short form and replies holds, line after line,
+    the whole solution of a level of its lesson; a level solved by one line aside."""
+    blocks = [code for text in short_forms(path).values() for _, code in FENCE.findall(text)]
+    for lang in LANGUAGES:
+        file = path / f"replies.{lang}.json"
+        if file.is_file():
+            said = json.loads(file.read_text(encoding="utf-8"))["replies"].values()
+            blocks += [reply["code"] for reply in said if "code" in reply]
+    for level in levels_of_lessons().get(path.name, []):
+        solution = _code_lines((CONTENT / "levels" / level / "solution.py").read_text())
+        if len(solution) < 2:
+            continue
+        for block in blocks:
+            assert not _holds(_code_lines(for_wizard(block, "girl")), solution), (
+                f"{path.name} gives {level}'s solution"
+            )

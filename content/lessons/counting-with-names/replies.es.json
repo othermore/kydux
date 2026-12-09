@@ -1,0 +1,14 @@
+{
+  "replies": {
+    "order": {
+      "title": "El orden importa",
+      "text": "Los pasos que quedan son cinco menos los ya dados, `5 - pasos`. Al revés, `pasos - 5`, da un número menor que cero, y un movimiento no puede dar menos de cero pasos.",
+      "code": "resto = 5 - pasos"
+    },
+    "rest": {
+      "title": "Los pasos que quedan",
+      "text": "Después de ir a la llave, a tu {mago|maga} ya no le quedan cinco pasos hasta la puerta, sino cinco menos los ya dados. Ese número, `5 - pasos`, es el argumento del último movimiento.",
+      "code": "wizard.move_left(5 - pasos)"
+    }
+  }
+}

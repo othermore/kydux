@@ -1,0 +1,14 @@
+{
+  "replies": {
+    "order": {
+      "title": "The order matters",
+      "text": "The steps left are five less the ones already taken, `5 - steps`. The other way round, `steps - 5`, gives a number below zero, and a move cannot take fewer than zero steps.",
+      "code": "rest = 5 - steps"
+    },
+    "rest": {
+      "title": "The steps left",
+      "text": "After going to the key, your wizard no longer has five steps to the door, but five less the ones taken. That number, `5 - steps`, is the last move's argument.",
+      "code": "wizard.move_left(5 - steps)"
+    }
+  }
+}

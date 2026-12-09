@@ -1,0 +1,18 @@
+{
+  "replies": {
+    "fewer_lines": {
+      "title": "Usa menos líneas",
+      "text": "Escribir el mismo paso en muchas líneas es lento y es fácil contar mal. A los programadores les gusta usar las menos instrucciones posibles: por ejemplo, con un argumento la línea siguiente hace lo que antes necesitaba cuatro líneas:",
+      "code": "wizard.move_down(4)"
+    },
+    "count": {
+      "title": "Cuenta las casillas",
+      "text": "El argumento de un movimiento dice cuántos pasos dar, y {el mago|la maga} intenta darlos todos. Si hay cosas en el camino, chocará. ¡Cuenta bien las casillas para no pasarte!"
+    },
+    "own_arguments": {
+      "title": "Argumentos propios",
+      "text": "Cada método tiene sus propios argumentos, cada uno con su significado. Algunos métodos no tienen ningún argumento. Por ejemplo, el argumento de un movimiento es un número: cuántos pasos dar.",
+      "code": "wizard.move_left(2)"
+    }
+  }
+}

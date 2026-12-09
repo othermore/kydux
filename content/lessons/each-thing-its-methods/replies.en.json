@@ -1,0 +1,19 @@
+{
+  "replies": {
+    "whose": {
+      "title": "Whose method is it",
+      "text": "What stands before the dot is the object that does the action. For example, opening is something the door does, and it will not work if you use it with your wizard. It works like this:",
+      "code": "door.open()",
+      "after": "Look in the notebook to see each object and its methods."
+    },
+    "beside": {
+      "title": "Right beside it",
+      "text": "A door only opens if the wizard is beside it. Walk up to it first, and then make it open."
+    },
+    "ask": {
+      "title": "Tell it to open",
+      "text": "You cannot cross a door that is closed: you must open it first, with its method `open()`.",
+      "code": "door.open()"
+    }
+  }
+}

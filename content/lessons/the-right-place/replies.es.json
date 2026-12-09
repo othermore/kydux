@@ -1,0 +1,12 @@
+{
+  "replies": {
+    "place": {
+      "title": "El lugar correcto",
+      "text": "No puedes dormir si no estás en el sitio correcto. Camina hasta el lugar correcto, junto al baúl de la cama, y luego usa el método."
+    },
+    "free": {
+      "title": "Una cama libre",
+      "text": "`wizard.sleep()` solo acuesta a tu {mago|maga} en su cama. Camina hasta el baúl de una cama que no sea de nadie."
+    }
+  }
+}

@@ -20,6 +20,14 @@ export interface ItemNumber {
   chapter?: number;
 }
 
+/** A lesson's reply as its lesson.json says it (D380): its id, the signals of a run it
+ * answers (D381) and the page of the whole lesson its link opens, counted from 1. */
+export interface LessonReply {
+  id: string;
+  when: string[];
+  page: number;
+}
+
 export interface Course {
   chapters: Chapter[];
   /** The number of each lesson and level; a story has none. */
@@ -45,6 +53,10 @@ export interface Course {
   /** The theme each story that names its own opens to, by item (D314), so that the page
    * plays it before it fetches the story. */
   music?: Record<string, string>;
+  /** Each lesson's replies, by lesson, for the lessons that hold some (D380). */
+  replies?: Record<string, LessonReply[]>;
+  /** The lessons that have a short form (D379). */
+  shorts?: string[];
 }
 
 export type ItemKind = 'story' | 'lesson' | 'level';

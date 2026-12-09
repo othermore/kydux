@@ -1,0 +1,18 @@
+{
+  "replies": {
+    "parens": {
+      "title": "Missing parentheses",
+      "text": "After the method there is always a pair of parentheses. They are what tells the computer to do it now: without them the wizard does not move.",
+      "code": "wizard.move_up()"
+    },
+    "notebook": {
+      "title": "Use the notebook",
+      "text": "When you do not remember what a method is called, open your notebook. It lists every method your wizard knows, each with its example."
+    },
+    "shape": {
+      "title": "Whole instruction",
+      "text": "An instruction always begins with the object. First `wizard`, then a dot, then the method with its parentheses, and each instruction on its own line.",
+      "code": "wizard.move_left()"
+    }
+  }
+}

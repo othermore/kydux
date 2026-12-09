@@ -178,25 +178,6 @@ describe('how a game reads its lessons (D379)', () => {
   });
 });
 
-describe("a level's replies shown (D380)", () => {
-  const read = (replies: unknown) =>
-    readProgress({ version: PROGRESS_VERSION, levels: { 'the-gate': { replies } } })?.levels['the-gate']?.replies;
-
-  it('are kept when each names a lesson and a reply', () => {
-    expect(read(['what-a-program-is/empty', 'what-a-program-is/exact', 'what-a-program-is/empty'])).toEqual([
-      'what-a-program-is/empty',
-      'what-a-program-is/exact',
-    ]);
-    expect(read([])).toEqual([]);
-  });
-
-  it('are dropped otherwise', () => {
-    for (const wrong of ['what-a-program-is/empty', ['empty'], ['A/b'], ['a/B'], [1], { a: 'b' }, null]) {
-      expect(read(wrong)).toBeUndefined();
-    }
-  });
-});
-
 describe("a level's count of a child stuck (D383)", () => {
   const read = (stuck: unknown) =>
     readProgress({ version: PROGRESS_VERSION, levels: { 'the-gate': { stuck } } })?.levels['the-gate']?.stuck;

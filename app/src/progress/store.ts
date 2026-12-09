@@ -47,9 +47,6 @@ export interface LevelProgress {
   tried?: boolean;
   /** How many runs the child has started in the level, for the first-try star (D57). */
   runs?: number;
-  /** The lessons' replies the level has shown, each `<lesson>/<id>`: one shown before
-   * comes folded (D380). */
-  replies?: string[];
   /** What the last failed runs of the level failed on, and how many in a row did (D383). */
   stuck?: { on: string; runs: number };
 }
@@ -117,8 +114,6 @@ export const MAX_STARS = 3;
 /** An item of the course that can be the one last opened: a lesson, a level or a
  * story (D122). */
 const ITEM = /^(lesson|level|story):[a-z0-9][a-z0-9-]*$/;
-/** A lesson's reply as the saved game names it (D380). */
-const REPLY = /^[a-z0-9][a-z0-9-]*\/[a-z][a-z0-9_]*$/;
 
 function isCount(value: unknown, most = Number.POSITIVE_INFINITY): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= most;
@@ -260,10 +255,6 @@ export function readProgress(value: unknown): Progress | null {
       if (isCount(level.hints)) kept.hints = level.hints;
       if (typeof level.tried === 'boolean') kept.tried = level.tried;
       if (isCount(level.runs)) kept.runs = level.runs;
-      const replies = level.replies;
-      if (Array.isArray(replies) && replies.every((reply) => typeof reply === 'string' && REPLY.test(reply))) {
-        kept.replies = [...new Set(replies as string[])];
-      }
       const stuck = level.stuck;
       if (isObject(stuck) && typeof stuck.on === 'string' && stuck.on !== '' && isCount(stuck.runs) && stuck.runs >= 1) {
         kept.stuck = { on: stuck.on, runs: stuck.runs };

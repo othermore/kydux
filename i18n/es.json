@@ -37,9 +37,7 @@
   },
   "reply": {
     "from": "De la lección «{lesson}»",
-    "read": "Leer esta parte de la lección",
-    "fold": "Plegar la explicación",
-    "unfold": "Desplegar la explicación"
+    "read": "Leer esta parte de la lección"
   },
   "stuck": {
     "lesson": "¿Repasamos la lección?",

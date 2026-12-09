@@ -2,9 +2,10 @@
 // is data; the card says it in the language of the moment. The card folds to its first
 // words by a button at its corner, and the answer of another run comes unfolded (D363).
 // A member an object lacks is answered with who has it, where the screen says (D378).
-// Under the game's own sentence, a failed run's lesson's reply, in a box of its own with
-// its fold, the lesson's name and a link to the lesson's page (D380); under it, what is
-// offered a child stuck: the lesson, and the hint (D383, D385).
+// Under the game's own sentence, a failed run's lesson's reply, with the lesson's name and
+// a link to the lesson's page (D380): a part of the answer, whole in the unfolded card and
+// folded with it (D387); under it, what is offered a child stuck: the lesson, and the hint
+// (D383, D385).
 
 import { marked } from 'marked';
 import type { ReplyWords } from '../content/lessons';
@@ -246,9 +247,8 @@ export interface OutcomeCard {
   node: HTMLElement;
   /** Says what the run came to, and what the child's code printed, if anything. Another
    * outcome than the one shown comes unfolded; the same one, drawn again in another
-   * language, keeps its fold (D363). The lesson's reply comes folded where `replyFolded`
-   * says so, the same outcome's keeping the fold it has (D380). */
-  show(outcome: Outcome, printed?: string, replyFolded?: boolean): void;
+   * language, keeps its fold (D363). */
+  show(outcome: Outcome, printed?: string): void;
   hide(): void;
   /** What the card says now, or null while it is hidden. */
   readonly current: Outcome | null;
@@ -300,22 +300,8 @@ export function outcomeCard(
     fold.node,
   ]);
   // The lesson's reply (D380): in the card only while a reply is shown, under what the
-  // code printed; folded, its lesson and its title on one line, a click unfolding it.
+  // code printed, whole; it has no fold of its own, the card's folds it (D387).
   const replyBox = element('div', { id: 'outcome-reply', className: 'outcome-reply' });
-  let replyFolded = false;
-  const replyFold = foldButton(
-    'reply-fold',
-    { fold: () => t('reply.fold'), unfold: () => t('reply.unfold') },
-    () => setReplyFolded(!replyFolded),
-  );
-  const setReplyFolded = (to: boolean) => {
-    replyFolded = to;
-    replyBox.classList.toggle('folded', to);
-    replyFold.show(to);
-  };
-  replyBox.addEventListener('click', (event) => {
-    if (replyFolded && !(event.target instanceof Element && event.target.closest('.fold'))) setReplyFolded(false);
-  });
   // The words asked last: an answer whose words come after another's is not drawn.
   let replyAsked = 0;
   const showReply = (outcome: Outcome) => {
@@ -354,8 +340,7 @@ export function outcomeCard(
         { id: 'reply-read', href: `#lesson/${reply.lesson}/page/${reply.page}/from/${replies.level}` },
         [t('reply.read')],
       );
-      replyBox.replaceChildren(...parts, read, replyFold.node);
-      replyFold.show(replyFolded);
+      replyBox.replaceChildren(...parts, read);
       node.insertBefore(replyBox, stuckBox.parentNode ? stuckBox : reload);
     });
   };
@@ -389,14 +374,11 @@ export function outcomeCard(
   let current: Outcome | null = null;
   return {
     node,
-    show(outcome, printed = lastPrinted, foldReply) {
+    show(outcome, printed = lastPrinted) {
       // Python that could not start does not fold: its button to load the page again
       // stays in sight.
       const foldable = outcome.kind !== 'failed';
       if (outcome !== current || !foldable) folded = false;
-      // A reply comes as it is told to, the same answer's keeping its fold (D380).
-      if (foldReply !== undefined) setReplyFolded(foldReply);
-      else if (outcome !== current) setReplyFolded(false);
       current = outcome;
       lastPrinted = printed;
       text.replaceChildren(...withCode(outcomeText(outcome, different(), own(), elsewhere)));

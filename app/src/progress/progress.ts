@@ -231,15 +231,6 @@ export function markStoryRead(storyId: string): void {
   });
 }
 
-/** A lesson's reply shown in a level, `<lesson>/<id>`: from then on it comes folded there
- * (D380). */
-export function markReplyShown(levelId: string, reply: string): void {
-  if (levelProgress(levelId).replies?.includes(reply)) return;
-  editLevel(levelId, (level) => {
-    level.replies = [...(level.replies ?? []), reply];
-  });
-}
-
 /** What the last failed runs of a level failed on, and how many in a row did (D383);
  * undefined takes it off. */
 export function setStuck(levelId: string, stuck: { on: string; runs: number } | undefined): void {

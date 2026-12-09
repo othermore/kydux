@@ -169,32 +169,33 @@ async function run(page: Page, code: string): Promise<void> {
 const reply = (page: Page) => page.locator('#outcome-reply');
 
 test.describe("a lesson's reply in the answer's card (D380)", () => {
-  test('an empty program at the gate: the reply under the sentence, open, then folded, and its page', async ({
+  test('an empty program at the gate: the reply under the sentence, folded with the card alone, and its page', async ({
     browser,
   }) => {
     const { context, page } = await newGame(browser);
     await open(page, 'the-gate');
     await run(page, '# hola');
     const empty = replyWords('what-a-program-is', 'empty');
-    // The game's own sentence first, the reply under it, unfolded.
+    // The game's own sentence first, the reply under it, whole.
     await expect(page.locator('.outcome-text')).toContainText('Todavía no');
     await expect(reply(page)).toBeVisible();
-    await expect(reply(page)).not.toHaveClass(/folded/);
     await expect(page.locator('.reply-from')).toHaveText('De la lección «Qué es un programa»');
     await expect(page.locator('.reply-title')).toHaveText(empty.title);
     await expect(page.locator('.reply-text')).toHaveText(shown(empty.text).replace(/\{([^|}]*)\|([^}]*)\}/g, '$2'));
     await expect(page.locator('.reply-code')).toHaveText(empty.code ?? '');
-    await expect(page.locator('#reply-fold')).toHaveAttribute('aria-expanded', 'true');
-    // Run again: the same reply comes folded, its lesson and its title on one line.
+    // The reply has no fold of its own (D387): the card's one button folds the answer and
+    // the reply with it, and a click on the folded card brings both back.
+    await expect(page.locator('section.outcome .fold')).toHaveCount(1);
+    await page.locator('#outcome-fold').click();
+    await expect(page.locator('.outcome-text')).toBeVisible();
+    await expect(reply(page)).toBeHidden();
+    await page.locator('.outcome-text').click();
+    await expect(reply(page)).toBeVisible();
+    // Run again: the same reply comes whole again.
     await run(page, '# hola');
-    await expect(reply(page)).toHaveClass(/folded/);
-    await expect(page.locator('.reply-text')).toBeHidden();
-    await expect(page.locator('.reply-code')).toBeHidden();
-    await expect(page.locator('#reply-read')).toBeHidden();
-    await expect(page.locator('.reply-title')).toBeVisible();
-    await page.locator('.reply-title').click();
-    await expect(reply(page)).not.toHaveClass(/folded/);
+    await expect(page.locator('.reply-title')).toHaveText(empty.title);
     await expect(page.locator('.reply-text')).toBeVisible();
+    await expect(page.locator('.reply-code')).toBeVisible();
     // Its link opens the lesson at its page, and comes back to the level, the program kept.
     await expect(page.locator('#reply-read')).toHaveText('Leer esta parte de la lección');
     await page.locator('#reply-read').click();
@@ -233,17 +234,17 @@ test.describe("a lesson's reply in the answer's card (D380)", () => {
     await context.close();
   });
 
-  test('the password: a capital, then no word at all, each its own reply, each open the first time', async ({
+  test('the password: a capital, then no word at all, each its own reply', async ({
     browser,
   }) => {
     const { context, page } = await newGame(browser);
     await open(page, 'the-password');
     await run(page, 'wizard.say("Ambrel")\nwizard.move_up(6)');
     await expect(page.locator('.reply-title')).toHaveText(replyWords('words', 'exact').title);
-    await expect(reply(page)).not.toHaveClass(/folded/);
+    await expect(page.locator('.reply-text')).toBeVisible();
     await run(page, 'wizard.move_up(6)');
     await expect(page.locator('.reply-title')).toHaveText(replyWords('words', 'heard').title);
-    await expect(reply(page)).not.toHaveClass(/folded/);
+    await expect(page.locator('.reply-text')).toBeVisible();
     await context.close();
   });
 

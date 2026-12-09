@@ -57,7 +57,6 @@ import {
   type Outcome,
   type OutcomeCard,
   outcomeCard,
-  replyKey,
   shownReply,
 } from './outcome';
 import { openPlan, type PlanWindow } from './plan';
@@ -756,15 +755,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     snapshot.goals.forEach((mark, index) => goals.set(index, mark));
     renderWays(snapshot, force);
     if (force || snapshot.outcome !== shownOutcome) {
-      // A lesson's reply comes unfolded the first time the level shows it, and folded
-      // after; a redraw keeps the fold it has (D380).
-      let replyFolded: boolean | undefined;
-      const reply = !force && snapshot.outcome ? shownReply(snapshot.outcome, elsewhere).reply : null;
-      if (reply) {
-        replyFolded = progress.levelProgress(loaded.id).replies?.includes(replyKey(reply)) ?? false;
-        progress.markReplyShown(loaded.id, replyKey(reply));
-      }
-      if (snapshot.outcome) card.show(snapshot.outcome, snapshot.printed, replyFolded);
+      if (snapshot.outcome) card.show(snapshot.outcome, snapshot.printed);
       else card.hide();
       if (!force && snapshot.outcome) {
         judged = true;

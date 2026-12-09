@@ -6345,26 +6345,25 @@ one overturns stays, marked as superseded.
   a reply's link opens, at the reply's page. Rules out a short form that takes the
   place of the lesson's pages, which stay as they are; the length as a setting of the
   machine, which a brother's game would take; and a short form with more than one page.
-- **D380 — A lesson replies to a failed run, in the answer's card.** Decided 2026-12-01
-  by the owner (the same words, and *Respuesta abierta y luego plegada, y gratis: OK a
-  todo*). A reply is a title and a text of 45 words at most, with code or without, and
-  with one line after the code where the code alone would leave the child without the
-  next thing to do (`replies.<lang>.json`), and `lesson.json` says, for each of its
-  lesson's replies, the signals of a run it answers and the lesson's page it comes from
-  (D381). A run that fails brings one reply at most, picked by the world
-  (`kydux_world.replies`, given back as the run's `reply`): the card shows it under the
-  game's own sentence (D22, D349, D378), which stays the card's first words, with the
-  lesson's name, the reply and a link that opens the lesson at that page and comes back
-  to the level with the program kept. A reply comes unfolded the first time a level shows
-  it and folded after, with a fold of its own (D363), and costs no star and no hint. An
-  error or a told word that has no reply is answered by the game's sentence alone: no
-  reply is looked for further. A member asked of an object that lacks it, answered with
-  who has it (D378), brings the reply for that mistake when one holds. A level takes
-  replies only when a lesson of its own (the lesson before it, and those right before
-  that one with no level between) holds some: the lessons of chapters 1 and 2 hold them,
-  and a level after them is answered as a level with none. Rules out more than one reply
-  a run; a reply in place of the game's sentence; a reply that opens a window over the
-  level; a reply that costs a star; and a reply kept from an earlier lesson in a level
+- **D380 — A lesson replies to a failed run, in the answer's card.** Decided 2026-12-01 by
+  the owner (the same words, and of what it costs, *gratis: OK a todo*). A reply is a
+  title and a text of 45 words at most, with code or without, and with one line after the
+  code where the code alone would leave the child without the next thing to do
+  (`replies.<lang>.json`), and `lesson.json` says, for each of its lesson's replies, the
+  signals of a run it answers and the lesson's page it comes from (D381). A run that fails
+  brings one reply at most, picked by the world (`kydux_world.replies`, given back as the
+  run's `reply`): the card shows it under the game's own sentence (D22, D349, D378), which
+  stays the card's first words, with the lesson's name, the reply and a link that opens
+  the lesson at that page and comes back to the level with the program kept. A reply is a
+  part of the answer, whole in the card and folded with it (D387), and costs no star and
+  no hint. An error or a told word that has no reply is answered by the game's sentence
+  alone: no reply is looked for further. A member asked of an object that lacks it,
+  answered with who has it (D378), brings the reply for that mistake when one holds. A
+  level takes replies only when a lesson of its own (the lesson before it, and those right
+  before that one with no level between) holds some: the lessons of chapters 1 and 2 hold
+  them, and a level after them is answered as a level with none. Rules out more than one
+  reply a run; a reply in place of the game's sentence; a reply that opens a window over
+  the level; a reply that costs a star; and a reply kept from an earlier lesson in a level
   whose own lesson has none, where it answers what the level did not ask.
 - **D381 — A reply answers a signal of the run, and the signals are asked in one order.**
   Decided 2026-12-01. A signal is `family:value`, read by the world from the run alone:
@@ -6460,3 +6459,15 @@ one overturns stays, marked as superseded.
   has; the top of the screen (the lesson's number, who teaches it, the map) is the whole
   lesson's. Rules out a short form with no title, a page that does not say which lesson
   it is.
+- **D387 — A lesson's reply folds with the answer, and has no fold of its own.** Decided
+  2026-12-02 by the owner, reviewing sprint 65 (*He visto un doble plegado anidado* […]
+  *y no me gusta. Quiero repensar eso para que no haya dos plegados anidados, es
+  demasiado complejo*); the way, by the designer. The reply (D380) is a part of the
+  answer. The card unfolded shows the game's sentence, what the code printed, the reply
+  whole and what is offered a child stuck (D383); folded by its one button, it is its
+  first words (D363), and a click on it brings all of it back. A reply a level brings
+  again comes whole again: a child who fails the same way reads the same help, the
+  lesson is offered at the third such run (D383), and the fold stays the child's, as
+  D363 has it. The saved game keeps no reply shown. Rules out a fold inside a fold; a
+  reply that comes folded by itself, which hides what the run is answered with; and a
+  reply in a box of its own beside the answer, a second thing to fold under the editor.

@@ -91,8 +91,8 @@ llegar tu personaje. Los objetivos, en la esquina, se marcan solos cuando
 los cumples. Si algo sale
 mal, el juego dice por qué, y *Pista* te da una ayuda. En los dos primeros
 capítulos, una lección suele añadir debajo una explicación corta, con un
-enlace a la página de la lección de la que viene. Sale abierta la primera
-vez y plegada después: un clic la vuelve a abrir. Si tus intentos siguen
+enlace a la página de la lección de la que viene. Es parte de la respuesta,
+y se pliega con ella. Si tus intentos siguen
 fallando, el juego te ofrece repasar la lección, y después te recuerda
 *Pista*. El primer nivel te
 enseña cada parte de la pantalla, una a una; su tarjeta de inicio lo

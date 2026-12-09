@@ -154,7 +154,7 @@ in every language (D379, D380):
 of the whole lesson its link opens (D381). A signal with a `*` holds in the lesson's
 levels and every level after them; without, in the lesson's levels alone. A failed run
 brings one reply at most, picked by the world; the answer's card shows it under the
-game's own sentence, open the first time a level shows it and folded after. A level
+game's own sentence, whole, and folds it with the answer (D387). A level
 takes replies only when a lesson of its own holds some: the levels of chapters 3 to 5,
 whose lessons hold none, are answered by the game's own sentence alone. Every wrong
 program of a level of the pilot says in `wrong/replies.json` the reply it brings.

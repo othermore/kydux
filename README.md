@@ -84,8 +84,8 @@ round mark that beats on the ground shows where your wizard must get to.
 The goals, in the corner, tick themselves off as you reach them. If a run goes wrong, the game says
 why, and *Hint* gives you a clue. In the first two chapters, a lesson often
 adds a short explanation under it, with a link to the page of the lesson it
-comes from. It comes open the first time and folded after: a click opens it
-again. If your runs keep failing, the game offers to go over the lesson, and
+comes from. It is a part of the answer, and folds with it. If your runs keep
+failing, the game offers to go over the lesson, and
 then reminds you of *Hint*. The first level shows you each part of
 the screen, one at a time; its start card shows it again. *Notebook*
 lists what your wizard can do, each with an example to click. Once you

@@ -72,7 +72,8 @@ and 2 opens as its short form at its own address. A spec that reads such a lesso
 there calls `readLessonsLong` from `helpers.ts`, which makes the game it loads read long;
 `lesson.spec.ts` does it for each of its tests. `replies.spec.ts` plays new games in
 Spanish: the short form and the whole lesson, the lengths, a lesson's reply in the
-answer's card, open and then folded, with its link to the lesson's page (D380), and the
+answer's card, folded with the card alone, with its link to the lesson's page (D380,
+D387), and the
 lesson offered to a child stuck, and then the hint (D383, D385). `walkthrough.spec.ts`
 plays the game as a new game is, short.
 

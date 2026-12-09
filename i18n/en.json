@@ -37,9 +37,7 @@
   },
   "reply": {
     "from": "From the lesson “{lesson}”",
-    "read": "Read this part of the lesson",
-    "fold": "Fold the explanation",
-    "unfold": "Unfold the explanation"
+    "read": "Read this part of the lesson"
   },
   "stuck": {
     "lesson": "Shall we go over the lesson again?",

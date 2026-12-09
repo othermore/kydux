@@ -41,6 +41,10 @@
     "fold": "Plegar la explicación",
     "unfold": "Desplegar la explicación"
   },
+  "stuck": {
+    "lesson": "¿Repasamos la lección?",
+    "hint": "El botón *Pista* también te puede ayudar."
+  },
   "level": {
     "stop": "Parar",
     "restart": "Reiniciar",

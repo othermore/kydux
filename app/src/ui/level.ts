@@ -39,6 +39,7 @@ import {
   openGuide,
 } from './guide';
 import { judge, type Verdict } from './stars';
+import { stuckAfter, stuckOffer } from './stuck';
 import { zoomBox } from './zoom';
 import { element } from './dom';
 import { membersElsewhere } from './elsewhere';
@@ -636,6 +637,8 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     runsHere += 1;
     judged = false;
     ranCode = editor.getDoc();
+    // The hint's ring lasts until the next run starts (D383).
+    hint.classList.remove('nudged');
     controller.run(ranCode);
   };
 
@@ -708,6 +711,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     if (hintsFolded && !(event.target instanceof Element && event.target.closest('.fold'))) foldHints(false);
   });
   hint.addEventListener('click', () => {
+    hint.classList.remove('nudged');
     if (hintsShown < allHints().length) analytics.hinted(loaded.id, hintsShown + 1);
     hintsShown = Math.min(hintsShown + 1, allHints().length);
     progress.setHints(loaded.id, hintsShown);
@@ -795,6 +799,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
       } else if (!force && shownCard?.node.querySelector('.win-card')) {
         shownCard.close();
       }
+      if (!force && snapshot.outcome) judgeStuck(snapshot.outcome);
       shownOutcome = snapshot.outcome;
       // The later steps of the guide a failed run opens, asked once for each outcome, as
       // it is first shown (D376, D377).
@@ -811,6 +816,22 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
       shownLines = [snapshot.runningLine, snapshot.errorLine];
     }
   };
+  // A child stuck (D383, D385): each run judged counts what it failed on, and the card
+  // offers the level's lesson after two failed runs in a row that nothing answers or three
+  // on the same thing, and after three that nothing answers the hint too, its button
+  // ringed, while it can be had. A level with no lesson before it offers nothing.
+  function judgeStuck(outcome: Outcome): void {
+    if (outcome.kind === 'failed') return;
+    const before = progress.levelProgress(loaded.id).stuck;
+    const failure = outcome.kind === 'won' ? null : shownReply(outcome, elsewhere).failure;
+    const stuck = stuckAfter(before, outcome.kind === 'won' ? { won: true } : { won: false, failure });
+    if (stuck !== before) progress.setStuck(loaded.id, stuck);
+    const offer = stuckOffer(stuck, !hint.hidden && !hint.disabled);
+    const lesson = parts.lesson;
+    card.offer(lesson && offer.lesson ? { lesson, hint: offer.hint } : null);
+    hint.classList.toggle('nudged', Boolean(lesson && offer.lesson && offer.hint));
+  }
+
   let stopped: (() => void)[] = [controller.onChange((snapshot) => render(snapshot))];
 
   // The later steps of the screen's guide (D376, D377), over the screen as it stands, at a

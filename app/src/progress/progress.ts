@@ -240,6 +240,15 @@ export function markReplyShown(levelId: string, reply: string): void {
   });
 }
 
+/** What the last failed runs of a level failed on, and how many in a row did (D383);
+ * undefined takes it off. */
+export function setStuck(levelId: string, stuck: { on: string; runs: number } | undefined): void {
+  editLevel(levelId, (level) => {
+    if (stuck) level.stuck = stuck;
+    else delete level.stuck;
+  });
+}
+
 /** Whether the screen's guide has been shown (D68). */
 export function guided(): boolean {
   return store.load().guided;

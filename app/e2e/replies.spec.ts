@@ -273,3 +273,70 @@ test.describe("a lesson's reply in the answer's card (D380)", () => {
     await context.close();
   });
 });
+
+test.describe('a child stuck (D383, D385)', () => {
+  test('two runs that nothing answers offer the lesson, three the hint with its ring; a win ends it', async ({
+    browser,
+  }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'the-corridor');
+    const oneShort = 'wizard.move_down()\nwizard.move_down()\nwizard.move_down()\nwizard.move_left()';
+    await run(page, oneShort);
+    await expect(reply(page)).toHaveCount(0);
+    await expect(page.locator('#outcome-stuck')).toHaveCount(0);
+    await run(page, oneShort);
+    await expect(reply(page)).toHaveCount(0);
+    await expect(page.locator('#stuck-lesson')).toHaveText('¿Repasamos la lección?');
+    await expect(page.locator('#stuck-lesson')).toHaveAttribute('href', '#lesson/objects-and-actions/from/the-corridor');
+    await expect(page.locator('#stuck-hint')).toHaveCount(0);
+    await expect(page.locator('#hint')).not.toHaveClass(/nudged/);
+    await run(page, oneShort);
+    await expect(page.locator('#stuck-lesson')).toBeVisible();
+    await expect(page.locator('#stuck-hint')).toHaveText('El botón Pista también te puede ayudar.');
+    await expect(page.locator('#hint')).toHaveClass(/nudged/);
+    // The offer folds with the card.
+    await page.locator('#outcome-fold').click();
+    await expect(page.locator('#outcome-stuck')).toBeHidden();
+    await page.locator('#outcome-fold').click();
+    await expect(page.locator('#outcome-stuck')).toBeVisible();
+    // A press on the hint takes the ring off.
+    await page.locator('#hint').click();
+    await expect(page.locator('#hint')).not.toHaveClass(/nudged/);
+    // A run won ends it.
+    await run(page, `${oneShort}\nwizard.move_left()`);
+    await expect(page.locator('section.outcome')).toHaveAttribute('data-kind', 'won');
+    await expect(page.locator('#outcome-stuck')).toHaveCount(0);
+    const stuck = await page.evaluate(() => {
+      const game = localStorage.getItem(`kydux.game.${localStorage.getItem('kydux.current')}`);
+      return game ? (JSON.parse(game) as { levels: Record<string, { stuck?: unknown }> }).levels['the-corridor']?.stuck : null;
+    });
+    expect(stuck).toBeUndefined();
+    await context.close();
+  });
+
+  test('the same reply three times offers the lesson, and no hint', async ({ browser }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'the-gate');
+    for (let turn = 1; turn <= 3; turn += 1) {
+      await run(page, '');
+      await expect(page.locator('.reply-title')).toBeVisible();
+      await expect(page.locator('#stuck-lesson')).toHaveCount(turn === 3 ? 1 : 0);
+    }
+    await expect(page.locator('#stuck-hint')).toHaveCount(0);
+    await context.close();
+  });
+
+  test('three runs that nothing answers with every hint taken offer the lesson alone (D385)', async ({ browser }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'the-corridor');
+    const oneShort = 'wizard.move_down()\nwizard.move_down()\nwizard.move_down()\nwizard.move_left()';
+    await run(page, oneShort);
+    while (await page.locator('#hint').isEnabled()) await page.locator('#hint').click();
+    await run(page, oneShort);
+    await run(page, oneShort);
+    await expect(page.locator('#stuck-lesson')).toBeVisible();
+    await expect(page.locator('#stuck-hint')).toHaveCount(0);
+    await expect(page.locator('#hint')).not.toHaveClass(/nudged/);
+    await context.close();
+  });
+});

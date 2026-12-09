@@ -41,6 +41,10 @@
     "fold": "Fold the explanation",
     "unfold": "Unfold the explanation"
   },
+  "stuck": {
+    "lesson": "Shall we go over the lesson again?",
+    "hint": "The *Hint* button can help you too."
+  },
   "level": {
     "stop": "Stop",
     "restart": "Restart",

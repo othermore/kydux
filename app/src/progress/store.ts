@@ -50,6 +50,8 @@ export interface LevelProgress {
   /** The lessons' replies the level has shown, each `<lesson>/<id>`: one shown before
    * comes folded (D380). */
   replies?: string[];
+  /** What the last failed runs of the level failed on, and how many in a row did (D383). */
+  stuck?: { on: string; runs: number };
 }
 
 /** The wizard the child made (D36). `gender` chooses the words, nothing else;
@@ -261,6 +263,10 @@ export function readProgress(value: unknown): Progress | null {
       const replies = level.replies;
       if (Array.isArray(replies) && replies.every((reply) => typeof reply === 'string' && REPLY.test(reply))) {
         kept.replies = [...new Set(replies as string[])];
+      }
+      const stuck = level.stuck;
+      if (isObject(stuck) && typeof stuck.on === 'string' && stuck.on !== '' && isCount(stuck.runs) && stuck.runs >= 1) {
+        kept.stuck = { on: stuck.on, runs: stuck.runs };
       }
       progress.levels[id] = kept;
     }

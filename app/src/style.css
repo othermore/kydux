@@ -877,6 +877,47 @@ footer .build {
   text-overflow: ellipsis;
 }
 
+/* What is offered a child stuck (D383): the lesson, and a word on the hint, under the
+   reply; folded with the card. The hint's button takes a ring that beats three times,
+   still where the system asks for less motion. */
+.outcome-stuck {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  align-items: baseline;
+  margin-top: 8px;
+}
+
+.outcome.folded > .outcome-stuck {
+  display: none;
+}
+
+#stuck-hint {
+  margin: 0;
+}
+
+.buttons button#hint.nudged {
+  box-shadow: 0 0 0 3px var(--gold);
+  animation: hint-nudge 1.2s ease-in-out 3;
+}
+
+@keyframes hint-nudge {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px var(--gold);
+  }
+
+  50% {
+    box-shadow: 0 0 0 7px var(--gold-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buttons button#hint.nudged {
+    animation: none;
+  }
+}
+
 /* The level screen. */
 
 .level-screen {

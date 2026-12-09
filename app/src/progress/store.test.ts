@@ -197,6 +197,22 @@ describe("a level's replies shown (D380)", () => {
   });
 });
 
+describe("a level's count of a child stuck (D383)", () => {
+  const read = (stuck: unknown) =>
+    readProgress({ version: PROGRESS_VERSION, levels: { 'the-gate': { stuck } } })?.levels['the-gate']?.stuck;
+
+  it('is kept when it says what the runs failed on and how many in a row', () => {
+    expect(read({ on: 'none', runs: 2 })).toEqual({ on: 'none', runs: 2 });
+    expect(read({ on: 'words/heard', runs: 1, more: true })).toEqual({ on: 'words/heard', runs: 1 });
+  });
+
+  it('is dropped otherwise', () => {
+    for (const wrong of [{ on: 'none' }, { on: '', runs: 1 }, { on: 'none', runs: 0 }, { on: 'none', runs: 1.5 }, { runs: 2 }, 'none', 3, null]) {
+      expect(read(wrong)).toBeUndefined();
+    }
+  });
+});
+
 describe('export and import', () => {
   it('give back the same document', () => {
     const saved = defaultProgress();

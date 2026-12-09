@@ -3,7 +3,8 @@
 // words by a button at its corner, and the answer of another run comes unfolded (D363).
 // A member an object lacks is answered with who has it, where the screen says (D378).
 // Under the game's own sentence, a failed run's lesson's reply, in a box of its own with
-// its fold, the lesson's name and a link to the lesson's page (D380).
+// its fold, the lesson's name and a link to the lesson's page (D380); under it, what is
+// offered a child stuck: the lesson, and the hint (D383, D385).
 
 import { marked } from 'marked';
 import type { ReplyWords } from '../content/lessons';
@@ -253,6 +254,9 @@ export interface OutcomeCard {
   readonly current: Outcome | null;
   /** Whether the card is folded to its first words (D363). */
   readonly folded: boolean;
+  /** What the card offers a child stuck (D383): the lesson, at its address, and the hint
+   * where `hint` says; null for nothing. Kept until the card is hidden. */
+  offer(stuck: { lesson: string; hint: boolean } | null): void;
 }
 
 /** What the card needs to show a lesson's reply (D380): the words of a lesson's replies
@@ -352,8 +356,23 @@ export function outcomeCard(
       );
       replyBox.replaceChildren(...parts, read, replyFold.node);
       replyFold.show(replyFolded);
-      node.insertBefore(replyBox, reload);
+      node.insertBefore(replyBox, stuckBox.parentNode ? stuckBox : reload);
     });
+  };
+  // What is offered a child stuck (D383), under the reply: a part of the card, which
+  // folds with it.
+  const stuckBox = element('div', { id: 'outcome-stuck', className: 'outcome-stuck' });
+  let offered: { lesson: string; hint: boolean } | null = null;
+  const drawOffer = () => {
+    if (!offered) {
+      if (stuckBox.parentNode) stuckBox.remove();
+      return;
+    }
+    stuckBox.replaceChildren(
+      element('a', { id: 'stuck-lesson', href: offered.lesson }, [t('stuck.lesson')]),
+      ...(offered.hint ? [element('p', { id: 'stuck-hint' }, withCode(t('stuck.hint')))] : []),
+    );
+    node.insertBefore(stuckBox, reload);
   };
   const setFolded = (to: boolean) => {
     folded = to;
@@ -391,6 +410,7 @@ export function outcomeCard(
       node.dataset.kind = outcome.kind;
       node.hidden = false;
       showReply(outcome);
+      drawOffer();
     },
     hide() {
       current = null;
@@ -399,6 +419,12 @@ export function outcomeCard(
       delete node.dataset.kind;
       replyAsked += 1;
       if (replyBox.parentNode) replyBox.remove();
+      offered = null;
+      drawOffer();
+    },
+    offer(stuck) {
+      offered = stuck;
+      drawOffer();
     },
     get current() {
       return current;

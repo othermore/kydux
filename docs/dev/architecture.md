@@ -6448,6 +6448,12 @@ one overturns stays, marked as superseded.
   reads short as in one that reads long. Until chapters 3 to 5 have their short forms,
   their lessons are read as before the pilot. Rules out a game that reads short and so
   passes every block of the chapters the pilot has not reached.
+- **D385 — The hint is offered to a child stuck only while it can be had.** Decided
+  2026-12-02 by the owner, asked while sprint 65 was built. At the third failed run in a
+  row that nothing answers (D383), the card says that *Pista* can help and the button
+  takes its ring only while the button can be pressed: a level whose hints are all taken,
+  or one with none, offers the lesson alone. Rules out a sentence and a ring that send the
+  child to a button that does nothing.
 - **D386 — A lesson's short form opens with the lesson's title.** Decided 2026-12-02 by
   the owner, asked while sprint 65 was built. The short form's page begins with its
   `# <title>` line, the lesson's own title, drawn as the heading a lesson's first page

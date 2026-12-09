@@ -22,12 +22,21 @@ import { type Look, lookOf } from '../engine/looks';
 import type { SceneHandle } from '../engine/scene';
 import { characterName, currentLanguage, t } from '../i18n';
 import * as progress from '../progress/progress';
-import { DEFAULT_SETTINGS, SPLIT_MAX, SPLIT_MIN } from '../progress/store';
+import { DEFAULT_SETTINGS, LATER_KEYS, SPLIT_MAX, SPLIT_MIN } from '../progress/store';
 import type { Runtime, RuntimeStatus } from '../runtime/runtime';
 import { onPlayed, play } from '../engine/sfx';
 import { type Card, startCard, winCard } from './cards';
 import { RunController, type RunSnapshot } from './controller';
-import { FIRST_STEPS, type Guide, type GuideStep, type GuideText, openGuide } from './guide';
+import {
+  FIRST_STEPS,
+  type Guide,
+  type GuideStep,
+  type GuideText,
+  laterGuidesOff,
+  laterStepsDue,
+  NAME_KINDS,
+  openGuide,
+} from './guide';
 import { judge, type Verdict } from './stars';
 import { zoomBox } from './zoom';
 import { element } from './dom';
@@ -40,7 +49,7 @@ import { foldButton } from './fold';
 import { type ButtonIcon, buttonIcon } from './icons';
 import { type GivenChip, programLists, type ProgramLists } from './lists';
 import { type ApiTable, familiarVar, heldObjects, notebookEntries, notebookPanel } from './notebook';
-import { type Outcome, type OutcomeCard, outcomeCard } from './outcome';
+import { answeredElsewhere, type ElsewhereOf, type Outcome, type OutcomeCard, outcomeCard } from './outcome';
 import { openPlan, type PlanWindow } from './plan';
 import { portraitOf } from './portraits';
 import { withCode } from './words';
@@ -52,6 +61,9 @@ const KEEP_AFTER = 1000;
 /** How long the goals box stays open before the page folds it, where both its shapes
  * cover something (D227). */
 const FOLD_AFTER = 3000;
+/** The kinds of a run that ended and did not win, which open the later steps of the
+ * screen's guide (D376); a run that won, and Python that did not start, open none. */
+const FAILED_RUNS: readonly string[] = ['incomplete', 'too_many_ticks', 'interrupted', 'caught', 'error'];
 
 export interface LevelScreen {
   node: HTMLElement;
@@ -287,14 +299,16 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
   );
   // The code of the last run, which its answer is about.
   let ranCode: string | null = null;
+  // Who has a member an object lacks, among what the two lists over the editor hold for
+  // the code that ran (D378).
+  const elsewhere: ElsewhereOf = (object, name) =>
+    membersElsewhere(loaded.level, parts.table, readVariables(ranCode ?? editor.getDoc(), loaded.level), object, name);
   // The card words a stop with the level's own words for it, as the scene does (D264),
-  // and answers a member an object lacks with who has it, among what the two lists over
-  // the editor hold for the code that ran (D378).
+  // and answers a member an object lacks with who has it (D378).
   const card: OutcomeCard = outcomeCard(
     () => text.changed,
     () => text.told ?? {},
-    (object, name) =>
-      membersElsewhere(loaded.level, parts.table, readVariables(ranCode ?? editor.getDoc(), loaded.level), object, name),
+    elsewhere,
   );
 
   // The camera's zoom, and Find my wizard (zoom.ts).
@@ -749,6 +763,9 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
         shownCard.close();
       }
       shownOutcome = snapshot.outcome;
+      // The later steps of the guide a failed run opens, asked once for each outcome, as
+      // it is first shown (D376, D377).
+      if (!force && snapshot.outcome) showLater(snapshot);
     }
     if (snapshot.runningLine !== shownLines[0] || snapshot.errorLine !== shownLines[1]) {
       editor.setRunningLine(snapshot.runningLine);
@@ -762,6 +779,39 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     }
   };
   let stopped: (() => void)[] = [controller.onChange((snapshot) => render(snapshot))];
+
+  // The later steps of the screen's guide (D376, D377), over the screen as it stands, at a
+  // run that ended and did not win: a failed run's not seen, those its moment lets be told,
+  // then, at a run that failed on a name the program does not have or was answered with
+  // who has a member, the two lists'. None opens while a guide or a card over the window
+  // is up: such a run's steps wait for the next failed run. Closed, however it closes, its
+  // steps are seen, and the editor takes the keys. The kind is asked first, of a constant
+  // of the module: the controller renders its first snapshot as the screen subscribes,
+  // Python's failure among it, before what is declared after this.
+  function showLater(snapshot: RunSnapshot): void {
+    const { outcome } = snapshot;
+    if (!outcome || !FAILED_RUNS.includes(outcome.kind)) return;
+    if (guiding || (shownCard?.open && shownCard.over === 'window') || destroyed || laterGuidesOff) return;
+    const explanation = outcome.kind === 'error' ? outcome.error.explanation : null;
+    const name = Boolean(
+      explanation && (NAME_KINDS.includes(explanation.kind) || answeredElsewhere(explanation, elsewhere) !== null),
+    );
+    const toFind = node.querySelector<HTMLElement>('#to-find');
+    const steps = laterStepsDue({
+      name,
+      seen: progress.laterSeen(),
+      canSeek: snapshot.canSeek,
+      hint: !hint.hidden && !hint.disabled,
+      toFind: toFind !== null && !toFind.hidden,
+    });
+    if (steps.length === 0) return;
+    showGuide(steps, () => {
+      progress.markLaterSeen(LATER_KEYS.filter((key) => steps.some((step) => step.key === key)));
+      editor.focus();
+      // The goals box folds now if it was to fold while the guide was up (D258).
+      seeGoals();
+    });
+  }
 
   about.setAttribute('aria-label', t('level.about'));
   about.title = t('level.about');

@@ -1,13 +1,13 @@
 // The whole loop as a child walks it, in each language (D39): a fresh visit,
-// the wizard made, a lesson read, its level failed once, a hint, the level won,
-// the next lesson, the map and the settings. Each step is asserted, as in the
-// other specs, and photographed into e2e/shots/<lang>/, which git ignores: the
-// screenshots are the reviewer's eyes between the owner's own trials.
+// the wizard made, a lesson read, its level failed once and the guide of a failed run
+// (D376), a hint, the level won, the next lesson, the map and the settings. Each step is
+// asserted, as in the other specs, and photographed into e2e/shots/<lang>/, which git
+// ignores: the screenshots are the reviewer's eyes between the owner's own trials.
 
 import { mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, type Page, test } from '@playwright/test';
-import { nextLessonPage, skipGuide, storyNext, storySaid } from './helpers';
+import { GUIDES_OFF, nextLessonPage, skipGuide, storyNext, storySaid } from './helpers';
 import { ciTimes } from './support';
 
 const SHOTS = fileURLToPath(new URL('./shots/', import.meta.url));
@@ -60,6 +60,8 @@ for (const [lang, words] of Object.entries(WORDS)) {
       locale: lang === 'es' ? 'es-ES' : 'en-US',
       viewport: { width: 1280, height: 720 },
     });
+    // A new child's walk: the later steps of the guide open as they would for them (D376).
+    await context.addInitScript((key) => localStorage.removeItem(key), GUIDES_OFF);
     const page = await context.newPage();
 
     // A fresh visit: the welcome page, whose Start playing opens the game on the
@@ -122,10 +124,14 @@ for (const [lang, words] of Object.entries(WORDS)) {
     await page.locator('#speed').selectOption('4');
     await shoot(page, 'level');
 
-    // A wrong run: the wizard walks into the wall, and the card says why.
+    // A wrong run: the wizard walks into the wall, and the card says why; the first failed
+    // run of a new game opens the guide of a failed run over it (D376), skipped here.
     await type(page, 'wizard.move_up()');
     await page.locator('#run').click();
     await expect(page.locator('.outcome')).toBeVisible({ timeout: ciTimes(30_000) });
+    await expect(page.locator('.guide')).toHaveAttribute('data-step', 'again', { timeout: ciTimes(10_000) });
+    await shoot(page, 'fail-guide');
+    await skipGuide(page);
     await expect(page.locator('#hint')).toBeEnabled();
     await shoot(page, 'wrong-run');
 

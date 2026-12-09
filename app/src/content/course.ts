@@ -135,6 +135,46 @@ export function levelAfter(course: Course, item: string): string | null {
   return later ? (parseItem(later)?.id ?? null) : null;
 }
 
+/** A level's own lessons (D380): the last lesson before it in the course, and the
+ * lessons right before that one with no level between them, a story between two not
+ * parting them; in the course's order. */
+export function ownLessons(course: Course, levelId: string): string[] {
+  const all = items(course);
+  const found: string[] = [];
+  for (let index = all.indexOf(`level:${levelId}`) - 1; index >= 0; index -= 1) {
+    const parsed = parseItem(all[index] ?? '');
+    if (parsed?.kind === 'lesson') found.unshift(parsed.id);
+    else if (parsed?.kind === 'level' && found.length > 0) break;
+  }
+  return found;
+}
+
+/** What the page writes in a level whose own lessons reply (D380, D381), for the world
+ * to pick a lesson's reply: the starting code shown, the level's own lessons, and every
+ * lesson before the level that holds replies, in the course's order, each with its
+ * replies as its lesson.json says them. */
+export interface LevelReplies {
+  given: string;
+  own: string[];
+  lessons: { lesson: string; replies: LessonReply[] }[];
+}
+
+/** A level's replies, or null for a level whose own lessons hold none, which is answered
+ * as a level with none (D380). */
+export function levelReplies(course: Course, levelId: string, given: string): LevelReplies | null {
+  const all = items(course);
+  const at = all.indexOf(`level:${levelId}`);
+  const own = ownLessons(course, levelId);
+  const replied = (lesson: string) => (course.replies?.[lesson]?.length ?? 0) > 0;
+  if (at < 0 || !own.some(replied)) return null;
+  const lessons = all
+    .slice(0, at)
+    .map(parseItem)
+    .filter((parsed) => parsed?.kind === 'lesson' && replied(parsed.id))
+    .map((parsed) => ({ lesson: parsed?.id ?? '', replies: course.replies?.[parsed?.id ?? ''] ?? [] }));
+  return { given, own, lessons };
+}
+
 /** What the child may use in a level: what the course has taught up to it, or,
  * for a level outside the course, the level's own `api`. */
 export function knownApi(course: Course, levelId: string, own: readonly string[]): string[] {

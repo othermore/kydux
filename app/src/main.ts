@@ -14,6 +14,7 @@ import {
   knownSpells,
   knownWords,
   levelAfter,
+  levelReplies,
   loadCourse,
   next,
   parseItem,
@@ -665,6 +666,9 @@ async function showLevel(content: HTMLElement, id: string, key: string): Promise
     loaded.level.api = knownApi(course, id, (loaded.level.api as string[] | undefined) ?? []);
     // So do the spells (D80).
     loaded.level.spells = knownSpells(course, id, (loaded.level.spells as string[] | undefined) ?? []);
+    // The lessons' replies, where the level's own lessons hold some (D380, D381).
+    const replies = levelReplies(course, id, loaded.text.starting_code);
+    if (replies) loaded.level.replies = replies;
     // The game's draft and familiar, written into the level before the world reads it
     // (D265).
     const familiars = familiarTable();
@@ -693,6 +697,7 @@ async function showLevel(content: HTMLElement, id: string, key: string): Promise
           const before = lessonBefore(course, id);
           return before ? `#lesson/${before}/from/${id}` : undefined;
         })(),
+        lessonTitle: (lesson) => courseTitle(course, `lesson:${lesson}`) ?? lesson,
         // The screen's guide (D68): its first steps on the course's first level alone
         // (D248), its later ones on every level (D376, D377).
         loadGuide: () => loadGuideText(currentLanguage()),

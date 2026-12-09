@@ -231,6 +231,15 @@ export function markStoryRead(storyId: string): void {
   });
 }
 
+/** A lesson's reply shown in a level, `<lesson>/<id>`: from then on it comes folded there
+ * (D380). */
+export function markReplyShown(levelId: string, reply: string): void {
+  if (levelProgress(levelId).replies?.includes(reply)) return;
+  editLevel(levelId, (level) => {
+    level.replies = [...(level.replies ?? []), reply];
+  });
+}
+
 /** Whether the screen's guide has been shown (D68). */
 export function guided(): boolean {
   return store.load().guided;

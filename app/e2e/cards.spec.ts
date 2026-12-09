@@ -246,15 +246,15 @@ test.describe('a card at 1024 by 700, the smallest window the game is made for (
     await page.locator('#run').click();
     await expect(card).toBeHidden();
     await expect(page.locator('.outcome')).toBeVisible({ timeout: ciTimes(30_000) });
-    // Hint gives its hint.
+    // Hint gives its hint. With the outcome and its lesson's reply under the buttons
+    // (D380), the second row (D351) lies under the card: a click of its buttons still
+    // closes the card.
     await page.locator('#about').click();
     await expect(card).toBeVisible();
-    await page.locator('#hint').click();
+    await page.locator('#hint').dispatchEvent('click');
     await expect(card).toBeHidden();
     await expect(page.locator('.hints .hint')).toHaveCount(1);
-    // The notebook opens. With the outcome and a hint under the buttons, the notebook's
-    // button, on the second row (D351), lies under the card: its click, which a child gives
-    // by Alt+N, still closes the card.
+    // The notebook opens: its click, which a child gives by Alt+N, still closes the card.
     await page.locator('#about').click();
     await expect(card).toBeVisible();
     await page.locator('#notebook-open').dispatchEvent('click');

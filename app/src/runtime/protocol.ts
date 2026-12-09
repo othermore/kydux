@@ -71,6 +71,16 @@ export interface WorldGoal {
   walked_over: boolean;
 }
 
+/** A lesson's reply the world picked for a run that failed (kydux_world.replies, D380):
+ * the lesson, the reply's id, the page of the whole lesson its link opens, and the
+ * signal that brought it (D381). */
+export interface PickedReply {
+  lesson: string;
+  id: string;
+  page: number;
+  by: string;
+}
+
 /** What the world says of a run in a level (kydux_world.run.RunResult.to_dict). */
 export interface WorldResult {
   status: WorldStatus;
@@ -96,6 +106,12 @@ export interface WorldResult {
   /** The game's advice for a run that did not win (kydux_world.advice, D349): each a
    * kind and its parameters, the first said under the outcome's words. */
   advice?: Explanation[];
+  /** In a level whose own lessons reply, for a run that failed (D380): the lesson's reply
+   * picked, the reply for a member another object has (D378), and what the run failed
+   * on, `<lesson>/<id>`, `own:<family>:<value>` or `none` (D383). */
+  reply?: PickedReply;
+  reply_elsewhere?: PickedReply;
+  failure?: string;
 }
 
 /** One way's result, by the way's id. */

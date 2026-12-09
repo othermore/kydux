@@ -13,6 +13,7 @@ import * as analytics from '../analytics/analytics';
 import { checkedFamiliar, familiarTable, isPractice, keptAfter, withFamiliar } from '../content/familiar';
 import { itemHash } from '../content/course';
 import { type LoadedLevel, loadLevelText } from '../content/levels';
+import { loadReplies } from '../content/lessons';
 import type { Editor, EditorOptions } from '../editor/editor';
 import { readVariables } from '../editor/variables';
 import { debugging } from '../engine/debugging';
@@ -49,7 +50,15 @@ import { foldButton } from './fold';
 import { type ButtonIcon, buttonIcon } from './icons';
 import { type GivenChip, programLists, type ProgramLists } from './lists';
 import { type ApiTable, familiarVar, heldObjects, notebookEntries, notebookPanel } from './notebook';
-import { answeredElsewhere, type ElsewhereOf, type Outcome, type OutcomeCard, outcomeCard } from './outcome';
+import {
+  answeredElsewhere,
+  type ElsewhereOf,
+  type Outcome,
+  type OutcomeCard,
+  outcomeCard,
+  replyKey,
+  shownReply,
+} from './outcome';
 import { openPlan, type PlanWindow } from './plan';
 import { portraitOf } from './portraits';
 import { withCode } from './words';
@@ -98,6 +107,8 @@ export interface LevelScreenParts {
   openMap?: () => Promise<(overlay: { onClose: () => void; onGo: (hash: string) => void }) => Screen>;
   /** The address of the last lesson before the level, read again from here (D71). */
   lesson?: string;
+  /** A lesson's title in the language now set, which a lesson's reply names (D380). */
+  lessonTitle?: (lesson: string) => string;
   /** The screen's guide's words (D68). */
   loadGuide?: () => Promise<GuideText>;
   /** Whether the level is the course's first, which opens the first guide the first time
@@ -305,10 +316,19 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     membersElsewhere(loaded.level, parts.table, readVariables(ranCode ?? editor.getDoc(), loaded.level), object, name);
   // The card words a stop with the level's own words for it, as the scene does (D264),
   // and answers a member an object lacks with who has it (D378).
+  // A level whose own lessons reply shows a failed run's reply under the card's words
+  // (D380), the replies' words fetched when first needed.
   const card: OutcomeCard = outcomeCard(
     () => text.changed,
     () => text.told ?? {},
     elsewhere,
+    loaded.level.replies
+      ? {
+          words: (lesson) => loadReplies(lesson, currentLanguage()),
+          title: (lesson) => parts.lessonTitle?.(lesson) ?? lesson,
+          level: loaded.id,
+        }
+      : undefined,
   );
 
   // The camera's zoom, and Find my wizard (zoom.ts).
@@ -732,7 +752,15 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     snapshot.goals.forEach((mark, index) => goals.set(index, mark));
     renderWays(snapshot, force);
     if (force || snapshot.outcome !== shownOutcome) {
-      if (snapshot.outcome) card.show(snapshot.outcome, snapshot.printed);
+      // A lesson's reply comes unfolded the first time the level shows it, and folded
+      // after; a redraw keeps the fold it has (D380).
+      let replyFolded: boolean | undefined;
+      const reply = !force && snapshot.outcome ? shownReply(snapshot.outcome, elsewhere).reply : null;
+      if (reply) {
+        replyFolded = progress.levelProgress(loaded.id).replies?.includes(replyKey(reply)) ?? false;
+        progress.markReplyShown(loaded.id, replyKey(reply));
+      }
+      if (snapshot.outcome) card.show(snapshot.outcome, snapshot.printed, replyFolded);
       else card.hide();
       if (!force && snapshot.outcome) {
         judged = true;
@@ -1088,6 +1116,9 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     async relabel() {
       const before = text;
       text = await loadLevelText(loaded.id, currentLanguage());
+      // The world reads the given program as the child is shown it (D382).
+      const replies = loaded.level.replies as { given?: string } | undefined;
+      if (replies) replies.given = text.starting_code;
       if (!typed && editor.getDoc() === before.starting_code) editor.setDoc(text.starting_code);
       for (const [labelNode, say] of labels) labelNode.textContent = say();
       lists.relabel();

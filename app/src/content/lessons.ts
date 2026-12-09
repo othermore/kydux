@@ -94,6 +94,52 @@ async function fetched(url: string, kind: 'json' | 'text'): Promise<string | nul
   return response.text();
 }
 
+/** A lesson's reply in a language (D380): its title, its text, maybe code, and maybe one
+ * line said after the code, the text and the line in Markdown. */
+export interface ReplyWords {
+  title: string;
+  text: string;
+  code?: string;
+  after?: string;
+}
+
+/** Each lesson's replies' words, by lesson and language, fetched when first needed and
+ * kept for the visit, as the file says them. */
+const repliesKept = new Map<string, Promise<Record<string, ReplyWords> | null>>();
+
+async function fetchReplies(lesson: string, lang: Language): Promise<Record<string, ReplyWords> | null> {
+  const url = (language: string) => contentUrl(`lessons/${lesson}/replies.${language}.json`);
+  const text = (await fetched(url(lang), 'json')) ?? (await fetched(url(fallbackLanguage), 'json'));
+  if (text === null) return null;
+  const replies = (JSON.parse(text) as { replies?: Record<string, ReplyWords> }).replies;
+  return replies && typeof replies === 'object' ? replies : null;
+}
+
+/** A lesson's replies' words in a language, its fallback's where it has none (D380): the
+ * wizard's words put in the text and in the line after the code (D37). Null where the
+ * lesson has none. */
+export async function loadReplies(lesson: string, lang: Language): Promise<Record<string, ReplyWords> | null> {
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(lesson)) return null;
+  const key = `${lesson}/${lang}`;
+  let kept = repliesKept.get(key);
+  if (!kept) {
+    kept = fetchReplies(lesson, lang).catch(() => null);
+    repliesKept.set(key, kept);
+  }
+  const replies = await kept;
+  if (!replies) return null;
+  return Object.fromEntries(
+    Object.entries(replies).map(([id, reply]) => [
+      id,
+      {
+        ...reply,
+        text: forWizard(reply.text),
+        ...(reply.after !== undefined ? { after: forWizard(reply.after) } : {}),
+      },
+    ]),
+  );
+}
+
 /** A lesson in a language; with `short`, where the course says it has one, its short
  * form too (D379). */
 export async function loadLesson(id: string, lang: Language, short = false): Promise<Lesson> {

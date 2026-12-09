@@ -9,7 +9,9 @@ import {
   itemHash,
   knownApi,
   levelAfter,
+  levelReplies,
   next,
+  ownLessons,
   parseItem,
   previous,
   stopState,
@@ -234,5 +236,43 @@ describe('a saved game on a course that has grown (D356)', () => {
     const fresh = { ...defaultProgress(), wizard: { name: 'Ana', gender: 'girl' as const, look: 'teal' } };
     expect(goOnAt(grown, fresh)).toBe('lesson:a');
     expect(goOnAt(grown, { ...fresh, current: 'story:the-letter' })).toBe('lesson:a');
+  });
+});
+
+describe("a level's replies (D380, D381)", () => {
+  const replies = (id: string) => [{ id, when: ['goal:reach'], page: 1 }];
+  const course: Course = {
+    chapters: [
+      { id: 'one', items: ['lesson:a', 'level:x', 'lesson:b', 'story:s', 'lesson:c', 'level:y', 'level:z'] },
+      { id: 'two', items: ['story:t', 'lesson:d', 'level:w', 'lesson:e', 'level:v'] },
+    ],
+    replies: { a: replies('one'), c: replies('two'), d: replies('three') },
+  };
+
+  it("are given for a level's own lessons, the last before it and those right before that one", () => {
+    expect(ownLessons(course, 'x')).toEqual(['a']);
+    // A story between two lessons does not part them.
+    expect(ownLessons(course, 'y')).toEqual(['b', 'c']);
+    // A level after another has the same own lessons.
+    expect(ownLessons(course, 'z')).toEqual(['b', 'c']);
+    expect(ownLessons(course, 'w')).toEqual(['d']);
+  });
+
+  it('hold the given code, the own lessons and every lesson before the level that replies', () => {
+    expect(levelReplies(course, 'y', '# Go')).toEqual({
+      given: '# Go',
+      own: ['b', 'c'],
+      lessons: [
+        { lesson: 'a', replies: replies('one') },
+        { lesson: 'c', replies: replies('two') },
+      ],
+    });
+    expect(levelReplies(course, 'w', '')?.lessons.map((one) => one.lesson)).toEqual(['a', 'c', 'd']);
+  });
+
+  it('are none for a level whose own lessons hold none, or one the course does not have', () => {
+    expect(levelReplies(course, 'v', '')).toBeNull();
+    expect(levelReplies(course, 'nowhere', '')).toBeNull();
+    expect(levelReplies({ chapters: course.chapters }, 'x', '')).toBeNull();
   });
 });

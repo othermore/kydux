@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { initLanguage } from '../i18n';
 import type { Elsewhere } from './elsewhere';
-import { explanationText, type Outcome, outcomeCard, outcomeText } from './outcome';
+import { explanationText, type Outcome, outcomeCard, outcomeText, shownReply } from './outcome';
 
 const english = { languages: ['en'], storage: null };
 const spanish = { languages: ['es'], storage: null };
@@ -395,5 +395,37 @@ describe("the answer's fold (D363)", () => {
     card.hide();
     card.show(first);
     expect(card.folded).toBe(false);
+  });
+});
+
+describe("the lesson's reply a card shows (D380)", () => {
+  const whose = { lesson: 'each-thing-its-methods', id: 'whose', page: 3, by: 'error:method_elsewhere' };
+  const notebook = { lesson: 'objects-and-actions', id: 'notebook', page: 2, by: 'error:unknown_action' };
+  const lacking: Outcome = {
+    kind: 'error',
+    error: {
+      type: 'AttributeError',
+      message: '',
+      line: 1,
+      explanation: { kind: 'unknown_action', params: { object: 'wizard', name: 'open' } },
+    },
+    reply: notebook,
+    replyElsewhere: whose,
+    failure: 'objects-and-actions/notebook',
+  };
+  const door: Elsewhere = { kind: 'action', have: ['door'], lists: [], toFind: [] };
+
+  it("is the run's, with what it failed on", () => {
+    expect(shownReply(lacking)).toEqual({ reply: notebook, failure: 'objects-and-actions/notebook' });
+  });
+
+  it('is the one for a member another object has where the card says who has it (D378)', () => {
+    expect(shownReply(lacking, () => door)).toEqual({ reply: whose, failure: 'each-thing-its-methods/whose' });
+    expect(shownReply(lacking, () => null)).toEqual({ reply: notebook, failure: 'objects-and-actions/notebook' });
+  });
+
+  it('is none for a run with none, its failure kept', () => {
+    expect(shownReply({ kind: 'incomplete', met: 0, total: 1, failure: 'none' })).toEqual({ reply: null, failure: 'none' });
+    expect(shownReply({ kind: 'won' })).toEqual({ reply: null, failure: null });
   });
 });

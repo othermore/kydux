@@ -35,6 +35,12 @@
     "way_won": "{El mago|La maga} pasa de esta manera. Todavía no de todas: elige otra para verla.",
     "variable_not_own": "Has guardado el libro en `{name}`. Funciona, pero hoy Wenna te pide una variable con un nombre inventado por ti: cámbialo en todas las líneas donde la usas."
   },
+  "reply": {
+    "from": "De la lección «{lesson}»",
+    "read": "Leer esta parte de la lección",
+    "fold": "Plegar la explicación",
+    "unfold": "Desplegar la explicación"
+  },
   "level": {
     "stop": "Parar",
     "restart": "Reiniciar",

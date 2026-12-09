@@ -466,9 +466,16 @@ export class RunController {
    * is not the one on the screen before it `changed` (D204). */
   private outcomeOf(world: WorldResult): Outcome {
     const told = this.outcomeOfOne(world);
-    // The game's first advice, for a run that did not win (D349).
+    // The game's first advice, for a run that did not win (D349), and the lesson's reply
+    // with what the run failed on (D380, D383).
     const advice = told.kind !== 'won' ? world.advice?.[0] : undefined;
-    const said: Outcome = advice ? { ...told, advice } : told;
+    const said: Outcome = {
+      ...told,
+      ...(advice ? { advice } : {}),
+      ...(told.kind !== 'won' && world.reply ? { reply: world.reply } : {}),
+      ...(told.kind !== 'won' && world.reply_elsewhere ? { replyElsewhere: world.reply_elsewhere } : {}),
+      ...(told.kind !== 'won' && world.failure ? { failure: world.failure } : {}),
+    };
     if (this.shownWay === null) return said;
     if (said.kind === 'won') return this.result?.status === 'won' ? said : { kind: 'way_won' };
     return this.wayChanged ? { ...said, changed: true } : said;

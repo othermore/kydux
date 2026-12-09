@@ -778,6 +778,105 @@ footer .build {
   background: #fff4e6;
 }
 
+/* A lesson's reply in the answer's card (D380): a lesson's page set in the card, in the
+   card's own colours, with a line at its left. Folded, its lesson and its title on one
+   line, unfolded at a click; with the card folded, it is not shown. */
+.outcome-reply {
+  position: relative;
+  margin-top: 10px;
+  padding: 2px 40px 2px 12px;
+  border-left: 3px solid var(--ink-line);
+}
+
+.outcome.folded > .outcome-reply {
+  display: none;
+}
+
+.reply-from {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.reply-title {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+
+.reply-text p,
+.reply-after {
+  margin: 4px 0;
+}
+
+.reply-code {
+  margin: 6px 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #20232c;
+  color: #e9ecf2;
+  overflow-x: auto;
+  font: 15px/1.4 var(--mono);
+}
+
+.outcome .reply-code code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.outcome-reply > a {
+  display: inline-block;
+  margin: 2px 0 4px;
+  font-size: 14px;
+}
+
+.outcome-reply > .fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  background: none;
+  color: inherit;
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+.outcome-reply > .fold:hover,
+.outcome-reply > .fold:focus-visible {
+  border-color: currentColor;
+  opacity: 1;
+}
+
+.outcome-reply.folded {
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
+  cursor: pointer;
+}
+
+.outcome-reply.folded > :not(.reply-from, .reply-title, .fold) {
+  display: none;
+}
+
+.outcome-reply.folded > .reply-from {
+  flex: none;
+}
+
+.outcome-reply.folded > .reply-title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 /* The level screen. */
 
 .level-screen {

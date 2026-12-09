@@ -2,11 +2,15 @@
 // is data; the card says it in the language of the moment. The card folds to its first
 // words by a button at its corner, and the answer of another run comes unfolded (D363).
 // A member an object lacks is answered with who has it, where the screen says (D378).
+// Under the game's own sentence, a failed run's lesson's reply, in a box of its own with
+// its fold, the lesson's name and a link to the lesson's page (D380).
 
+import { marked } from 'marked';
+import type { ReplyWords } from '../content/lessons';
 import { searchWord } from '../editor/variables';
 import { blockedText, toldText, toldWhole } from '../engine/words';
 import { currentLanguage, t } from '../i18n';
-import type { ErrorInfo, Explanation } from '../runtime/protocol';
+import type { ErrorInfo, Explanation, PickedReply } from '../runtime/protocol';
 import { element } from './dom';
 import type { Elsewhere } from './elsewhere';
 import { foldButton } from './fold';
@@ -38,6 +42,11 @@ export type Outcome = (
   /** The game's advice for a run that did not win, said under the outcome's words
    * (D349): a find kept in no variable, a variable named by a word the level refuses. */
   advice?: Explanation;
+  /** In a level whose own lessons reply, for a run that failed (D380): the lesson's reply,
+   * the reply for a member another object has (D378), and what the run failed on. */
+  reply?: PickedReply;
+  replyElsewhere?: PickedReply;
+  failure?: string;
 };
 
 /** An error explained by the world, in the child's words (D22); `own`, the level's own
@@ -129,6 +138,26 @@ export function answeredElsewhere(explanation: Explanation, elsewhere?: Elsewher
   return typeof object === 'string' && typeof name === 'string' ? elsewhere(object, name) : null;
 }
 
+/** The lesson's reply a card shows for an outcome (D380), and what the run failed on
+ * (D383): the reply for a member another object has in place of the run's, and its
+ * failure, where the card answers the error with who has the member (D378). */
+export function shownReply(
+  outcome: Outcome,
+  elsewhere?: ElsewhereOf,
+): { reply: PickedReply | null; failure: string | null } {
+  const explanation = outcome.kind === 'error' ? outcome.error.explanation : null;
+  const other = outcome.replyElsewhere;
+  if (other && explanation && answeredElsewhere(explanation, elsewhere) !== null) {
+    return { reply: other, failure: replyKey(other) };
+  }
+  return { reply: outcome.reply ?? null, failure: outcome.failure ?? null };
+}
+
+/** A reply as the saved game names it, `<lesson>/<id>`. */
+export function replyKey(reply: PickedReply): string {
+  return `${reply.lesson}/${reply.id}`;
+}
+
 /** The owner's sentence (D378): what was tried on what, and where that member is, the
  * names of Tienes, then each list's elements, then what a search word finds; and, where
  * none of them is in the program yet, to find it and keep it first. */
@@ -216,8 +245,9 @@ export interface OutcomeCard {
   node: HTMLElement;
   /** Says what the run came to, and what the child's code printed, if anything. Another
    * outcome than the one shown comes unfolded; the same one, drawn again in another
-   * language, keeps its fold (D363). */
-  show(outcome: Outcome, printed?: string): void;
+   * language, keeps its fold (D363). The lesson's reply comes folded where `replyFolded`
+   * says so, the same outcome's keeping the fold it has (D380). */
+  show(outcome: Outcome, printed?: string, replyFolded?: boolean): void;
   hide(): void;
   /** What the card says now, or null while it is hidden. */
   readonly current: Outcome | null;
@@ -225,13 +255,24 @@ export interface OutcomeCard {
   readonly folded: boolean;
 }
 
+/** What the card needs to show a lesson's reply (D380): the words of a lesson's replies
+ * in the language of the moment, the lesson's title in it, and the level the reply's link
+ * comes back to. */
+export interface ReplyParts {
+  words: (lesson: string) => Promise<Record<string, ReplyWords> | null>;
+  title: (lesson: string) => string;
+  level: string;
+}
+
 /** The card; `different` gives the level's words for what is different this time, in
- * the language of the moment (D204), and `elsewhere` who has a member an object lacks
- * (D378). */
+ * the language of the moment (D204), `elsewhere` who has a member an object lacks
+ * (D378), and `replies` what a lesson's reply needs, in a level whose lessons reply
+ * (D380). */
 export function outcomeCard(
   different: () => string | undefined = () => undefined,
   own: () => Record<string, string> = () => ({}),
   elsewhere?: ElsewhereOf,
+  replies?: ReplyParts,
 ): OutcomeCard {
   const text = element('p', { className: 'outcome-text' });
   // Python that could not start needs the page loaded again.
@@ -254,6 +295,66 @@ export function outcomeCard(
     reload,
     fold.node,
   ]);
+  // The lesson's reply (D380): in the card only while a reply is shown, under what the
+  // code printed; folded, its lesson and its title on one line, a click unfolding it.
+  const replyBox = element('div', { id: 'outcome-reply', className: 'outcome-reply' });
+  let replyFolded = false;
+  const replyFold = foldButton(
+    'reply-fold',
+    { fold: () => t('reply.fold'), unfold: () => t('reply.unfold') },
+    () => setReplyFolded(!replyFolded),
+  );
+  const setReplyFolded = (to: boolean) => {
+    replyFolded = to;
+    replyBox.classList.toggle('folded', to);
+    replyFold.show(to);
+  };
+  replyBox.addEventListener('click', (event) => {
+    if (replyFolded && !(event.target instanceof Element && event.target.closest('.fold'))) setReplyFolded(false);
+  });
+  // The words asked last: an answer whose words come after another's is not drawn.
+  let replyAsked = 0;
+  const showReply = (outcome: Outcome) => {
+    const reply = replies ? shownReply(outcome, elsewhere).reply : null;
+    const asked = ++replyAsked;
+    if (!reply || !replies) {
+      if (replyBox.parentNode) replyBox.remove();
+      return;
+    }
+    void replies.words(reply.lesson).then((words) => {
+      const said = words?.[reply.id];
+      if (asked !== replyAsked || current !== outcome) return;
+      if (!said) {
+        replyBox.remove();
+        return;
+      }
+      const parts: HTMLElement[] = [
+        element('p', { className: 'reply-from' }, [t('reply.from', { lesson: replies.title(reply.lesson) })]),
+        element('p', { className: 'reply-title' }, [said.title]),
+      ];
+      // The text and the line after the code are Markdown, as a lesson's page is; the
+      // project's own, with no HTML in them (a content check refuses it).
+      const textBox = element('div', { className: 'reply-text' });
+      textBox.innerHTML = marked.parse(said.text, { async: false });
+      parts.push(textBox);
+      if (said.code !== undefined) {
+        parts.push(element('pre', { className: 'reply-code' }, [element('code', {}, [said.code])]));
+        if (said.after !== undefined) {
+          const after = element('p', { className: 'reply-after' });
+          after.innerHTML = marked.parseInline(said.after, { async: false });
+          parts.push(after);
+        }
+      }
+      const read = element(
+        'a',
+        { id: 'reply-read', href: `#lesson/${reply.lesson}/page/${reply.page}/from/${replies.level}` },
+        [t('reply.read')],
+      );
+      replyBox.replaceChildren(...parts, read, replyFold.node);
+      replyFold.show(replyFolded);
+      node.insertBefore(replyBox, reload);
+    });
+  };
   const setFolded = (to: boolean) => {
     folded = to;
     node.classList.toggle('folded', to);
@@ -269,11 +370,14 @@ export function outcomeCard(
   let current: Outcome | null = null;
   return {
     node,
-    show(outcome, printed = lastPrinted) {
+    show(outcome, printed = lastPrinted, foldReply) {
       // Python that could not start does not fold: its button to load the page again
       // stays in sight.
       const foldable = outcome.kind !== 'failed';
       if (outcome !== current || !foldable) folded = false;
+      // A reply comes as it is told to, the same answer's keeping its fold (D380).
+      if (foldReply !== undefined) setReplyFolded(foldReply);
+      else if (outcome !== current) setReplyFolded(false);
       current = outcome;
       lastPrinted = printed;
       text.replaceChildren(...withCode(outcomeText(outcome, different(), own(), elsewhere)));
@@ -286,12 +390,15 @@ export function outcomeCard(
       setFolded(folded);
       node.dataset.kind = outcome.kind;
       node.hidden = false;
+      showReply(outcome);
     },
     hide() {
       current = null;
       lastPrinted = '';
       node.hidden = true;
       delete node.dataset.kind;
+      replyAsked += 1;
+      if (replyBox.parentNode) replyBox.remove();
     },
     get current() {
       return current;

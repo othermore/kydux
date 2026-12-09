@@ -35,6 +35,12 @@
     "way_won": "The wizard gets through this way. Not every way yet: choose another one to see it.",
     "variable_not_own": "You kept the book in `{name}`. It works, but today Wenna asks you for a variable with a name you made up yourself: change it on every line where you use it."
   },
+  "reply": {
+    "from": "From the lesson “{lesson}”",
+    "read": "Read this part of the lesson",
+    "fold": "Fold the explanation",
+    "unfold": "Unfold the explanation"
+  },
   "level": {
     "stop": "Stop",
     "restart": "Restart",

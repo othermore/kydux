@@ -1,14 +1,20 @@
 // A lesson read short, and its replies when a run fails (D379 to D383): the pilot of
 // chapters 1 and 2. Each test plays a new game, Marta's, in Spanish, the first guide seen
 // and the later steps of the guide seen too but where a test is about them, the tips off.
+// The key that keeps the later steps off in the other specs is taken away: these games
+// have seen them, or are about them.
 
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { type BrowserContext, type Browser, expect, type Page, test } from '@playwright/test';
-import { doLessonTest, MARTA, readLessonsLong, TIPS_OFF } from './helpers';
+import { doLessonTest, GUIDES_OFF, MARTA, readLessonsLong, shown, TIPS_OFF } from './helpers';
+import { ciTimes } from './support';
 
 const LATER = ['again', 'restart', 'timeline', 'hint', 'have', 'to_find'];
 
 /** A new game's page, in Spanish: Marta's wizard, the first guide seen, the later steps
- * seen unless `guides` says which, and `more` of the document. */
+ * seen unless `guides` says which, and `more` of the document; the later steps on, as a
+ * game has them, the tips off. */
 async function newGame(
   browser: Browser,
   { guides = LATER, more = {} }: { guides?: string[]; more?: object } = {},
@@ -16,13 +22,14 @@ async function newGame(
   const context = await browser.newContext({ locale: 'es-ES' });
   const kept = JSON.stringify({ version: 1, wizard: MARTA, guided: true, guides, ...more });
   await context.addInitScript(
-    ({ kept, tips }) => {
+    ({ kept, tips, guidesOff }) => {
       if (!localStorage.getItem('kydux.games') && !localStorage.getItem('kydux.progress')) {
         localStorage.setItem('kydux.progress', kept);
       }
       localStorage.setItem(tips, '1');
+      localStorage.removeItem(guidesOff);
     },
-    { kept, tips: TIPS_OFF },
+    { kept, tips: TIPS_OFF, guidesOff: GUIDES_OFF },
   );
   return { context, page: await context.newPage() };
 }
@@ -125,6 +132,144 @@ test.describe("a lesson's short form (D379)", () => {
     while ((await page.locator('.lesson-run').count()) === 0) await page.locator('#lesson-next').click();
     await page.locator('#lesson-next, #lesson-try').first().click();
     await expect(page.locator('.lesson-asked')).toBeVisible();
+    await context.close();
+  });
+});
+
+/** A reply's Spanish words, as content/ has them. */
+function replyWords(lesson: string, id: string): { title: string; text: string; code?: string; after?: string } {
+  const path = fileURLToPath(new URL(`../../content/lessons/${lesson}/replies.es.json`, import.meta.url));
+  return (JSON.parse(readFileSync(path, 'utf8')) as { replies: Record<string, { title: string; text: string }> })
+    .replies[id] as { title: string; text: string; code?: string; after?: string };
+}
+
+/** A level opened and ready to run, at speed 4. */
+async function open(page: Page, id: string): Promise<void> {
+  await page.goto(`/play/#level/${id}`);
+  await page.locator('#start').click();
+  await expect(page.locator('#run')).toBeEnabled({ timeout: ciTimes(90_000) });
+  await page.locator('#speed').selectOption('4');
+}
+
+/** The child's code typed and run, until this run's answer is shown. */
+async function run(page: Page, code: string): Promise<void> {
+  await page.locator('.cm-content').click();
+  await page.keyboard.press('ControlOrMeta+A');
+  if (code === '') await page.keyboard.press('Delete');
+  else await page.keyboard.insertText(code);
+  const card = page.locator('section.outcome');
+  await card.evaluate((node) => {
+    node.dataset.kind = 'before';
+  });
+  await page.locator('#run').click();
+  await expect(card).not.toHaveAttribute('data-kind', 'before', { timeout: ciTimes(30_000) });
+  await expect(card).toBeVisible({ timeout: ciTimes(30_000) });
+}
+
+const reply = (page: Page) => page.locator('#outcome-reply');
+
+test.describe("a lesson's reply in the answer's card (D380)", () => {
+  test('an empty program at the gate: the reply under the sentence, open, then folded, and its page', async ({
+    browser,
+  }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'the-gate');
+    await run(page, '# hola');
+    const empty = replyWords('what-a-program-is', 'empty');
+    // The game's own sentence first, the reply under it, unfolded.
+    await expect(page.locator('.outcome-text')).toContainText('Todavía no');
+    await expect(reply(page)).toBeVisible();
+    await expect(reply(page)).not.toHaveClass(/folded/);
+    await expect(page.locator('.reply-from')).toHaveText('De la lección «Qué es un programa»');
+    await expect(page.locator('.reply-title')).toHaveText(empty.title);
+    await expect(page.locator('.reply-text')).toHaveText(shown(empty.text).replace(/\{([^|}]*)\|([^}]*)\}/g, '$2'));
+    await expect(page.locator('.reply-code')).toHaveText(empty.code ?? '');
+    await expect(page.locator('#reply-fold')).toHaveAttribute('aria-expanded', 'true');
+    // Run again: the same reply comes folded, its lesson and its title on one line.
+    await run(page, '# hola');
+    await expect(reply(page)).toHaveClass(/folded/);
+    await expect(page.locator('.reply-text')).toBeHidden();
+    await expect(page.locator('.reply-code')).toBeHidden();
+    await expect(page.locator('#reply-read')).toBeHidden();
+    await expect(page.locator('.reply-title')).toBeVisible();
+    await page.locator('.reply-title').click();
+    await expect(reply(page)).not.toHaveClass(/folded/);
+    await expect(page.locator('.reply-text')).toBeVisible();
+    // Its link opens the lesson at its page, and comes back to the level, the program kept.
+    await expect(page.locator('#reply-read')).toHaveText('Leer esta parte de la lección');
+    await page.locator('#reply-read').click();
+    await expect(page).toHaveURL(/#lesson\/what-a-program-is\/page\/1\/from\/the-gate$/);
+    await expect(page.locator('#lesson-page')).toHaveText('Página 1 de 3');
+    await page.locator('#lesson-to-level').click();
+    await expect(page).toHaveURL(/#level\/the-gate$/);
+    await page.locator('#start').click();
+    await expect(page.locator('.cm-content')).toHaveText('# hola');
+    await context.close();
+  });
+
+  test('a page a reply links to is the one it names, the first where it names none', async ({ browser }) => {
+    const { context, page } = await newGame(browser);
+    await page.goto('/play/#lesson/a-name-for-a-value/page/4/from/the-reading-room');
+    await expect(page.locator('#lesson-page')).toHaveText('Página 4 de 5');
+    await expect(page.locator('#lesson-try, #lesson-to-level').first()).toBeVisible();
+    await page.goto('/play/#lesson/a-name-for-a-value/page/9/from/the-reading-room');
+    await expect(page.locator('#lesson-page')).toHaveText('Página 1 de 5');
+    await context.close();
+  });
+
+  test("a method asked of the wizard: who has it, and the reply on whose methods, with its line after the code", async ({
+    browser,
+  }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'wennas-door');
+    await run(page, 'wizard.open()');
+    const whose = replyWords('each-thing-its-methods', 'whose');
+    // The card says whose the method is (D378).
+    await expect(page.locator('.outcome-text')).toContainText('door');
+    await expect(page.locator('.reply-from')).toHaveText('De la lección «Cada objeto, sus métodos»');
+    await expect(page.locator('.reply-title')).toHaveText(whose.title);
+    await expect(page.locator('.reply-code')).toHaveText(whose.code ?? '');
+    await expect(page.locator('p.reply-after')).toHaveText(shown(whose.after ?? ''));
+    await context.close();
+  });
+
+  test('the password: a capital, then no word at all, each its own reply, each open the first time', async ({
+    browser,
+  }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'the-password');
+    await run(page, 'wizard.say("Ambrel")\nwizard.move_up(6)');
+    await expect(page.locator('.reply-title')).toHaveText(replyWords('words', 'exact').title);
+    await expect(reply(page)).not.toHaveClass(/folded/);
+    await run(page, 'wizard.move_up(6)');
+    await expect(page.locator('.reply-title')).toHaveText(replyWords('words', 'heard').title);
+    await expect(reply(page)).not.toHaveClass(/folded/);
+    await context.close();
+  });
+
+  test("a new game's first failed run opens the later guide, and the reply is in the card when it closes", async ({
+    browser,
+  }) => {
+    const { context, page } = await newGame(browser, { guides: [] });
+    await open(page, 'the-gate');
+    await run(page, '');
+    await expect(page.locator('.guide')).toBeVisible({ timeout: ciTimes(10_000) });
+    await page.locator('#guide-skip').click();
+    await expect(page.locator('.guide')).toHaveCount(0);
+    await expect(reply(page)).toBeVisible();
+    await expect(page.locator('.reply-title')).toHaveText(replyWords('what-a-program-is', 'empty').title);
+    await context.close();
+  });
+
+  test('a level of chapter 3 answers a failed run as before: no reply', async ({ browser }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'the-doors-corridor');
+    for (let turn = 0; turn < 3; turn += 1) {
+      await run(page, '');
+      await expect(page.locator('.outcome-text')).toContainText('Todavía no');
+      await expect(reply(page)).toHaveCount(0);
+      await expect(page.locator('#outcome-stuck')).toHaveCount(0);
+    }
     await context.close();
   });
 });

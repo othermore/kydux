@@ -33,6 +33,7 @@ import {
   type Guide,
   type GuideStep,
   type GuideText,
+  helpSteps,
   laterGuidesOff,
   laterStepsDue,
   NAME_KINDS,
@@ -528,10 +529,12 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
         if (startShown()) shownCard?.close();
         guide = openGuide(document.body, text, steps, {
           onStep: (key) => {
-            if (key === 'notebook' && !notebook.open) {
+            // The first guide's step and the help's on the notebook show it open (D391).
+            const aboutNotebook = key === 'notebook' || key === 'how';
+            if (aboutNotebook && !notebook.open) {
               setNotebook(true);
               openedNotebook = true;
-            } else if (key !== 'notebook' && openedNotebook) {
+            } else if (!aboutNotebook && openedNotebook) {
               setNotebook(false);
               openedNotebook = false;
             }
@@ -561,6 +564,16 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
         if (!startShown()) after();
       },
     );
+  // The screen's help (D391), asked for from the answer's card by a child stuck: four
+  // questions over the screen as it stands, the bar's only while the run shown can be
+  // looked at. It opens each time it is asked, the specs' key aside, and never over a guide
+  // that is up; closed, however it closes, the goals' later step is seen (D390).
+  const showHelp = () =>
+    showGuide(helpSteps(controller.snapshot.canSeek), () => {
+      progress.markLaterSeen(['lost']);
+      editor.focus();
+      seeGoals();
+    });
   const showStart = (redraw = false) => {
     if (!redraw) startAgain = startOpened;
     startOpened = true;
@@ -824,7 +837,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     lostRun = lostAt(stuck, failure);
     const offer = stuckOffer(stuck, !hint.hidden && !hint.disabled);
     const lesson = parts.lesson;
-    card.offer(lesson && offer.lesson ? { lesson, hint: offer.hint } : null);
+    card.offer(lesson && offer.lesson ? { lesson, screen: showHelp, hint: offer.hint } : null);
     hint.classList.toggle('nudged', Boolean(lesson && offer.lesson && offer.hint));
   }
 

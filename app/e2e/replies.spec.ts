@@ -14,22 +14,28 @@ const LATER = ['again', 'restart', 'timeline', 'hint', 'lost', 'have', 'to_find'
 
 /** A new game's page, in Spanish unless `locale` says: Marta's wizard, the first guide
  * seen, the later steps seen unless `guides` says which, and `more` of the document; the
- * later steps on, as a game has them, the tips off. */
+ * later steps on, as a game has them, unless `off` sets the specs' key; the tips off. */
 async function newGame(
   browser: Browser,
-  { guides = LATER, more = {}, locale = 'es-ES' }: { guides?: string[]; more?: object; locale?: string } = {},
+  {
+    guides = LATER,
+    more = {},
+    locale = 'es-ES',
+    off = false,
+  }: { guides?: string[]; more?: object; locale?: string; off?: boolean } = {},
 ): Promise<{ context: BrowserContext; page: Page }> {
   const context = await browser.newContext({ locale });
   const kept = JSON.stringify({ version: 1, wizard: MARTA, guided: true, guides, ...more });
   await context.addInitScript(
-    ({ kept, tips, guidesOff }) => {
+    ({ kept, tips, guidesOff, off }) => {
       if (!localStorage.getItem('kydux.games') && !localStorage.getItem('kydux.progress')) {
         localStorage.setItem('kydux.progress', kept);
       }
       localStorage.setItem(tips, '1');
-      localStorage.removeItem(guidesOff);
+      if (off) localStorage.setItem(guidesOff, '1');
+      else localStorage.removeItem(guidesOff);
     },
-    { kept, tips: TIPS_OFF, guidesOff: GUIDES_OFF },
+    { kept, tips: TIPS_OFF, guidesOff: GUIDES_OFF, off },
   );
   return { context, page: await context.newPage() };
 }
@@ -305,13 +311,37 @@ test.describe("a lesson's reply in the answer's card (D380)", () => {
   });
 });
 
-test.describe('a child stuck (D383, D385)', () => {
-  test('two runs that nothing answers offer the lesson, three the hint with its ring; a win ends it', async ({
+/** The corridor's program one step short, which nothing answers. */
+const ONE_SHORT = 'wizard.move_down()\nwizard.move_down()\nwizard.move_down()\nwizard.move_left()';
+
+/** The ids of what the stuck box holds, in its order. */
+const offered = (page: Page) =>
+  page.locator('#outcome-stuck').evaluate((box) => [...box.children].map((child) => child.id));
+
+/** Whether a part of the screen is lit by the guide: a spot 4 pixels around it. */
+async function lit(page: Page, target: string): Promise<boolean> {
+  const box = await page.locator(target).boundingBox();
+  const spots = await page
+    .locator('.guide-spot')
+    .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect()).map(({ x, y }) => ({ x, y })));
+  return Boolean(box && spots.some((spot) => Math.abs(spot.x + 4 - box.x) < 2 && Math.abs(spot.y + 4 - box.y) < 2));
+}
+
+/** The game being played, as the page saved it. */
+async function savedGuides(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const game = localStorage.getItem(`kydux.game.${localStorage.getItem('kydux.current')}`);
+    return game ? ((JSON.parse(game) as { guides?: string[] }).guides ?? []) : [];
+  });
+}
+
+test.describe('a child stuck (D383, D385, D391)', () => {
+  test('two runs that nothing answers offer the lesson and the screen, three the hint with its ring; a win ends it', async ({
     browser,
   }) => {
     const { context, page } = await newGame(browser);
     await open(page, 'the-corridor');
-    const oneShort = 'wizard.move_down()\nwizard.move_down()\nwizard.move_down()\nwizard.move_left()';
+    const oneShort = ONE_SHORT;
     await run(page, oneShort);
     await expect(reply(page)).toHaveCount(0);
     await expect(page.locator('#outcome-stuck')).toHaveCount(0);
@@ -319,17 +349,22 @@ test.describe('a child stuck (D383, D385)', () => {
     await expect(reply(page)).toHaveCount(0);
     await expect(page.locator('#stuck-lesson')).toHaveText('¿Repasamos la lección?');
     await expect(page.locator('#stuck-lesson')).toHaveAttribute('href', '#lesson/objects-and-actions/from/the-corridor');
+    await expect(page.locator('#stuck-screen')).toHaveText('¿Repasamos la pantalla?');
+    expect(await offered(page)).toEqual(['stuck-lesson', 'stuck-screen']);
     await expect(page.locator('#stuck-hint')).toHaveCount(0);
     await expect(page.locator('#hint')).not.toHaveClass(/nudged/);
     await run(page, oneShort);
     await expect(page.locator('#stuck-lesson')).toBeVisible();
     await expect(page.locator('#stuck-hint')).toHaveText('El botón Pista también te puede ayudar.');
+    expect(await offered(page)).toEqual(['stuck-lesson', 'stuck-screen', 'stuck-hint']);
     await expect(page.locator('#hint')).toHaveClass(/nudged/);
     // The offer folds with the card.
     await page.locator('#outcome-fold').click();
     await expect(page.locator('#outcome-stuck')).toBeHidden();
+    await expect(page.locator('#stuck-screen')).toBeHidden();
     await page.locator('#outcome-fold').click();
     await expect(page.locator('#outcome-stuck')).toBeVisible();
+    await expect(page.locator('#stuck-screen')).toBeVisible();
     // A press on the hint takes the ring off.
     await page.locator('#hint').click();
     await expect(page.locator('#hint')).not.toHaveClass(/nudged/);
@@ -354,6 +389,105 @@ test.describe('a child stuck (D383, D385)', () => {
       await expect(page.locator('#stuck-lesson')).toHaveCount(turn === 3 ? 1 : 0);
     }
     await expect(page.locator('#stuck-hint')).toHaveCount(0);
+    await context.close();
+  });
+
+  test("the screen's help: four questions, each over its part; closed, the editor has the keys, and it opens again", async ({
+    browser,
+  }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'the-corridor');
+    await run(page, ONE_SHORT);
+    await run(page, ONE_SHORT);
+    await page.locator('#stuck-screen').click();
+    const guide = page.locator('.guide');
+    const steps: [string, string, string[]][] = [
+      ['lost', '¿No sabes qué hacer?', ['.goals-slot', '#about']],
+      ['where', '¿Tu programa falla?', ['#timeline']],
+      ['which', '¿No sabes qué usar?', ['#have']],
+      ['how', '¿No sabes cómo usarlo?', ['#notebook-open', '#notebook']],
+    ];
+    for (const [index, [step, title, parts]] of steps.entries()) {
+      await expect(guide).toHaveAttribute('data-step', step, { timeout: ciTimes(10_000) });
+      await expect(page.locator('#guide-title')).toHaveText(title);
+      await expect(page.locator('#guide-count')).toHaveText(`${index + 1} de 4`);
+      await expect(page.locator('#guide-skip')).toBeVisible();
+      await expect(guide).toHaveAttribute('data-shown', String(parts.length));
+      if (step === 'how') await expect(page.locator('#notebook')).toBeVisible();
+      else await expect(page.locator('#notebook')).toBeHidden();
+      for (const part of parts) expect(await lit(page, part)).toBe(true);
+      await page.locator('#guide-next').click();
+    }
+    await expect(guide).toHaveCount(0);
+    await expect(page.locator('#notebook')).toBeHidden();
+    await expect(page.locator('.cm-content')).toBeFocused();
+    // Asked again, it opens again; skipped, it closes.
+    await page.locator('#stuck-screen').click();
+    await expect(guide).toHaveAttribute('data-step', 'lost', { timeout: ciTimes(10_000) });
+    await page.locator('#guide-skip').click();
+    await expect(guide).toHaveCount(0);
+    await context.close();
+  });
+
+  test("with the specs' key set, the button still opens the help", async ({ browser }) => {
+    const { context, page } = await newGame(browser, { guides: ['again', 'restart', 'timeline', 'hint'], off: true });
+    await open(page, 'the-corridor');
+    await run(page, ONE_SHORT);
+    await run(page, ONE_SHORT);
+    await page.waitForTimeout(1500);
+    await expect(page.locator('.guide')).toHaveCount(0);
+    await page.locator('#stuck-screen').click();
+    await expect(page.locator('.guide')).toHaveAttribute('data-step', 'lost', { timeout: ciTimes(10_000) });
+    await expect(page.locator('#guide-count')).toHaveText('1 de 4');
+    await context.close();
+  });
+
+  test("the help opened and closed in a game that had not seen the goals' step: a later second unanswered run opens no guide", async ({
+    browser,
+  }) => {
+    const failed = ['again', 'restart', 'timeline', 'hint'];
+    const { context, page } = await newGame(browser, { guides: failed });
+    await open(page, 'the-corridor');
+    // The same reply three times offers the lesson, and the help with it.
+    for (let turn = 0; turn < 3; turn += 1) await run(page, 'wizard.move_down');
+    await expect(page.locator('.guide')).toHaveCount(0);
+    await page.locator('#stuck-screen').click();
+    await expect(page.locator('.guide')).toHaveAttribute('data-step', 'lost', { timeout: ciTimes(10_000) });
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.guide')).toHaveCount(0);
+    expect(await savedGuides(page)).toEqual([...failed, 'lost']);
+    await run(page, ONE_SHORT);
+    await run(page, ONE_SHORT);
+    await expect(page.locator('#stuck-screen')).toBeVisible();
+    await page.waitForTimeout(1500);
+    await expect(page.locator('.guide')).toHaveCount(0);
+    await context.close();
+  });
+
+  test('after runs that played nothing, the help has three steps and no bar', async ({ browser }) => {
+    const { context, page } = await newGame(browser);
+    await open(page, 'the-corridor');
+    for (let turn = 0; turn < 3; turn += 1) await run(page, 'wizard.move_down(');
+    await expect(page.locator('#timeline')).toBeDisabled();
+    await page.locator('#stuck-screen').click();
+    const guide = page.locator('.guide');
+    for (const [index, step] of ['lost', 'which', 'how'].entries()) {
+      await expect(guide).toHaveAttribute('data-step', step, { timeout: ciTimes(10_000) });
+      await expect(page.locator('#guide-count')).toHaveText(`${index + 1} de 3`);
+      await page.locator('#guide-next').click();
+    }
+    await expect(guide).toHaveCount(0);
+    await context.close();
+  });
+
+  test('the help is offered in English', async ({ browser }) => {
+    const { context, page } = await newGame(browser, { locale: 'en-US' });
+    await open(page, 'the-corridor');
+    await run(page, ONE_SHORT);
+    await run(page, ONE_SHORT);
+    await expect(page.locator('#stuck-screen')).toHaveText('Shall we go over the screen?');
+    await page.locator('#stuck-screen').click();
+    await expect(page.locator('#guide-title')).toHaveText('Not sure what to do?', { timeout: ciTimes(10_000) });
     await context.close();
   });
 

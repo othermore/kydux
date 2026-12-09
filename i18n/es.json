@@ -41,6 +41,7 @@
   },
   "stuck": {
     "lesson": "¿Repasamos la lección?",
+    "screen": "¿Repasamos la pantalla?",
     "hint": "El botón *Pista* también te puede ayudar."
   },
   "level": {

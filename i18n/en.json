@@ -41,6 +41,7 @@
   },
   "stuck": {
     "lesson": "Shall we go over the lesson again?",
+    "screen": "Shall we go over the screen?",
     "hint": "The *Hint* button can help you too."
   },
   "level": {

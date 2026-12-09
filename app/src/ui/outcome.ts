@@ -254,9 +254,18 @@ export interface OutcomeCard {
   readonly current: Outcome | null;
   /** Whether the card is folded to its first words (D363). */
   readonly folded: boolean;
-  /** What the card offers a child stuck (D383): the lesson, at its address, and the hint
-   * where `hint` says; null for nothing. Kept until the card is hidden. */
-  offer(stuck: { lesson: string; hint: boolean } | null): void;
+  /** What the card offers a child stuck (D383, D391): the lesson, at its address, the
+   * screen's help beside it, which `screen` opens, and the hint where `hint` says; null for
+   * nothing. Kept until the card is hidden. */
+  offer(stuck: StuckOffer | null): void;
+}
+
+/** What the card offers a child stuck: the lesson's address, what opens the screen's help,
+ * and whether the hint is offered too. */
+export interface StuckOffer {
+  lesson: string;
+  screen: () => void;
+  hint: boolean;
 }
 
 /** What the card needs to show a lesson's reply (D380): the words of a lesson's replies
@@ -344,17 +353,20 @@ export function outcomeCard(
       node.insertBefore(replyBox, stuckBox.parentNode ? stuckBox : reload);
     });
   };
-  // What is offered a child stuck (D383), under the reply: a part of the card, which
-  // folds with it.
+  // What is offered a child stuck (D383, D391), under the reply: the lesson, the screen's
+  // help beside it, and the hint; a part of the card, which folds with it.
   const stuckBox = element('div', { id: 'outcome-stuck', className: 'outcome-stuck' });
-  let offered: { lesson: string; hint: boolean } | null = null;
+  let offered: StuckOffer | null = null;
   const drawOffer = () => {
     if (!offered) {
       if (stuckBox.parentNode) stuckBox.remove();
       return;
     }
+    const screen = element('button', { id: 'stuck-screen', type: 'button' }, [t('stuck.screen')]);
+    screen.addEventListener('click', offered.screen);
     stuckBox.replaceChildren(
       element('a', { id: 'stuck-lesson', href: offered.lesson }, [t('stuck.lesson')]),
+      screen,
       ...(offered.hint ? [element('p', { id: 'stuck-hint' }, withCode(t('stuck.hint')))] : []),
     );
     node.insertBefore(stuckBox, reload);

@@ -252,10 +252,11 @@ describe('a member an object lacks, said with who has it (D378)', () => {
 });
 
 /** The least of a page the card is made of, for a test with no browser: elements with
- * their children, classes, attributes and click listeners. A click reaches only the
- * element clicked. */
+ * their children and parent, classes, attributes and click listeners. A click reaches only
+ * the element clicked. */
 class FakeElement {
   readonly children: (FakeElement | string)[] = [];
+  parentNode: FakeElement | null = null;
   readonly dataset: Record<string, string> = {};
   readonly attributes = new Map<string, string>();
   hidden = false;
@@ -298,12 +299,33 @@ class FakeElement {
   }
 
   append(...nodes: (FakeElement | string)[]): void {
+    this.adopt(nodes);
     this.children.push(...nodes);
   }
 
   replaceChildren(...nodes: (FakeElement | string)[]): void {
     this.children.length = 0;
+    this.adopt(nodes);
     this.children.push(...nodes);
+  }
+
+  insertBefore(node: FakeElement, before: FakeElement | null): void {
+    node.remove();
+    const at = before ? this.children.indexOf(before) : -1;
+    if (at < 0) this.children.push(node);
+    else this.children.splice(at, 0, node);
+    node.parentNode = this;
+  }
+
+  remove(): void {
+    const parent = this.parentNode;
+    if (!parent) return;
+    parent.children.splice(parent.children.indexOf(this), 1);
+    this.parentNode = null;
+  }
+
+  private adopt(nodes: (FakeElement | string)[]): void {
+    for (const node of nodes) if (typeof node !== 'string') node.parentNode = this;
   }
 
   setAttribute(name: string, value: unknown): void {
@@ -427,5 +449,69 @@ describe("the lesson's reply a card shows (D380)", () => {
   it('is none for a run with none, its failure kept', () => {
     expect(shownReply({ kind: 'incomplete', met: 0, total: 1, failure: 'none' })).toEqual({ reply: null, failure: 'none' });
     expect(shownReply({ kind: 'won' })).toEqual({ reply: null, failure: null });
+  });
+});
+
+describe('what the card offers a child stuck (D383, D391)', () => {
+  const page = globalThis as { document?: unknown };
+  beforeEach(() => {
+    initLanguage(spanish);
+    page.document = {
+      createElement: (tag: string) => new FakeElement(tag),
+      createElementNS: (_space: string, tag: string) => new FakeElement(tag),
+      documentElement: { lang: 'es' },
+      dispatchEvent: () => true,
+    };
+  });
+  afterEach(() => {
+    delete page.document;
+  });
+
+  const unanswered: Outcome = { kind: 'incomplete', met: 0, total: 1, failure: 'none' };
+  const lesson = '#lesson/objects-and-actions/from/the-corridor';
+  /** The ids of what the stuck box holds, in its order; null where there is no box. */
+  const offered = (card: ReturnType<typeof outcomeCard>) =>
+    (card.node as unknown as FakeElement)
+      .byId('outcome-stuck')
+      ?.children.map((child) => (typeof child === 'string' ? child : child.id)) ?? null;
+
+  it("draws the screen's help after the lesson and before the hint", () => {
+    const card = outcomeCard();
+    card.show(unanswered);
+    card.offer({ lesson, screen: () => {}, hint: true });
+    expect(offered(card)).toEqual(['stuck-lesson', 'stuck-screen', 'stuck-hint']);
+    const screen = (card.node as unknown as FakeElement).byId('stuck-screen');
+    expect(screen?.tagName).toBe('button');
+    expect((screen as unknown as { type: string }).type).toBe('button');
+    expect(screen?.textContent).toBe('¿Repasamos la pantalla?');
+  });
+
+  it('draws it with the lesson alone where the hint is not offered', () => {
+    const card = outcomeCard();
+    card.show(unanswered);
+    card.offer({ lesson, screen: () => {}, hint: false });
+    expect(offered(card)).toEqual(['stuck-lesson', 'stuck-screen']);
+  });
+
+  it('calls what the card was given at each click', () => {
+    const card = outcomeCard();
+    let asked = 0;
+    card.show(unanswered);
+    card.offer({ lesson, screen: () => (asked += 1), hint: false });
+    const screen = (card.node as unknown as FakeElement).byId('stuck-screen');
+    screen?.click();
+    screen?.click();
+    expect(asked).toBe(2);
+  });
+
+  it('draws no button with no offer, nor once the card is hidden', () => {
+    const card = outcomeCard();
+    card.show(unanswered);
+    card.offer(null);
+    expect(offered(card)).toBeNull();
+    card.offer({ lesson, screen: () => {}, hint: false });
+    card.hide();
+    expect(offered(card)).toBeNull();
+    expect((card.node as unknown as FakeElement).byId('stuck-screen')).toBeNull();
   });
 });

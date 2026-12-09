@@ -2929,7 +2929,7 @@ one overturns stays, marked as superseded.
   reading (*Ilda lee los programas: tú, 11 líneas; Zarek, 18*) and the ticks to each
   take-off, and at the race's end her verdict (D234). The owner's start card says the
   penalties in ticks, the game's one word for a step of the world's time: a tick a line
-  before leaving, and *una penalización de cinco ticks* a ring skipped.
+  before leaving, and five a ring skipped.
   In *La carrera* the program without a function, 18 lines, ties with him at 61; in *La
   revancha* the race's program, its numbers unchanged, misses seven rings and counts
   89. Rules out a race won by a long program that arrives first, and a penalty the child

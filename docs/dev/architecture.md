@@ -1269,15 +1269,16 @@ one overturns stays, marked as superseded.
   (`progress.guided`), once its scene is drawn and before its start card
   (D258): `app/src/ui/guide.ts` dims the
   screen but one part at a time, with a card beside it and an arrow to it,
-  *Next* and *Skip*. Its first guide, `FIRST_STEPS`, has seven steps: the
-  scene, the goals, the editor, *Run*, the notebook (opened for its step),
-  *?*, and the way to learn. Its later steps, `LATER_STEPS`, are told when
+  *Next* and *Skip*. Its first guide, `FIRST_STEPS`, has five steps: the
+  scene, the editor, *Run*, the notebook (opened for its step), and the way
+  to learn (D390). Its later steps, `LATER_STEPS`, are told when
   the game first has a use for them: a failed run's (D376), then the two
   lists' (D377). That level's start card, once the guide has been seen,
   offers *Show me the screen*, which plays the first guide, and no other
   level's card does (D248). The guide's words are
   `content/guide/text.<lang>.json`, and the i18n check holds them to the
-  same steps in every language, the first guide's and then the later ones.
+  same steps in every language: the first guide's, then the later ones, then
+  the help's (D391).
 - **D69 — The camera: a window on the scene.** Decided 2026-10-22 by the
   owner's UAT (sprint-11.md), built the same day. The scene is drawn whole;
   the canvas takes the frame's size and shape, and at zoom 1 the camera
@@ -6238,10 +6239,10 @@ one overturns stays, marked as superseded.
   (en una partida nueva, en partidas ya creadas no debemos hacerlo) y falla (es decir,
   ejecuta y no logra los objetivos) debería mostrarse un tutorial*; *si estos elementos
   se enseñan en ese tutorial inicial, los quitamos de ahí. Así reducimos la cantidad de
-  información al principio*). The screen's guide (D68) is two lists of steps in
+  información al principio*). The screen's guide (D68) is lists of steps in
   `ui/guide.ts`. The first guide, `FIRST_STEPS`, is what a child needs before a first
-  line: the scene, the goals, the editor, *Run*, the notebook, the level's card, and how
-  one learns here. The later steps, `LATER_STEPS`, are told when the game first has a
+  line: the scene, the editor, *Run*, the notebook, and how one learns here (D390). The
+  later steps, `LATER_STEPS`, are told when the game first has a
   use for them, over the screen as it stands, by the same card and the same lit parts.
   Four are a failed run's: `again` lights the answer and *Run*, and says that each *Run*
   starts the level from its beginning, so that the program is fixed and run again;
@@ -6268,7 +6269,7 @@ one overturns stays, marked as superseded.
   (`kydux.guides-off`) keeps the later steps from opening, for the specs, which fail
   runs on purpose (as D214 keeps the tips from them). The words are in
   `content/guide/text.<lang>.json`, the owner's but `timeline`'s, which is Gemini's, held
-  to the two lists by `tools/i18n_check.py`. Rules
+  to the guide's lists by `tools/i18n_check.py`. Rules
   out a failed run's steps in a game already begun; a step about a part that cannot be used
   at that moment; a guide at a run the child stopped, or at one that won; a guide over
   the map's window or under the game's dialog; and a button that plays the later steps
@@ -6481,3 +6482,67 @@ one overturns stays, marked as superseded.
   small letters, is the one of the length chosen and changes with it, and is the
   choice's description for a screen reader. Rules out both sentences shown at once, and
   the sentence as a tooltip, which a tablet does not show.
+- **D389 — A name written alone is told apart, and its lesson answers it.** Decided
+  2026-12-02 by the owner (*Hagamos un caso para cuando el niño escribe un objeto sin
+  método (wizard, por ejemplo), explicar que wizard es un objeto y para que la instrucción
+  haga algo, debes poner detrás un punto y el método que quieres ejecutar*). A line that
+  is only `wizard` is Python that runs and does nothing: no error is said, the wizard does
+  not move, and the game answers with *todavía no* alone. The world tells it apart with a
+  tenth check beside D382's nine, `bare_object`, asked second, after the empty program: a
+  statement of the program, at any depth, that is only a name the level gives, `wizard` or
+  one of the level's own (`Level.ids()`), read from the program's tree, in a run that
+  ended on no error. Its signal is `new:bare_object`, and two replies named `alone` answer
+  it, both with the instruction written whole under them. `what-a-program-is/alone` holds
+  in the first level alone and is said in the first lesson's words, which has taught
+  neither *object* nor *method*: the name alone does not tell the wizard what to do, and
+  after it go a dot and what one wants done. `objects-and-actions/alone` holds from the
+  second level to the course's end and is said in the owner's words: `wizard` is an
+  object, an object alone does nothing, and after it go a dot and the method to run, with
+  its parentheses. A run that ended on an error keeps the error's reply, the card's own
+  sentence being about the error. Rules out the check for a name the program made (it may
+  hold a number or a text, which a dot and a method do not mend); a check of its own for
+  `wizard.` with nothing after the dot, which Python cannot read and
+  `objects-and-actions/shape` answers; and a second check that reads a line's text (D382).
+- **D390 — The first guide is five steps, and the goals and the level's card are told to a
+  child who does not know what to do.** Decided 2026-12-02 by the owner (*El tutorial
+  inicial también se podría acortar más. Podríamos quitar objetivos y tarjeta de nivel, y
+  decirlos al segundo fallo (que no sea un fallo concreto) en plan "¿no sabes lo que
+  hacer?" Revisa el panel de objetivos y la tarjeta del nivel, e indicamos donde se puede
+  pinchar para verlos*). The first guide, `FIRST_STEPS`, is the scene, the editor, *Run*,
+  the notebook and how one learns here. The goals and the level's card are one later step
+  (D376), `lost`, titled with the child's question, *¿No sabes qué hacer?*: it lights the
+  goals box as it stands, open or folded to its heading, and the button `?`, and says what
+  the goals are, that a folded box opens at a click on its heading, and that `?` shows the
+  level's card again. It opens once in a game, when a run's answer is first shown, the run
+  failed on nothing the game answers, and it is the second such run in a row or a later
+  one (the count of D383: the run the card first offers the lesson at), after the failed
+  run's steps of D376 that are still to be seen at that run, in one guide with them. A run
+  with a reply, or with the game's own sentence for an error, has been told what to
+  change, and does not open it. A game that saw the first guide before the later steps
+  were kept has seen it: it read both steps there. It waits, as the other later steps do,
+  for a run that does not end under a card over the window, the map's window or the game's
+  dialog. Rules out the goals box opened by the guide (the child's click on the heading
+  decides, D227); the step at a first failed run, which has four steps of its own; and the
+  step at a run the child stopped.
+- **D391 — A child stuck is offered the screen's help too: four questions.** Decided
+  2026-12-02 by the owner (*en el error general de cuando se atasca tras muchos intentos,
+  podríamos tener un mecanismo para, además de poder repasar la lección, poder ver las
+  cosas fundamentales otra vez (el tutorial: no sabes que hacer -> objetivos y panel, tu
+  programa falla -> slider para ver donde, no sabes que usar -> lo que tienes, no sabes
+  cómo usarlo -> cuaderno)*). Where the answer's card offers the lesson (D383), it offers
+  under it *¿Repasamos la pantalla?* (`stuck.screen`), a button that opens the screen's
+  help: a third list of the guide, `HELP_STEPS`, four steps each titled with a question a
+  child stuck may be asking, shown by the guide's own card and lit parts. `lost`, *¿No
+  sabes qué hacer?*, is D390's step: the goals box and `?`. `where`, *¿Tu programa
+  falla?*, lights the bar under the scene, which is dragged to find the step where
+  something happened that was not wanted; it is left out where the run shown cannot be
+  looked at (`canSeek`). `which`, *¿No sabes qué usar?*, lights *Tienes*, and *Por
+  encontrar* where it shows: what the program can use, and what has to be found first.
+  `how`, *¿No sabes cómo usarlo?*, lights the notebook's button with the notebook open, as
+  the first guide's step does: each method with an example. The help opens as many times
+  as it is asked, with its count and *Skip*; nothing runs while it is up; closed, `lost`
+  is seen. It is asked for, so the key that keeps the later steps from the specs (D376)
+  does not keep it. Its words are Gemini's, from a brief that gives each question and what
+  its step says, corrected by the owner. Rules out the first guide played again from the
+  card, its steps being about a screen never seen; the later steps of D376 and D377 played
+  again, each being about a moment; and the help opened by itself, beyond `lost` (D390).

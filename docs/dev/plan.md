@@ -587,10 +587,12 @@ What the owner's UAT of 2026-10-22 taught, which every chapter follows
 - **Stars mean something.** Three for a clean win; one lost for hints, one
   for bumping into walls or a bonus unmet; the win card says why.
 - **The screen explains itself.** A guided overlay on the first level names
-  the scene, the goals, the editor, *Run* and the notebook; what a failed run
+  the scene, the editor, *Run* and the notebook; what a failed run
   leaves (*Run* again, *Restart* and *Original*, the bar of the run, *Hint*) is
-  told at a new game's first failed run, and the two lists at the first name
-  the program does not have; the notebook is nudged; the `?` card reopens
+  told at a new game's first failed run, the goals and the level's card at the
+  second in a row that nothing answers, and the two lists at the first name
+  the program does not have; a child stuck is offered the screen's help, four
+  questions each answered by a part of the screen; the notebook is nudged; the `?` card reopens
   with *Continue*, above the notebook; probing and watching is said to be the
   method from the start.
 - **The map does not throw the player out.** It opens over the level, shows
@@ -819,8 +821,12 @@ What the owner's UAT of 2026-10-22 taught, which every chapter follows
     lesson's reply to a failed run in the answer's card (D380), picked by the world from
     the run's signals in one order (D381), with nine things a program does told apart
     and what its finds gave kept (D382); and the lesson offered to a child stuck, then
-    the hint while it can be had (D383, D385). A second pilot makes the start cards
-    shorter once the owner has tried this one; then chapters 3 to 5 have both.
+    the hint while it can be had (D383, D385); and, in `sprint-66.md`, a name written
+    alone told apart and answered by its lesson (D389), a first guide of five steps,
+    with the goals and the level's card told to a child who does not know what to do
+    (D390), and the screen's help offered to a child stuck, four questions (D391). A
+    second pilot makes the start cards of chapters 1 and 2 shorter, their texts alone;
+    then chapters 3 to 5 have both.
 5.8 Challenges: ten levels with no lesson, each combining more, with bonus
     goals, extended over time.
 5.9 Each level with `solution.py`, three or more `wrong/`, hints, both

@@ -3,7 +3,7 @@
 // in the browser's history.
 
 import { expect, type Page, test } from '@playwright/test';
-import { seedWizard } from './helpers';
+import { readLessonsLong, seedWizard } from './helpers';
 import { ciTimes } from './support';
 
 test.use({ locale: 'en-US', viewport: { width: 1280, height: 800 } });
@@ -35,6 +35,8 @@ test("no browser menu on the scene, the buttons and a lesson's words; one in the
 });
 
 test('a lesson code box has the browser menu', async ({ page }) => {
+  // The whole lesson, whose first page has a block to run (D379).
+  await readLessonsLong(page);
   await page.goto('/play/#lesson/a-name-for-a-value');
   await expect(page.locator('.lesson-run')).toBeVisible();
   expect(await menuOpens(page, '.lesson-run .cm-content')).toBe(true);

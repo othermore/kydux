@@ -6440,3 +6440,17 @@ one overturns stays, marked as superseded.
   is their answer. The same in a game that reads its lessons long. Rules out a hint
   given without the child asking for it (a hint costs a star, D57); the offer at the first
   failed run; and the lesson opened by itself.
+- **D384 — A lesson with no short form asks for its blocks in both lengths.** Decided
+  2026-12-02 by the owner, asked while sprint 65 was built. In a game that reads its
+  lessons short, a whole lesson asks for no block where the child chose to read it whole
+  over its short form (D379); a lesson that has no short form is read whole because it has
+  nothing else, and asks for its blocks on a first reading as D354 says, in a game that
+  reads short as in one that reads long. Until chapters 3 to 5 have their short forms,
+  their lessons are read as before the pilot. Rules out a game that reads short and so
+  passes every block of the chapters the pilot has not reached.
+- **D386 — A lesson's short form opens with the lesson's title.** Decided 2026-12-02 by
+  the owner, asked while sprint 65 was built. The short form's page begins with its
+  `# <title>` line, the lesson's own title, drawn as the heading a lesson's first page
+  has; the top of the screen (the lesson's number, who teaches it, the map) is the whole
+  lesson's. Rules out a short form with no title, a page that does not say which lesson
+  it is.

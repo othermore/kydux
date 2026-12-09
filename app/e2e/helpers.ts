@@ -57,6 +57,17 @@ export async function seedWizard(
   );
 }
 
+/** A game that reads its lessons long (D379), for a spec that reads a lesson whole at its
+ * own address: the progress document the game loads says so, a wizard's seeded before
+ * this or a document of its own, unless the game has kept its games already. A game
+ * reads short where nothing says long. */
+export async function readLessonsLong(target: Page | BrowserContext): Promise<void> {
+  await target.addInitScript(() => {
+    if (localStorage.getItem('kydux.games')) return;
+    const kept = JSON.parse(localStorage.getItem('kydux.progress') ?? '{"version":1}') as object;
+    localStorage.setItem('kydux.progress', JSON.stringify({ ...kept, lessonLength: 'long' }));
+  });
+}
 
 /** The wizard's acts (data-acting on the scene: `pickup`, `win`) recorded as
  * they start, so that a test checks an act played even after it ended: a slow

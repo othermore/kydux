@@ -1,8 +1,14 @@
 import { expect, type Page, test } from '@playwright/test';
-import { doLessonTest, nextLessonPage, skipGuide } from './helpers';
+import { doLessonTest, nextLessonPage, readLessonsLong, skipGuide } from './helpers';
 import { ciTimes } from './support';
 
 test.use({ locale: 'en-US' });
+
+// These read a lesson whole at its own address, as a game that reads its lessons long
+// does (D379); the short form is replies.spec.ts's.
+test.beforeEach(async ({ context }) => {
+  await readLessonsLong(context);
+});
 
 test('a lesson turns its pages, theory first, and Try it opens the level, its editor its own', async ({
   page,
@@ -39,6 +45,7 @@ for (const [locale, tryIt, goOn] of [
     browser,
   }) => {
     const context = await browser.newContext({ locale });
+    await readLessonsLong(context);
     const page = await context.newPage();
     // The lesson drawn before its pages are counted, so that a slow load is not
     // taken for its last page.
@@ -80,6 +87,7 @@ for (const [locale, title, pageTwo, tryIt, goOn] of [
     browser,
   }) => {
     const context = await browser.newContext({ locale });
+    await readLessonsLong(context);
     const page = await context.newPage();
     await page.goto('/play/#lesson/the-right-place');
     await expect(page.locator('.lesson-page h1')).toHaveText(title);
@@ -157,6 +165,7 @@ test('a lesson read shows as done on the map, and opens its level', async ({ pag
 
 test('a lesson in Spanish', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'es-ES' });
+  await readLessonsLong(context);
   const page = await context.newPage();
   await page.goto('/play/#lesson/words');
   await expect(page.locator('.lesson-page h1')).toHaveText('Palabras');
@@ -376,6 +385,7 @@ test.describe('a page runs its code (D142)', () => {
 
   test('a walk is said in Spanish too, and a walk back says it came back (D180)', async ({ browser }) => {
     const context = await browser.newContext({ locale: 'es-ES' });
+    await readLessonsLong(context);
     const page = await context.newPage();
     await page.goto('/play/#lesson/if');
     await nextLessonPage(page);
@@ -395,6 +405,7 @@ test.describe('a page runs its code (D142)', () => {
 
   test('its button says Run in Spanish too', async ({ browser }) => {
     const context = await browser.newContext({ locale: 'es-ES' });
+    await readLessonsLong(context);
     const page = await context.newPage();
     await page.goto('/play/#lesson/where-i-am');
     await expect(page.locator('.lesson-page')).toBeVisible();
@@ -438,6 +449,7 @@ test.describe("a lesson's page is passed by trying it (D354)", () => {
       browser,
     }) => {
       const context = await browser.newContext({ locale });
+      await readLessonsLong(context);
       const page = await context.newPage();
       await page.goto('/play/#lesson/a-name-for-a-value');
       await expect(page.locator('.lesson-page')).toBeVisible();

@@ -426,6 +426,8 @@
     "page": "Page {n} of {total}",
     "try": "Try it",
     "go_on": "Go on",
+    "play": "Let's play!",
+    "whole": "Read the whole lesson",
     "not_found": "There is no lesson called “{id}”.",
     "ended_quiet": "The program ended, and it printed nothing.",
     "moved": "The wizard has moved {steps}.",

@@ -161,7 +161,8 @@ test("the first level has the lists, wizard alone in Tienes (D375); a lesson's c
   await page.keyboard.type('.');
   await expect(page.locator('.cm-tooltip-autocomplete')).toBeVisible();
   await page.locator('.workbench').screenshot({ path: `${SHOTS}the-gate.png` });
-  await page.goto('/play/#lesson/a-name-for-a-value');
+  // The whole lesson, whose first page has a block to run (D379).
+  await page.goto('/play/#lesson/a-name-for-a-value/whole');
   await expect(page.locator('.lesson-run')).toHaveCount(1);
   await expect(page.locator('#program-lists')).toHaveCount(0);
 });

@@ -426,6 +426,8 @@
     "page": "Página {n} de {total}",
     "try": "Probar",
     "go_on": "Seguir",
+    "play": "¡A jugar!",
+    "whole": "Leer la lección entera",
     "not_found": "No hay ninguna lección llamada «{id}».",
     "ended_quiet": "El programa ha terminado, y no ha escrito nada.",
     "moved": "{El mago|La maga} se ha movido {steps}.",

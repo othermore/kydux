@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """A chapter's walkthrough as one document for the owner to read and write on: every
 story step, with the pictures taken while its acts play before its own, every lesson
-page, each level's card, start, route tick by tick and won card
-in its first way (D216), and the check sheets of its scenes, from the pictures
+page (a lesson's short form, where it has one, as a new game reads it, D379), each
+level's card, start, route tick by tick and won card in its first way (D216), and the
+check sheets of its scenes, from the pictures
 e2e/walkthrough.spec.ts takes (`npm run walkthrough -- <chapter>` runs both), with a
 **Comentarios:** line under every picture. A level with ways says under its card what
 changes each time and what its card says when this time is different; with --all-ways,
@@ -121,7 +122,11 @@ class Document:
 
     def lesson(self, lesson_id: str) -> None:
         self.counts["lesson"] += 1
-        markdown = (self.content / "lessons" / lesson_id / "es.md").read_text(encoding="utf-8")
+        # A new game reads its lessons short (D379): a lesson's short form, where it has
+        # one, is its one page.
+        folder = self.content / "lessons" / lesson_id
+        short = folder / "short.es.md"
+        markdown = (short if short.is_file() else folder / "es.md").read_text(encoding="utf-8")
         title = markdown.splitlines()[0].lstrip("# ").strip()
         pages = markdown.split("\n---\n")
         self.lines.append(f"## Lección {self.counts['lesson']}: {title} (`lesson:{lesson_id}`)\n")

@@ -33,7 +33,8 @@ read, and only `npm run walkthrough -- <chapter>` runs it (`docs/dev/dev-environ
 `loop.spec.ts` walks the whole game once in each language. It opens the site
 fresh on the welcome page, starts playing into the story's opening, makes a
 wizard, reads the story page at the
-gate and the first lesson, sees the first step of the screen's guide, fails
+gate and the first lesson, short as a new game reads it (D379), sees the first
+step of the screen's guide, fails
 the gate once, sees the first step of the guide of a failed run and skips it,
 asks for a hint, wins, goes on to the next lesson, and opens the map and the
 settings. It walks as a new child does, so it turns the later steps of the
@@ -47,7 +48,7 @@ per language, numbered in the order they were taken:
 app/e2e/shots/en/01-welcome.png
 app/e2e/shots/en/02-opening.png
 ...
-app/e2e/shots/es/20-settings.png
+app/e2e/shots/es/18-settings.png
 ```
 
 Git ignores the folder. Each run of the loop replaces it, so the shots are

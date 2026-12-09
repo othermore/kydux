@@ -6,7 +6,8 @@
 // page's test (D354): `python try`, the block run; `python try change`, a code other
 // than the given one run; `python try rename`, the given variable renamed in a run with
 // no error; `python try rename error`, that and a run ended on an unknown name. A fence
-// with other words is plain code.
+// with other words is plain code. A lesson may have a short form, short.<lang>.md (D379):
+// its title and one page, read before the level in a game that reads its lessons short.
 
 import { fallbackLanguage, forWizard, type Language } from '../i18n';
 import { contentUrl } from './address';
@@ -22,6 +23,8 @@ export interface Lesson {
   tryCode: string | null;
   /** Who teaches the lesson: a character of story.md (D67). */
   speaker?: string;
+  /** The short form's one page, its title first (D379, D386), where the lesson has one. */
+  short?: string;
 }
 
 export class LessonNotFound extends Error {
@@ -91,13 +94,20 @@ async function fetched(url: string, kind: 'json' | 'text'): Promise<string | nul
   return response.text();
 }
 
-export async function loadLesson(id: string, lang: Language): Promise<Lesson> {
+/** A lesson in a language; with `short`, where the course says it has one, its short
+ * form too (D379). */
+export async function loadLesson(id: string, lang: Language, short = false): Promise<Lesson> {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) throw new LessonNotFound(id);
   const lessonUrl = (file: string) => contentUrl(`lessons/${id}/${file}`);
-  const about = await fetched(lessonUrl('lesson.json'), 'json');
+  const inLanguage = async (name: string) =>
+    (await fetched(lessonUrl(`${name}${lang}.md`), 'text')) ??
+    (await fetched(lessonUrl(`${name}${fallbackLanguage}.md`), 'text'));
+  const [about, markdown, shortMarkdown] = await Promise.all([
+    fetched(lessonUrl('lesson.json'), 'json'),
+    inLanguage(''),
+    short ? inLanguage('short.') : Promise.resolve(null),
+  ]);
   if (!about) throw new LessonNotFound(id);
-  const markdown =
-    (await fetched(lessonUrl(`${lang}.md`), 'text')) ?? (await fetched(lessonUrl(`${fallbackLanguage}.md`), 'text'));
   if (markdown === null) throw new LessonNotFound(id);
   const { teaches, speaker } = JSON.parse(about) as { teaches?: string[]; speaker?: string };
   // The wizard's words go in before the pages are cut (D37).
@@ -106,5 +116,6 @@ export async function loadLesson(id: string, lang: Language): Promise<Lesson> {
     teaches: teaches ?? [],
     ...readLesson(forWizard(markdown)),
     ...(typeof speaker === 'string' ? { speaker } : {}),
+    ...(shortMarkdown !== null ? { short: forWizard(shortMarkdown).trim() } : {}),
   };
 }

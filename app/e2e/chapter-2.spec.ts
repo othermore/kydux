@@ -8,7 +8,7 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { expect, type Page, test } from '@playwright/test';
-import { MARTA, type SeededWizard, seedWizard, storyNext } from './helpers';
+import { MARTA, readLessonsLong, type SeededWizard, seedWizard, storyNext } from './helpers';
 import { ciTimes } from './support';
 
 const SHOTS = fileURLToPath(new URL('./shots/chapter-2/', import.meta.url));
@@ -519,6 +519,8 @@ test.describe('the lessons run plain Python on their pages (D170)', () => {
       browser,
     }) => {
       const context = await browser.newContext({ locale, viewport: { width: 1280, height: 800 } });
+      // The whole lesson, as a game that reads long reads it (D379).
+      await readLessonsLong(context);
       const page = await context.newPage();
       await page.goto('/play/#lesson/a-name-for-a-value');
       await expect(page.locator('.lesson-page')).toBeVisible();
@@ -538,6 +540,7 @@ test.describe('the lessons run plain Python on their pages (D170)', () => {
   }
 
   test('counting with variables adds two variables into a third (D133)', async ({ page }) => {
+    await readLessonsLong(page);
     await page.goto('/play/#lesson/counting-with-names');
     await expect(page.locator('.lesson-page')).toBeVisible();
     expect(await printed(page)).toBe('7');

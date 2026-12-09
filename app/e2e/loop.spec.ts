@@ -1,5 +1,5 @@
 // The whole loop as a child walks it, in each language (D39): a fresh visit,
-// the wizard made, a lesson read, its level failed once and the guide of a failed run
+// the wizard made, a lesson read short, its level failed once and the guide of a failed run
 // (D376), a hint, the level won, the next lesson, the map and the settings. Each step is
 // asserted, as in the other specs, and photographed into e2e/shots/<lang>/, which git
 // ignores: the screenshots are the reviewer's eyes between the owner's own trials.
@@ -99,15 +99,13 @@ for (const [lang, words] of Object.entries(WORDS)) {
     await shoot(page, 'nuri-teaches');
     await page.locator('#story-go-on').click();
 
-    // The first lesson, page by page.
+    // The first lesson, read short as a new game reads it (D379): its one page, the
+    // whole lesson one press away.
     await expect(page.locator('.lesson-page h1')).toHaveText(words.lesson);
-    await shoot(page, 'lesson-first-page');
-    await nextLessonPage(page);
-    await shoot(page, 'lesson-second-page');
-    await nextLessonPage(page);
-    await shoot(page, 'lesson-last-page');
+    await expect(page.locator('#lesson-whole')).toBeVisible();
+    await shoot(page, 'lesson-short');
 
-    // Try it: the gate. The first time, the screen's guide comes first (D68, D258): its
+    // Its block run, and on: the gate. The first time, the screen's guide comes first (D68, D258): its
     // first step, then skipped; then the start card with the friend's words, the editor
     // empty (D63).
     await nextLessonPage(page);

@@ -54,7 +54,6 @@ import { pictured } from './ui/pictured';
 import type { Screen } from './ui/screen';
 import type { StoryJoin, StoryScreenParts } from './ui/story';
 import { askNextTip, tipsOf, type Wait, waitingView } from './ui/waiting';
-import { debugging } from './engine/debugging';
 import { lookOf } from './engine/looks';
 import { listenForMusic, music } from './engine/music';
 import { setMuted } from './engine/sfx';
@@ -65,6 +64,7 @@ import { themesScreen } from './ui/themes';
 import { wizardScreen } from './ui/wizard';
 import { contentUrl } from './content/address';
 import { welcomeAddress } from './welcome/address';
+import { parseRoute, type Route, routeKey } from './route';
 
 let screen: Screen | null = null;
 /** The address of the screen shown, so that a hash change to it again is ignored. */
@@ -94,35 +94,6 @@ function python(): Runtime {
 }
 /** The last address shown that was not the settings, where their Back goes. */
 let beforeSettings = '#start';
-
-type Route =
-  | { name: 'start' }
-  | { name: 'map' }
-  | { name: 'settings' }
-  | { name: 'wizard' }
-  | { name: 'music' }
-  | { name: 'level'; id: string }
-  | { name: 'lesson'; id: string; from?: string }
-  | { name: 'story'; id: string };
-
-/** The screen the address names; the start screen for an address that names none. */
-function parseRoute(hash: string): Route {
-  const level = /^#level\/(.+)$/.exec(hash);
-  if (level) return { name: 'level', id: decodeURIComponent(level[1] ?? '') };
-  // A lesson read again from a level, #lesson/<id>/from/<level>, goes back to it (D71).
-  const lesson = /^#lesson\/([^/]+)(?:\/from\/(.+))?$/.exec(hash);
-  if (lesson) {
-    const id = decodeURIComponent(lesson[1] ?? '');
-    return lesson[2] ? { name: 'lesson', id, from: decodeURIComponent(lesson[2]) } : { name: 'lesson', id };
-  }
-  const story = /^#story\/(.+)$/.exec(hash);
-  if (story) return { name: 'story', id: decodeURIComponent(story[1] ?? '') };
-  if (hash === '#map') return { name: 'map' };
-  if (hash === '#settings') return { name: 'settings' };
-  if (hash === '#wizard') return { name: 'wizard' };
-  if (hash === '#music' && debugging()) return { name: 'music' };
-  return { name: 'start' };
-}
 
 /** A title from the course, in the language now set or the fallback, made for the
  * wizard (D37); null when the course has none. */
@@ -272,25 +243,39 @@ async function familiarKnown(): Promise<void> {
   speakOfTheFamiliar();
 }
 
-async function showLesson(content: HTMLElement, id: string, key: string, from?: string): Promise<void> {
+async function showLesson(
+  content: HTMLElement,
+  wanted: Extract<Route, { name: 'lesson' }>,
+  key: string,
+): Promise<void> {
+  const { id, from, whole, page } = wanted;
   await familiarKnown();
   try {
-    const [lesson, course, { lessonScreen }, { createEditor }] = await Promise.all([
-      loadLesson(id, currentLanguage()),
-      loadCourse(),
+    // The lesson's short form is read where the course says it has one (D379).
+    const [[course, lesson], { lessonScreen }, { createEditor }] = await Promise.all([
+      loadCourse().then(async (course) => {
+        const short = course.shorts?.includes(id) ?? false;
+        return [course, await loadLesson(id, currentLanguage(), short)] as const;
+      }),
       import('./ui/lesson'),
       import('./editor/editor'),
     ]);
     if (shownRoute !== key) return;
+    const short = course.shorts?.includes(id) ?? false;
     show(
       content,
       lessonScreen({
         lesson,
         label: () => itemLabel(course, `lesson:${id}`),
         next: next(course, `lesson:${id}`),
-        // Read again from a level, the lesson goes back to it (D71).
+        // Read again from a level, the lesson goes back to it (D71), at the page a reply
+        // links to (D380).
         ...(from ? { backTo: `#level/${from}` } : {}),
-        reload: () => loadLesson(id, currentLanguage()),
+        ...(page !== undefined ? { page } : {}),
+        // The lesson's own address shows its short form in a game that reads short (D379).
+        short: !whole && !from && lesson.short !== undefined && progress.lessonLength() === 'short',
+        whole: `#lesson/${id}/whole`,
+        reload: () => loadLesson(id, currentLanguage(), short),
         ...lessonRunner(course, id, createEditor),
       }),
     );
@@ -770,10 +755,7 @@ function route(): void {
   // hashchange to route the story a second time while it loads.
   if (location.hash === '' && newcomer()) history.replaceState(history.state, '', OPENING);
   const wanted = parseRoute(location.hash);
-  const key =
-    wanted.name === 'level' || wanted.name === 'lesson' || wanted.name === 'story'
-      ? `${wanted.name}/${wanted.id}${wanted.name === 'lesson' && wanted.from ? `/from/${wanted.from}` : ''}`
-      : wanted.name;
+  const key = routeKey(wanted);
   // The settings come back to the address shown, whoever built its screen: a story joined
   // in place takes its address with no screen built (D320).
   if (wanted.name !== 'settings') beforeSettings = location.hash || '#start';
@@ -852,7 +834,7 @@ function route(): void {
     wanted.name === 'level'
       ? showLevel(content, wanted.id, key)
       : wanted.name === 'lesson'
-        ? showLesson(content, wanted.id, key, wanted.from)
+        ? showLesson(content, wanted, key)
         : wanted.name === 'story'
           ? showStory(content, wanted.id, key)
           : wanted.name === 'map'

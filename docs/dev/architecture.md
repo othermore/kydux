@@ -6228,3 +6228,78 @@ one overturns stays, marked as superseded.
   that writes the whole line of a find, which would write for the child the step chapter
   2 teaches, with a variable's name not chosen by them; and a word written where the
   cursor is whatever stands around it.
+- **D376 — The guide tells at a first failed run what a failed run needs, in a new game
+  alone.** Decided 2026-12-01 by the owner (*la primera vez que un niño que está jugando
+  (en una partida nueva, en partidas ya creadas no debemos hacerlo) y falla (es decir,
+  ejecuta y no logra los objetivos) debería mostrarse un tutorial*; *si estos elementos
+  se enseñan en ese tutorial inicial, los quitamos de ahí. Así reducimos la cantidad de
+  información al principio*). The screen's guide (D68) is two lists of steps in
+  `ui/guide.ts`. The first guide, `FIRST_STEPS`, is what a child needs before a first
+  line: the scene, the goals, the editor, *Run*, the notebook, the level's card, and how
+  one learns here. The later steps, `LATER_STEPS`, are told when the game first has a
+  use for them, over the screen as it stands, by the same card and the same lit parts.
+  Four are a failed run's: `again` lights the answer and *Run*, and says that the game
+  tells there what happened and that each *Run* starts the level from its beginning and
+  runs the program whole; `restart` lights *Restart* and *Original* and says what each
+  puts back (D351); `timeline` lights the bar under the scene, which shows the run step
+  by step, forwards and backwards; `hint` lights *Hint* and says its price. They open as
+  one guide when a run's answer is first shown and the run ended without winning
+  (`incomplete`, `too_many_ticks`, `interrupted`, `caught`, `error`), those the game has
+  not seen yet: `timeline` only when the run can be looked at (`canSeek`: a line that
+  cannot be read plays nothing), `hint` only while the button is offered; a step left out
+  stays unseen and comes at a later failed run, alone when it is the last. While the
+  guide is open nothing runs. A guide of one step shows no count and no *Skip*. The saved
+  game keeps the later steps seen (`Progress.guides`, marked as the guide closes, however
+  it closes), and a game that saw the first guide before these steps were kept has seen
+  them all: such a child has pressed those buttons for weeks. *Show me the screen* (D248)
+  plays the first guide alone. A key of the browser that no setting shows
+  (`kydux.guides-off`) keeps the later steps from opening, for the specs, which fail
+  runs on purpose (as D214 keeps the tips from them). The words are Gemini's, in
+  `content/guide/text.<lang>.json`, held to the two lists by `tools/i18n_check.py`. Rules
+  out the later steps in a game already begun; a step about a part that cannot be used
+  at that moment; a guide at a run the child stopped, or at one that won; and a button
+  that plays the later steps again, each being about a moment.
+- **D377 — The two lists are told at the first name that does not exist.** Decided
+  2026-12-01 by the owner (*la primera vez que un niño intenta usar un objeto que no
+  existe, se le lanza un tutorial explicando la zona de lo que tienes y lo que no tienes
+  pero puedes encontrar. Así antes de eso no se cuenta*; *si lo que ponen no se llama key
+  sino cualquier nombre (porque las variables pueden tener cualquier nombre) también hay
+  que avisar*). Two of the later steps of D376 are the lists' (D346, D375): `have` lights
+  *Tienes* and says that the program used a name it does not have, that the box shows
+  what it has, each thing with its name, and that a name pressed is written in the
+  program, a dot after it offering what it can do; `to_find` lights *Por encontrar* and
+  says that those things are the level's to find, each with its word, and that a thing
+  found and kept in a variable of the child's own naming stands in *Tienes* from then on.
+  They open at a run that fails on a name the program does not have, whatever the name:
+  the world's `unknown_name`, and `search_word` and `search_word_kept`, a search word
+  written as a name (D349). `to_find` is told only where the level shows that list, so a
+  game meets `have` in chapter 1 and `to_find` from chapter 2 on. When these steps and a
+  failed run's are both due, these come, and the others wait for the next failed run: the
+  name is what that answer is about. The first guide has no step for the lists. Rules
+  out telling the lists before a child has a name to look for, and a step for a list the
+  level does not show.
+- **D378 — A member asked of an object that lacks it is answered with who has it.**
+  Decided 2026-12-01 by the owner (*el error que se diga cuando un niño intenta usar un
+  método sobre un objeto y ese objeto no tiene ese método, si ese método es un método
+  válido de otro objeto, el mensaje debe decir "has intentado usar XX sobre YY, pero YY
+  no tiene ese método. Ese método está en A, B, C" (donde A, B, y C son cosas que tienes
+  o que puedes tener)*). The world says the object by the name the program wrote before
+  the dot, read from the failing line (`k` for a key kept as `k`, `x` inside
+  `for x in xs`), and by the object's own name when the line writes no plain name; an
+  attribute missing from any other value (a list, a number) carries that name too
+  (`unknown_action` and `no_attribute`, both with `object` and `name`, D22). The page
+  looks for the member among what the level's two lists hold (`membersElsewhere`,
+  `ui/elsewhere.ts`): the names of *Tienes*, what the level gives and the program's
+  variables, the object itself left out; the variables that keep a list, whose elements
+  have it (*cada elemento de `bs`*, also when the list itself was asked); and the kinds
+  of *Por encontrar* (*lo que encuentres con `"key"`*). With an owner, the answer is the
+  owner's sentence, the owners in that order, and, when none of them is in the program
+  yet, a closing sentence: find it first, keep it in a variable, and write that variable
+  before the dot. With none, the answer is D22's, with its suggestion. A member is a
+  method or an attribute by its owner (`open` is a door's method and a hole's attribute):
+  when any owner has it as a method, the answer names those; otherwise it is said as an
+  attribute read. One rule answers every method: `reveal` and `open` asked of the wizard
+  have no answer of their own, and a level with no door never says that `open` is the
+  door's. Rules out naming an owner the level does not hold; the wizard's position as an
+  owner; and this answer for a familiar's missing method (D271) or in a lesson's code
+  box, which has no lists.

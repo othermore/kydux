@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { initLanguage } from '../i18n';
+import type { Elsewhere } from './elsewhere';
 import { explanationText, type Outcome, outcomeCard, outcomeText } from './outcome';
 
 const english = { languages: ['en'], storage: null };
@@ -139,19 +140,114 @@ describe("a first variable's mistakes (D349)", () => {
     );
   });
 
-  it('says whose method reveal and open are, with no suggestion', () => {
+  it('says a search word kept in a variable in the child\'s words, with no suggestion', () => {
     initLanguage(spanish);
-    const said = (kind: string, params: Record<string, string> = {}) =>
-      outcomeText({ kind: 'error', error: { type: 'AttributeError', message: '', line: 2, explanation: { kind, params } } });
-    expect(said('reveal_of_wizard_kept', { variable: 'tesoro' })).toBe(
-      '`reveal` no es un método de `wizard`: es un método de la cosa que quieres hacer brillar. Escribe delante del punto la variable donde la guardaste, como en `tesoro.reveal()`. (línea 2)',
-    );
-    expect(said('open_of_wizard')).toBe(
-      '`open` no es un método de `wizard`: es un método de la puerta. Escribe delante del punto la variable de la puerta. (línea 2)',
-    );
-    expect(said('search_word_kept', { name: 'book', variable: 'tesoro' })).toBe(
+    const error = {
+      type: 'NameError',
+      message: '',
+      line: 2,
+      explanation: { kind: 'search_word_kept', params: { name: 'book', variable: 'tesoro' } },
+    };
+    expect(outcomeText({ kind: 'error', error })).toBe(
       'Aquí no hay nada que se llame `book`. Lo que encontraste con la palabra "book" lo guardaste en `tesoro`: usa esa variable. (línea 2)',
     );
+  });
+});
+
+describe('a member an object lacks, said with who has it (D378)', () => {
+  /** The answer to a member `name` asked of `object`, of `kind`, where `found` says who has it. */
+  const answer = (found: Elsewhere | null, kind = 'unknown_action', params: Record<string, string> = {}) => {
+    const explanation = { kind, params: { object: 'wizard', name: 'open', ...params } };
+    const error = { type: 'AttributeError', message: '', line: 2, explanation };
+    return outcomeText({ kind: 'error', error }, undefined, {}, () => found);
+  };
+  const owners = (have: string[], lists: string[] = [], toFind: string[] = []): Elsewhere => ({
+    kind: 'action',
+    have,
+    lists,
+    toFind,
+  });
+
+  it('names one owner of each sort, in Spanish', () => {
+    initLanguage(spanish);
+    expect(answer(owners(['door']))).toBe(
+      'Has intentado usar `open` sobre `wizard`, pero `wizard` no tiene ese método. Ese método está en `door`. (línea 2)',
+    );
+    expect(answer(owners([], ['bs']), 'unknown_action', { object: 'bs', name: 'untie' })).toBe(
+      'Has intentado usar `untie` sobre `bs`, pero `bs` no tiene ese método. Ese método está en cada elemento de `bs`. (línea 2)',
+    );
+    expect(answer(owners([], [], ['door']))).toBe(
+      'Has intentado usar `open` sobre `wizard`, pero `wizard` no tiene ese método. Ese método está en lo que encuentres con `"door"`. ' +
+        'Primero encuéntralo y guárdalo en una variable; después, escribe esa variable seguida de un punto. (línea 2)',
+    );
+  });
+
+  it('joins two and three owners, what the program has first, in both languages', () => {
+    initLanguage(spanish);
+    expect(answer(owners(['door'], [], ['key']), 'unknown_action', { name: 'reveal' })).toBe(
+      'Has intentado usar `reveal` sobre `wizard`, pero `wizard` no tiene ese método. Ese método está en `door` y lo que encuentres con `"key"`. (línea 2)',
+    );
+    expect(answer(owners(['door', 'k'], ['ks'], ['book']), 'unknown_action', { name: 'reveal' })).toBe(
+      'Has intentado usar `reveal` sobre `wizard`, pero `wizard` no tiene ese método. ' +
+        'Ese método está en `door`, `k`, cada elemento de `ks` y lo que encuentres con `"book"`. (línea 2)',
+    );
+    initLanguage(english);
+    expect(answer(owners(['door'], [], ['key']), 'unknown_action', { name: 'reveal' })).toBe(
+      'You tried to use `reveal` on `wizard`, but `wizard` does not have that method. That method belongs to `door` and what you find with `"key"`. (line 2)',
+    );
+    expect(answer(owners([], ['bs'], []), 'no_attribute', { object: 'bs', name: 'untie' })).toBe(
+      'You tried to use `untie` on `bs`, but `bs` does not have that method. That method belongs to each element of `bs`. (line 2)',
+    );
+    expect(answer(owners([], [], ['door', 'key']))).toBe(
+      'You tried to use `open` on `wizard`, but `wizard` does not have that method. That method belongs to what you find with `"door"` and what you find with `"key"`. ' +
+        'First find it and keep it in a variable; then write that variable followed by a dot. (line 2)',
+    );
+  });
+
+  it("says an attribute's sentence for an attribute, in both languages", () => {
+    const hole: Elsewhere = { kind: 'attribute', have: ['hole'], lists: [], toFind: [] };
+    initLanguage(spanish);
+    expect(answer(hole)).toBe(
+      'Has intentado leer `open` de `wizard`, pero `wizard` no tiene ese atributo. Ese atributo está en `hole`. (línea 2)',
+    );
+    initLanguage(english);
+    expect(answer(hole)).toBe(
+      'You tried to read `open` from `wizard`, but `wizard` does not have that attribute. That attribute belongs to `hole`. (line 2)',
+    );
+  });
+
+  it('says no suggestion after the owners', () => {
+    initLanguage(english);
+    expect(answer(owners(['door']), 'unknown_action', { suggestion: 'opn' })).toBe(
+      'You tried to use `open` on `wizard`, but `wizard` does not have that method. That method belongs to `door`. (line 2)',
+    );
+  });
+
+  it("says today's words and suggestion with no owner, or with no one to ask", () => {
+    initLanguage(spanish);
+    const today = '`wizard` no tiene ningún método llamado `opn`. ¿Querías decir `open`? (línea 2)';
+    expect(answer(null, 'unknown_action', { name: 'opn', suggestion: 'open' })).toBe(today);
+    const error = {
+      type: 'AttributeError',
+      message: '',
+      line: 2,
+      explanation: { kind: 'unknown_action', params: { object: 'wizard', name: 'opn', suggestion: 'open' } },
+    };
+    expect(outcomeText({ kind: 'error', error })).toBe(today);
+    expect(answer(null, 'no_attribute', { object: 'pasos', name: 'move_up' })).toBe(
+      'Este objeto no tiene nada que se llame `move_up`. (línea 2)',
+    );
+  });
+
+  it('asks only of a member said with its object and its name', () => {
+    initLanguage(english);
+    const asked: string[] = [];
+    const error = { type: 'AttributeError', message: '', line: 1, explanation: { kind: 'no_attribute', params: { name: 'open' } } };
+    outcomeText({ kind: 'error', error }, undefined, {}, (object, name) => {
+      asked.push(`${object}.${name}`);
+      return null;
+    });
+    expect(asked).toEqual([]);
   });
 });
 

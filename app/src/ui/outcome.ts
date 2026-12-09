@@ -1,11 +1,14 @@
 // What a run came to, said to the child: a card under the editor. An outcome
 // is data; the card says it in the language of the moment. The card folds to its first
 // words by a button at its corner, and the answer of another run comes unfolded (D363).
+// A member an object lacks is answered with who has it, where the screen says (D378).
 
+import { searchWord } from '../editor/variables';
 import { blockedText, toldText, toldWhole } from '../engine/words';
-import { t } from '../i18n';
+import { currentLanguage, t } from '../i18n';
 import type { ErrorInfo, Explanation } from '../runtime/protocol';
 import { element } from './dom';
+import type { Elsewhere } from './elsewhere';
 import { foldButton } from './fold';
 import { withCode } from './words';
 
@@ -47,13 +50,7 @@ export function explanationText(explanation: Explanation, own: Record<string, st
         return t('error.unknown_action', p);
       case 'unknown_name':
         return t('error.unknown_name', p);
-      // A first variable's mistakes, in the child's words (D349).
-      case 'reveal_of_wizard_kept':
-        return t('error.reveal_of_wizard_kept', p);
-      case 'reveal_of_wizard':
-        return t('error.reveal_of_wizard', p);
-      case 'open_of_wizard':
-        return t('error.open_of_wizard', p);
+      // A search word written as a variable, in the child's words (D349).
       case 'search_word_kept':
         return t('error.search_word_kept', p);
       case 'search_word':
@@ -119,6 +116,34 @@ export function explanationText(explanation: Explanation, own: Record<string, st
   return 'suggestion' in p ? `${said} ${t('error.suggestion', p)}` : said;
 }
 
+/** Who has a member the program asked of an object that lacks it, as the screen
+ * answers it (D378); null where it knows of no owner. */
+export type ElsewhereOf = (object: string, name: string) => Elsewhere | null;
+
+/** Who has the member an error's answer is about (D378): for a member an object lacks
+ * (`unknown_action`, `no_attribute`) said with its object and name, what `elsewhere`
+ * answers; null for any other answer, and with no `elsewhere`. */
+export function answeredElsewhere(explanation: Explanation, elsewhere?: ElsewhereOf): Elsewhere | null {
+  const { object, name } = explanation.params;
+  if (!elsewhere || (explanation.kind !== 'unknown_action' && explanation.kind !== 'no_attribute')) return null;
+  return typeof object === 'string' && typeof name === 'string' ? elsewhere(object, name) : null;
+}
+
+/** The owner's sentence (D378): what was tried on what, and where that member is, the
+ * names of Tienes, then each list's elements, then what a search word finds; and, where
+ * none of them is in the program yet, to find it and keep it first. */
+function elsewhereText(explanation: Explanation, found: Elsewhere): string {
+  const owners = [
+    ...found.have.map((name) => `\`${name}\``),
+    ...found.lists.map((list) => t('error.owner_each', { list })),
+    ...found.toFind.map((kind) => t('error.owner_found', { word: searchWord(kind) })),
+  ];
+  const { object, name } = explanation.params as { object: string; name: string };
+  const params = { name, object, owners: new Intl.ListFormat(currentLanguage(), { type: 'conjunction' }).format(owners) };
+  const said = found.kind === 'action' ? t('error.method_elsewhere', params) : t('error.attribute_elsewhere', params);
+  return found.have.length === 0 && found.lists.length === 0 ? `${said} ${t('error.find_it_first')}` : said;
+}
+
 /** The game's advice in the child's words (D349). */
 export function adviceText(advice: Explanation): string {
   switch (advice.kind) {
@@ -133,15 +158,21 @@ export function adviceText(advice: Explanation): string {
 
 /** What the card says: first, when the run's way is not the one on the screen before
  * it, the level's words for what is different this time, on a line of their own
- * (D204); last, on a line of its own, the game's advice (D349). */
-export function outcomeText(outcome: Outcome, different?: string, own: Record<string, string> = {}): string {
-  const said = outcomeWords(outcome, own);
+ * (D204); last, on a line of its own, the game's advice (D349). A member an object lacks
+ * is said with who has it where `elsewhere` knows (D378). */
+export function outcomeText(
+  outcome: Outcome,
+  different?: string,
+  own: Record<string, string> = {},
+  elsewhere?: ElsewhereOf,
+): string {
+  const said = outcomeWords(outcome, own, elsewhere);
   const advised = outcome.advice ? adviceText(outcome.advice) : '';
   const words = advised ? `${said}\n${advised}` : said;
   return outcome.changed && different ? `${different}\n${words}` : words;
 }
 
-function outcomeWords(outcome: Outcome, own: Record<string, string> = {}): string {
+function outcomeWords(outcome: Outcome, own: Record<string, string> = {}, elsewhere?: ElsewhereOf): string {
   switch (outcome.kind) {
     case 'won':
       return t('outcome.won');
@@ -168,7 +199,8 @@ function outcomeWords(outcome: Outcome, own: Record<string, string> = {}): strin
     case 'error': {
       const { type, message, line, explanation } = outcome.error;
       if (explanation) {
-        const text = explanationText(explanation, own);
+        const found = answeredElsewhere(explanation, elsewhere);
+        const text = found ? elsewhereText(explanation, found) : explanationText(explanation, own);
         return line != null ? `${text}${t('error.line', { line })}` : text;
       }
       return line != null
@@ -194,10 +226,12 @@ export interface OutcomeCard {
 }
 
 /** The card; `different` gives the level's words for what is different this time, in
- * the language of the moment (D204). */
+ * the language of the moment (D204), and `elsewhere` who has a member an object lacks
+ * (D378). */
 export function outcomeCard(
   different: () => string | undefined = () => undefined,
   own: () => Record<string, string> = () => ({}),
+  elsewhere?: ElsewhereOf,
 ): OutcomeCard {
   const text = element('p', { className: 'outcome-text' });
   // Python that could not start needs the page loaded again.
@@ -242,7 +276,7 @@ export function outcomeCard(
       if (outcome !== current || !foldable) folded = false;
       current = outcome;
       lastPrinted = printed;
-      text.replaceChildren(...withCode(outcomeText(outcome, different(), own())));
+      text.replaceChildren(...withCode(outcomeText(outcome, different(), own(), elsewhere)));
       printedLabel.textContent = t('outcome.printed');
       printedText.textContent = printed.replace(/\n$/, '');
       printedBox.hidden = printed === '';

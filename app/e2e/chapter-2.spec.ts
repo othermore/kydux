@@ -583,16 +583,25 @@ test.describe('the first variable (D343, D355)', () => {
 });
 
 /** The four levels before the lost book, and Eldra's: each wrong program, and the
- * words it ends on (D349), in Spanish. */
+ * words it ends on (D349), a method asked of the wizard with who has it (D378), in
+ * Spanish. */
 const ANSWERS: [string, string, RegExp][] = [
   ['the-reading-room', 'numbers_by_hand.py', /^Todavía no: 1 de 2 objetivos cumplidos/],
   ['the-reading-room', 'one_step_short.py', /^Todavía no/],
   ['the-reading-room', 'the_other_gap.py', /^Todavía no/],
   ['wennas-door', 'door_closed.py', /^Todavía no/],
   ['wennas-door', 'from_afar.py', /^Todavía no/],
-  ['wennas-door', 'open_of_the_wizard.py', /^`?open`? no es un método de `?wizard`?: es un método de la puerta\./],
+  [
+    'wennas-door',
+    'open_of_the_wizard.py',
+    /^Has intentado usar open sobre wizard, pero wizard no tiene ese método\. Ese método está en door\. \(línea 1\)$/,
+  ],
   ['the-fallen-book', 'never_lit.py', /^Todavía no: 1 de 2 objetivos cumplidos/],
-  ['the-fallen-book', 'reveal_of_the_wizard.py', /^reveal no es un método de wizard: .* como en treasure\.reveal\(\)\./],
+  [
+    'the-fallen-book',
+    'reveal_of_the_wizard.py',
+    /^Has intentado usar reveal sobre wizard, pero wizard no tiene ese método\. Ese método está en treasure\. \(línea 2\)$/,
+  ],
   ['the-fallen-book', 'search_word.py', /^Aquí no hay nada que se llame book\. Lo que encontraste con la palabra "book" lo guardaste en treasure: usa esa variable\./],
   [
     'the-lost-book',

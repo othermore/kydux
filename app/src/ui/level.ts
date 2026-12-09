@@ -14,6 +14,7 @@ import { checkedFamiliar, familiarTable, isPractice, keptAfter, withFamiliar } f
 import { itemHash } from '../content/course';
 import { type LoadedLevel, loadLevelText } from '../content/levels';
 import type { Editor, EditorOptions } from '../editor/editor';
+import { readVariables } from '../editor/variables';
 import { debugging } from '../engine/debugging';
 import { carriedKinds } from '../engine/layout';
 import type { Speed } from '../engine/playback';
@@ -30,6 +31,7 @@ import { type Guide, type GuideText, openGuide } from './guide';
 import { judge, type Verdict } from './stars';
 import { zoomBox } from './zoom';
 import { element } from './dom';
+import { membersElsewhere } from './elsewhere';
 import { type GoalsPanel, type GoalsShape, goalsPanel, takeShape } from './goals';
 import { clampSplit, setSplit, splitAt } from './look';
 import { type Asked, ask } from './ask';
@@ -281,10 +283,16 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
   const speedLabel = labelled(element('span', { className: 'speed-label' }), () =>
     t('level.speed'),
   );
-  // The card words a stop with the level's own words for it, as the scene does (D264).
+  // The code of the last run, which its answer is about.
+  let ranCode: string | null = null;
+  // The card words a stop with the level's own words for it, as the scene does (D264),
+  // and answers a member an object lacks with who has it, among what the two lists over
+  // the editor hold for the code that ran (D378).
   const card: OutcomeCard = outcomeCard(
     () => text.changed,
     () => text.told ?? {},
+    (object, name) =>
+      membersElsewhere(loaded.level, parts.table, readVariables(ranCode ?? editor.getDoc(), loaded.level), object, name),
   );
 
   // The camera's zoom, and Find my wizard (zoom.ts).
@@ -574,7 +582,8 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     if (!judged) runsHere -= 1;
     runsHere += 1;
     judged = false;
-    controller.run(editor.getDoc());
+    ranCode = editor.getDoc();
+    controller.run(ranCode);
   };
 
   // Hints: one more at each press, offered once a run has not won; the hints

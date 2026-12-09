@@ -39,7 +39,7 @@ import {
   openGuide,
 } from './guide';
 import { judge, type Verdict } from './stars';
-import { stuckAfter, stuckOffer } from './stuck';
+import { lostAt, stuckAfter, stuckOffer } from './stuck';
 import { zoomBox } from './zoom';
 import { element } from './dom';
 import { membersElsewhere } from './elsewhere';
@@ -807,16 +807,21 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
       shownLines = [snapshot.runningLine, snapshot.errorLine];
     }
   };
+  // Whether the run judged last shows a child who does not know what to do (D390), which
+  // the later steps asked right after it read.
+  let lostRun = false;
   // A child stuck (D383, D385): each run judged counts what it failed on, and the card
   // offers the level's lesson after two failed runs in a row that nothing answers or three
   // on the same thing, and after three that nothing answers the hint too, its button
   // ringed, while it can be had. A level with no lesson before it offers nothing.
   function judgeStuck(outcome: Outcome): void {
+    lostRun = false;
     if (outcome.kind === 'failed') return;
     const before = progress.levelProgress(loaded.id).stuck;
     const failure = outcome.kind === 'won' ? null : shownReply(outcome, elsewhere).failure;
     const stuck = stuckAfter(before, outcome.kind === 'won' ? { won: true } : { won: false, failure });
     if (stuck !== before) progress.setStuck(loaded.id, stuck);
+    lostRun = lostAt(stuck, failure);
     const offer = stuckOffer(stuck, !hint.hidden && !hint.disabled);
     const lesson = parts.lesson;
     card.offer(lesson && offer.lesson ? { lesson, hint: offer.hint } : null);
@@ -825,8 +830,9 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
 
   let stopped: (() => void)[] = [controller.onChange((snapshot) => render(snapshot))];
 
-  // The later steps of the screen's guide (D376, D377), over the screen as it stands, at a
-  // run that ended and did not win: a failed run's not seen, those its moment lets be told,
+  // The later steps of the screen's guide (D376, D377, D390), over the screen as it stands,
+  // at a run that ended and did not win: a failed run's not seen, those its moment lets be
+  // told, and the goals' at the run judgeStuck found the child not knowing what to do;
   // then, at a run that failed on a name the program does not have or was answered with
   // who has a member, the two lists'. None opens while a guide is up, or over what covers
   // the level, a card over the window, the map's window or the game's own dialog: such a
@@ -847,6 +853,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     const toFind = node.querySelector<HTMLElement>('#to-find');
     const steps = laterStepsDue({
       name,
+      lost: lostRun,
       seen: progress.laterSeen(),
       canSeek: snapshot.canSeek,
       hint: !hint.hidden && !hint.disabled,

@@ -19,57 +19,84 @@ export interface GuideStep {
   targets: readonly string[];
 }
 
-/** The first guide (D376): what a child needs before a first line. */
+/** The first guide (D376, D390): what a child needs before a first line. */
 export const FIRST_STEPS: readonly GuideStep[] = [
   { key: 'scene', targets: ['#scene'] },
-  { key: 'goals', targets: ['.goals-slot'] },
   { key: 'editor', targets: ['.editor'] },
   { key: 'run', targets: ['#run'] },
   // The button that opens the notebook, and its panel, opened for the step.
   { key: 'notebook', targets: ['#notebook-open', '#notebook'] },
-  { key: 'about', targets: ['#about'] },
   { key: 'method', targets: [] },
 ];
 
-/** The later steps, in the order of LATER_KEYS: a failed run's four (D376), then the two
- * lists' (D377). The bar of the run is told only while the run can be looked at, Hint
- * only while it is offered, and what is to find only where the level shows that list
- * (laterStepsDue). */
+/** What the step of a child who does not know what to do lights (D390): the goals box as
+ * it stands, open or folded to its heading, and the button that shows the level's card.
+ * A later step and a step of the screen's help. */
+const LOST_TARGETS: readonly string[] = ['.goals-slot', '#about'];
+
+/** The later steps, in the order of LATER_KEYS: a failed run's four (D376), the step of a
+ * child who does not know what to do (D390), then the two lists' (D377). The bar of the
+ * run is told only while the run can be looked at, Hint only while it is offered, the
+ * goals and the level's card at a second failed run in a row that nothing answers, and
+ * what is to find only where the level shows that list (laterStepsDue). */
 export const LATER_STEPS: readonly { key: LaterStep; targets: readonly string[] }[] = [
   { key: 'again', targets: ['section.outcome', '#run'] },
   { key: 'restart', targets: ['#restart', '#original'] },
   { key: 'timeline', targets: ['#timeline'] },
   { key: 'hint', targets: ['#hint'] },
+  { key: 'lost', targets: LOST_TARGETS },
   { key: 'have', targets: ['#have'] },
   { key: 'to_find', targets: ['#to-find'] },
 ];
+
+/** The screen's help (D391), asked for by a child stuck: four questions, each with the
+ * part of the screen that answers it. */
+export const HELP_STEPS: readonly GuideStep[] = [
+  { key: 'lost', targets: LOST_TARGETS },
+  { key: 'where', targets: ['#timeline'] },
+  { key: 'which', targets: ['#have', '#to-find'] },
+  // The button that opens the notebook, and its panel, opened for the step.
+  { key: 'how', targets: ['#notebook-open', '#notebook'] },
+];
+
+/** The help's steps at a run: the bar's is told only while the run can be looked at. */
+export function helpSteps(canSeek: boolean): GuideStep[] {
+  return HELP_STEPS.filter((step) => step.key !== 'where' || canSeek);
+}
 
 /** The explanations of a name the program does not have (D377): any name, and a search
  * word written as one (D349). */
 export const NAME_KINDS: readonly string[] = ['unknown_name', 'search_word', 'search_word_kept'];
 
-/** What decides the later steps a failed run opens (D376, D377). */
+/** What decides the later steps a failed run opens (D376, D377, D390). */
 export interface LaterState {
   /** The run failed on a name the program does not have, or its answer says who has a member (D378). */
   name: boolean;
+  /** The run failed on nothing the game answers, and it is the second such run in a row
+   * or a later one (D390). */
+  lost: boolean;
   seen: readonly LaterStep[];
   canSeek: boolean;
   hint: boolean;
   toFind: boolean;
 }
 
-/** The later steps a failed run opens: a failed run's not seen, those its moment lets be
- * told; where none is, the lists' not seen, at a run that failed on a name. A step left
- * out by its moment stays unseen and comes at a later failed run. */
+/** The later steps a failed run opens: a failed run's not seen and the goals' not seen,
+ * those its moment lets be told; where none is, the lists' not seen, at a run that failed
+ * on a name. A step left out by its moment stays unseen and comes at a later failed run. */
 export function laterStepsDue(state: LaterState): GuideStep[] {
-  const due = (key: LaterStep, now = true) => now && !state.seen.includes(key);
+  const now: Partial<Record<LaterStep, boolean>> = {
+    timeline: state.canSeek,
+    hint: state.hint,
+    lost: state.lost,
+    to_find: state.toFind,
+  };
+  const due = (key: LaterStep) => (now[key] ?? true) && !state.seen.includes(key);
   const step = (key: LaterStep): GuideStep => LATER_STEPS.find((later) => later.key === key) ?? { key, targets: [] };
-  const failed = (['again', 'restart', 'timeline', 'hint'] as const).filter((key) =>
-    due(key, key === 'timeline' ? state.canSeek : key === 'hint' ? state.hint : true),
-  );
+  const failed = (['again', 'restart', 'timeline', 'hint', 'lost'] as const).filter(due);
   if (failed.length > 0) return failed.map(step);
   if (!state.name) return [];
-  return (['have', 'to_find'] as const).filter((key) => due(key, key === 'to_find' ? state.toFind : true)).map(step);
+  return (['have', 'to_find'] as const).filter(due).map(step);
 }
 
 /** The key of the browser that keeps the later steps of the guide from opening (D376):

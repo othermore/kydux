@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { LATER_KEYS, type LaterStep } from '../progress/store';
-import { edgeToward, LATER_STEPS, type LaterState, laterStepsDue, placeCard } from './guide';
+import {
+  edgeToward,
+  FIRST_STEPS,
+  HELP_STEPS,
+  helpSteps,
+  LATER_STEPS,
+  type LaterState,
+  laterStepsDue,
+  placeCard,
+} from './guide';
 
 const WINDOW: [number, number] = [1000, 700];
 const CARD: [number, number] = [300, 120];
@@ -39,12 +48,26 @@ describe('the guide', () => {
   });
 });
 
-describe('the later steps of the guide (D376, D377)', () => {
+describe('the first guide (D390)', () => {
+  it('is five steps: the scene, the editor, Run, the notebook and the way to learn', () => {
+    expect(FIRST_STEPS.map((step) => step.key)).toEqual(['scene', 'editor', 'run', 'notebook', 'method']);
+  });
+
+  it('lights neither the goals nor the level\'s card', () => {
+    const lit = FIRST_STEPS.flatMap((step) => step.targets);
+    expect(lit).not.toContain('.goals-slot');
+    expect(lit).not.toContain('#about');
+  });
+});
+
+describe('the later steps of the guide (D376, D377, D390)', () => {
   const FAILED: LaterStep[] = ['again', 'restart', 'timeline', 'hint'];
   /** The keys of the steps a failed run opens, from a run that can be looked at, Hint
-   * offered, in a level that does not show what is to find. */
+   * offered, in a level that does not show what is to find, the child not found lost. */
   const due = (state: Partial<LaterState> = {}) =>
-    laterStepsDue({ name: false, seen: [], canSeek: true, hint: true, toFind: false, ...state }).map((step) => step.key);
+    laterStepsDue({ name: false, lost: false, seen: [], canSeek: true, hint: true, toFind: false, ...state }).map(
+      (step) => step.key,
+    );
 
   it("are the saved game's keys, in their order", () => {
     expect(LATER_STEPS.map((step) => step.key)).toEqual([...LATER_KEYS]);
@@ -79,12 +102,56 @@ describe('the later steps of the guide (D376, D377)', () => {
   it('open nothing at a run with no name, or with every step seen', () => {
     expect(due({ seen: FAILED, toFind: true })).toEqual([]);
     expect(due({ name: true, seen: [...LATER_KEYS], toFind: true })).toEqual([]);
+    expect(due({ lost: true, seen: [...LATER_KEYS] })).toEqual([]);
+  });
+
+  it("open the goals' alone at a child found lost, with the failed run's seen", () => {
+    expect(due({ lost: true, seen: FAILED })).toEqual(['lost']);
+    expect(due({ lost: true, seen: FAILED, name: true, toFind: true })).toEqual(['lost']);
+  });
+
+  it("open the goals' after a failed run's step still to be seen that its moment lets be told", () => {
+    expect(due({ lost: true, seen: ['again', 'restart', 'hint'] })).toEqual(['timeline', 'lost']);
+    expect(due({ lost: true, seen: ['again', 'restart', 'timeline'] })).toEqual(['hint', 'lost']);
+    expect(due({ lost: true })).toEqual([...FAILED, 'lost']);
+  });
+
+  it("open no goals' at a child not found lost, nor once they are seen", () => {
+    expect(due({ seen: FAILED })).toEqual([]);
+    expect(due({ seen: [...FAILED, 'lost'], lost: true })).toEqual([]);
+    expect(due({ name: true, seen: [...FAILED, 'lost'], lost: true })).toEqual(['have']);
+  });
+
+  it("open the lists' as they do where the goals' are not due", () => {
+    expect(due({ name: true, seen: FAILED, toFind: true })).toEqual(['have', 'to_find']);
+    expect(due({ name: true, seen: [...FAILED, 'lost'], toFind: true })).toEqual(['have', 'to_find']);
+  });
+
+  it("give the goals' step with the goals box and the button of the level's card", () => {
+    expect(laterStepsDue({ name: false, lost: true, seen: FAILED, canSeek: true, hint: true, toFind: false })).toEqual([
+      { key: 'lost', targets: ['.goals-slot', '#about'] },
+    ]);
   });
 
   it('give each step with the parts it shows', () => {
-    expect(laterStepsDue({ name: true, seen: FAILED, canSeek: true, hint: true, toFind: true })).toEqual([
+    expect(laterStepsDue({ name: true, lost: false, seen: FAILED, canSeek: true, hint: true, toFind: true })).toEqual([
       { key: 'have', targets: ['#have'] },
       { key: 'to_find', targets: ['#to-find'] },
     ]);
+  });
+});
+
+describe("the screen's help (D391)", () => {
+  it('is four questions: lost, where, which, how', () => {
+    expect(HELP_STEPS.map((step) => step.key)).toEqual(['lost', 'where', 'which', 'how']);
+    expect(helpSteps(true).map((step) => step.key)).toEqual(['lost', 'where', 'which', 'how']);
+  });
+
+  it("leaves the bar's question out where the run cannot be looked at", () => {
+    expect(helpSteps(false).map((step) => step.key)).toEqual(['lost', 'which', 'how']);
+  });
+
+  it("lights for lost what the later step lights", () => {
+    expect(HELP_STEPS[0]?.targets).toEqual(LATER_STEPS.find((step) => step.key === 'lost')?.targets);
   });
 });

@@ -4,10 +4,6 @@
       "title": "La escena del juego",
       "text": "Aquí ves el juego y los personajes del juego. Puedes arrastrar la escena para mirar alrededor, y acercarla o alejarla con los botones `+` y `−`."
     },
-    "goals": {
-      "title": "Objetivos del nivel",
-      "text": "Estas son las tareas que debes terminar para completar el nivel. La marca redonda que late en el suelo es el lugar al que {el mago|la maga} debe llegar, y un objetivo se marca cuando está hecho."
-    },
     "editor": {
       "title": "El editor de código",
       "text": "Aquí es donde escribes tu programa para controlar a tu personaje en el juego. Escribes una instrucción en cada línea y con ellas le dices al personaje lo que debe hacer."
@@ -19,10 +15,6 @@
     "notebook": {
       "title": "El cuaderno",
       "text": "Este botón abre el *Cuaderno*. Allí hay una lista de lo que {el mago|la maga} puede hacer, cada método con un ejemplo, y al hacer clic en un ejemplo se pone directamente en el editor."
-    },
-    "about": {
-      "title": "La tarjeta del nivel",
-      "text": "El botón `?` muestra la tarjeta inicial del nivel de nuevo. Te recuerda lo que pide el nivel, y te deja ver esta guía una vez más."
     },
     "method": {
       "title": "Cómo aprendemos aquí",
@@ -44,6 +36,10 @@
       "title": "El botón Pista",
       "text": "El botón *Pista* te da una ayuda, y se activa solo después de haberlo intentado al menos una vez."
     },
+    "lost": {
+      "title": "¿No sabes qué hacer?",
+      "text": "Los *Objetivos* son las tareas que debes terminar para completar el nivel. Si la caja está plegada, haz clic en su título para abrirla. El botón `?` muestra la tarjeta del nivel para recordarte qué pide."
+    },
     "have": {
       "title": "Lo que tienes",
       "text": "Esta caja muestra lo que tu programa tiene ahora mismo. Si algo no está aquí, no puedes usarlo en el programa. Al hacer clic en un nombre, se escribe en tu programa."
@@ -51,6 +47,18 @@
     "to_find": {
       "title": "Por encontrar",
       "text": "Aquí están las cosas que puedes encontrar, pero que aún no tienes. Encuéntralas usando su nombre y guárdalas en una variable para poder usarlas en tu programa."
+    },
+    "where": {
+      "title": "¿Tu programa falla?",
+      "text": "Arrastra esta barra para ver lo que hizo tu programa, paso a paso, hacia delante y hacia atrás. Encuentra el momento exacto en el que pasó algo que no querías."
+    },
+    "which": {
+      "title": "¿No sabes qué usar?",
+      "text": "*Tienes* muestra todo lo que tu programa puede usar ahora mismo. Al hacer clic en un nombre, se escribe en tu programa. Si hay algo en *Por encontrar*, tienes que encontrarlo primero para poder usarlo."
+    },
+    "how": {
+      "title": "¿No sabes cómo usarlo?",
+      "text": "Este botón abre el *Cuaderno*: una lista de lo que cada cosa puede hacer, cada método con un ejemplo. Al hacer clic en un ejemplo, se pone directamente en el editor."
     }
   }
 }

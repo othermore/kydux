@@ -25,6 +25,12 @@ export function stuckAfter(before: Stuck | undefined, run: Judged): Stuck | unde
   return before?.on === run.failure ? { on: run.failure, runs: before.runs + 1 } : { on: run.failure, runs: 1 };
 }
 
+/** Whether a run shows a child who does not know what to do (D390): it failed on
+ * nothing the game answers, and it is the second such run in a row or a later one. */
+export function lostAt(stuck: Stuck | undefined, failure: string | null | undefined): boolean {
+  return failure === 'none' && stuck?.on === 'none' && stuck.runs >= 2;
+}
+
 /** What the card offers a child stuck: the lesson, and the hint where it can be had. */
 export function stuckOffer(stuck: Stuck | undefined, hintOffered: boolean): { lesson: boolean; hint: boolean } {
   if (!stuck) return { lesson: false, hint: false };

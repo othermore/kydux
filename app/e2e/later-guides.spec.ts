@@ -1,10 +1,11 @@
-// The later steps of the screen's guide (D376, D377): the first run of a new game that
-// does not win opens a failed run's four over the screen as it stands, and with them seen,
-// the first run that fails on a name the program does not have, or is answered with who
-// has a member (D378), opens the two lists'; each is seen once in a game, and a game begun
-// before them never sees a failed run's. The specs keep them off with a key no setting
-// shows: these turn them on. Screenshots of each step go to e2e/shots/guides/, which git
-// ignores.
+// The later steps of the screen's guide (D376, D377, D390): the first run of a new game
+// that does not win opens a failed run's four over the screen as it stands; the second
+// failed run in a row that nothing answers opens the goals and the level's card, `lost`;
+// and with a failed run's seen, the first run that fails on a name the program does not
+// have, or is answered with who has a member (D378), opens the two lists'. Each is seen
+// once in a game, and a game begun before them never sees a failed run's nor `lost`. The
+// specs keep them off with a key no setting shows: these turn them on. Screenshots of
+// each step go to e2e/shots/guides/, which git ignores.
 
 import { mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -17,18 +18,28 @@ test.use({ locale: 'en-US', viewport: { width: 1280, height: 800 } });
 const SHOTS = fileURLToPath(new URL('./shots/guides/', import.meta.url));
 mkdirSync(SHOTS, { recursive: true });
 const FAILED = ['again', 'restart', 'timeline', 'hint'];
-/** The guide's English titles, by step. */
-const TITLES = Object.fromEntries(
-  Object.entries(
-    (
-      JSON.parse(
-        readFileSync(fileURLToPath(new URL('../../content/guide/text.en.json', import.meta.url)), 'utf8'),
-      ) as { steps: Record<string, { title: string }> }
-    ).steps,
-  ).map(([key, step]) => [key, step.title]),
-);
+/** The corridor's program one step short, which nothing answers. */
+const ONE_SHORT = 'wizard.move_down()\nwizard.move_down()\nwizard.move_down()\nwizard.move_left()';
+type Lang = 'en' | 'es';
+/** The guide's titles in a language, by step. */
+const titles = (lang: Lang): Record<string, string> =>
+  Object.fromEntries(
+    Object.entries(
+      (
+        JSON.parse(
+          readFileSync(fileURLToPath(new URL(`../../content/guide/text.${lang}.json`, import.meta.url)), 'utf8'),
+        ) as { steps: Record<string, { title: string }> }
+      ).steps,
+    ).map(([key, step]) => [key, step.title]),
+  );
+const TITLES: Record<Lang, Record<string, string>> = { en: titles('en'), es: titles('es') };
+/** The guide's buttons and count, in each language. */
+const WORDS: Record<Lang, { next: string; done: string; of: string }> = {
+  en: { next: 'Next', done: "Let's go!", of: 'of' },
+  es: { next: 'Siguiente', done: '¡Vamos!', of: 'de' },
+};
 /** How many parts of the screen each later step lights. */
-const SHOWN: Record<string, number> = { again: 2, restart: 2, timeline: 1, hint: 1, have: 1, to_find: 1 };
+const SHOWN: Record<string, number> = { again: 2, restart: 2, timeline: 1, hint: 1, lost: 2, have: 1, to_find: 1 };
 
 /** A saved game of Marta's, with the fields given, the later steps of the guide on. */
 async function seedGame(page: Page, fields: Record<string, unknown> = {}): Promise<void> {
@@ -68,14 +79,16 @@ async function run(page: Page, code: string): Promise<void> {
 }
 
 /** The guide's steps walked with Next to its last button, each checked: its title, its
- * count (none in a guide of one step), the parts it lights; and photographed. */
-async function walk(page: Page, steps: string[], shot?: string): Promise<void> {
+ * count (none in a guide of one step), the parts it lights; and photographed. In English
+ * unless `lang` says. */
+async function walk(page: Page, steps: string[], shot?: string, lang: Lang = 'en'): Promise<void> {
   const guide = page.locator('.guide');
+  const words = WORDS[lang];
   for (const [index, step] of steps.entries()) {
     await expect(guide).toHaveAttribute('data-step', step, { timeout: ciTimes(10_000) });
-    await expect(page.locator('#guide-title')).toHaveText(TITLES[step] ?? '');
+    await expect(page.locator('#guide-title')).toHaveText(TITLES[lang][step] ?? '');
     if (steps.length > 1) {
-      await expect(page.locator('#guide-count')).toHaveText(`${index + 1} of ${steps.length}`);
+      await expect(page.locator('#guide-count')).toHaveText(`${index + 1} ${words.of} ${steps.length}`);
       await expect(page.locator('#guide-skip')).toBeVisible();
     } else {
       await expect(page.locator('#guide-count')).toBeHidden();
@@ -83,7 +96,7 @@ async function walk(page: Page, steps: string[], shot?: string): Promise<void> {
     }
     await expect(guide).toHaveAttribute('data-shown', String(SHOWN[step]));
     await expect(page.locator('.guide-spot')).toHaveCount(SHOWN[step] ?? 0);
-    await expect(page.locator('#guide-next')).toHaveText(index === steps.length - 1 ? "Let's go!" : 'Next');
+    await expect(page.locator('#guide-next')).toHaveText(index === steps.length - 1 ? words.done : words.next);
     if (shot) await page.screenshot({ path: `${SHOTS}${shot}-${index + 1}-${step}.png` });
     await page.locator('#guide-next').click();
   }
@@ -266,7 +279,7 @@ test("a game begun before the later steps never sees a failed run's, and sees th
   await open(page, 'the-gate');
   await run(page, 'wizard.move_up()');
   await noGuide(page);
-  expect(await saved(page)).toMatchObject({ guided: true, guides: FAILED });
+  expect(await saved(page)).toMatchObject({ guided: true, guides: [...FAILED, 'lost'] });
   await run(page, 'mago.move_right()');
   await walk(page, ['have']);
   await run(page, 'mago.move_right()');
@@ -280,6 +293,84 @@ test('with the key the specs set, a failed run opens nothing and nothing is seen
   await run(page, 'wizard.move_left(2)');
   await noGuide(page);
   expect((await saved(page)).guides).toEqual([]);
+});
+
+test.describe('a child who does not know what to do, in Spanish (D390)', () => {
+  test.use({ locale: 'es-ES' });
+
+  /** Whether a part of the screen is lit: a spot of the guide 4 pixels around it. */
+  const lit = async (page: Page, target: string): Promise<boolean> => {
+    const box = await page.locator(target).boundingBox();
+    const spots = await page.locator('.guide-spot').evaluateAll((nodes) =>
+      nodes.map((node) => node.getBoundingClientRect()).map(({ x, y, width, height }) => ({ x, y, width, height })),
+    );
+    return Boolean(box && spots.some((spot) => Math.abs(spot.x + 4 - box.x) < 2 && Math.abs(spot.y + 4 - box.y) < 2));
+  };
+
+  test("a new game's second failed run in a row that nothing answers opens the goals and the level's card alone, once", async ({
+    page,
+  }) => {
+    await seedGame(page);
+    await open(page, 'the-corridor');
+    await run(page, ONE_SHORT);
+    await walk(page, FAILED, undefined, 'es');
+    await run(page, ONE_SHORT);
+    const guide = page.locator('.guide');
+    await expect(guide).toHaveAttribute('data-step', 'lost', { timeout: ciTimes(10_000) });
+    await expect(page.locator('#guide-title')).toHaveText('¿No sabes qué hacer?');
+    expect(await lit(page, '.goals-slot')).toBe(true);
+    expect(await lit(page, '#about')).toBe(true);
+    await walk(page, ['lost'], 'lost', 'es');
+    // Closed, the card offers the lesson, as it does at that run (D383).
+    await expect(page.locator('#stuck-lesson')).toBeVisible();
+    expect((await saved(page)).guides).toEqual([...FAILED, 'lost']);
+    await run(page, ONE_SHORT);
+    await noGuide(page);
+  });
+
+  test('a second failed run that a reply answers opens nothing', async ({ page }) => {
+    await seedGame(page, { guides: FAILED });
+    await open(page, 'the-corridor');
+    await run(page, 'wizard.move_down');
+    await noGuide(page);
+    await run(page, 'wizard.move_down');
+    await expect(page.locator('.reply-title')).toBeVisible();
+    await noGuide(page);
+    expect((await saved(page)).guides).toEqual(FAILED);
+  });
+
+  test('a run with a reply between two that nothing answers begins the count again', async ({ page }) => {
+    await seedGame(page, { guides: FAILED });
+    await open(page, 'the-corridor');
+    await run(page, ONE_SHORT);
+    await run(page, 'wizard.move_down');
+    await run(page, ONE_SHORT);
+    await noGuide(page);
+    await run(page, ONE_SHORT);
+    await walk(page, ['lost'], undefined, 'es');
+    expect((await saved(page)).guides).toEqual([...FAILED, 'lost']);
+  });
+
+  test('a game begun before the later steps never sees it', async ({ page }) => {
+    await seedGame(page, { guided: true });
+    await open(page, 'the-corridor');
+    await run(page, ONE_SHORT);
+    await noGuide(page);
+    await run(page, ONE_SHORT);
+    await expect(page.locator('#stuck-lesson')).toBeVisible();
+    await noGuide(page);
+    expect((await saved(page)).guides).toEqual([...FAILED, 'lost']);
+  });
+
+  test('with the key the specs set, nothing opens and it is not seen', async ({ page }) => {
+    await seedWizard(page, MARTA);
+    await open(page, 'the-corridor');
+    await run(page, ONE_SHORT);
+    await run(page, ONE_SHORT);
+    await expect(page.locator('#stuck-lesson')).toBeVisible();
+    await noGuide(page);
+    expect((await saved(page)).guides).toEqual([]);
+  });
 });
 
 test.describe('in Spanish', () => {

@@ -4,6 +4,7 @@ import {
   defaultProgress,
   exportProgress,
   importProgress,
+  LATER_KEYS,
   LocalProgressStore,
   PROGRESS_VERSION,
   readProgress,
@@ -124,11 +125,25 @@ describe('LocalProgressStore', () => {
   });
 });
 
-describe('the later steps of the guide seen (D376, D377)', () => {
+describe('the later steps of the guide seen (D376, D377, D390)', () => {
   const read = (fields: object) => readProgress({ version: PROGRESS_VERSION, ...fields })?.guides;
 
-  it("are a failed run's four in a game that saw the first guide and kept none", () => {
-    expect(read({ guided: true })).toEqual(['again', 'restart', 'timeline', 'hint']);
+  it("are a failed run's four, then the goals', then the two lists'", () => {
+    expect([...LATER_KEYS]).toEqual(['again', 'restart', 'timeline', 'hint', 'lost', 'have', 'to_find']);
+  });
+
+  it("are a failed run's four and the goals' in a game that saw the first guide and kept none", () => {
+    expect(read({ guided: true })).toEqual(['again', 'restart', 'timeline', 'hint', 'lost']);
+  });
+
+  it("leave the goals' to see in a game that kept a list without them", () => {
+    expect(read({ guided: true, guides: ['again', 'restart', 'timeline', 'hint', 'have'] })).toEqual([
+      'again',
+      'restart',
+      'timeline',
+      'hint',
+      'have',
+    ]);
   });
 
   it('are none in a game that kept none and did not see the first guide', () => {
@@ -143,7 +158,7 @@ describe('the later steps of the guide seen (D376, D377)', () => {
   });
 
   it('are read as none kept from something that is no list', () => {
-    expect(read({ guided: true, guides: 'again' })).toEqual(['again', 'restart', 'timeline', 'hint']);
+    expect(read({ guided: true, guides: 'again' })).toEqual(['again', 'restart', 'timeline', 'hint', 'lost']);
     expect(read({ guides: { again: true } })).toEqual([]);
   });
 

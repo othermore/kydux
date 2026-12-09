@@ -1,8 +1,8 @@
-// The screen's first guide (D68, D376): the first level opens it once, the first time,
-// over its scene drawn and before its start card, which opens after it (D258); it shows
-// each part of the screen in turn, the notebook's panel and its button together with an
-// arrow to each, and that level's card, once the guide has been seen, plays it again;
-// no other level's card does (D248).
+// The screen's first guide (D68, D376, D390): the first level opens it once, the first
+// time, over its scene drawn and before its start card, which opens after it (D258); it
+// shows five parts of the screen in turn, the notebook's panel and its button together
+// with an arrow to each, and neither the goals nor the level's card; that level's card,
+// once the guide has been seen, plays it again; no other level's card does (D248).
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +10,7 @@ import { expect, type Page, test } from '@playwright/test';
 
 test.use({ locale: 'en-US' });
 
-const STEPS = ['scene', 'goals', 'editor', 'run', 'notebook', 'about', 'method'];
+const STEPS = ['scene', 'editor', 'run', 'notebook', 'method'];
 /** How many parts of the screen each step shows. */
 const SHOWN: Record<string, number> = { notebook: 2, method: 0 };
 /** The gate's words: its goal and what the friend says on its card. */
@@ -37,15 +37,18 @@ test("a new game at the gate: the guide first, over the scene drawn; the card af
   await expect(page.locator('.start-card')).toHaveCount(0);
   await expect(page.locator('.goals')).toHaveAttribute('data-revealed', 'true');
   await expect(page.locator('#scene canvas')).toBeVisible();
+  const goals = await page.locator('.goals-slot').boundingBox();
+  const about = await page.locator('#about').boundingBox();
   for (const [index, step] of STEPS.entries()) {
     await expect(guide).toHaveAttribute('data-step', step);
     await expect(page.locator('#guide-count')).toHaveText(`${index + 1} of ${STEPS.length}`);
     await expect(page.locator('#guide-title')).not.toBeEmpty();
-    // The goals' step outlines the box, shown, with the goal in it.
-    if (step === 'goals') {
-      await expect(page.locator('.goals')).toBeVisible();
-      await expect(page.locator('.goals')).toHaveAttribute('data-revealed', 'true');
-      await expect(page.locator('.goals')).toContainText(GATE.goals[0] as string);
+    // No step lights the goals box or the button of the level's card (D390).
+    for (const spot of await page.locator('.guide-spot').all()) {
+      const box = await spot.boundingBox();
+      for (const part of [goals, about]) {
+        expect(box && part && Math.abs(box.x + 4 - part.x) < 2 && Math.abs(box.y + 4 - part.y) < 2).toBeFalsy();
+      }
     }
     // The notebook is open for its own step, and only then.
     if (step === 'notebook') await expect(page.locator('#notebook')).toBeVisible();

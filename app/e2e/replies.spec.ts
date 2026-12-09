@@ -10,7 +10,7 @@ import { type BrowserContext, type Browser, expect, type Page, test } from '@pla
 import { doLessonTest, GUIDES_OFF, MARTA, readLessonsLong, shown, TIPS_OFF } from './helpers';
 import { ciTimes } from './support';
 
-const LATER = ['again', 'restart', 'timeline', 'hint', 'have', 'to_find'];
+const LATER = ['again', 'restart', 'timeline', 'hint', 'lost', 'have', 'to_find'];
 
 /** A new game's page, in Spanish unless `locale` says: Marta's wizard, the first guide
  * seen, the later steps seen unless `guides` says which, and `more` of the document; the

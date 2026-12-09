@@ -4,10 +4,6 @@
       "title": "The game scene",
       "text": "Here you see the game and the characters of the game. You can drag the scene to look around, and zoom in or out with the `+` and `−` buttons."
     },
-    "goals": {
-      "title": "Your level goals",
-      "text": "These are the tasks you must finish to complete the level. The round mark that beats on the ground is the place the wizard must get to, and a goal is ticked when it is done."
-    },
     "editor": {
       "title": "The code editor",
       "text": "This is where you write your program to control your wizard in the game. You write one instruction on each line, and with them you tell your wizard what to do."
@@ -19,10 +15,6 @@
     "notebook": {
       "title": "The notebook",
       "text": "This button opens the *Notebook*. It lists what the wizard can do, each method with an example, and clicking an example puts it right in the editor."
-    },
-    "about": {
-      "title": "The level card",
-      "text": "The `?` button shows the level's starting card again. It reminds you of what the level asks for, and lets you see this guide once more."
     },
     "method": {
       "title": "How we learn",
@@ -44,6 +36,10 @@
       "title": "The Hint button",
       "text": "The *Hint* button gives you a clue, and it only works after you have tried at least once."
     },
+    "lost": {
+      "title": "Not sure what to do?",
+      "text": "The *Goals* are the tasks you must finish to complete the level. If the box is folded, click its heading to open it. The `?` button shows the level's card again to remind you what is asked."
+    },
     "have": {
       "title": "What you have",
       "text": "This box shows what your program has right now. If something is not here, you cannot use it in the program. Clicking a name writes it in your program."
@@ -51,6 +47,18 @@
     "to_find": {
       "title": "What to find",
       "text": "Here are the things you can find, but do not have yet. Find them using their name and keep them in a variable, to be able to use them in your program."
+    },
+    "where": {
+      "title": "Is your program failing?",
+      "text": "Drag this bar to see what your program did, step by step, forwards and backwards. Find the exact step where something happened that you did not want."
+    },
+    "which": {
+      "title": "Not sure what to use?",
+      "text": "*You have* shows everything your program can use right now. Clicking a name writes it in your program. If something is in *To find*, you have to find it first to use it."
+    },
+    "how": {
+      "title": "Not sure how to use it?",
+      "text": "This button opens the *Notebook*: a list of what each thing can do, each method with an example. Clicking an example puts it right in the editor."
     }
   }
 }

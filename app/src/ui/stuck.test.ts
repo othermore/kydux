@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type Stuck, stuckAfter, stuckOffer } from './stuck';
+import { lostAt, type Stuck, stuckAfter, stuckOffer } from './stuck';
 
 /** The count after a run of each failure, from none. */
 function after(...failures: (string | 'won' | 'stopped')[]): Stuck | undefined {
@@ -51,5 +51,29 @@ describe('a child stuck (D383, D385)', () => {
   it('is left as it is by a run the child stopped, or one with no failure said', () => {
     expect(after('none', 'stopped', 'none')).toEqual({ on: 'none', runs: 2 });
     expect(stuckAfter({ on: 'none', runs: 2 }, { won: false, failure: null })).toEqual({ on: 'none', runs: 2 });
+  });
+});
+
+describe('a child who does not know what to do (D390)', () => {
+  it('is the second run in a row that nothing answers, or a later one', () => {
+    expect(lostAt({ on: 'none', runs: 2 }, 'none')).toBe(true);
+    expect(lostAt({ on: 'none', runs: 3 }, 'none')).toBe(true);
+    expect(lostAt(after('none', 'none'), 'none')).toBe(true);
+  });
+
+  it('is not the first such run', () => {
+    expect(lostAt({ on: 'none', runs: 1 }, 'none')).toBe(false);
+  });
+
+  it('is not a run counted on a reply, nor one that failed on a reply or on the game\'s own sentence', () => {
+    expect(lostAt({ on: 'words/heard', runs: 3 }, 'words/heard')).toBe(false);
+    expect(lostAt({ on: 'none', runs: 2 }, 'words/heard')).toBe(false);
+    expect(lostAt({ on: 'none', runs: 2 }, 'own:error:syntax')).toBe(false);
+  });
+
+  it('is not a run stopped, nor one with no count', () => {
+    expect(lostAt({ on: 'none', runs: 2 }, null)).toBe(false);
+    expect(lostAt({ on: 'none', runs: 2 }, undefined)).toBe(false);
+    expect(lostAt(undefined, 'none')).toBe(false);
   });
 });

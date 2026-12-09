@@ -10,12 +10,13 @@ import { isLook } from '../engine/looks';
 export const PROGRESS_VERSION = 1;
 
 /** The later steps of the screen's guide, told when the game first has a use for them
- * (D376, D377): a failed run's four, then the two lists'. */
-export const LATER_KEYS = ['again', 'restart', 'timeline', 'hint', 'have', 'to_find'] as const;
+ * (D376, D377, D390): a failed run's four, the goals' and the level's card's, then the two
+ * lists'. */
+export const LATER_KEYS = ['again', 'restart', 'timeline', 'hint', 'lost', 'have', 'to_find'] as const;
 export type LaterStep = (typeof LATER_KEYS)[number];
-/** The later steps of a failed run (D376), which a game that saw the first guide before
- * the later steps were kept has seen. */
-const FAILED_RUN_KEYS: readonly LaterStep[] = ['again', 'restart', 'timeline', 'hint'];
+/** The later steps of a failed run (D376) and the goals' (D390), which a game that saw the
+ * first guide before the later steps were kept has seen. */
+const FAILED_RUN_KEYS: readonly LaterStep[] = ['again', 'restart', 'timeline', 'hint', 'lost'];
 
 export interface Settings {
   speed: 1 | 2 | 4;
@@ -265,8 +266,8 @@ export function readProgress(value: unknown): Progress | null {
   if (typeof value.current === 'string' && ITEM.test(value.current)) progress.current = value.current;
   progress.guided = value.guided === true;
   // A game that kept no later steps seen began before they were kept: having seen the
-  // first guide, it has failed runs and pressed their buttons, and the lists' steps are
-  // still to tell it (D376, D377).
+  // first guide, it has failed runs and pressed their buttons, and read the goals and the
+  // level's card there; the lists' steps are still to tell it (D376, D377, D390).
   const seen = Array.isArray(value.guides) ? (value.guides as unknown[]) : progress.guided ? FAILED_RUN_KEYS : [];
   progress.guides = LATER_KEYS.filter((key) => seen.includes(key));
   // A game reads its lessons short unless it says long, a game begun before the length

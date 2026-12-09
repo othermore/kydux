@@ -109,6 +109,32 @@ test('the handle keeps the scene between its least and its most', async ({ page 
   await expect(handle).toHaveAttribute('aria-valuenow', '40');
 });
 
+test("the lessons are read short or long, the game's own, short where nothing says long (D379)", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ locale: 'es-ES' });
+  const page = await context.newPage();
+  await page.goto('/play/#settings');
+  // After the language, before the speed.
+  const order = await page
+    .locator('.settings-list select')
+    .evaluateAll((selects) => selects.map((select) => select.id));
+  expect(order.slice(0, 3)).toEqual(['settings-language', 'settings-lessons', 'settings-speed']);
+  await expect(page.locator('label.setting', { has: page.locator('#settings-lessons') })).toContainText('Lecciones');
+  await expect(page.locator('#settings-lessons option')).toHaveText(['Cortas', 'Largas']);
+  await expect(page.locator('#settings-lessons')).toHaveValue('short');
+  await page.locator('#settings-lessons').selectOption('long');
+  // Kept at once, in the saved game.
+  await page.reload();
+  await expect(page.locator('#settings-lessons')).toHaveValue('long');
+  const kept = await page.evaluate(() => {
+    const game = localStorage.getItem(`kydux.game.${localStorage.getItem('kydux.current')}`);
+    return game ? (JSON.parse(game) as { lessonLength?: string }).lessonLength : undefined;
+  });
+  expect(kept).toBe('long');
+  await context.close();
+});
+
 test('the settings in Spanish, and a language chosen there', async ({ browser }) => {
   const context = await browser.newContext({ locale: 'es-ES' });
   const page = await context.newPage();

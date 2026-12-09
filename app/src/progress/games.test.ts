@@ -67,6 +67,21 @@ describe('GamesStore (D70)', () => {
     expect([...storage.kept.keys()].filter((key) => key.startsWith('kydux.game.'))).toHaveLength(2);
   });
 
+  it("keeps each game's lessons short or long, a new game's short (D379)", () => {
+    progress.setWizard(ANA);
+    expect(progress.lessonLength()).toBe('short');
+    progress.setLessonLength('long');
+    const ana = games.current() as string;
+    progress.newGame();
+    expect(progress.lessonLength()).toBe('short');
+    progress.setWizard(LEO);
+    progress.chooseGame(ana);
+    expect(progress.lessonLength()).toBe('long');
+    const leo = games.entries().find((entry) => entry.id !== ana)?.id as string;
+    progress.chooseGame(leo);
+    expect(progress.lessonLength()).toBe('short');
+  });
+
   it('a new game keeps the machine\'s language and settings', () => {
     progress.setWizard(ANA);
     progress.setSetting('fontSize', 20);

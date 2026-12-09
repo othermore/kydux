@@ -152,6 +152,32 @@ describe('the later steps of the guide seen (D376, D377)', () => {
   });
 });
 
+describe('how a game reads its lessons (D379)', () => {
+  const read = (fields: object) => readProgress({ version: PROGRESS_VERSION, ...fields })?.lessonLength;
+
+  it('is short in a new game', () => {
+    expect(defaultProgress().lessonLength).toBe('short');
+  });
+
+  it('is short in a game begun before it was kept', () => {
+    expect(read({})).toBe('short');
+  });
+
+  it('is long where the game says long, and short for anything else', () => {
+    expect(read({ lessonLength: 'long' })).toBe('long');
+    expect(read({ lessonLength: 'short' })).toBe('short');
+    for (const other of ['LONG', 'whole', 1, true, null, ['long'], { long: true }]) {
+      expect(read({ lessonLength: other })).toBe('short');
+    }
+  });
+
+  it('is kept by the saved game, and its export', () => {
+    const saved = defaultProgress();
+    saved.lessonLength = 'long';
+    expect(importProgress(exportProgress(saved)).lessonLength).toBe('long');
+  });
+});
+
 describe('export and import', () => {
   it('give back the same document', () => {
     const saved = defaultProgress();

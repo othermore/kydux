@@ -460,6 +460,9 @@
   "settings": {
     "title": "Ajustes",
     "page_title": "Kydux — ajustes",
+    "lessons": "Lecciones",
+    "lessons_short": "Cortas",
+    "lessons_long": "Largas",
     "font_size": "Tamaño del texto en el editor",
     "sound": "Sonido",
     "sound_on": "Activado",

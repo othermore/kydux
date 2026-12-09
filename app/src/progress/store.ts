@@ -29,6 +29,10 @@ export interface Settings {
   music: number;
 }
 
+/** How a game reads its lessons (D379): `short`, a lesson's short form before its level,
+ * the whole lesson one press away; `long`, the whole lesson, each block tried. */
+export type LessonLength = 'short' | 'long';
+
 export interface LevelProgress {
   won?: boolean;
   /** The most stars a run of the level has earned. */
@@ -69,6 +73,8 @@ export interface Progress {
   guided: boolean;
   /** The later steps of the screen's guide this game has seen (D376, D377). */
   guides: LaterStep[];
+  /** How the game reads its lessons (D379): the game's own, not the machine's. */
+  lessonLength: LessonLength;
   levels: Record<string, LevelProgress>;
   /** The item of the course last opened: `level:<id>` or `lesson:<id>`. */
   current: string | null;
@@ -121,6 +127,7 @@ export function defaultProgress(): Progress {
     stories: {},
     guided: false,
     guides: [],
+    lessonLength: 'short',
     levels: {},
     current: null,
   };
@@ -256,6 +263,9 @@ export function readProgress(value: unknown): Progress | null {
   // still to tell it (D376, D377).
   const seen = Array.isArray(value.guides) ? (value.guides as unknown[]) : progress.guided ? FAILED_RUN_KEYS : [];
   progress.guides = LATER_KEYS.filter((key) => seen.includes(key));
+  // A game reads its lessons short unless it says long, a game begun before the length
+  // was kept among them (D379).
+  progress.lessonLength = value.lessonLength === 'long' ? 'long' : 'short';
   const familiar = readFamiliar(value.familiar);
   if (familiar) progress.familiar = familiar;
   const program = value.program;

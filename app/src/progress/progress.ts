@@ -9,6 +9,7 @@ import {
   gameName as keptGameName,
   LATER_KEYS,
   type LaterStep,
+  type LessonLength,
   type LevelProgress,
   type Progress,
   type ProgressStore,
@@ -270,6 +271,18 @@ export function markTested(lessonId: string, page: number): void {
 export function markRead(lessonId: string): void {
   change((progress) => {
     progress.lessons[lessonId] = { ...progress.lessons[lessonId], read: true };
+  });
+}
+
+/** How the game being played reads its lessons (D379). */
+export function lessonLength(): LessonLength {
+  return store.load().lessonLength;
+}
+
+/** The game's lessons read short or long from now on (D379). */
+export function setLessonLength(value: LessonLength): void {
+  change((progress) => {
+    progress.lessonLength = value;
   });
 }
 

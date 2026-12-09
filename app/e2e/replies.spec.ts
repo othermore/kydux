@@ -1,8 +1,8 @@
-// A lesson read short, and its replies when a run fails (D379 to D383): the pilot of
-// chapters 1 and 2. Each test plays a new game, Marta's, in Spanish, the first guide seen
-// and the later steps of the guide seen too but where a test is about them, the tips off.
-// The key that keeps the later steps off in the other specs is taken away: these games
-// have seen them, or are about them.
+// A lesson read short, and its replies when a run fails (D379 to D383, D389): the pilot of
+// chapters 1 and 2. Each test plays a new game, Marta's, in Spanish unless it says
+// otherwise, the first guide seen and the later steps of the guide seen too but where a
+// test is about them, the tips off. The key that keeps the later steps off in the other
+// specs is taken away: these games have seen them, or are about them.
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -12,14 +12,14 @@ import { ciTimes } from './support';
 
 const LATER = ['again', 'restart', 'timeline', 'hint', 'have', 'to_find'];
 
-/** A new game's page, in Spanish: Marta's wizard, the first guide seen, the later steps
- * seen unless `guides` says which, and `more` of the document; the later steps on, as a
- * game has them, the tips off. */
+/** A new game's page, in Spanish unless `locale` says: Marta's wizard, the first guide
+ * seen, the later steps seen unless `guides` says which, and `more` of the document; the
+ * later steps on, as a game has them, the tips off. */
 async function newGame(
   browser: Browser,
-  { guides = LATER, more = {} }: { guides?: string[]; more?: object } = {},
+  { guides = LATER, more = {}, locale = 'es-ES' }: { guides?: string[]; more?: object; locale?: string } = {},
 ): Promise<{ context: BrowserContext; page: Page }> {
-  const context = await browser.newContext({ locale: 'es-ES' });
+  const context = await browser.newContext({ locale });
   const kept = JSON.stringify({ version: 1, wizard: MARTA, guided: true, guides, ...more });
   await context.addInitScript(
     ({ kept, tips, guidesOff }) => {
@@ -136,9 +136,13 @@ test.describe("a lesson's short form (D379)", () => {
   });
 });
 
-/** A reply's Spanish words, as content/ has them. */
-function replyWords(lesson: string, id: string): { title: string; text: string; code?: string; after?: string } {
-  const path = fileURLToPath(new URL(`../../content/lessons/${lesson}/replies.es.json`, import.meta.url));
+/** A reply's words, in Spanish unless `lang` says, as content/ has them. */
+function replyWords(
+  lesson: string,
+  id: string,
+  lang = 'es',
+): { title: string; text: string; code?: string; after?: string } {
+  const path = fileURLToPath(new URL(`../../content/lessons/${lesson}/replies.${lang}.json`, import.meta.url));
   return (JSON.parse(readFileSync(path, 'utf8')) as { replies: Record<string, { title: string; text: string }> })
     .replies[id] as { title: string; text: string; code?: string; after?: string };
 }
@@ -261,6 +265,32 @@ test.describe("a lesson's reply in the answer's card (D380)", () => {
     await expect(page.locator('.reply-title')).toHaveText(replyWords('what-a-program-is', 'empty').title);
     await context.close();
   });
+
+  for (const [lang, locale, gate, corridor] of [
+    ['es', 'es-ES', 'Nombre escrito solo', 'Objeto solo'],
+    ['en', 'en-US', 'Name written alone', 'Object alone'],
+  ] as const) {
+    test(`a name written alone, in ${lang}: the first lesson's reply at the gate, the second's at the corridor (D389)`, async ({
+      browser,
+    }) => {
+      const { context, page } = await newGame(browser, { locale });
+      await open(page, 'the-gate');
+      await run(page, 'wizard');
+      const first = replyWords('what-a-program-is', 'alone', lang);
+      await expect(page.locator('.reply-title')).toHaveText(gate);
+      expect(first.title).toBe(gate);
+      await expect(page.locator('.reply-text')).toHaveText(shown(first.text).replace(/\{([^|}]*)\|([^}]*)\}/g, '$2'));
+      await expect(page.locator('.reply-code')).toHaveText('wizard.move_right()');
+      await open(page, 'the-corridor');
+      await run(page, 'wizard.move_down()\nwizard');
+      const second = replyWords('objects-and-actions', 'alone', lang);
+      await expect(page.locator('.reply-title')).toHaveText(corridor);
+      expect(second.title).toBe(corridor);
+      await expect(page.locator('.reply-text')).toHaveText(shown(second.text));
+      await expect(page.locator('.reply-code')).toHaveText('wizard.move_down()');
+      await context.close();
+    });
+  }
 
   test('a level of chapter 3 answers a failed run with no reply and no offer', async ({ browser }) => {
     const { context, page } = await newGame(browser);

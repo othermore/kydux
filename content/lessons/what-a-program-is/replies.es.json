@@ -8,6 +8,11 @@
     "exact": {
       "title": "Sigue la instrucción",
       "text": "El ordenador hace que {el mago|la maga} haga exactamente lo que dice la instrucción, ni más, ni menos. Busca la marca redonda y escribe la instrucción para llegar."
+    },
+    "alone": {
+      "title": "Nombre escrito solo",
+      "text": "`wizard` es tu {mago|maga}, y su nombre solo no le dice lo que tiene que hacer. Escribe detrás un punto y lo que quieres que haga, con sus paréntesis.",
+      "code": "wizard.move_right()"
     }
   }
 }

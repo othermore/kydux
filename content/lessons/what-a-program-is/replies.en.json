@@ -8,6 +8,11 @@
     "exact": {
       "title": "Follow the instruction",
       "text": "The computer makes the wizard do exactly what the instruction says, no more, no less. Look for the round mark, and write the instruction to get there."
+    },
+    "alone": {
+      "title": "Name written alone",
+      "text": "`wizard` is your wizard, and their name alone does not tell them what to do. Write after it a dot and what you want them to do, with its parentheses.",
+      "code": "wizard.move_right()"
     }
   }
 }

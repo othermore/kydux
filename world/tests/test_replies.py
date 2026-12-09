@@ -1,6 +1,6 @@
-"""A lesson's reply to a failed run (D380 to D382): the signals of a run, their order, the
-choice, the nine checks, what the finds gave; and every wrong program of a level whose
-lessons reply brings the reply its level's wrong/replies.json says.
+"""A lesson's reply to a failed run (D380 to D382, D389): the signals of a run, their
+order, the choice, the ten checks, what the finds gave; and every wrong program of a level
+whose lessons reply brings the reply its level's wrong/replies.json says.
 
 A level is built here as the page gives it to the world (app/src/main.ts): with the
 names and the spells the course has taught up to it, and with `replies` made from the
@@ -49,11 +49,12 @@ def own_lessons(level_id: str) -> list[str]:
     return found[::-1]
 
 
-def page_replies(level_id: str, lang: str = "en") -> dict | None:
-    """The `replies` the page writes in a level, or None where its own lessons hold none."""
+def page_replies(level_id: str, lang: str = "en", always: bool = False) -> dict | None:
+    """The `replies` the page writes in a level, or None where its own lessons hold none;
+    `always`, the replies it would write there once they hold some."""
     items = course()
     own = own_lessons(level_id)
-    if not any(lesson_replies(lesson) for lesson in own):
+    if not always and not any(lesson_replies(lesson) for lesson in own):
         return None
     before = items[: items.index(f"level:{level_id}")]
     lessons = [
@@ -82,9 +83,10 @@ def known(level_id: str) -> tuple[list[str], list[str]]:
     raise AssertionError(f"{level_id} is in no chapter")
 
 
-def as_given(level_id: str, lang: str = "en", replies: bool = True) -> Level:
+def as_given(level_id: str, lang: str = "en", replies: bool = True, always: bool = False) -> Level:
     """A level as the page gives it to the world: its level.json on its scene, the names
-    and the spells known up to it, and its replies."""
+    and the spells known up to it, and its replies; `always`, the replies it would be given
+    once its own lessons hold some."""
     directory = LEVELS / level_id
     data = json.loads((directory / "level.json").read_text(encoding="utf-8"))
     if "scene" in data:
@@ -92,7 +94,7 @@ def as_given(level_id: str, lang: str = "en", replies: bool = True) -> Level:
     if (directory / "goals.py").is_file():
         data["goals_source"] = (directory / "goals.py").read_text(encoding="utf-8")
     data["api"], data["spells"] = known(level_id)
-    made = page_replies(level_id, lang) if replies else None
+    made = page_replies(level_id, lang, always) if replies else None
     if made is not None:
         data["replies"] = made
     return Level.from_dict(data)
@@ -389,6 +391,11 @@ def test_a_level_with_ways_gives_its_replies_to_every_way():
 
 def signals_of(code: str, data: dict = ROOM, given: str = "", entries=None) -> list[str]:
     """The run's signals, read by asking for every one."""
+    return signals_in(level(data, given, entries=entries), code)
+
+
+def signals_in(made: Level, code: str) -> list[str]:
+    """The signals of a run of a level that carries replies."""
     from kydux_world import replies as module
 
     seen: list[list[str]] = []
@@ -400,7 +407,7 @@ def signals_of(code: str, data: dict = ROOM, given: str = "", entries=None) -> l
 
     module.choose = watched
     try:
-        run_code(level(data, given, entries=entries), code)
+        run_code(made, code)
     finally:
         module.choose = real
     return seen[0] if seen else []
@@ -429,7 +436,7 @@ def test_a_blocked_action_gives_its_reason_and_the_status_too_many_steps():
     assert found[:2] == ["blocked:nothing", "status:too_many_ticks"]
 
 
-# The nine checks.
+# The ten checks.
 
 SEALED = {
     "id": "sealed",
@@ -465,6 +472,81 @@ def test_an_empty_program_and_one_of_comments_alone_are_empty():
     assert new("") == ["new:empty_program"]
     assert new("# nothing yet\n\n") == ["new:empty_program"]
     assert new("wizard.move_right()\n") == []
+
+
+def checked(level_id: str, code: str, always: bool = False) -> list[str]:
+    """The checks that hold for a run in a level of the course, as signals."""
+    found = signals_in(as_given(level_id, always=always), code)
+    return [one for one in found if one.startswith("new:")]
+
+
+def answered(level_id: str, code: str, always: bool = False) -> str | None:
+    """The reply a run in a level of the course brings, `<lesson>/<id>`."""
+    return said(run_code(as_given(level_id, always=always), code))
+
+
+def test_the_wizard_s_name_alone_at_the_gate_is_told_apart_and_its_lesson_answers_it():
+    assert checked("the-gate", "wizard\n") == ["new:bare_object"]
+    assert answered("the-gate", "wizard\n") == "what-a-program-is/alone"
+
+
+def test_the_wizard_s_name_alone_after_a_step_in_the_corridor_is_the_second_lesson_s():
+    assert answered("the-corridor", "wizard.move_down()\nwizard\n") == "objects-and-actions/alone"
+
+
+@pytest.mark.parametrize("level", ["the-reading-room", "the-hidden-key"])
+def test_the_wizard_s_name_alone_in_chapter_2_is_the_second_lesson_s(level):
+    code = "wizard\nwizard.move_left()\n"
+    result = run_code(as_given(level), code)
+    assert result.error is None
+    assert said(result) == "objects-and-actions/alone"
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        "for step in range(2):\n    wizard\n",
+        "if wizard.position.x > 0:\n    wizard\nwizard.move_left()\n",
+    ],
+)
+def test_a_name_alone_in_a_for_or_an_if_is_told_apart_once_they_are_taught(code):
+    # The three doors come after the lessons on `if` and on `for`; their own lessons hold
+    # no replies yet, so the level is given the replies it will have once they do.
+    assert checked("the-three-doors", code, always=True) == ["new:bare_object"]
+    assert answered("the-three-doors", code, always=True) == "objects-and-actions/alone"
+
+
+def test_a_name_the_level_gives_of_its_own_written_alone_is_told_apart():
+    made = as_given("wennas-door")
+    assert "door" in made.ids()
+    assert checked("wennas-door", "door\n") == ["new:bare_object"]
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        "wizard.move_down\n",
+        "pasos = 3\npasos\n",
+        "mago\n",
+        "wizard\nwizard.fly()\n",
+        "wizard\nwizard.move_down(\n",
+    ],
+)
+def test_a_member_not_called_a_name_made_one_not_given_or_an_error_is_no_name_alone(code):
+    assert "new:bare_object" not in checked("the-corridor", code)
+
+
+def test_an_empty_program_is_no_name_alone():
+    assert checked("the-corridor", "") == ["new:empty_program"]
+
+
+def test_a_name_alone_in_a_run_that_ended_on_an_error_keeps_the_error_s_reply():
+    assert answered("the-corridor", "wizard\nwizard.fly()\n") == "objects-and-actions/notebook"
+
+
+def test_a_name_alone_comes_second_after_the_empty_program_and_before_every_other_check():
+    assert new('wizard.say("zelim")\nwizard\n') == ["new:bare_object", "new:spell_said"]
+    assert new('wizard\nwizard.say("zelim")\n') == ["new:bare_object", "new:spell_said"]
 
 
 def test_a_spell_said_is_told_apart_from_a_spell_cast():

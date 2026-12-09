@@ -13,6 +13,11 @@
       "title": "Instrucción completa",
       "text": "Una instrucción siempre empieza por el objeto. Primero `wizard`, luego un punto, después el método con sus paréntesis, y cada instrucción en su propia línea.",
       "code": "wizard.move_left()"
+    },
+    "alone": {
+      "title": "Objeto solo",
+      "text": "`wizard` es un objeto, y un objeto solo no hace nada. Para que la instrucción haga algo, debes poner detrás un punto y el método que quieres ejecutar, con sus paréntesis.",
+      "code": "wizard.move_down()"
     }
   }
 }

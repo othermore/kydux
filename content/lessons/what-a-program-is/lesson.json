@@ -18,6 +18,13 @@
         "bump:wall"
       ],
       "page": 2
+    },
+    {
+      "id": "alone",
+      "when": [
+        "new:bare_object"
+      ],
+      "page": 2
     }
   ]
 }

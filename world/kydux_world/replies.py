@@ -14,7 +14,7 @@ has ended without winning, `answer` reads the run and gives three things:
   where the game's own sentence for an error or a told word is the answer, `none` where
   nothing answers.
 
-A signal is `family:value`. The families, in the order they are read: `new` (the nine
+A signal is `family:value`. The families, in the order they are read: `new` (the ten
 checks below but the last), `error` (the kind of the error's explanation), `told` and
 `word` (the key of a word the scene told, which stopped the wizard or did not), `blocked`
 (the first reason the wizard could not act), `noted` (an event that says something went
@@ -23,14 +23,14 @@ goal unmet that is no bonus), `bump` (what the wizard walked into) and `late` (t
 left as given). A reply's signal with a `*` holds in its lesson's levels and in every
 level after them; without, in its lesson's levels alone.
 
-The nine checks (D382), asked in this order: an empty program; a spell's name said; a
-word with other capitals than the level's; a word written without quotes; a line that
-gives a name and that Python cannot read; a find asked a word that is no kind of thing
-nor of actor; a spell cast where it does nothing, with the spell; a closed door with no
-seal walked into before it heard its word; the program as the level gave it, comments
-aside, with whether the given program holds comments. The first four read the program's
-tree and say nothing of a program that does not parse; the fifth reads the error's line
-as written.
+The ten checks (D382, D389), asked in this order: an empty program; a name the level
+gives written alone, in a run that ended on no error; a spell's name said; a word with
+other capitals than the level's; a word written without quotes; a line that gives a name
+and that Python cannot read; a find asked a word that is no kind of thing nor of actor; a
+spell cast where it does nothing, with the spell; a closed door with no seal walked into
+before it heard its word; the program as the level gave it, comments aside, with whether
+the given program holds comments. The first five read the program's tree and say nothing
+of a program that does not parse; the sixth reads the error's line as written.
 """
 
 import ast
@@ -150,16 +150,27 @@ def given_unchanged(code: str, given: str) -> str | None:
 
 
 def checks(level: Level, code: str, world: World, error: dict[str, Any] | None) -> list[str]:
-    """The checks of D382 that hold for the run, in their order, but the program left as
-    given; a spell cast where it does nothing once for each such spell, in the run's
-    order, as `cast_nothing.<spell>`."""
+    """The checks of D382 and D389 that hold for the run, in their order, but the program
+    left as given; a spell cast where it does nothing once for each such spell, in the
+    run's order, as `cast_nothing.<spell>`."""
     found: list[str] = []
     tree = _tree(code)
     if tree is not None:
         words = _words(tree)
         texts = [(method, _text(word)) for method, word in words]
+        # The names the level gives, and those the program gives a value to.
+        given = {"wizard", *level.ids()}
+        bound = _bound(tree)
         if not tree.body:
             found.append("empty_program")
+        if error is None and any(
+            isinstance(node, ast.Expr)
+            and isinstance(node.value, ast.Name)
+            and node.value.id in given
+            and node.value.id not in bound
+            for node in ast.walk(tree)
+        ):
+            found.append("bare_object")
         if any(method == "say" and text in SPELLS for method, text in texts):
             found.append("spell_said")
         known = _level_words(level)
@@ -169,8 +180,6 @@ def checks(level: Level, code: str, world: World, error: dict[str, Any] | None) 
             for _, text in texts
         ):
             found.append("word_capitals")
-        given = {"wizard", *level.ids()}
-        bound = _bound(tree)
         if any(
             isinstance(word, ast.Name) and word.id not in bound and word.id not in given
             for _, word in words

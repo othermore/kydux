@@ -13,6 +13,11 @@
       "title": "Whole instruction",
       "text": "An instruction always begins with the object. First `wizard`, then a dot, then the method with its parentheses, and each instruction on its own line.",
       "code": "wizard.move_left()"
+    },
+    "alone": {
+      "title": "Object alone",
+      "text": "`wizard` is an object, and an object alone does nothing. For the instruction to do something, you must put after it a dot and the method you want to run, with its parentheses.",
+      "code": "wizard.move_down()"
     }
   }
 }

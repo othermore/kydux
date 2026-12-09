@@ -1302,3 +1302,25 @@ def test_no_short_form_and_no_reply_holds_a_level_s_solution(path):
             assert not _holds(_code_lines(for_wizard(block, "girl")), solution), (
                 f"{path.name} gives {level}'s solution"
             )
+
+
+#: The words a start card holds at most, in every language (D397).
+CARD_WORDS = 40
+
+
+@pytest.mark.parametrize("lang", LANGUAGES)
+def test_a_start_card_is_forty_words_or_fewer(lang):
+    """D397: every level's `intro`, the wizard's words put in for a boy and for a girl, is
+    40 words or fewer, a word being what stands between spaces."""
+    long = []
+    for item in course():
+        kind, _, level = item.partition(":")
+        if kind != "level":
+            continue
+        path = CONTENT / "levels" / level / f"text.{lang}.json"
+        intro = json.loads(path.read_text(encoding="utf-8")).get("intro", "")
+        for gender in ("boy", "girl"):
+            count = len(for_wizard(intro, gender, lang=lang).split())
+            if count > CARD_WORDS:
+                long.append(f"{level} for a {gender}: {count} words")
+    assert not long, long

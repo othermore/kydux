@@ -14,7 +14,7 @@
     "El mapa no nos muestra. ¡Comprueba `wizard.position` con `print`!",
     "Mira tu casilla y la casilla de la salida, y cuenta cuántos pasos hay que dar hacia arriba y hacia la derecha."
   ],
-  "intro": "¡Qué oscuro! En este túnel no se ve nada... Y por algún motivo, ni siquiera el mapa nos muestra lo que hay dentro del túnel. Pero sí que vemos la salida del túnel (busca la posición en el mapa). ¡Podemos mirar dónde está {el mago|la maga}, contar los pasos y caminar a ciegas!",
+  "intro": "¡Qué oscuro! En este túnel no se ve nada... Ni siquiera el mapa nos muestra lo que hay dentro, pero sí vemos la salida. ¡Podemos mirar dónde está {el mago|la maga}, contar los pasos y caminar a ciegas!",
   "outro": "¡Hemos mirado dónde estábamos y hemos salido a ciegas! Mira, ahí delante hay luz.",
   "learned": "Ahora sabes que un programa ve su posición incluso donde no se ve nada."
 }

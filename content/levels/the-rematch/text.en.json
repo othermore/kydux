@@ -14,6 +14,6 @@
     "Do not add any new lines, you only have to change the numbers.",
     "Count the cells from ring to ring for each call, and also for the first move to the first ring."
   ],
-  "intro": "Zarek wants a rematch, and he has moved the rings! This time, I will give you a program that worked for the last race in just 11 lines, but you have to fix it so it works with the new positions of the rings. Let's see if you can beat him.",
+  "intro": "Zarek wants a rematch, and has moved the rings! I will give you a program that worked for the last race in 11 lines: fix it so it works with the new positions. Let's see if you can beat him.",
   "outro": "You did it! You crossed the finish before Zarek again."
 }

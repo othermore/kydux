@@ -12,7 +12,7 @@
     "A move is used with the dot, with your familiar's variable before it.",
     "Three moves: two steps down, four to the left and five up."
   ],
-  "intro": "Remember that while your familiar is in the circle, you can undo it and describe another. If you take it out, it will live.\n\nThink it over well before you take it out, and then take it to the moon's plate.",
+  "intro": "Remember that while your familiar is in the circle, you can undo it and describe another. If you take it out, it will live.\n\nThink it over before you take it out, and then take it to the moon's plate.",
   "outro": "{familiar} lives. It breathes, it casts a shadow, and it is looking at you.",
   "learned": "Now you know that your familiar walks with moves you never wrote, inherited from `Familiar`, with the same names as your `wizard`'s, and that an object is used with the dot, whether its class is the game's or yours.",
   "told": {

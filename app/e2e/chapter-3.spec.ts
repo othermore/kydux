@@ -459,8 +459,9 @@ test.describe('what the page draws of the chapter', () => {
   });
 
   test("a spell's word shows in italics, with no asterisk (D140)", async ({ page }) => {
-    await page.goto('/play/#level/the-dark-room');
-    await expect(page.locator('#card-intro em')).toHaveText('kirra');
+    // The night walk's card is the one of chapter 3 that says a spell's word.
+    await page.goto('/play/#level/the-night-walk');
+    await expect(page.locator('#card-intro em')).toHaveText('osto');
     await expect(page.locator('#card-intro')).not.toContainText('*');
   });
 

@@ -14,6 +14,6 @@
     "No añadas ninguna línea nueva, solo tienes que cambiar los números.",
     "Cuenta las casillas de un aro a otro para cada llamada, y también para el primer paso hasta el primer aro."
   ],
-  "intro": "¡Zarek pide la revancha, y ha cambiado los aros de sitio! Esta vez, te daré un programa que funcionaba para la carrera anterior y lo hacía solo en 11 líneas, pero tienes que arreglarlo para que funcione con las nuevas posiciones de los aros. A ver si consigues ganarle.",
+  "intro": "¡Zarek pide la revancha, y ha cambiado los aros de sitio! Te daré un programa que funcionaba en la carrera anterior con 11 líneas: arréglalo para que funcione con las nuevas posiciones de los aros. A ver si consigues ganarle.",
   "outro": "¡Lo lograste! Has vuelto a cruzar la meta antes que Zarek."
 }

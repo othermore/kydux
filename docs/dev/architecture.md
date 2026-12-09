@@ -1269,13 +1269,15 @@ one overturns stays, marked as superseded.
   (`progress.guided`), once its scene is drawn and before its start card
   (D258): `app/src/ui/guide.ts` dims the
   screen but one part at a time, with a card beside it and an arrow to it,
-  *Next* and *Skip*: the scene, the goals, the editor, the lists over it
-  (D375), *Run*, the notebook (opened for its step), *Hint* and *?*, and the
-  way to learn. That level's
-  start card, once the guide has been seen, offers *Show me the screen*, and
-  no other level's card does (D248). The guide's words are
-  Gemini's, `content/guide/text.<lang>.json`, and the i18n check holds them
-  to the same steps in every language.
+  *Next* and *Skip*. Its first guide, `FIRST_STEPS`, has seven steps: the
+  scene, the goals, the editor, *Run*, the notebook (opened for its step),
+  *?*, and the way to learn. Its later steps, `LATER_STEPS`, are told when
+  the game first has a use for them: a failed run's (D376), then the two
+  lists' (D377). That level's start card, once the guide has been seen,
+  offers *Show me the screen*, which plays the first guide, and no other
+  level's card does (D248). The guide's words are
+  `content/guide/text.<lang>.json`, and the i18n check holds them to the
+  same steps in every language, the first guide's and then the later ones.
 - **D69 — The camera: a window on the scene.** Decided 2026-10-22 by the
   owner's UAT (sprint-11.md), built the same day. The scene is drawn whole;
   the canvas takes the frame's size and shape, and at zoom 1 the camera
@@ -3942,10 +3944,11 @@ one overturns stays, marked as superseded.
   address, at a reload, played before or not. A level opens on its starting code (D131),
   and the card is what says what that code is for. The game keeps no list of the cards
   seen. *?* opens the card again, saying *Continue*, and any button of the page closes it
-  (D222). The screen's guide (D68) belongs to the course's first level: the first time,
-  that level's card opens after the guide (D258), and from then on that card, and no
-  other, offers *Show me the screen*. Rules out a level opened with no word of what it
-  asks, and the guide's button on a card of any other level.
+  (D222). The screen's first guide (D68, D376) belongs to the course's first level: the
+  first time, that level's card opens after the guide (D258), and from then on that card,
+  and no other, offers *Show me the screen*, which plays the first guide alone. Rules out
+  a level opened with no word of what it asks, and the guide's button on a card of any
+  other level.
 - **D249 — The wait says that it loads: large words and a bar that moves.** Decided
   2026-11-16 by the owner (*En la página de carga (los tips) se debe ver más grande el
   cargando, y debe haber alguna animación que haga ver que se está cargando (o un
@@ -5757,14 +5760,14 @@ one overturns stays, marked as superseded.
   kept: a run of a level with `to_find` that does not win, with a statement that is only
   a call of `find_nearest`, `find_all` or `find_item`, says the line and to put a
   variable and `=` before it. (2) A method asked of the wizard that is another object's
-  (`wizard.reveal(…)`, `wizard.open()`): the answer says whose method it is and to write
-  before the dot the variable the thing is kept in, quoting the child's own when the
-  code keeps one; it never writes `door.open()` whole. (3) A search word used as a
+  (`wizard.reveal(…)`, `wizard.open()`) is answered as every member an object lacks,
+  with who has it among what the program has and what it can find (D378); it never
+  writes `door.open()` whole. (3) A search word used as a
   variable (`book.reveal()`): *Aquí no hay nada que se llame `book`*, and either the
   variable the find is kept in or that the word in quotes is for searching; no *¿Querías
   decir…?* follows. (4) In a level with an `own_name` goal, the find kept under a
   refused name with every other required goal met: the answer names it and asks for an
-  invented one in every line. (2) and (3) are kinds of `explain`, which reads the code's
+  invented one in every line. (3) is a kind of `explain`, which reads the code's
   tree for the kept variable. (1) and (4) are no errors: `advice.py` reads the code's
   tree and the run's end, the run's result carries `advice`, a list of `{kind, params}`,
   and the level's screen says the first under the outcome's words when the run did not
@@ -6203,12 +6206,10 @@ one overturns stays, marked as superseded.
   program.** Decided 2026-11-30 by the owner (*Que salga también en el nivel 1, aunque
   solo esté wizard, para que se acostumbren a ello*; *Hacer clic en un objeto de esos no
   debería llevar al Notebook, sino escribir el objeto para que ellos puedan poner un . y
-  ver sus métodos*; *habría que añadir la zona de la lista de objetos del contexto al
-  tutorial inicial*). The lists of D346 sit over the editor of every level, from the
+  ver sus métodos*). The lists of D346 sit over the editor of every level, from the
   course's first, where *Tienes* holds `wizard` alone and *Por encontrar*, empty, is not
-  shown; a lesson's code box has none. The screen's guide (D68) has a step for them,
-  `lists`, after the editor's: what the box shows, that a name pressed is written in the
-  program, and that a dot after it offers what the wizard can do (D348). A chip of
+  shown; a lesson's code box has none. The screen's guide tells them at the first name
+  the program does not have, by its later steps (D377), not in its first guide. A chip of
   *Tienes* writes its name; a function's chip its call, the cursor between the
   parentheses when the function takes arguments (`writtenBy`, `editor/variables.ts`). A
   chip of *Por encontrar* writes its search word in quotes, `"book"`, as the chip shows
@@ -6238,11 +6239,12 @@ one overturns stays, marked as superseded.
   line: the scene, the goals, the editor, *Run*, the notebook, the level's card, and how
   one learns here. The later steps, `LATER_STEPS`, are told when the game first has a
   use for them, over the screen as it stands, by the same card and the same lit parts.
-  Four are a failed run's: `again` lights the answer and *Run*, and says that the game
-  tells there what happened and that each *Run* starts the level from its beginning and
-  runs the program whole; `restart` lights *Restart* and *Original* and says what each
-  puts back (D351); `timeline` lights the bar under the scene, which shows the run step
-  by step, forwards and backwards; `hint` lights *Hint* and says its price. They open as
+  Four are a failed run's: `again` lights the answer and *Run*, and says that each *Run*
+  starts the level from its beginning, so that the program is fixed and run again;
+  `restart` lights *Restart* and *Original* and says what each puts back (D351);
+  `timeline` lights the bar under the scene, which shows the run step by step, forwards
+  and backwards; `hint` lights *Hint* and says that it gives a clue once the level has
+  been tried. They open as
   one guide when a run's answer is first shown and the run ended without winning
   (`incomplete`, `too_many_ticks`, `interrupted`, `caught`, `error`), those the game has
   not seen yet: `timeline` only when the run can be looked at (`canSeek`: a line that
@@ -6257,8 +6259,9 @@ one overturns stays, marked as superseded.
   anterior porque creen que se continúa por donde iba*). *Show me the screen* (D248)
   plays the first guide alone. A key of the browser that no setting shows
   (`kydux.guides-off`) keeps the later steps from opening, for the specs, which fail
-  runs on purpose (as D214 keeps the tips from them). The words are Gemini's, in
-  `content/guide/text.<lang>.json`, held to the two lists by `tools/i18n_check.py`. Rules
+  runs on purpose (as D214 keeps the tips from them). The words are in
+  `content/guide/text.<lang>.json`, the owner's but `timeline`'s, which is Gemini's, held
+  to the two lists by `tools/i18n_check.py`. Rules
   out a failed run's steps in a game already begun; a step about a part that cannot be used
   at that moment; a guide at a run the child stopped, or at one that won; and a button
   that plays the later steps again, each being about a moment.
@@ -6270,14 +6273,14 @@ one overturns stays, marked as superseded.
   también hay que avisar*; *La del nombre que no existe y el método que no está en ese
   objeto sí deben verla (solo una vez, es decir, cada niño solo lo ve una vez)*). Two of
   the later steps of D376 are the lists' (D346, D375): `have` lights *Tienes* and says
-  that the box shows what the program has, each thing with its name, and that a name
-  pressed is written in the program, a dot after it offering what it can do; `to_find`
-  lights *Por encontrar* and says that those things are the level's to find, each with
-  its word, and that a thing found and kept in a variable of the child's own naming
-  stands in *Tienes* from then on. They open at a run that fails on a name the program
-  does not have, whatever the name (the world's `unknown_name`, and `search_word` and
-  `search_word_kept`, a search word written as a name, D349), and at a run answered with
-  who has a member (D378), whose owners are in those two lists. `to_find` is told only
+  that the box shows what the program has now, that what is not there cannot be used,
+  and that a name pressed is written in the program; `to_find` lights *Por encontrar* and
+  says that those things can be found but are not had yet, and that one is found by its
+  name and kept in a variable to be used. They open at a run that fails on a name the
+  program does not have, whatever the name (the world's `unknown_name`, and
+  `search_word` and `search_word_kept`, a search word written as a name, D349), and at a
+  run answered with who has a member (D378), whose owners are in those two lists.
+  `to_find` is told only
   where the level shows that list, so a game meets `have` in chapter 1 and `to_find` from
   chapter 2 on. Each is seen once in a game, a game begun before these steps as a new
   one: the lists were told to it in the first guide, before it had a name to look for.

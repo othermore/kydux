@@ -211,6 +211,11 @@ in the game's language. The course begins once the player has a wizard.
 A level's or a lesson's address works without one: the texts then call
 the player *apprentice*. The first level of the course shows the
 screen's guide the first time it is played; the `?` card shows it again.
+The guide's later steps come when a game first needs them. In a new game,
+the first run that fails shows what a failed run leaves. In any game, the
+first run that fails on a name the program does not have, or on a method
+that another object has, shows the two lists over the editor. A game keeps
+the steps it has seen.
 
 The browser remembers the player's games. Each game is one document in its
 `localStorage`, under the key `kydux.game.` followed by the game's id. The

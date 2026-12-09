@@ -587,9 +587,12 @@ What the owner's UAT of 2026-10-22 taught, which every chapter follows
 - **Stars mean something.** Three for a clean win; one lost for hints, one
   for bumping into walls or a bonus unmet; the win card says why.
 - **The screen explains itself.** A guided overlay on the first level names
-  the scene, the editor, the buttons and the notebook; the notebook is
-  nudged; the `?` card reopens with *Continue*, above the notebook; probing
-  and watching is said to be the method from the start.
+  the scene, the goals, the editor, *Run* and the notebook; what a failed run
+  leaves (*Run* again, *Restart* and *Original*, the bar of the run, *Hint*) is
+  told at a new game's first failed run, and the two lists at the first name
+  the program does not have; the notebook is nudged; the `?` card reopens
+  with *Continue*, above the notebook; probing and watching is said to be the
+  method from the start.
 - **The map does not throw the player out.** It opens over the level, shows
   where the player is, closes back to it, asks before leaving; a chapter is a
   mini-map, and what lies ahead is unnamed. Lessons can be read from a level.
@@ -623,8 +626,8 @@ What the owner's UAT of 2026-10-22 taught, which every chapter follows
     castle's painting (D251), the first with the letter held before the castle
     (D257), the story at the gate, seven lessons, nine
     levels (seven practices, a fix, an improve) taught by Nuri, the first
-    one opening on the screen's guide before its start card (D258), its card
-    the only one to offer the guide again (D248),
+    one opening on the screen's first guide before its start card (D258), its
+    card the only one to offer the guide again (D248),
     the wand lent, the first spell, and the story up to the castle
     (`course.md`).
 5.4 Chapter 2, The library (variables, attributes, finding things), in the
@@ -806,7 +809,10 @@ What the owner's UAT of 2026-10-22 taught, which every chapter follows
     on (D371), the letter's music with its page where the browser lets it (D372), and
     the description's *joven mago* as the owner wrote it (D373). After it, the game's
     page read without JavaScript (D374), and the lists over every level's editor, a
-    chip of theirs writing its word in the program (D375).
+    chip of theirs writing its word in the program (D375); and, in `sprint-64.md`, the
+    screen's guide that tells at a new game's first failed run what a failed run needs
+    (D376) and the two lists at the first name that does not exist (D377), and a member
+    an object lacks answered with who has it (D378).
 5.8 Challenges: ten levels with no lesson, each combining more, with bonus
     goals, extended over time.
 5.9 Each level with `solution.py`, three or more `wrong/`, hints, both

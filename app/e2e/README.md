@@ -34,8 +34,10 @@ read, and only `npm run walkthrough -- <chapter>` runs it (`docs/dev/dev-environ
 fresh on the welcome page, starts playing into the story's opening, makes a
 wizard, reads the story page at the
 gate and the first lesson, sees the first step of the screen's guide, fails
-the gate once, asks for a hint, wins, goes on to the next lesson, and opens
-the map and the settings.
+the gate once, sees the first step of the guide of a failed run and skips it,
+asks for a hint, wins, goes on to the next lesson, and opens the map and the
+settings. It walks as a new child does, so it turns the later steps of the
+guide on (below).
 
 At each step it saves a screenshot. They are for a person to look at: the
 test already checks what each step shows. They land in `shots/`, one folder
@@ -45,7 +47,7 @@ per language, numbered in the order they were taken:
 app/e2e/shots/en/01-welcome.png
 app/e2e/shots/en/02-opening.png
 ...
-app/e2e/shots/es/19-settings.png
+app/e2e/shots/es/20-settings.png
 ```
 
 Git ignores the folder. Each run of the loop replaces it, so the shots are
@@ -70,3 +72,14 @@ opens: `playwright.config.ts` sets the key `kydux.tips-off` in the browser's
 storage, and `seedWizard` sets it too, for a context a spec makes itself.
 `waiting.spec.ts` alone turns them on, with `seedWizard(page, wizard, { tips:
 true })` and an empty `storageState`.
+
+The screen's guide has later steps, which a failed run opens in a game that
+has not seen them (D376, D377). The specs fail runs on purpose, so these steps
+are off in every page a spec opens too: `playwright.config.ts` sets the key
+`kydux.guides-off` in the browser's storage, and `seedWizard` sets it, unless
+it is called with `{ guides: true }`. The first guide does not read the key.
+`later-guides.spec.ts` turns them on and checks each: the four steps of a new
+game's first failed run, the two lists' steps at a name that does not exist,
+a game begun before them, and the answer that says who has a method. It saves
+a screenshot of each step in `shots/guides/`. `loop.spec.ts` turns them on
+for its walk.

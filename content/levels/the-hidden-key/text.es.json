@@ -12,7 +12,7 @@
     "Camina hasta donde brilla: baja al pasillo que hay entre las dos estanterías y recórrelo hacia la izquierda; usa `pick_up` desde allí, a su lado.",
     "Vuelve por el pasillo hasta su extremo derecho, sube a la sala, camina hasta la puerta cerrada, usa su método `open` y pasa."
   ],
-  "intro": "El camino sigue por esa puerta cerrada. Su llave cayó bajo la gran estantería hace mucho tiempo, donde nadie puede verla. El libro de Eldra ha vuelto con ella y ya no hay ningún libro en el pasillo; esta vez es la llave la que no está a la vista. Encuéntrala, muestra dónde está, recógela, abre la puerta y pasa.",
+  "intro": "El camino sigue por esa puerta cerrada. La llave tiene que estar en algún sitio. Encuéntrala, muestra dónde está y recógela. Así podrás abrir la puerta para pasar.",
   "outro": "¡Bien hecho! La puerta está abierta, y el pasillo superior está justo delante.",
   "learned": "Ahora sabes que una cosa que no está a la vista sigue ahí para un programa, y cómo una puerta se abre con su llave.",
   "told": {

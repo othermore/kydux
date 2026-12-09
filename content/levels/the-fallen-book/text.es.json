@@ -10,7 +10,7 @@
     "El libro está a cuatro pasos a la izquierda.",
     "`pick_up` es el método de tu {mago|maga} y no necesita nada entre sus paréntesis."
   ],
-  "intro": "Otra vez un libro en el suelo... La primera línea, que ya he escrito yo, lo encuentra y lo guarda en `tesoro`. Haz que brille, camina hacia él y recógelo. Lee los comentarios del programa: te dicen qué hacer en cada línea. Y si te atascas, pide una pista.",
+  "intro": "Otra vez un libro en el suelo... La primera línea, que ya he escrito yo, lo encuentra y lo guarda en `tesoro`. Haz que brille, camina hacia él y recógelo.",
   "outro": "Déjamelo, lo pondré de nuevo en su estante.",
   "learned": "Ahora sabes que un método puede devolver algo, que una variable lo guarda, y que la cosa guardada tiene sus propios métodos."
 }

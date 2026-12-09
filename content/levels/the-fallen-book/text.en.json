@@ -10,7 +10,7 @@
     "The book lies four steps to the left.",
     "`pick_up` is your wizard's method and needs nothing between its brackets."
   ],
-  "intro": "A book on the floor again... The first line, which I have already written, finds it and keeps it in `treasure`. Make it glow, walk to it and pick it up. Read the comments in the program: they tell you what to do on each line. And if you get stuck, ask for a hint.",
+  "intro": "A book on the floor again... The first line, which I have already written, finds it and keeps it in `treasure`. Make it glow, walk to it and pick it up.",
   "outro": "Let me take it; I will put it back on its shelf.",
   "learned": "Now you know that a method can give something back, that a variable keeps it, and that the thing kept has its own methods."
 }

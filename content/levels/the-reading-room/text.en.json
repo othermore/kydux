@@ -16,7 +16,7 @@
     "The variable goes where the number went, between the brackets of each move.",
     "The three stretches are two steps each. With `steps = 2` you can define a variable `steps`, and then use it in the three moves, as in `wizard.move_left(steps)`."
   ],
-  "intro": "The door is beyond the tables. Because I set my tables in order, the way is three stretches of the same length, two steps each: left, up and right. I do not want you to write the number `2` three times: keep it in a variable and use that variable as many times as you need.",
+  "intro": "To reach the door, you must go around the table. The path has three stretches of two steps each. Do not write the number `2` three times: keep it in a variable and walk with it.",
   "outro": "Well done! We have reached the door.",
   "learned": "Now you know what a variable is and that it can be the argument of a method."
 }

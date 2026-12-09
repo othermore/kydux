@@ -18,7 +18,7 @@
     "Una puerta solo escucha a quien está justo a su lado: camina hacia ella antes de abrirla.",
     "Guarda `5 - pasos` en una variable, camina a la izquierda esos pasos y luego abre la puerta con `open`."
   ],
-  "intro": "Pero espera: ¿y si, además de coger la llave, quieres abrir la puerta? ¡Vamos a practicarlo! Intentémoslo otra vez desde el principio, pero esta vez, cuando tengas la llave, ve hasta la puerta y ábrela. La puerta está a cinco pasos de donde empezaste, y ya has caminado algunos de ellos hasta la llave; camina solo el resto. El programa de antes ya está escrito para ti.",
+  "intro": "¿Y si, además de coger la llave, quieres abrir la puerta? ¡Vamos a practicarlo! La primera parte es igual, ya has caminado hasta la llave: calcula cuántos pasos faltan, ve a la puerta y ábrela.",
   "outro": "¡La puerta está abierta y tienes la llave en la mano, por el camino más corto! La pequeña habitación de Eldra te espera.",
   "learned": "Ahora sabes que se puede crear un número a partir de una variable, como `5 - pasos`, y guardarlo en su propia variable o escribirlo directamente donde quieras usarlo en tu programa.",
   "changes": "La llave está cada vez a una distancia distinta de la puerta.",

@@ -11,6 +11,6 @@
     "La puerta solo escucha cuando se rompe su sello. Eso significa que debes usar el método `cast` para romperlo antes de usar el método `say`.",
     "Después de lanzar el hechizo y decir la palabra, usa el método `move_up` para dar un último paso y entrar al vestíbulo."
   ],
-  "intro": "¡Aquí estamos, la gran puerta del castillo! Está sellada por una runa, y también escucha la palabra de la escuela. ¡Pero estoy {{seguro|segura}} de que no oirá nada mientras el sello aguante! Rompe el sello primero, luego di la palabra, ¡y entraremos!",
+  "intro": "¡Aquí estamos, la gran puerta del castillo! Está sellada por una runa, y también necesita la contraseña de la escuela. Rompe el sello primero, luego di la contraseña, ¡y entraremos!",
   "outro": "¡Se está abriendo! Mira qué iluminado está el gran vestíbulo. ¡Entremos juntos!"
 }

@@ -10,7 +10,7 @@
     "Un método necesita sus paréntesis, incluso si no hay nada entre ellos.",
     "El objeto se llama `door` y su método `open`: se escribe `door.open()`. Una vez abierta, sube dos pasos."
   ],
-  "intro": "Las puertas de mi biblioteca las abre quien viene a aprender. Como esta puerta no está cerrada con llave, puedes abrirla simplemente usando su método `open`. Ábrela y pasa al pasillo. Y si no te sale a la primera, recuerda que puedes pedir una pista.",
+  "intro": "Las puertas de mi biblioteca las abre quien viene a aprender. Como esta puerta no está cerrada con llave, ábrela y pasa al pasillo.",
   "outro": "Ya estamos en el pasillo.",
   "learned": "Ahora sabes que un objeto distinto a tu {mago|maga} tiene sus propios métodos, y que se escriben detrás de la variable que lo guarda."
 }

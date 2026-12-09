@@ -16,7 +16,7 @@
     },
     "alone": {
       "title": "Objeto solo",
-      "text": "`wizard` es un objeto, y un objeto solo no hace nada. Para que la instrucción haga algo, debes poner detrás un punto y el método que quieres ejecutar, con sus paréntesis.",
+      "text": "Has escrito un objeto solo, y un objeto solo no hace nada. Para que la instrucción haga algo, debes poner detrás un punto y el método que quieres ejecutar, con sus paréntesis.",
       "code": "wizard.move_down()"
     }
   }

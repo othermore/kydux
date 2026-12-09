@@ -6496,13 +6496,15 @@ one overturns stays, marked as superseded.
   in the first level alone and is said in the first lesson's words, which has taught
   neither *object* nor *method*: the name alone does not tell the wizard what to do, and
   after it go a dot and what one wants done. `objects-and-actions/alone` holds from the
-  second level to the course's end and is said in the owner's words: `wizard` is an
-  object, an object alone does nothing, and after it go a dot and the method to run, with
-  its parentheses. A run that ended on an error keeps the error's reply, the card's own
-  sentence being about the error. Rules out the check for a name the program made (it may
-  hold a number or a text, which a dot and a method do not mend); a check of its own for
-  `wizard.` with nothing after the dot, which Python cannot read and
-  `objects-and-actions/shape` answers; and a second check that reads a line's text (D382).
+  second level to the course's end and is said in the owner's words: what was written is
+  an object, an object alone does nothing, and after it go a dot and the method to run,
+  with its parentheses. It names no object, the name written being any the level gives, a
+  door as well as the wizard; its example is the wizard's. A run that ended on an error
+  keeps the error's reply, the card's own sentence being about the error. Rules out the
+  check for a name the program made (it may hold a number or a text, which a dot and a
+  method do not mend); a check of its own for `wizard.` with nothing after the dot, which
+  Python cannot read and `objects-and-actions/shape` answers; and a second check that
+  reads a line's text (D382).
 - **D390 — The first guide is five steps, and the goals and the level's card are told to a
   child who does not know what to do.** Decided 2026-12-02 by the owner (*El tutorial
   inicial también se podría acortar más. Podríamos quitar objetivos y tarjeta de nivel, y

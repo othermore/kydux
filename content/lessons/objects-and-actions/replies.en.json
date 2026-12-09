@@ -16,7 +16,7 @@
     },
     "alone": {
       "title": "Object alone",
-      "text": "`wizard` is an object, and an object alone does nothing. For the instruction to do something, you must put after it a dot and the method you want to run, with its parentheses.",
+      "text": "You have written an object alone, and an object alone does nothing. For the instruction to do something, you must put after it a dot and the method you want to run, with its parentheses.",
       "code": "wizard.move_down()"
     }
   }

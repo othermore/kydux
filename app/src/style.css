@@ -829,9 +829,10 @@ footer .build {
   font-size: 14px;
 }
 
-/* What is offered a child stuck (D383, D391): the lesson and the screen's help side by
-   side, and a word on the hint, under the reply; folded with the card. The hint's button takes a ring that beats three times,
-   still where the system asks for less motion. */
+/* What is offered a child stuck (D383, D391): the lesson and the screen's help, one
+   under the other where the card is narrow, and a word on the hint, under the reply;
+   folded with the card. The hint's button takes a ring that beats three times, still
+   where the system asks for less motion. */
 .outcome-stuck {
   display: flex;
   flex-wrap: wrap;

@@ -137,8 +137,8 @@ level would fail without the idea.
 ## A lesson read short, and its replies
 
 A lesson's directory holds `lesson.json` (what it teaches, who teaches it) and its
-pages, `<lang>.md` (D33). A lesson of the pilot, chapters 1 and 2, holds two more things
-in every language (D379, D380):
+pages, `<lang>.md` (D33). Every lesson of the course holds two more things in every
+language (D379, D380, D392):
 
 - `short.<lang>.md`, its short form: the line `# <title>`, the lesson's own title, and one
   page of 80 words at most outside its code, with one block at most, run on the page when
@@ -154,10 +154,23 @@ in every language (D379, D380):
 of the whole lesson its link opens (D381). A signal with a `*` holds in the lesson's
 levels and every level after them; without, in the lesson's levels alone. A failed run
 brings one reply at most, picked by the world; the answer's card shows it under the
-game's own sentence, whole, and folds it with the answer (D387). A level
-takes replies only when a lesson of its own holds some: the levels of chapters 3 to 5,
-whose lessons hold none, are answered by the game's own sentence alone. Every wrong
-program of a level of the pilot says in `wrong/replies.json` the reply it brings.
+game's own sentence, whole, and folds it with the answer (D387). Every level takes
+replies, its own lessons holding some, and every wrong program of a level says in
+`wrong/replies.json` the reply it brings, or `null` where it brings none: a program well
+written that walks or counts wrong, which the offer to a child stuck answers, or a run
+that ends on a word of the game that already says what to write (D392).
+
+The signals are read by the world from the run alone (`kydux_world.replies`). The family
+`new` holds the world's checks of what a program does that the game's own sentence does
+not say how to mend (D382, D389, D393 to D395), asked in this order: `fix_unchanged`, a
+level to fix run as given; from the program's tree, `empty_program`, `bare_object`,
+`spell_said`, `word_capitals`, `bare_word`, `bare_direction` and `def_never_called`; from
+the error, `unreadable_assignment`, `single_equals` and `else_shape`, read on its line as
+written, then `attribute_called`, `function_arguments`, and for a name that does not
+exist one of `used_before_given`, `action_alone` and `unknown_object`; from the world,
+`find_unknown_word`, `cast_nothing.<spell>`, `find_in_the_dark`, `empty_variable` and
+`door_wants_word`. The program left as given in a level of another kind,
+`late:given_unchanged`, is the last signal of all.
 
 | Lesson | Reply | Page | Signals |
 | --- | --- | --- | --- |
@@ -166,9 +179,10 @@ program of a level of the pilot says in `wrong/replies.json` the reply it brings
 | `what-a-program-is` | `alone` | 2 | `new:bare_object` |
 | `objects-and-actions` | `parens` | 2 | `error:not_called*` |
 | `objects-and-actions` | `notebook` | 2 | `error:unknown_action*` |
-| `objects-and-actions` | `shape` | 2 | `error:syntax`, `error:unknown_name*` |
+| `objects-and-actions` | `shape` | 2 | `error:syntax`, `new:action_alone*`, `new:unknown_object*` |
 | `objects-and-actions` | `alone` | 2 | `new:bare_object*` |
-| `notes` | `level_notes` | 3 | `late:given_unchanged.notes*` |
+| `notes` | `level_notes` | 3 | `new:fix_unchanged.notes*`, `late:given_unchanged.notes*` |
+| `notes` | `as_given` | 3 | `new:fix_unchanged.plain*` |
 | `how-much` | `fewer_lines` | 1 | `goal:lines_under` |
 | `how-much` | `count` | 2 | `goal:no_bumps` |
 | `how-much` | `own_arguments` | 2 | `error:arguments*` |
@@ -184,14 +198,17 @@ program of a level of the pilot says in `wrong/replies.json` the reply it brings
 | `a-name-for-a-value` | `once` | 5 | `goal:move_by_variable` |
 | `a-name-for-a-value` | `same_name` | 4 | `error:unknown_name*` |
 | `a-name-for-a-value` | `naming` | 4 | `new:unreadable_assignment*` |
+| `a-name-for-a-value` | `before_its_line` | 2 | `new:used_before_given*` |
 | `each-thing-its-methods` | `whose` | 3 | `error:method_elsewhere*`, `error:attribute_elsewhere*` |
 | `each-thing-its-methods` | `beside` | 2 | `blocked:far*` |
 | `each-thing-its-methods` | `ask` | 2 | `goal:open` |
+| `each-thing-its-methods` | `its_name` | 2 | `new:unknown_object*` |
 | `finding-things` | `keep` | 2 | `advice:found_not_kept*` |
 | `finding-things` | `game_word` | 3 | `new:find_unknown_word*`, `error:search_word*`, `error:search_word_kept*`, `advice:variable_not_own*` |
 | `finding-things` | `its_methods` | 4 | `error:method_elsewhere` |
 | `finding-things` | `reveal_it` | 4 | `goal:uses` |
 | `finding-things` | `not_carried` | 1 | `goal:collect.found*` |
+| `finding-things` | `found_nothing` | 1 | `new:empty_variable*` |
 | `giving-things` | `new_program` | 1 | `error:unknown_name`, `error:search_word`, `error:search_word_kept` |
 | `giving-things` | `in_hands` | 2 | `error:arguments` |
 | `giving-things` | `beside` | 3 | `blocked:nobody*` |
@@ -200,9 +217,64 @@ program of a level of the pilot says in `wrong/replies.json` the reply it brings
 | `the-distance` | `changes` | 4 | `blocked:nothing` |
 | `counting-with-names` | `order` | 2 | `error:arguments` |
 | `counting-with-names` | `rest` | 3 | `blocked:far` |
-| `fendra` | `reach` | 2 | `blocked:out_of_reach*`, `blocked:nothing_near*` |
+| `fendra` | `reach` | 2 | `blocked:out_of_reach*` |
 | `fendra` | `high` | 1 | `blocked:too_high` |
 | `fendra` | `hands` | 2 | `blocked:not_carried*` |
+| `the-cells` | `count` | 2 | `goal:reach` |
+| `where-i-am` | `no_parens` | 2 | `new:attribute_called*` |
+| `where-i-am` | `from_here` | 3 | `goal:reach` |
+| `waiting` | `how_long` | 1 | `status:caught` |
+| `true-or-false` | `two_equals` | 2 | `new:single_equals*` |
+| `true-or-false` | `quoted` | 1 | `new:bare_direction*` |
+| `if` | `indent` | 3 | `error:indentation*` |
+| `if` | `colon` | 2 | `error:missing_colon*` |
+| `if` | `look_first` | 2 | `status:caught` |
+| `else` | `shape` | 2 | `new:else_shape*` |
+| `else` | `ask_the_door` | 3 | `blocked:locked` |
+| `repeat` | `same_lines` | 2 | `goal:lines_under` |
+| `repeat` | `turns` | 2 | `goal:reach` |
+| `while` | `not_a_count` | 1 | `status:caught*` |
+| `while` | `never_ends` | 2 | `status:too_many_ticks*` |
+| `kirra-and-osto` | `dark_only` | 1 | `new:cast_nothing.kirra*` |
+| `kirra-and-osto` | `light_first` | 1 | `new:find_in_the_dark*` |
+| `kirra-and-osto` | `no_spell_needed` | 2 | `blocked:unknown_spell` |
+| `kirra-and-osto` | `fell` | 2 | `bump:hole` |
+| `the-two-coordinates` | `computed` | 2 | `blocked:nothing` |
+| `the-portal` | `beside` | 2 | `blocked:nothing_near*` |
+| `the-portal` | `forever` | 1 | `status:too_many_ticks` |
+| `the-portal` | `hold` | 2 | `goal:cast`, `bump:hole` |
+| `the-broom` | `where` | 2 | `blocked:too_far` |
+| `lists` | `how_many` | 2 | `goal:say`, `error:arguments` |
+| `lists` | `index` | 3 | `error:index_range` |
+| `for-each` | `walk_to_each` | 1 | `blocked:too_far*` |
+| `for-each` | `as_many_turns` | 2 | `error:index_range*` |
+| `checking-each` | `look_first` | 1 | `error:no_knot*` |
+| `less-or-greater` | `no_negative` | 3 | `error:arguments` |
+| `less-or-greater` | `from_positions` | 2 | `blocked:too_far` |
+| `drevo` | `fly_over` | 1 | `blocked:no_walk*` |
+| `an-action-of-your-own` | `call_it` | 1 | `new:def_never_called*` |
+| `an-action-of-your-own` | `wrong_way` | 2 | `noted:wrong_way*` |
+| `an-action-of-your-own` | `wherever` | 2 | `goal:lines_under`, `goal:through_in_order` |
+| `arguments-of-your-own` | `count_args` | 1 | `new:function_arguments*` |
+| `arguments-of-your-own` | `for_every_pair` | 1 | `goal:before` |
+| `a-kind-of-thing` | `six_kinds` | 4 | `told:spark*` |
+| `a-kind-of-thing` | `is_a_familiar` | 5 | `told:not_a_familiar*` |
+| `a-kind-of-thing` | `object_not_class` | 5 | `error:arguments` |
+| `what-it-knows` | `colours` | 4 | `told:pale_colour*`, `told:pale_grey*` |
+| `what-it-knows` | `before_minka` | 2 | `goal:trial` |
+| `born-complete` | `self_first` | 2 | `error:missing_self*` |
+| `born-complete` | `as_many` | 3 | `error:object_arguments*` |
+| `born-complete` | `in_order` | 3 | `told:pale_colour` |
+| `born-complete` | `kept_in_self` | 2 | `goal:trial` |
+| `born-complete` | `one_line` | 1 | `goal:noted` |
+| `what-it-inherits` | `call_first` | 3 | `blocked:not_here` |
+| `what-it-inherits` | `lead_it_out` | 3 | `goal:familiar_at`, `goal:born` |
+| `what-it-does` | `inside_the_class` | 2 | `error:no_such_method*` |
+| `what-it-does` | `its_data` | 3 | `error:object_arguments` |
+| `what-it-does` | `x_then_y` | 4 | `bump:wall` |
+| `what-it-does` | `pieces_positions` | 3 | `blocked:nothing` |
+| `what-it-does` | `seen_from_the_room` | 3 | `goal:collect` |
+| `what-it-does` | `bring_back` | 4 | `goal:collect.found` |
 
 A child whose runs fail twice in a row with nothing to answer them, or three times on the
 same thing, is offered the lesson again and the screen's help, four questions over the
@@ -441,7 +513,7 @@ each level says (D182).
 | `lesson:an-action-of-your-own` | Lesson 7 | `def` gives some lines a name, and the programmers call it a function; the name with parentheses runs them, wherever it is written and as often, and the lines of the `def` run only when it is called. Its example, shown and not run, is `quick_fly()`: it takes off, flies round a square and lands where it took off. A loop repeats what is the same and follows on, a function serves wherever it is wanted, with other lines between, and reads as what it does: one line says *vuelo rápido* where six stood. No ring is named. Two pages; the second's block defines a greeting and calls it twice with another line between. The notebook's page of Python gives `def quick_fly():` for `def`, and `def greet(name):` for its arguments. | `concept:def` |
 | `level:the-rings` | Improve 1 | Ilda tells the rule of broom races first (D219): the first ring of a pair flown from below upward, the second from above downward, and a ring flown the other way does not count; every goal with rings repeats it. Three pairs on row 8, red, blue and yellow, from the start (4,9) under the first: the trees between the first two pairs are gone round by above, the pond between the last two flown over, to the white stone (37,9). The given program writes the pair out three times, 19 lines and 58 ticks; with the pair as a function, `def two_rings():` called in the three places, 15 lines, fewer than 16 (D190). A `for` round the pair flies into the trees; a function defined and never called misses the rings; a pair flown down and then up from the row over the rings misses all six, each ring shaking as it is flown against its way; a turn inside the first ring (`turned_inside_the_ring`) rubs its rim and stops the program there, in the air (D226). | |
 | `lesson:arguments-of-your-own` | Lesson 8 | Names between the `def`'s parentheses are the function's arguments; a call gives them values, in the same order, as `move_right(3)` is given its 3, and inside the function the names are worth them. One page; its block greets two names with one function. | `concept:def_arguments` |
-| `level:the-race` | Practice 7 | The race in two lanes (D220): the wizard from (6,8) through its eight rings on row 7, columns 7 and 9 (red), 13 and 16 (blue), 21 and 23 (yellow), 27 and 30 (purple), each pair flown up then down (D219), to the finish (32,8), a cell past the painted line (D229), its lane on top so that its way is clear of the lower flag's pole, which rises to row 10; Zarek from (6,12) through his own on row 11, at the same columns and colours, landing past the line on (32,12), clear of that pole, his 18 lines, his lift and 42 cells: tick 61. Ilda's count: a tick a line before the take-off, the flight, and five ticks a ring missed, added at the race's end, when Ilda says on the band what each one took, the penalty and the winner (D189, D234); a walked step three ticks (D225). The owner's card says the penalties, in ticks, and that a tie is flown again. Goal: win the race, by the count. `def two_rings(to_second, to_next)` called four times, its last call `two_rings(3, 2)`, 11 lines, counts 54; the same flight written out, 18 lines, ties at 61, and a tie is not a win; a pair missed counts 60 and wins without the rings' star; two pairs missed, 65, lose; straight to the finish past every ring, 69 flown and 119 walked. The starting code is comments, one for each instruction (D218). Bonus: the eight rings in order; fewer than 12 lines. | |
+| `level:the-race` | Practice 7 | The race in two lanes (D220): the wizard from (6,8) through its eight rings on row 7, columns 7 and 9 (red), 13 and 16 (blue), 21 and 23 (yellow), 27 and 30 (purple), each pair flown up then down (D219), to the finish (32,8), a cell past the painted line (D229), its lane on top so that its way is clear of the lower flag's pole, which rises to row 10; Zarek from (6,12) through his own on row 11, at the same columns and colours, landing past the line on (32,12), clear of that pole, his 18 lines, his lift and 42 cells: tick 61. Ilda's count: a tick a line before the take-off, the flight, and five ticks a ring missed, added at the race's end, when Ilda says on the band what each one took, the penalty and the winner (D189, D234); a walked step three ticks (D225). The owner's card says the penalties, in ticks. Goal: win the race, by the count. `def two_rings(to_second, to_next)` called four times, its last call `two_rings(3, 2)`, 11 lines, counts 54; the same flight written out, 18 lines, ties at 61, and a tie is not a win; a pair missed counts 60 and wins without the rings' star; two pairs missed, 65, lose; straight to the finish past every ring, 69 flown and 119 walked. The starting code is comments, one for each instruction (D218). Bonus: the eight rings in order; fewer than 12 lines. | |
 | `level:the-rematch` | Fix 2 | The race course and its lanes as in the race, the rings moved: the wizard's on row 7, columns 8 and 11 (red), 15 and 17 (blue), 22 and 24 (yellow), 28 and 30 (purple), Zarek's on row 11 at the same columns, his 18 lines and 42 cells, tick 61; both finishes past the line, (32,8) and (32,12). The owner's card: Zarek asks for a rematch and has moved the rings; the race's program, given letter for letter under a comment, works for the old rings in 11 lines and is to be mended for the new ones. On these rings it flies through the last ring only, seven missed, and counts 89; the repair changes numbers alone, `move_right(2)` and `two_rings(3, 4)`, `two_rings(2, 5)`, `two_rings(2, 4)`, `two_rings(2, 2)`, and counts 54. Goal: win the race, by the count (D234). Bonus: the eight rings in order. Wrong: the race's program, two pairs missed, only the first move mended. | |
 | `story:the-finish` | Story 3 | On the race course, no ring shown: the wizard lands on its finish past the line (32,8); Zarek flies in along his lane to (32,12) and lands; the friend, the classmate and Ilda stand beyond the finish and clap (the owner's words). Zarek concedes; Ilda, who suspects that something happened in the shed that morning, found in a mess with every broom sound, tells the wizard that no first-year has won these races on their first day for many years, and that they keep the broom to train as a new member of Arvelia's broom racing team (the owner's words). By the gate, Rinlo, an older pupil, mutters what gives him away; the friend knows him for the one from the crack, unnamed, and is surer than ever that the other voice was no pupil's (the owner's words). What the chapter taught. | |
 

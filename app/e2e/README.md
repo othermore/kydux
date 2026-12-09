@@ -67,15 +67,16 @@ plain `http` address under a name for a secure one.
 `helpers.ts` is not a test. It gives a test a wizard before the game loads,
 for the tests of what comes after the creator.
 
-A game reads its lessons short where nothing says long (D379): a lesson of chapters 1
-and 2 opens as its short form at its own address. A spec that reads such a lesson whole
+A game reads its lessons short where nothing says long (D379): every lesson opens as
+its short form at its own address (D392). A spec that reads such a lesson whole
 there calls `readLessonsLong` from `helpers.ts`, which makes the game it loads read long;
 `lesson.spec.ts` does it for each of its tests. `replies.spec.ts` plays new games in
 Spanish, and in English where a test says so: the short form and the whole lesson, the
 lengths, a lesson's reply in the answer's card, folded with the card alone, with its link
-to the lesson's page (D380, D387), the reply to a name written alone (D389), the lesson
-and the screen's help offered to a child stuck, the help's questions, and then the hint
-(D383, D385, D391). `walkthrough.spec.ts` plays the game as a new game is, short.
+to the lesson's page (D380, D387), the reply to a name written alone (D389), the replies
+of chapters 3 to 5, a level to fix run as given and osto's own sentence (D392 to D396),
+the lesson and the screen's help offered to a child stuck, the help's questions, and then
+the hint (D383, D385, D391). `walkthrough.spec.ts` plays the game as a new game is, short.
 
 While a screen loads, a child who has begun reads tips, and a slow load holds the
 screen for a tip's ten seconds (D214). So the tips are off in every page a spec

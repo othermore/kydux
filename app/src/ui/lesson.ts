@@ -13,8 +13,8 @@
 // address (D379): its one page, titled as the lesson (D386), with no count and no Back,
 // *Read the whole lesson* under it and *Let's play!* to go on, its block asked for on a
 // first reading and no test kept. Read whole, a lesson asks for its blocks where the game
-// reads long, or where it has no short form (D384); the lesson a reply links to opens at
-// the reply's page (D380).
+// reads long, or where it comes with no short form, as no lesson of the course does (D384,
+// D392); the lesson a reply links to opens at the reply's page (D380).
 
 import { marked } from 'marked';
 import { itemHash } from '../content/course';

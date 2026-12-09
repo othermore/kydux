@@ -6361,36 +6361,37 @@ one overturns stays, marked as superseded.
   alone: no reply is looked for further. A member asked of an object that lacks it,
   answered with who has it (D378), brings the reply for that mistake when one holds. A
   level takes replies only when a lesson of its own (the lesson before it, and those right
-  before that one with no level between) holds some: the lessons of chapters 1 and 2 hold
-  them, and a level after them is answered as a level with none. Rules out more than one
-  reply a run; a reply in place of the game's sentence; a reply that opens a window over
-  the level; a reply that costs a star; and a reply kept from an earlier lesson in a level
-  whose own lesson has none, where it answers what the level did not ask.
+  before that one with no level between) holds some, and every lesson of the course does
+  (D392). Rules out more than one reply a run; a reply in place of the game's sentence; a
+  reply that opens a window over the level; a reply that costs a star; and a reply kept
+  from an earlier lesson in a level whose own lesson has none, where it answers what the
+  level did not ask.
 - **D381 — A reply answers a signal of the run, and the signals are asked in one order.**
   Decided 2026-12-01. A signal is `family:value`, read by the world from the run alone:
-  `new` (a check of D382), `error` (the kind of the error's explanation, D22), `told`
-  (the key of a word the game told the child), `blocked` (the reason the wizard could not
-  act), `noted` (an event that says something went unheard or the wrong way), `status`
-  (too many steps, caught), `advice` (D349), `goal` (the kind of a goal unmet, a bonus
-  aside), `bump` (what the wizard walked into) and `late` (the program left as given). A
-  value may say more after a dot (`cast_nothing.zelim`, the spell; `collect.found`, a
-  thing to pick up that a find of the program gave; `given_unchanged.notes`, a given
-  program with comments): a reply names such a value whole, so that it answers that case
-  and no other. A reply names its signals, each with a `*` or without: with it, the reply
-  holds in its lesson's levels and in every level after; without, in its lesson's levels
-  alone. The world asks them in this order and stops at the first with a reply: what
-  stopped the program (`new`, `error`, `told`); then what the wizard could not do and
-  what was noted (`blocked`, a word told that did not stop the run, `noted`, `status`,
-  `advice`), in the level's own lessons and in the lessons before, the nearest first;
-  then the goals unmet and the bumps, in the level's own lessons; then the same in the
-  lessons before; and last the program left as given. The order goes from what the run
-  says for certain to what it only lets one guess: an error is the mistake itself, a goal
-  unmet is the mistake of many programs. The star and the order live in the world alone;
-  the page gives a level the lessons before it with their replies as written. Every wrong
-  program of a level with replies says the reply it brings (`wrong/replies.json`), and a
-  test runs them all. Rules out a reply picked by the page; a signal read from the
-  program's text by the page; and the weak signal of the program left as given before any
-  other.
+  `new` (a check of D382, D389 and D393 to D395), `error` (the kind of the error's
+  explanation, D22), `told` (the key of a word the game told the child), `blocked` (the
+  reason the wizard could not act), `noted` (an event that says something went unheard or
+  the wrong way), `status` (too many steps, caught), `advice` (D349), `goal` (the kind of
+  a goal unmet, a bonus aside), `bump` (what the wizard walked into) and `late` (the
+  program left as given). A value may say more after a dot (`cast_nothing.zelim`, the
+  spell; `collect.found`, a thing to pick up that a find of the program gave;
+  `given_unchanged.notes`, a given program with comments): a reply names such a value
+  whole, so that it answers that case and no other. A reply names its signals, each with
+  a `*` or without: with it, the reply holds in its lesson's levels and in every level
+  after; without, in its lesson's levels alone. The world asks them in this order and
+  stops at the first with a reply: what stopped the program (`new`, `error`, `told`);
+  then what the wizard could not do and what was noted (`blocked`, a word told that did
+  not stop the run, `noted`, `status`, `advice`), in the level's own lessons and in the
+  lessons before, the nearest first; then the goals unmet and the bumps, in the level's
+  own lessons; then the same in the lessons before; and last the program left as given,
+  but in a level to fix, where the given program run as given is asked first (D393). The
+  order goes from what the run says for certain to what it only lets one guess: an error
+  is the mistake itself, a goal unmet is the mistake of many programs. The star and the
+  order live in the world alone; the page gives a level the lessons before it with their
+  replies as written. Every wrong program of a level with replies says the reply it
+  brings (`wrong/replies.json`), and a test runs them all. Rules out a reply picked by
+  the page; a signal read from the program's text by the page; and the weak signal of the
+  program left as given before any other, but in a level to fix (D393).
 - **D382 — Nine things a program does are told apart for a reply, and the world keeps
   what the program's finds gave.** Decided 2026-12-01 by the owner (*Las 11
   comprobaciones nuevas: OK a las 7 primeras y luego lo demás*; and, on the replies'
@@ -6416,17 +6417,14 @@ one overturns stays, marked as superseded.
   and the goal of a thing to pick up that a find gave (`goal:collect.found`), told apart
   from the goal of a thing never looked for (`goal:collect`). The four that read the
   program read its tree (`ast`), as the advice does (D349), and say nothing of a program
-  that does not parse; the line that gives a name is the one check that reads a line's
-  text, a program that does not parse having no tree. Each is a mistake the game answers
-  with *todavía no* alone, or with a sentence that does not say what to change. A check
-  that brings the run's reply stays before who has the member (D378): it says more
-  exactly what went wrong. Rules out any other check that reads the program with a
-  pattern of text; a check that changes what a run does or what the scene shows; one
-  reply for every spell that does nothing, and one for every program left as given; a
-  reply that tells a child to pick up what the program never found; and the checks of
-  mistakes the first two chapters do not hold (an attribute called, one `=` in a
-  condition, a direction without quotes, a function never called), which come with the
-  chapters that hold them.
+  that does not parse; the line that gives a name reads the error's line as the child
+  wrote it, a program that does not parse having no tree (D394). Each is a mistake the
+  game answers with *todavía no* alone, or with a sentence that does not say what to
+  change. A check that brings the run's reply stays before who has the member (D378): it
+  says more exactly what went wrong. Rules out a check that reads with a pattern of text
+  a program that parses (D394); a check that changes what a run does or what the scene
+  shows; one reply for every spell that does nothing, and one for every program left as
+  given; and a reply that tells a child to pick up what the program never found.
 - **D383 — A child stuck is offered the lesson, and then the hint.** Decided 2026-12-01
   by the owner (on the runs no reply fits: the proposal's rule, accepted). The game
   keeps, for a level, what the last failed run failed on (its reply, the game's own
@@ -6443,11 +6441,11 @@ one overturns stays, marked as superseded.
 - **D384 — A lesson with no short form asks for its blocks in both lengths.** Decided
   2026-12-02 by the owner, asked while sprint 65 was built. In a game that reads its
   lessons short, a whole lesson asks for no block where the child chose to read it whole
-  over its short form (D379); a lesson that has no short form is read whole because it has
-  nothing else, and asks for its blocks on a first reading as D354 says, in a game that
-  reads short as in one that reads long: the lessons of chapters 3 to 5, which have no
-  short form, are read whole and tried in either length. Rules out a game that reads
-  short and so passes every block of the chapters the pilot has not reached.
+  over its short form (D379); a lesson that has no short form is read whole because it
+  has nothing else, and asks for its blocks on a first reading as D354 says, in a game
+  that reads short as in one that reads long. Every lesson of the course has a short
+  form (D392); the rule is for a lesson that comes without one. Rules out a game that
+  reads short and so passes every block of a lesson it cannot read short.
 - **D385 — The hint is offered to a child stuck only while it can be had.** Decided
   2026-12-02 by the owner, asked while sprint 65 was built. At the third failed run in a
   row that nothing answers (D383), the card says that *Pista* can help and the button
@@ -6488,7 +6486,7 @@ one overturns stays, marked as superseded.
   haga algo, debes poner detrás un punto y el método que quieres ejecutar*). A line that
   is only `wizard` is Python that runs and does nothing: no error is said, the wizard does
   not move, and the game answers with *todavía no* alone. The world tells it apart with a
-  tenth check beside D382's nine, `bare_object`, asked second, after the empty program: a
+  tenth check beside D382's nine, `bare_object`, asked right after the empty program: a
   statement of the program, at any depth, that is only a name the level gives, `wizard` or
   one of the level's own (`Level.ids()`), read from the program's tree, in a run that
   ended on no error. Its signal is `new:bare_object`, and two replies named `alone` answer
@@ -6503,8 +6501,8 @@ one overturns stays, marked as superseded.
   keeps the error's reply, the card's own sentence being about the error. Rules out the
   check for a name the program made (it may hold a number or a text, which a dot and a
   method do not mend); a check of its own for `wizard.` with nothing after the dot, which
-  Python cannot read and `objects-and-actions/shape` answers; and a second check that
-  reads a line's text (D382).
+  Python cannot read and `objects-and-actions/shape` answers; and a check that reads the
+  text of a program that parses (D394).
 - **D390 — The first guide is five steps, and the goals and the level's card are told to a
   child who does not know what to do.** Decided 2026-12-02 by the owner (*El tutorial
   inicial también se podría acortar más. Podríamos quitar objetivos y tarjeta de nivel, y
@@ -6548,3 +6546,109 @@ one overturns stays, marked as superseded.
   its step says, corrected by the owner. Rules out the first guide played again from the
   card, its steps being about a screen never seen; the later steps of D376 and D377 played
   again, each being about a moment; and the help opened by itself, beyond `lost` (D390).
+- **D392 — Every lesson has a short form and its replies, and every level takes replies.**
+  Decided 2026-12-02 by the owner (*hemos hecho el piloto de dos capítulos, hay que
+  terminar todos con la misma lógica*). Each lesson of the course holds `short.<lang>.md`
+  (D379) and `replies.<lang>.json`, with the key `replies` in its `lesson.json` (D380),
+  and each level says in `wrong/replies.json` what each of its wrong programs brings
+  (D381); tests hold the three for every lesson and every level, and that each reply is
+  brought by one wrong program at least. So a failed run of any level is looked up a
+  reply, and is counted for the lesson offered to a child stuck (D383), the screen's help
+  (D391) and the step `lost` (D390). A lesson that joins the course comes with its short
+  form and its replies, and a level with its file. A wrong program brings no reply, `null`
+  in its level's file, in two cases alone: the program is well written and walks or counts
+  wrong, with no error and nothing refused, and the stuck offer answers it; or the run
+  ends on a word of the game that names what is wrong and what to write (a landing on
+  water, a turn inside a ring, a method or an attribute a first-year's familiar does not
+  have), and a lesson's words under it would say the same twice. Rules out a lesson of the
+  course with no short form or no replies; a reply written so that every run has one; and
+  a reply under a sentence of the game that already says what to change.
+- **D393 — In a level to fix, the given program run as given is answered first.** Decided
+  2026-12-02 by the owner (of what such a run is told, *este programa no funciona,
+  arréglalo y ejecútalo*). A level to fix gives a program that fails, and a child who runs
+  it as given has not yet done what the level asks: the reply to whatever the given
+  program fails on (a broom with no knot, a distance that changes) answers a mistake that
+  is not the child's. The world tells that run apart with a check asked before every
+  other, `fix_unchanged`: the level's kind is `fix`, and the program is the given one,
+  comments aside, by the rule of D382. Its signal is `new:fix_unchanged.notes` where the
+  given program holds comments and `new:fix_unchanged.plain` where it holds none.
+  `notes/level_notes` answers the first and sends the child to the comments, which say
+  what is wrong; `notes/as_given` answers the second in the owner's words: the program
+  does not work, and is to be fixed and run. Both hold from the lesson of the notes to the
+  course's end. In a level of any other kind the program left as given stays the last
+  signal asked (D381): a level to improve gives a program that works, and its run as given
+  is answered by the goal unmet, which says what the level asks, so
+  `late:given_unchanged.plain` has no reply. Rules out the given program's own failure
+  answered in a level to fix; the check in a level of another kind; and a reply that says
+  a program lacks things, no level giving a program with gaps and no comments.
+- **D394 — The mistakes of chapters 3 to 5 are told apart, and a check reads a line's text
+  only where the program does not parse.** Decided 2026-12-02. Seven checks beside those
+  of D382 and D389, each a mistake that Python or the game answers with a sentence that
+  does not say what to change: an attribute called (`wizard.position()`, of which Python
+  says that a tuple is not callable), `attribute_called`; one `=` in the condition of an
+  `if`, an `elif` or a `while`, `single_equals`; a direction written without quotes in a
+  comparison (`dask.facing == up`), `bare_direction`; an `else` given a condition or left
+  without its colon, `else_shape`; a function of the program defined and never called, in
+  a run that ended on no error, `def_never_called`; a function of the program called with
+  another count of arguments than it takes, `function_arguments`, apart from a method of
+  the game called so (`error:arguments`) and from a class's `__init__`
+  (`error:object_arguments`); and a find that gave nothing in a dark level whose room is
+  not lit when the run ends, `find_in_the_dark`. Each is answered by the lesson that
+  teaches the thing (`where-i-am`, `true-or-false`, `else`, `an-action-of-your-own`,
+  `arguments-of-your-own`, `kirra-and-osto`), from that lesson to the course's end. A
+  check reads the program's tree, the run's error or the world. It reads a line's text,
+  the error's line as the child wrote it, only where the program does not parse and so has
+  no tree: the line that gives a name (D382), one `=` in a condition, and the `else` badly
+  made. Rules out a check that reads with a pattern of text a program that parses; a
+  function never called told in a run that ended on an error, whose reply is the error's;
+  a direction without quotes looked for outside a comparison, where the error's own reply
+  answers; and a check that changes what a run does or what the scene shows.
+- **D395 — A name that does not exist is told apart by how it is written, and so is a
+  variable that holds nothing.** Decided 2026-12-02. Python says the same of every name it
+  does not know, and the game's sentence with it (D22); what the child is to change
+  depends on what the name was meant to be. For an error of kind `unknown_name` the world
+  asks three things in this order and gives one at most. `used_before_given`: the program
+  gives the name a value, and the first line that does comes after the error's.
+  `action_alone`: the name is a method of the game or of a class of the program, called
+  with no object before it (`move_down()`, `find_nearest("book")`). `unknown_object`: the
+  program binds the name nowhere, and the line asks it for an attribute or a method
+  (`wizzard.move_down()`, `puerta.open()`). `a-name-for-a-value/before_its_line` answers
+  the first. `objects-and-actions/shape` answers the second and the third, and from the
+  lesson of each thing's methods on `each-thing-its-methods/its_name` answers the third:
+  an object is called by the exact name the level gave it, the one *Tienes* shows. A name
+  that is none of the three, a word of the child's own in an argument, has no reply before
+  the lesson of names, where `a-name-for-a-value/same_name` answers it: the game's own
+  sentence, which names the word, stands alone. A fourth check, `empty_variable`, tells
+  apart the error of an attribute or a method asked of nothing (`'NoneType' object has no
+  attribute`): a find that gave nothing was kept in a variable, and
+  `finding-things/found_nothing` answers it. A find asked a word that is no kind (D382)
+  and a find in the dark (D394) are asked before it, each saying why the find gave
+  nothing. Rules out one reply for every name that does not exist;
+  `objects-and-actions/shape` under a name that is a variable; and a reply that guesses
+  which name was meant.
+- **D396 — A spell that does nothing or is refused is answered in that spell's own
+  words.** Decided 2026-12-02 by the owner (*ajústalo a lo correcto de cada hechizo
+  (nombre y condiciones)*). Two spells can be cast and do nothing, *zelim* and *kirra*,
+  and each has its reply to `new:cast_nothing.<spell>` (D382): `your-first-spell/where`,
+  and `kirra-and-osto/dark_only`, which says that *kirra* lights a dark room and does
+  nothing where there is light. Every other spell is refused by the game with a sentence,
+  and the sentence says that spell's condition. Osto's refusal, `nothing_near`, is osto's
+  alone: its sentence says that there is no hole beside the wizard for the spell to hold
+  shut, and `the-portal/beside` answers it to the course's end. `fendra/reach` answers
+  fendra's own refusal, `out_of_reach`, and no other. *orvim*, *drevo* and *minka* are
+  refused with sentences that say why (no map carried, no broom, nowhere to land, a
+  familiar already called) and have no reply. Rules out a reply to a spell cast where it
+  does nothing for a spell that is never so; a sentence of refusal that tells of another
+  spell's work; and one spell's reply under another spell's refusal.
+- **D397 — A start card is 40 words or fewer in each language.** Decided 2026-12-02 by the
+  owner (*se tienen que hacer los dos cambios: lecciones cortas y tarjetas más cortas*).
+  The card a level opens with, its `intro`, is 40 words or fewer in every language, with
+  each of the wizard's choices put in, a word being what stands between spaces; a test
+  holds it for every level of the course. A card tells the story of the moment and what is
+  asked. It does not explain the lesson's idea again, list the steps or the numbers that
+  the starting program's comments give, send the child to the comments, tell of the hints,
+  nor say where a hidden thing lies: the lesson, the comments, the goals and the hints say
+  those, each in its place, and the starting programs' comments stay whole. Its words are
+  Gemini's, from a brief that gives what the level asks and what a card leaves to the
+  lesson and the comments. Rules out a card that teaches; a size held by a count made once
+  and by no test; and a card made short by taking the story out of it.

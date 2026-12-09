@@ -824,9 +824,13 @@ What the owner's UAT of 2026-10-22 taught, which every chapter follows
     the hint while it can be had (D383, D385); and, in `sprint-66.md`, a name written
     alone told apart and answered by its lesson (D389), a first guide of five steps,
     with the goals and the level's card told to a child who does not know what to do
-    (D390), and the screen's help offered to a child stuck, four questions (D391). A
-    second pilot makes the start cards of chapters 1 and 2 shorter, their texts alone;
-    then chapters 3 to 5 have both.
+    (D390), and the screen's help offered to a child stuck, four questions (D391); and,
+    in `sprint-67.md`, the two pilots brought to the whole course: every lesson with a
+    short form and its replies and every level taking replies (D392), a level to fix
+    answered first when its program is run as given (D393), the mistakes of chapters 3
+    to 5 told apart (D394), a name that does not exist told apart by how it is written
+    (D395), each spell that does nothing or is refused answered in its own words (D396),
+    and every start card in 40 words or fewer (D397).
 5.8 Challenges: ten levels with no lesson, each combining more, with bonus
     goals, extended over time.
 5.9 Each level with `solution.py`, three or more `wrong/`, hints, both

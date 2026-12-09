@@ -328,6 +328,7 @@ def saludar():
     print("¡Hola!")
     print("¡Bienvenidos a Arvelia!")
 
+
 saludar()
 print("Y ahora...")
 saludar()
@@ -337,6 +338,7 @@ saludar()
 def greet():
     print("Hello!")
     print("Welcome to Arvelia.")
+
 
 greet()
 print("And now...")
@@ -368,6 +370,7 @@ function serves for things that are alike and not the same. Block, run on the pa
 def saludar(nombre):
     print("Hola", nombre)
 
+
 saludar("Teku")
 saludar("Nuri")
 ```
@@ -375,6 +378,7 @@ saludar("Nuri")
 ```python try
 def greet(name):
     print("Hello", name)
+
 
 greet("Teku")
 greet("Nuri")
@@ -390,12 +394,14 @@ greet("Nuri")
   def saludar(nombre):
       print("Hola", nombre)
 
+
   saludar("Teku")
   ```
 
   ```python
   def greet(name):
       print("Hello", name)
+
 
   greet("Teku")
   ```

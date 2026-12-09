@@ -126,6 +126,9 @@ Written in full in `docs/dev/architecture.md`:
   wizard's choices, held by a test over every level. A card tells the story and what is
   asked; the lesson's idea, the steps and the numbers are the lesson's and the
   comments'.
+- **D398 — In English, `()` are *parentheses*, `[]` *square brackets* and `{}` *curly
+  braces*.** The owner's words on this plan's question. Every English text of the course
+  says them so on `main`, the whole lessons too, and the sprint's texts with them.
 
 ## 2. What is asked
 
@@ -729,7 +732,10 @@ opened by its address or from the map.
 15. A low window, 1024×700 or a browser made that small: *the-check* run as given. The
     code keeps five lines, the answer's card runs under the window's foot, and the
     editor's column scrolls to the reply's end. It is what a reply does there today, in
-    the corridor too, and it is the owner's to say whether it stays (2.8).
+    the corridor too; the owner sees it here and says then what is done with it (2.8).
+16. The texts. The owner reads them at this trial, on the screen and in
+    `drafts/textos-sprint-67.es.md`, which holds every one of them in Spanish and a
+    place for each correction; the designer applies the corrections after it.
 
 ### 2.8 What is left out, and why
 
@@ -743,9 +749,8 @@ opened by its address or from the map.
   words names what is wrong and what to write: a landing on water, a turn inside a ring,
   a method or an attribute a first-year's familiar does not have, a name of two words, a
   class or a kind changed. A lesson's words under them would say it twice.
-- **The whole lessons.** Their pages stay as they are. Twelve English lessons say
-  *brackets* where the short forms and the replies say *parentheses*; which word the
-  course keeps is the owner's to say.
+- **The whole lessons.** Their pages stay as they are. The English ones say
+  *parentheses* for `()`, as the short forms and the replies do (D398).
 - **The page's code.** The length setting, the answer's card, the stuck rule and the
   help are as sprints 65 and 66 left them.
 - **More room for a reply in a low window.** Under 1366×768 an answer with its reply is
@@ -753,8 +758,8 @@ opened by its address or from the map.
   end (*What was tried before planning*). The sprint brings that to every level and
   mends none of it: how a reply gives way there, as the hints' list does (D346) or
   another way, touches D363 and D387, which are the owner's own words, and is theirs to
-  choose. It is page code, apart from this sprint's content, and a spec of 2.6 holds
-  what the page does meanwhile.
+  choose once they have seen it at the trial (2.7, 15). It is page code, apart from this
+  sprint's content, and a spec of 2.6 holds what the page does meanwhile.
 - **The release.** Sprints 64 to 67 are released and published when the owner asks for
   that.
 
@@ -792,16 +797,17 @@ specs the piece touches green before it, run in a copy of the repository.
 The words are written: Gemini's, from five briefs under `tools/write/briefs/`
 (`sprint-67-short-lessons-and-replies-chapter-3.md`, `-chapter-4.md` and
 `-chapter-5.md`, `sprint-67-four-replies-of-chapters-1-2-and-ostos-sentence.md` and
-`sprint-67-shorter-start-cards-chapters-3-5.md`), corrected by the designer and read by
-the owner on a document of their own. They are in `drafts/sprint-67-final/content/`, and
-are copied as they are:
+`sprint-67-shorter-start-cards-chapters-3-5.md`), and corrected by the designer. The
+owner reads them at the sprint's trial (2.7, 16), not before the build. They are in
+`drafts/sprint-67-final/content/`, and are copied as they are:
 
 - `lessons/<id>/short.es.md`, `short.en.md`, `replies.es.json`, `replies.en.json` for
   the 24 lessons of chapters 3 to 5: 96 files.
 - `lessons/<id>/replies.es.json`, `replies.en.json` for `notes`, `a-name-for-a-value`,
   `each-thing-its-methods` and `finding-things`: 8 files, each the lesson's whole file
   with its new reply last.
-- `levels/<id>/text.es.json`, `text.en.json` for the 22 levels of 2.4: 44 files.
+- `levels/<id>/text.es.json`, `text.en.json` for the 22 levels of 2.4: 44 files, each
+  the level's whole file, which differs from `main`'s by its `intro` alone.
 - `sentences/nothing-near.es.json`, `nothing-near.en.json`: the sentence of 2.3, to
   write in the catalogues.
 
@@ -811,8 +817,8 @@ is asked; the second is told in the hand-over.
 
 ## 5. The prompt for CLAUDE-programmer
 
-The owner gives it once the texts are read and this plan is committed, and clears the
-programmer's context (`/clear`) before it.
+The owner gives it once this plan is committed, and clears the programmer's context
+(`/clear`) before it.
 
 ```
 You are CLAUDE-programmer of Kydux (/home/other/Projects/kydux). Build sprint 67.
@@ -833,7 +839,7 @@ Build on the last commit of main as you find it.
 
 Read first: CLAUDE.md, .claude/working-model.md, docs/dev/README.md,
 docs/dev/sprint-67.md (this plan, whole: it leaves nothing for you to design, and its
-section 3 is the order of the work), and in docs/dev/architecture.md D392 to D397, with
+section 3 is the order of the work), and in docs/dev/architecture.md D392 to D398, with
 D22, D37, D349, D354 and D378 to D391, which they stand on. Then your memory notes
 kydux-sprint-66-state, kydux-checks-per-piece, kydux-report-images-current,
 kydux-no-co-authored-by, kydux-docs-present-tense, kydux-commit-by-path-shared-tree and
@@ -873,7 +879,7 @@ reply runs under the window's foot and the editor's column scrolls (the plan's 2
 2.8): it is left as it is, for the owner to decide, and you mend none of it.
 
 What decides: the plan. Where the plan does not say, or where the code contradicts it,
-stop and ask the owner; what the owner decides differently becomes a decision from D398
+stop and ask the owner; what the owner decides differently becomes a decision from D399
 on, written in docs/dev/architecture.md. A word of the texts that a test refuses is the
 owner's to change: stop and ask.
 

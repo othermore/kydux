@@ -130,6 +130,7 @@ languages:
 class Crow(Familiar):
     pass
 
+
 vesso = Crow()
 ```
 
@@ -160,6 +161,7 @@ Block, shown and not run, the same in both languages:
 ```python
 class Crow:
     pass
+
 
 vesso = Crow()
 vesso.name = "Vesso"
@@ -193,6 +195,7 @@ class Crow:
     def __init__(self, name, color):
         self.name = name
         self.color = color
+
 
 vesso = Crow("Vesso", "black")
 dalu = Crow("Dalu", "white")
@@ -267,6 +270,7 @@ class Crow:
         self.caws = self.caws + times
         print("(y con eso van", self.caws, "graznidos)")
 
+
 vesso = Crow("Vesso")
 vesso.caw(3)
 vesso.caw(2)
@@ -283,6 +287,7 @@ class Crow:
             print("Craaak!")
         self.caws = self.caws + times
         print("(and that makes", self.caws, "caws)")
+
 
 vesso = Crow("Vesso")
 vesso.caw(3)

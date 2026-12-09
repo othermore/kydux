@@ -1,7 +1,7 @@
-"""The game's answers to the four mistakes of a first variable (D349), on the course's
-own wrong programs: a find kept in no variable, a method of another object asked of the
-wizard, a search word written as a variable, and the book kept under a name the level
-refuses."""
+"""The game's answers to the mistakes of a first variable (D349), on the course's own
+wrong programs: a find kept in no variable, a search word written as a variable, and the
+book kept under a name the level refuses; and a member an object lacks, said of the name
+the program wrote before the dot (D378)."""
 
 from pathlib import Path
 
@@ -24,22 +24,93 @@ def explained(result) -> dict:
     return result.error.explanation if result.error else {}
 
 
-def test_open_asked_of_the_wizard_says_whose_method_it_is():
+def test_open_asked_of_the_wizard_is_a_member_the_wizard_lacks():
     result = run("wennas-door", wrong("wennas-door", "open_of_the_wizard.py"))
-    assert explained(result) == {"kind": "open_of_wizard", "params": {}}
-
-
-def test_reveal_asked_of_the_wizard_names_the_variable_the_find_is_kept_in():
-    result = run("the-fallen-book", wrong("the-fallen-book", "reveal_of_the_wizard.py"))
     assert explained(result) == {
-        "kind": "reveal_of_wizard_kept",
-        "params": {"variable": "treasure"},
+        "kind": "unknown_action",
+        "params": {"object": "wizard", "name": "open"},
     }
 
 
-def test_reveal_asked_of_the_wizard_with_nothing_kept_says_to_find_and_keep():
+def test_reveal_asked_of_the_wizard_with_a_find_kept_is_a_member_the_wizard_lacks():
+    result = run("the-fallen-book", wrong("the-fallen-book", "reveal_of_the_wizard.py"))
+    assert explained(result) == {
+        "kind": "unknown_action",
+        "params": {"object": "wizard", "name": "reveal"},
+    }
+
+
+def test_reveal_asked_of_the_wizard_with_nothing_kept_is_a_member_the_wizard_lacks():
     result = run("the-fallen-book", 'wizard.reveal("book")\n')
-    assert explained(result) == {"kind": "reveal_of_wizard", "params": {}}
+    assert explained(result) == {
+        "kind": "unknown_action",
+        "params": {"object": "wizard", "name": "reveal"},
+    }
+
+
+KEPT_KEY = 'k = wizard.find_nearest("key")\n'
+BROOMS = 'xs = wizard.find_all("broom")\n'
+
+
+@pytest.mark.parametrize(
+    ("level", "code", "explanation", "line"),
+    [
+        (
+            "the-hidden-key",
+            KEPT_KEY + "k.open()\n",
+            {"kind": "unknown_action", "params": {"object": "k", "name": "open"}},
+            2,
+        ),
+        (
+            "the-hidden-key",
+            'wizard.find_nearest("key").open()\n',
+            {"kind": "unknown_action", "params": {"object": "key", "name": "open"}},
+            1,
+        ),
+        (
+            "the-brooms-in-the-straw",
+            BROOMS + "for x in xs:\n    x.move_up()\n",
+            {"kind": "unknown_action", "params": {"object": "x", "name": "move_up"}},
+            3,
+        ),
+        (
+            "the-brooms-in-the-straw",
+            BROOMS + "xs.reveal()\n",
+            {"kind": "no_attribute", "params": {"object": "xs", "name": "reveal"}},
+            2,
+        ),
+        (
+            "the-brooms-in-the-straw",
+            "pasos = 3\npasos.move_up()\n",
+            {"kind": "no_attribute", "params": {"object": "pasos", "name": "move_up"}},
+            2,
+        ),
+        (
+            "the-brooms-in-the-straw",
+            '"hola".open()\n',
+            {"kind": "no_attribute", "params": {"name": "open"}},
+            1,
+        ),
+        (
+            "the-hidden-key",
+            KEPT_KEY + "if k.is_open():\n    wizard.move_up()\n",
+            {"kind": "unknown_action", "params": {"object": "k", "name": "is_open"}},
+            2,
+        ),
+        (
+            "the-hidden-key",
+            KEPT_KEY + "while k.locked:\n    wizard.move_up()\n",
+            {"kind": "unknown_action", "params": {"object": "k", "name": "locked"}},
+            2,
+        ),
+    ],
+)
+def test_a_member_an_object_lacks_is_said_of_the_name_the_line_wrote(
+    level, code, explanation, line
+):
+    result = run(level, code)
+    assert explained(result) == explanation
+    assert result.error.line == line
 
 
 def test_a_search_word_as_a_variable_names_the_variable_its_find_is_kept_in():

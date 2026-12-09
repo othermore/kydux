@@ -4,10 +4,11 @@ The world explains, and the page says it in the player's language through
 its i18n files (architecture.md, D22): `explain` gives a kind, one key under
 `error.` in i18n/<lang>.json, and the names and examples that go in it.
 Suggestions come from the names the level teaches (its `api`) for an action,
-and from `wizard` and the level's variables for a name; a first variable's mistakes,
-a thing's method asked of the wizard and a search word written as a variable, are
-answered in the child's words with no suggestion (D349). Python's own text stays in
-the error beside the explanation, for an adult.
+and from `wizard` and the level's variables for a name; a search word written as a
+variable is answered in the child's words with no suggestion (D349). A member an
+object lacks is said of the name the program wrote before the dot (D378), and the page
+looks for who has it. Python's own text stays in the error beside the explanation, for
+an adult.
 """
 
 import ast
@@ -100,9 +101,10 @@ def index_explanation(error: IndexError, code: str | None) -> Explanation:
 _PLAIN = (ast.Name, ast.Constant, ast.BinOp, ast.UnaryOp, ast.Add, ast.Sub, ast.USub, ast.Load)
 
 
-def _asked_index(error: IndexError, code: str | None) -> tuple[int, int] | None:
-    """The length of the list and the index the failing line of the child's code asked
-    for, read in the variables the line had, or None."""
+def _failing_line(error: BaseException, code: str | None) -> tuple[ast.AST, dict[str, Any]] | None:
+    """The failing line of the child's code, the last frame of it in the traceback, read
+    as a tree with the names its frame had, or None. A line's `for … in`, `if`, `elif`,
+    `while` and `return` and its final colon are left out, so that what it asks is read."""
     if code is None:
         return None
     frame = None
@@ -124,7 +126,16 @@ def _asked_index(error: IndexError, code: str | None) -> tuple[int, int] | None:
         tree = ast.parse(text, mode="exec")
     except SyntaxError:
         return None
-    names = {**frame.f_globals, **frame.f_locals}
+    return tree, {**frame.f_globals, **frame.f_locals}
+
+
+def _asked_index(error: IndexError, code: str | None) -> tuple[int, int] | None:
+    """The length of the list and the index the failing line of the child's code asked
+    for, read in the variables the line had, or None."""
+    failing = _failing_line(error, code)
+    if failing is None:
+        return None
+    tree, names = failing
     for node in ast.walk(tree):
         if not (isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name)):
             continue
@@ -142,9 +153,28 @@ def _asked_index(error: IndexError, code: str | None) -> tuple[int, int] | None:
     return None
 
 
-#: The methods of another object a child asks of the wizard by mistake (D349): a thing's
-#: `reveal`, a door's `open`.
-OTHERS_METHODS = {"reveal": "thing", "open": "door"}
+def _written_receiver(error: AttributeError, code: str | None) -> str | None:
+    """The name the failing line wrote before the dot of the member the object lacks
+    (D378): `k` for `k.open()` with a key kept as `k`, `x` inside `for x in xs`. None when
+    the line cannot be read or writes no plain name for that object
+    (`wizard.find_nearest("key").open()`, `"hola".open()`)."""
+    failing = _failing_line(error, code)
+    if failing is None:
+        return None
+    tree, names = failing
+    obj = getattr(error, "obj", None)
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.Attribute)
+            and node.attr == error.name
+            and isinstance(node.value, ast.Name)
+            and node.value.id in names
+            and names[node.value.id] is obj
+        ):
+            return node.value.id
+    return None
+
+
 #: The finds whose thing a variable may keep, a list's among them (D349).
 FINDS = (*FINDS_KEPT, "find_all")
 
@@ -159,19 +189,6 @@ def first_kept(code: str | None, finds: tuple[str, ...], word: str | None = None
     except SyntaxError:
         return None
     return next((name for name, kind, _ in kept_finds(tree, finds) if word in (None, kind)), None)
-
-
-def _others_method(owner: Child, name: str, code: str | None) -> Explanation | None:
-    """A thing's `reveal` or a door's `open` asked of the wizard (D349): whose method it
-    is, and the variable the program keeps a found thing in, when it keeps one."""
-    if owner._k_role != "wizard" or name not in OTHERS_METHODS:
-        return None
-    if name == "open":
-        return Explanation("open_of_wizard")
-    kept = first_kept(code, FINDS_KEPT)
-    if kept is not None:
-        return Explanation("reveal_of_wizard_kept", {"variable": kept})
-    return Explanation("reveal_of_wizard")
 
 
 def _search_word(name: str, level: Level, code: str | None) -> Explanation | None:
@@ -236,10 +253,8 @@ def _explain(error: BaseException, level: Level, code: str | None = None) -> Exp
             return made
     if isinstance(error, AttributeError) and isinstance(getattr(error, "obj", None), Child):
         owner: Child = error.obj  # type: ignore[attr-defined]
-        others = _others_method(owner, str(error.name), code)
-        if others is not None:
-            return others
-        params: dict[str, Any] = {"object": owner._k_child_name, "name": error.name}
+        written = _written_receiver(error, code)
+        params: dict[str, Any] = {"object": written or owner._k_child_name, "name": error.name}
         suggestion = suggest(str(error.name), actions_of(owner, level))
         if suggestion:
             params["suggestion"] = suggestion
@@ -250,8 +265,13 @@ def _explain(error: BaseException, level: Level, code: str | None = None) -> Exp
         and getattr(error, "name", None)
         and not isinstance(getattr(error, "obj", None), Child | type(ast))
     ):
-        # An object of the child's, or a value, with no attribute by that name (D271).
-        return Explanation("no_attribute", {"name": error.name})
+        # An object of the child's, or a value, with no attribute by that name (D271), said
+        # of the name the line wrote for it where it wrote one (D378).
+        params = {"name": error.name}
+        written = _written_receiver(error, code)
+        if written is not None:
+            params["object"] = written
+        return Explanation("no_attribute", params)
     if isinstance(error, NameError):
         name = str(getattr(error, "name", "") or "")
         searched = _search_word(name, level, code)

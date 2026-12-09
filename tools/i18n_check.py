@@ -31,7 +31,8 @@ Fails, printing file:line: message for each, on:
     speaker, without its name in a language;
   - the screen's guide, content/guide/, without a text.<lang>.json for every
     language, or with steps that differ between languages, lack their words, or
-    are not the steps GUIDE_STEPS in app/src/ui/guide.ts walks through, in order;
+    are not the steps of app/src/ui/guide.ts, FIRST_STEPS' then LATER_STEPS', in
+    order;
   - a string literal in the app's code that reads like words for a person (words
     separated by spaces, with a capitalised word or a sentence's final stop),
     which must come from t() instead. A line marked `// i18n-ignore` is left alone, and
@@ -200,7 +201,8 @@ def check_stories(languages: dict[str, dict[str, str]]) -> list[str]:
 
 def check_guide(languages: list[str]) -> list[str]:
     """The screen's guide (D68) has the same steps in every language, each with its
-    title and its words."""
+    title and its words: the first guide's, FIRST_STEPS, then the later ones,
+    LATER_STEPS (D376, D377)."""
     guide = REPO / "content" / "guide"
     findings, steps = [], {}
     for lang in languages:
@@ -215,15 +217,19 @@ def check_guide(languages: list[str]) -> list[str]:
                 findings.append(f"content/guide/text.{lang}.json: {key} lacks its title or text")
     if len({tuple(keys) for keys in steps.values()}) > 1:
         findings.append("content/guide: the languages' steps differ")
-    # The steps the screen walks through, GUIDE_STEPS in app/src/ui/guide.ts (12.6):
-    # each has its words, and no words are for a step the screen does not have.
+    # The steps the screen walks through, FIRST_STEPS then LATER_STEPS in
+    # app/src/ui/guide.ts: each has its words, and no words are for a step the screen
+    # does not have.
     source = (SOURCES / "ui" / "guide.ts").read_text(encoding="utf-8")
-    listed = re.search(r"GUIDE_STEPS[^=]*=\s*\[(.*?)\];", source, re.S)
-    shown = re.findall(r"key:\s*'([\w-]+)'", listed.group(1)) if listed else []
+    shown = []
+    for name in ("FIRST_STEPS", "LATER_STEPS"):
+        listed = re.search(name + r"[^=]*=\s*\[(.*?)\];", source, re.S)
+        shown += re.findall(r"key:\s*'([\w-]+)'", listed.group(1)) if listed else []
     for lang, keys in steps.items():
         if keys != shown:
             findings.append(
-                f"content/guide/text.{lang}.json: steps {keys}, not GUIDE_STEPS' {shown}"
+                f"content/guide/text.{lang}.json: steps {keys}, "
+                f"not FIRST_STEPS' and LATER_STEPS' {shown}"
             )
     return findings
 

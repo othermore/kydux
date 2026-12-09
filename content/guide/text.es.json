@@ -12,21 +12,13 @@
       "title": "El editor de código",
       "text": "Aquí es donde escribes tu programa para controlar a tu personaje en el juego. Escribes una instrucción en cada línea y con ellas le dices al personaje lo que debe hacer."
     },
-    "lists": {
-      "title": "Lo que tienes",
-      "text": "Esta caja muestra lo que tu programa tiene para usar: por ahora, solo `wizard`, que es tu {mago|maga}. Al hacer clic en un nombre, se escribe en tu programa. Escribe un punto después, y el editor te muestra lo que {el mago|la maga} puede hacer, para elegir."
-    },
     "run": {
-      "title": "Ejecutar y Reiniciar",
-      "text": "El botón *Ejecutar* hace que {el mago|la maga} haga lo que dice el programa. El botón *Reiniciar* vuelve a poner todo en donde empezó."
+      "title": "El botón Ejecutar",
+      "text": "El botón *Ejecutar* hace que {el mago|la maga} haga lo que dice el programa."
     },
     "notebook": {
       "title": "El cuaderno",
       "text": "Este botón abre el *Cuaderno*. Allí hay una lista de lo que {el mago|la maga} puede hacer, cada método con un ejemplo, y al hacer clic en un ejemplo se pone directamente en el editor."
-    },
-    "hint": {
-      "title": "El botón Pista",
-      "text": "Después de un intento que no funcionó, el botón *Pista* te da una ayuda. Una pista cuesta una de las estrellas del nivel."
     },
     "about": {
       "title": "La tarjeta del nivel",
@@ -35,6 +27,30 @@
     "method": {
       "title": "Cómo aprendemos aquí",
       "text": "¡Inténtalo, mira lo que pasa y vuelve a intentarlo! Un intento que no funciona es la forma en que {un mago|una maga} descubre qué cambiar. Ahora vamos a escribir la primera instrucción."
+    },
+    "again": {
+      "title": "Inténtalo otra vez",
+      "text": "¡No lo has logrado! No te preocupes, cada vez que ejecutes, empiezas desde el principio, hasta que consigas pasarte el nivel. Arregla tu programa y pulsa *Ejecutar* de nuevo."
+    },
+    "restart": {
+      "title": "Reiniciar y Original",
+      "text": "*Reiniciar* vuelve a poner el nivel como al principio, para que veas el punto de partida. Luego puedes volver a ejecutar tu programa. *Original* vuelve a poner el programa que había al principio, borrando tu programa."
+    },
+    "timeline": {
+      "title": "El programa, paso a paso",
+      "text": "Arrastrar esta barra muestra todo lo que hizo el programa, paso a paso, hacia delante y hacia atrás. ¡Úsala para encontrar el momento en el que pasó algo que no querías!"
+    },
+    "hint": {
+      "title": "El botón Pista",
+      "text": "El botón *Pista* te da una ayuda, y se activa solo después de haberlo intentado al menos una vez."
+    },
+    "have": {
+      "title": "Lo que tienes",
+      "text": "Esta caja muestra lo que tu programa tiene ahora mismo. Si algo no está aquí, no puedes usarlo en el programa. Al hacer clic en un nombre, se escribe en tu programa."
+    },
+    "to_find": {
+      "title": "Por encontrar",
+      "text": "Aquí están las cosas que puedes encontrar, pero que aún no tienes. Encuéntralas usando su nombre y guárdalas en una variable para poder usarlas en tu programa."
     }
   }
 }

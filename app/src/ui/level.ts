@@ -27,7 +27,7 @@ import type { Runtime, RuntimeStatus } from '../runtime/runtime';
 import { onPlayed, play } from '../engine/sfx';
 import { type Card, startCard, winCard } from './cards';
 import { RunController, type RunSnapshot } from './controller';
-import { type Guide, type GuideText, openGuide } from './guide';
+import { FIRST_STEPS, type Guide, type GuideStep, type GuideText, openGuide } from './guide';
 import { judge, type Verdict } from './stars';
 import { zoomBox } from './zoom';
 import { element } from './dom';
@@ -86,10 +86,12 @@ export interface LevelScreenParts {
   openMap?: () => Promise<(overlay: { onClose: () => void; onGo: (hash: string) => void }) => Screen>;
   /** The address of the last lesson before the level, read again from here (D71). */
   lesson?: string;
-  /** The screen's guide's words (D68), given to the course's first level alone: its
-   * start card opens the guide when closed the first time, and once the guide has been
-   * seen offers it again (D248). */
+  /** The screen's guide's words (D68). */
   loadGuide?: () => Promise<GuideText>;
+  /** Whether the level is the course's first, which opens the first guide the first time
+   * it is played and whose start card, once the guide has been seen, offers it again
+   * (D248). */
+  first: boolean;
 }
 
 /** The variables a level gives, green in Tienes (D346): `wizard`; each other variable of
@@ -461,11 +463,12 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
   // The card that opens after the guide's first showing, a card of a first opening,
   // does not offer the guide just seen; opened again, it does (D258).
   let guideJustSeen = false;
-  // The screen's guide (D68), with the notebook opened for its step about it. It opens
-  // once the level is shown, so that every step outlines a part that is there, and gives
-  // way to what comes after it, the start card (D258).
+  // The screen's guide (D68), its `steps`, with the notebook opened for its step about it.
+  // It opens once the level is shown, so that every step outlines a part that is there;
+  // `done` is what its close does, and `unread` what words that cannot be read leave to
+  // do.
   let guide: Guide | null = null;
-  const showGuide = (after: () => void) => {
+  const showGuide = (steps: readonly GuideStep[], done: () => void, unread: () => void = () => {}) => {
     if (guiding || !parts.loadGuide) return;
     guiding = true;
     let openedNotebook = false;
@@ -473,19 +476,18 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
       if (notebook.open !== open) notebook.toggle();
       notebookButton.setAttribute('aria-expanded', String(notebook.open));
     };
-    // Words that cannot be read leave the level with no guide, which is still to be seen:
-    // the card it was asked from stays, and where none is open what comes after it opens.
+    // Words that cannot be read leave the level with no guide, which is still to be seen.
     const words = parts.loadGuide().catch(() => null);
     const open = () =>
       void words.then((text) => {
         if (destroyed || guide) return;
         if (!text) {
           guiding = false;
-          if (!startShown()) after();
+          unread();
           return;
         }
         if (startShown()) shownCard?.close();
-        guide = openGuide(document.body, text, {
+        guide = openGuide(document.body, text, steps, {
           onStep: (key) => {
             if (key === 'notebook' && !notebook.open) {
               setNotebook(true);
@@ -499,14 +501,27 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
             if (openedNotebook) setNotebook(false);
             guide = null;
             guiding = false;
-            progress.markGuided();
-            after();
+            done();
           },
         });
       });
     if (levelShown) open();
     else whenShown = open;
   };
+  // The first guide (D376), which gives way to what comes after it, the start card (D258):
+  // where its words cannot be read, the card it was asked from stays, and where none is
+  // open what comes after it opens.
+  const showFirstGuide = (after: () => void) =>
+    showGuide(
+      FIRST_STEPS,
+      () => {
+        progress.markGuided();
+        after();
+      },
+      () => {
+        if (!startShown()) after();
+      },
+    );
   const showStart = (redraw = false) => {
     if (!redraw) startAgain = startOpened;
     startOpened = true;
@@ -525,8 +540,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
           practice: isPractice(loaded.level) ? t('familiar.practice') : undefined,
           // Show me the screen, on the first level's card once the guide has been seen
           // (D248): the guide, and the card again after it (D258).
-          onGuide:
-            parts.loadGuide && progress.guided() && !guideJustSeen ? () => showGuide(() => showStart()) : undefined,
+          onGuide: parts.first && progress.guided() && !guideJustSeen ? () => showFirstGuide(() => showStart()) : undefined,
         },
         () => {
           guideJustSeen = false;
@@ -1001,8 +1015,8 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
       // the first level opens, the screen's guide comes first, once the level is shown,
       // and the card after it (D258).
       progress.setCurrent(`level:${loaded.id}`);
-      if (parts.loadGuide && !progress.guided())
-        showGuide(() => {
+      if (parts.first && !progress.guided())
+        showFirstGuide(() => {
           guideJustSeen = true;
           showStart();
         });

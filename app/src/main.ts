@@ -708,10 +708,10 @@ async function showLevel(content: HTMLElement, id: string, key: string): Promise
           const before = lessonBefore(course, id);
           return before ? `#lesson/${before}/from/${id}` : undefined;
         })(),
-        // The screen's guide, on the course's first level alone (D68, D248).
-        ...(items(course).find((item) => item.startsWith('level:')) === `level:${id}`
-          ? { loadGuide: () => loadGuideText(currentLanguage()) }
-          : {}),
+        // The screen's guide (D68): its first steps on the course's first level alone
+        // (D248), its later ones on every level (D376, D377).
+        loadGuide: () => loadGuideText(currentLanguage()),
+        first: items(course).find((item) => item.startsWith('level:')) === `level:${id}`,
       }),
     );
   } catch (error) {

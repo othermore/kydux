@@ -12,21 +12,13 @@
       "title": "The code editor",
       "text": "This is where you write your program to control your wizard in the game. You write one instruction on each line, and with them you tell your wizard what to do."
     },
-    "lists": {
-      "title": "What you have",
-      "text": "This box shows what your program has to use: for now, only `wizard`, which is your wizard. Clicking a name there writes it in your program. Type a dot after it, and the editor shows you what the wizard can do, to choose from."
-    },
     "run": {
-      "title": "Run and Restart",
-      "text": "The *Run* button makes the wizard do what the program says. The *Restart* button puts everything back where it started."
+      "title": "The Run button",
+      "text": "The *Run* button makes the wizard do what the program says."
     },
     "notebook": {
       "title": "The notebook",
       "text": "This button opens the *Notebook*. It lists what the wizard can do, each method with an example, and clicking an example puts it right in the editor."
-    },
-    "hint": {
-      "title": "The Hint button",
-      "text": "After a run that did not work, the *Hint* button gives you a clue. A clue costs one of the level's stars."
     },
     "about": {
       "title": "The level card",
@@ -35,6 +27,30 @@
     "method": {
       "title": "How we learn",
       "text": "Try, watch what happens, and try again! A run that does not work is how a wizard finds out what to change. Now we are going to write the first instruction."
+    },
+    "again": {
+      "title": "Try again",
+      "text": "You did not make it! Don't worry: every time you run, you start from the beginning, until you get through the level. Fix your program and press *Run* again."
+    },
+    "restart": {
+      "title": "Restart and Original",
+      "text": "*Restart* puts the level back as it was at the start, so that you can see where it begins. Then you can run your program again. *Original* puts back the program that was there at the start, erasing your program."
+    },
+    "timeline": {
+      "title": "Your program, step by step",
+      "text": "Dragging this bar shows everything the program did, step by step, forwards and backwards. Use it to find the moment where something happened that you did not want!"
+    },
+    "hint": {
+      "title": "The Hint button",
+      "text": "The *Hint* button gives you a clue, and it only works after you have tried at least once."
+    },
+    "have": {
+      "title": "What you have",
+      "text": "This box shows what your program has right now. If something is not here, you cannot use it in the program. Clicking a name writes it in your program."
+    },
+    "to_find": {
+      "title": "What to find",
+      "text": "Here are the things you can find, but do not have yet. Find them using their name and keep them in a variable, to be able to use them in your program."
     }
   }
 }

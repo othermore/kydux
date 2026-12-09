@@ -1,12 +1,15 @@
 // The screen's guide (D68): the screen dimmed but the parts a step shows, a card
 // beside the first of them with an arrow to it, an arrow from the card to each
-// other part, and Next and Skip. The first level of the course opens it the first
-// time it is played, once its scene is drawn and before its start card (D258), and
-// that card plays it again (D248). Its words are content/guide/text.<lang>.json,
-// written by Gemini; they may hold Markdown's italics and code.
+// other part, and Next and Skip. Its first steps are what a child needs before a first
+// line: the first level of the course opens them the first time it is played, once its
+// scene is drawn and before its start card (D258), and that card plays them again
+// (D248). Its later steps are told when the game first has a use for them, over the
+// screen as it stands: a failed run's (D376), then the two lists' (D377). Its words are
+// content/guide/text.<lang>.json; they may hold Markdown's italics and code.
 
 import { marked } from 'marked';
 import { t } from '../i18n';
+import type { LaterStep } from '../progress/store';
 import { element } from './dom';
 
 /** A step of the guide: the words' key, and the parts of the screen it shows, the
@@ -16,19 +19,58 @@ export interface GuideStep {
   targets: readonly string[];
 }
 
-export const GUIDE_STEPS: readonly GuideStep[] = [
+/** The first guide (D376): what a child needs before a first line. */
+export const FIRST_STEPS: readonly GuideStep[] = [
   { key: 'scene', targets: ['#scene'] },
   { key: 'goals', targets: ['.goals-slot'] },
   { key: 'editor', targets: ['.editor'] },
-  // The lists over the editor: at the first level, `wizard` alone in what the program has.
-  { key: 'lists', targets: ['#program-lists'] },
-  { key: 'run', targets: ['#run', '#restart'] },
+  { key: 'run', targets: ['#run'] },
   // The button that opens the notebook, and its panel, opened for the step.
   { key: 'notebook', targets: ['#notebook-open', '#notebook'] },
-  { key: 'hint', targets: ['#hint'] },
   { key: 'about', targets: ['#about'] },
   { key: 'method', targets: [] },
 ];
+
+/** The later steps, in the order of LATER_KEYS: a failed run's four (D376), then the two
+ * lists' (D377). The bar of the run is told only while the run can be looked at, Hint
+ * only while it is offered, and what is to find only where the level shows that list
+ * (laterStepsDue). */
+export const LATER_STEPS: readonly { key: LaterStep; targets: readonly string[] }[] = [
+  { key: 'again', targets: ['section.outcome', '#run'] },
+  { key: 'restart', targets: ['#restart', '#original'] },
+  { key: 'timeline', targets: ['#timeline'] },
+  { key: 'hint', targets: ['#hint'] },
+  { key: 'have', targets: ['#have'] },
+  { key: 'to_find', targets: ['#to-find'] },
+];
+
+/** The explanations of a name the program does not have (D377): any name, and a search
+ * word written as one (D349). */
+export const NAME_KINDS: readonly string[] = ['unknown_name', 'search_word', 'search_word_kept'];
+
+/** What decides the later steps a failed run opens (D376, D377). */
+export interface LaterState {
+  /** The run failed on a name the program does not have, or its answer says who has a member (D378). */
+  name: boolean;
+  seen: readonly LaterStep[];
+  canSeek: boolean;
+  hint: boolean;
+  toFind: boolean;
+}
+
+/** The later steps a failed run opens: a failed run's not seen, those its moment lets be
+ * told; where none is, the lists' not seen, at a run that failed on a name. A step left
+ * out by its moment stays unseen and comes at a later failed run. */
+export function laterStepsDue(state: LaterState): GuideStep[] {
+  const due = (key: LaterStep, now = true) => now && !state.seen.includes(key);
+  const step = (key: LaterStep): GuideStep => LATER_STEPS.find((later) => later.key === key) ?? { key, targets: [] };
+  const failed = (['again', 'restart', 'timeline', 'hint'] as const).filter((key) =>
+    due(key, key === 'timeline' ? state.canSeek : key === 'hint' ? state.hint : true),
+  );
+  if (failed.length > 0) return failed.map(step);
+  if (!state.name) return [];
+  return (['have', 'to_find'] as const).filter((key) => due(key, key === 'to_find' ? state.toFind : true)).map(step);
+}
 
 /** The key of the browser that keeps the later steps of the guide from opening (D376):
  * for the specs, which fail runs on purpose; no setting shows it. */
@@ -127,8 +169,9 @@ export function placeCard(
   return { side, left, top, arrow };
 }
 
-/** Opens the guide over `root`, at its first step. */
-export function openGuide(root: HTMLElement, text: GuideText, hooks: GuideHooks): Guide {
+/** Opens the guide over `root`, at the first of its `steps`. A guide of one step shows
+ * no count and no Skip: its one button closes it. */
+export function openGuide(root: HTMLElement, text: GuideText, steps: readonly GuideStep[], hooks: GuideHooks): Guide {
   // The dim over the screen, with a hole for each part shown, and the arrows from
   // the card to the parts after the first; the parts' outlines over it.
   const shade = document.createElementNS(SVG, 'svg');
@@ -155,13 +198,15 @@ export function openGuide(root: HTMLElement, text: GuideText, hooks: GuideHooks)
     element('div', { className: 'card-buttons' }, [skip, next]),
   ]);
   card.setAttribute('aria-labelledby', 'guide-title');
+  count.hidden = steps.length === 1;
+  skip.hidden = steps.length === 1;
   const node = element('div', { className: 'guide' }, [spots, card]);
   node.prepend(shade);
   let index = 0;
   let closed = false;
 
   const place = () => {
-    const step = GUIDE_STEPS[index];
+    const step = steps[index];
     if (!step) return;
     const boxes = step.targets
       .map((target) => document.querySelector<HTMLElement>(target))
@@ -224,14 +269,14 @@ export function openGuide(root: HTMLElement, text: GuideText, hooks: GuideHooks)
   };
 
   const show = () => {
-    const step = GUIDE_STEPS[index];
+    const step = steps[index];
     if (!step) return;
     hooks.onStep?.(step.key);
     const said = text.steps[step.key];
     title.textContent = said?.title ?? '';
     words.innerHTML = marked.parseInline(said?.text ?? '', { async: false });
-    count.textContent = t('guide.count', { n: index + 1, total: GUIDE_STEPS.length });
-    next.textContent = index === GUIDE_STEPS.length - 1 ? t('guide.done') : t('guide.next');
+    count.textContent = t('guide.count', { n: index + 1, total: steps.length });
+    next.textContent = index === steps.length - 1 ? t('guide.done') : t('guide.next');
     // Placed once the step's part is open and the card has its size.
     requestAnimationFrame(place);
     next.focus();
@@ -250,7 +295,7 @@ export function openGuide(root: HTMLElement, text: GuideText, hooks: GuideHooks)
   };
 
   next.addEventListener('click', () => {
-    if (index === GUIDE_STEPS.length - 1) close();
+    if (index === steps.length - 1) close();
     else {
       index += 1;
       show();

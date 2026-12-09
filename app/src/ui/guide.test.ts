@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { edgeToward, placeCard } from './guide';
+import { LATER_KEYS, type LaterStep } from '../progress/store';
+import { edgeToward, LATER_STEPS, type LaterState, laterStepsDue, placeCard } from './guide';
 
 const WINDOW: [number, number] = [1000, 700];
 const CARD: [number, number] = [300, 120];
@@ -35,5 +36,55 @@ describe('the guide', () => {
     expect(place.side).toBe('above');
     expect(place.left + CARD[0]).toBeLessThanOrEqual(WINDOW[0] - 8);
     expect(place.arrow).toBeLessThanOrEqual(CARD[0] - 16);
+  });
+});
+
+describe('the later steps of the guide (D376, D377)', () => {
+  const FAILED: LaterStep[] = ['again', 'restart', 'timeline', 'hint'];
+  /** The keys of the steps a failed run opens, from a run that can be looked at, Hint
+   * offered, in a level that does not show what is to find. */
+  const due = (state: Partial<LaterState> = {}) =>
+    laterStepsDue({ name: false, seen: [], canSeek: true, hint: true, toFind: false, ...state }).map((step) => step.key);
+
+  it("are the saved game's keys, in their order", () => {
+    expect(LATER_STEPS.map((step) => step.key)).toEqual([...LATER_KEYS]);
+  });
+
+  it("open a failed run's four at a first failed run, whatever it failed on", () => {
+    expect(due()).toEqual(FAILED);
+    expect(due({ name: true, toFind: true })).toEqual(FAILED);
+  });
+
+  it('leave the bar for a run that played nothing, and tell it alone at the next that played', () => {
+    expect(due({ canSeek: false })).toEqual(['again', 'restart', 'hint']);
+    expect(due({ seen: ['again', 'restart', 'hint'] })).toEqual(['timeline']);
+  });
+
+  it("leave the bar on a name that played nothing, and the lists' come at the next such run", () => {
+    expect(due({ name: true, canSeek: false })).toEqual(['again', 'restart', 'hint']);
+    expect(due({ name: true, canSeek: false, seen: ['again', 'restart', 'hint'] })).toEqual(['have']);
+  });
+
+  it('leave Hint while it is not offered', () => {
+    expect(due({ hint: false })).toEqual(['again', 'restart', 'timeline']);
+    expect(due({ seen: ['again', 'restart', 'timeline'] })).toEqual(['hint']);
+  });
+
+  it("open the lists' at a name, with the failed run's seen: what is to find where it shows", () => {
+    expect(due({ name: true, seen: FAILED })).toEqual(['have']);
+    expect(due({ name: true, seen: FAILED, toFind: true })).toEqual(['have', 'to_find']);
+    expect(due({ name: true, seen: [...FAILED, 'have'], toFind: true })).toEqual(['to_find']);
+  });
+
+  it('open nothing at a run with no name, or with every step seen', () => {
+    expect(due({ seen: FAILED, toFind: true })).toEqual([]);
+    expect(due({ name: true, seen: [...LATER_KEYS], toFind: true })).toEqual([]);
+  });
+
+  it('give each step with the parts it shows', () => {
+    expect(laterStepsDue({ name: true, seen: FAILED, canSeek: true, hint: true, toFind: true })).toEqual([
+      { key: 'have', targets: ['#have'] },
+      { key: 'to_find', targets: ['#to-find'] },
+    ]);
   });
 });

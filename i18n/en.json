@@ -106,7 +106,7 @@
     "unknown_name": "There is nothing called `{name}` here.",
     "suggestion": "Did you mean `{suggestion}`?",
     "read_only": "You cannot change `{object}.{name}` yourself. A method changes it.",
-    "not_called": "`{name}` is a method. A method is used with brackets after it, like `{example}`.",
+    "not_called": "`{name}` is a method. A method is used with parentheses after it, like `{example}`.",
     "unclosed": "This line opens a `{what}` that never closes.",
     "missing_colon": "A line that starts with `{keyword}` ends with `:`.",
     "indentation": "The lines inside a `while`, an `if` or a `for` need four spaces in front.",
@@ -125,8 +125,8 @@
     "missing_self": "When an object is born, Python gives it to `__init__` first of all. This `__init__` has no place for it: `self`.",
     "missing_self_method": "When `{name}` is used, Python gives it the object first of all. This `{name}` has no place for it: `self`.",
     "no_attribute": "This object has nothing called `{name}`.",
-    "object_arguments": "Making a `{name}` takes {wanted} data between the brackets, and you gave it {given}.",
-    "method_arguments": "`{name}` takes {wanted} data between the brackets, and you gave it {given}.",
+    "object_arguments": "Making a `{name}` takes {wanted} data between the parentheses, and you gave it {given}.",
+    "method_arguments": "`{name}` takes {wanted} data between the parentheses, and you gave it {given}.",
     "no_such_method": "{familiar} has no method called `{name}`.",
     "found_not_kept": "On line {line} you found something, but you did not keep it. Put a variable and `=` before it to keep it.",
     "method_elsewhere": "You tried to use `{name}` on `{object}`, but `{object}` does not have that method. That method belongs to {owners}.",
@@ -186,7 +186,7 @@
     "out_of_reach": "The spell cannot reach {thing} from here.",
     "not_carried": "I cannot give {thing}: I am not carrying it.",
     "nobody": "There is no one beside me to give it to.",
-    "which_one": "There are several things here. Say which: put between the brackets the variable you kept it in, like wizard.pick_up(my_key).",
+    "which_one": "There are several things here. Say which: put between the parentheses the variable you kept it in, like wizard.pick_up(my_key).",
     "unheard": "While its seal holds, {thing} cannot hear a word.",
     "not_my_dormitory": "I should not go into the {girls'|boys'} dormitory.",
     "door_leaf": "The open door's leaf is in the way.",
@@ -610,11 +610,11 @@
       "example": "names = [\"Teku\", \"Nuri\", \"Bimo\"]\nprint(names[0])\nprint(len(names))"
     },
     "def": {
-      "does": "A function: names the lines moved in under it, which run each time the name is written with its brackets.",
+      "does": "A function: names the lines moved in under it, which run each time the name is written with its parentheses.",
       "example": "def quick_fly():\n    wizard.move_right(2)\n    wizard.move_up(2)\n\nquick_fly()"
     },
     "def_arguments": {
-      "does": "The variables in the `def`'s brackets are the function's arguments; a call gives them their values in order.",
+      "does": "The variables in the `def`'s parentheses are the function's arguments; a call gives them their values in order.",
       "example": "def greet(name):\n    print(\"Hello\", name)\n\ngreet(\"Teku\")"
     },
     "class": {
@@ -622,7 +622,7 @@
       "example": "class Crow:\n    pass"
     },
     "object": {
-      "does": "An object is a thing made with a class: the class's name with brackets. A class makes as many objects as you like.",
+      "does": "An object is a thing made with a class: the class's name with parentheses. A class makes as many objects as you like.",
       "example": "vesso = Crow()\ndalu = Crow()"
     },
     "attributes": {
@@ -630,7 +630,7 @@
       "example": "vesso.name = \"Vesso\"\nprint(vesso.name)"
     },
     "init": {
-      "does": "`__init__` is the method Python runs by itself each time an object of the class is born, with the data you give in the brackets.",
+      "does": "`__init__` is the method Python runs by itself each time an object of the class is born, with the data you give in the parentheses.",
       "example": "class Crow:\n    def __init__(self, name):\n        self.name = name\n\nvesso = Crow(\"Vesso\")"
     },
     "self": {
@@ -638,7 +638,7 @@
       "example": "self.name = name"
     },
     "inherit": {
-      "does": "A class that says in brackets that it is of another inherits everything the other has, without writing it.",
+      "does": "A class that says in parentheses that it is of another inherits everything the other has, without writing it.",
       "example": "class Fox(Familiar):\n    pass"
     },
     "methods": {

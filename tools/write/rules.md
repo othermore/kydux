@@ -43,6 +43,9 @@ game's developers before it enters the game.
   broom's knot, or its thread (*desatar el nudo*, *quitar el nudo*, *untie its knot*),
   and never unties the broom itself (no *desatar una escoba*, no *escobas desatadas*);
   `untie` stays the method's name.
+- The signs' names (D398): in English `()` are *parentheses*, `[]` *square brackets* and
+  `{}` *curly braces*, never *brackets* alone; in Spanish `()` are *paréntesis* and `[]`
+  *corchetes*.
 - *Paja* names only the straw the brooms lie in, on or under (*las escobas de la
   paja*, *escondidas en la paja*): no sentence ends, does, finishes or makes *la paja*
   (no *terminamos con la paja*). In Spanish those turns of phrase mean something else.

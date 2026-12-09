@@ -7,7 +7,7 @@
   "starting_code": "# This is yesterday's program, but the key has moved!\neldras_key = wizard.find_nearest(\"key\")\nwizard.move_left(4)\nwizard.pick_up()\n",
   "hints": [
     "Use the key's method `distance_to` to learn the steps to you, and keep that number in a variable.",
-    "Put that variable inside the brackets of the `move_left` method.",
+    "Put that variable inside the parentheses of the `move_left` method.",
     "Then `pick_up` the key where the walk ends."
   ],
   "intro": "This time the key keeps changing place; I think Eldra moves it! You cannot write the number of steps, because it changes. Check how far the key is, and walk just that many steps to pick it up.",

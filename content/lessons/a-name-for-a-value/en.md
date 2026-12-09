@@ -53,7 +53,7 @@ print(sweets)
 ```
 
 ---
-## A variable between the brackets
+## A variable between the parentheses
 
 A variable that holds a number can go wherever a number would go, also as the argument of a move!
 

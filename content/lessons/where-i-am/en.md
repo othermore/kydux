@@ -7,7 +7,7 @@ An object has methods, and it also knows things about itself, which programmers 
 ---
 ## Looking at an attribute
 
-To look at an object's attribute, we write a dot after its variable, but no brackets. We leave the brackets out because we are not using a method!
+To look at an object's attribute, we write a dot after its variable, but no parentheses. We leave the parentheses out because we are not using a method!
 
 We just write `door.locked` or `wizard.items`.
 

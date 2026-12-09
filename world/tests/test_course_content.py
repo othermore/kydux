@@ -380,10 +380,10 @@ def rewritten(chapter_path: Path) -> bool:
 
 def concepts_used(code: str) -> set[str]:
     """The concepts a piece of code needs known (D60, D256): a comment, an action given
-    something in its brackets, a string, print, len, a function of its own (def) and
+    something in its parentheses, a string, print, len, a function of its own (def) and
     its arguments; a variable given a value, a sum or a subtraction, a comparison by
     `==` or by `<` and `>`, `not`, an `if` and its `else`, a `for` over a `range` or
-    over anything else, a `while`, and a list in brackets or an index; a class, an
+    over anything else, a `while`, and a list in square brackets or an index; a class, an
     attribute of a name given a value, an `__init__` in a class, a class whose parent the
     code describes too (the world's `Familiar`, written from the first familiar on, is
     what inheriting explains, D272), and a function in a class that is not `__init__`."""
@@ -889,6 +889,21 @@ def test_no_spanish_text_unties_a_broom_or_ends_the_straw():
             for line in text.split("\n"):
                 found = re.search(pattern, line, re.IGNORECASE)
                 assert not found, f"{where}: …{line.strip()[:120]}…"
+
+
+def test_no_english_text_says_brackets_alone():
+    """D398: `()` are parentheses, `[]` square brackets and `{}` curly braces, in every
+    text the child reads, a lesson's short form and replies with them."""
+    texts = [
+        (where, text)
+        for where, text in child_texts()
+        if "/text.en.json" in where or where.endswith("en.md") or "i18n/en.json" in where
+    ]
+    for path in sorted(CONTENT.glob("lessons/*/replies.en.json")):
+        texts.append((path.relative_to(CONTENT).as_posix(), path.read_text(encoding="utf-8")))
+    for where, text in texts:
+        found = re.search(r"(?<!square )\bbrackets?\b", text, re.IGNORECASE)
+        assert not found, f"{where}: …{text[max(0, found.start() - 40) : found.end()]}"
 
 
 @pytest.mark.parametrize(

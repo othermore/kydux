@@ -8,7 +8,7 @@
   ],
   "starting_code": "class {familiar_class}(Familiar):\n    pass\n\n# Make one {familiar_kind} and keep it in a variable.\n\n# Give it its name, with `.name`.\n\n# Give it its colour, with `.color`.\n\n# Call it with `minka`.\n\n",
   "hints": [
-    "First, the object: your class's name with brackets, kept in a variable.",
+    "First, the object: your class's name with parentheses, kept in a variable.",
     "An attribute is written as it is read: the object's variable, a dot, `name` or `color`, and then `=` and its value in quotes.",
     "The name is a single word, and the colours of {familiar_a_kind} are in the lesson *What it knows*. With both given, `wizard.cast` and `\"minka\"`."
   ],

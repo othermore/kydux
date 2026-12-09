@@ -3,7 +3,7 @@
 // the level asks the child to find that no line keeps yet, the list Por encontrar. It is
 // read on the tree of the editor's own Python parser, never from a run, by a closed
 // table: a number or a string written by hand and assigned once, outside any loop, `if`
-// or function, shows its value; a find kept shows its kind's picture, a list's in
+// or function, shows its value; a find kept shows its kind's picture, a list's in square
 // brackets, and so do a loop's variable over it, an element taken from it and a copy of
 // a variable that holds one; anything else, its name alone. A statement with a syntax
 // error in it counts for nothing. Pure: no DOM.
@@ -27,7 +27,7 @@ export interface DeclaredChip {
   whole?: string;
   /** The kind of thing the variable keeps, found by the program: its picture. */
   thing?: string;
-  /** Whether it keeps a list of them, a `find_all`'s: the picture in brackets. */
+  /** Whether it keeps a list of them, a `find_all`'s: the picture in square brackets. */
   list?: boolean;
   /** For a variable born of a class the code describes (`pimu = Fox(...)`), the class. */
   of?: string;

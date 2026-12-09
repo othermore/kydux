@@ -10,7 +10,7 @@
   "hints": [
     "The first thing `__init__` takes is always the object being born.",
     "With `self` in its place, the trials come with no name: `name = name` keeps the name only inside the method, not in the object.",
-    "Two fixes: `self` first between the brackets of `__init__`, and `self.` before the two attributes that are kept."
+    "Two fixes: `self` first between the parentheses of `__init__`, and `self.` before the two attributes that are kept."
   ],
   "intro": "I give up: I'm hopeless at this, not one of mine comes out right. Let me copy your description, and I'll have a familiar just like yours, but in another colour.\n\nI copied yours onto my slate in a hurry and added my own line. Mine will be called *(softly)* {mate_familiar}. You'd better do the conjuring too: nothing works for me today.",
   "outro": "One class, and two familiars, each with its name and its colour. Thank you, {wizard}!",

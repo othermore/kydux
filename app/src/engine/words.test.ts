@@ -51,7 +51,7 @@ describe('blockedText', () => {
     expect(blockedText('no_wand', null)).toBe('I do not know this method yet.');
     expect(blockedText('unknown_spell', null, { spell: 'abra' })).toBe('I do not know a spell called “abra”.');
     expect(blockedText('which_one', null, { things: ['old_book', 'key'] })).toBe(
-      'There are several things here. Say which: put between the brackets the variable you kept it in, like wizard.pick_up(my_key).',
+      'There are several things here. Say which: put between the parentheses the variable you kept it in, like wizard.pick_up(my_key).',
     );
     expect(blockedText('sealed', 'door')).toBe(
       'I cannot open the door by hand: it is sealed, and needs a spell.',

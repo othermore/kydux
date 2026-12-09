@@ -14,7 +14,7 @@ def quick_fly():
 quick_fly()
 ```
 
-Writing the name with brackets, like `quick_fly()`, runs those lines wherever it is written and as many times as you like. The lines inside the `def` do not run until someone calls the function.
+Writing the name with parentheses, like `quick_fly()`, runs those lines wherever it is written and as many times as you like. The lines inside the `def` do not run until someone calls the function.
 
 ---
 ## Better than a loop

@@ -16,4 +16,4 @@ It works just as `find_nearest` does, but `find_nearest` looks on the floor, whi
 
 Once a thing is kept in a variable, it can be handed to whoever stands right beside your wizard.
 
-You just use the method `wizard.give(eldras_book)`, putting the variable that keeps it inside the brackets to say exactly what to give. If nobody stands beside your wizard, your wizard will say so and keep the thing.
+You just use the method `wizard.give(eldras_book)`, putting the variable that keeps it inside the parentheses to say exactly what to give. If nobody stands beside your wizard, your wizard will say so and keep the thing.

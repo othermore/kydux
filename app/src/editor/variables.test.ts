@@ -41,7 +41,7 @@ describe('what the code declares, by the closed table (D346)', () => {
     expect(toFind('mine = wizard.find_nearest("book")')).toEqual(['broom']);
   });
 
-  it("shows a find_all's list with its kind's picture in brackets", () => {
+  it("shows a find_all's list with its kind's picture in square brackets", () => {
     expect(chips('brooms = wizard.find_all("broom")')).toEqual([
       { name: 'brooms', label: 'brooms', sort: 'variable', thing: 'broom', list: true },
     ]);

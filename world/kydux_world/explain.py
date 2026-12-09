@@ -36,7 +36,7 @@ class Explanation:
 
 
 class NotCalled(Exception):
-    """An action named without the brackets that do it: `wizard.move_right`."""
+    """An action named without the parentheses that do it: `wizard.move_right`."""
 
     def __init__(self, owner: str, action: str, example: str, line: int) -> None:
         super().__init__(f"{owner}.{action} is not called")

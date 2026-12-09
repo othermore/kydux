@@ -8,7 +8,7 @@
   "hints": [
     "`reveal` is the book's method, so the variable, the object you want to reveal, goes before the dot, as with `door`.",
     "The book lies four steps to the left.",
-    "`pick_up` is your wizard's method and needs nothing between its brackets."
+    "`pick_up` is your wizard's method and needs nothing between its parentheses."
   ],
   "intro": "A book on the floor again... The first line, which I have already written, finds it and keeps it in `treasure`. Make it glow, walk to it and pick it up.",
   "outro": "Let me take it; I will put it back on its shelf.",

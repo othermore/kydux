@@ -7,7 +7,7 @@
   "starting_code": "# Open the door with its `open` method. The door's variable goes before the dot.\n\n# Go up two steps to pass through.\n",
   "hints": [
     "Remember whose method `open` is, and what is written before the dot.",
-    "A method needs its brackets, even with nothing between them.",
+    "A method needs its parentheses, even with nothing between them.",
     "The object is called `door` and its method `open`: it is written `door.open()`. Once it is open, go up two steps."
   ],
   "intro": "The doors of my library are opened by those who come to learn. As this door is not locked, open it and go through into the corridor.",

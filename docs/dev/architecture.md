@@ -6652,3 +6652,12 @@ one overturns stays, marked as superseded.
   Gemini's, from a brief that gives what the level asks and what a card leaves to the
   lesson and the comments. Rules out a card that teaches; a size held by a count made once
   and by no test; and a card made short by taking the story out of it.
+- **D398 — In English the three pairs of signs are *parentheses*, *square brackets* and
+  *curly braces*.** Decided 2026-12-02 by the owner (*usemos parentheses, square brackets,
+  curly braces*). `()` are *parentheses*, `[]` *square brackets* and `{}` *curly braces*
+  in every English text the child reads, a lesson whole or short, a reply, a card, a goal,
+  a hint, the notebook and the game's own sentences, and in the writers' rules
+  (`tools/write/rules.md`), so that a lesson, its short form and a reply name the same
+  signs with the same word; a test holds it for the texts of `content/` and the English
+  catalogue. The Spanish texts say *paréntesis* for `()` and *corchetes* for `[]`. Rules
+  out *brackets* alone for any of the three, and *round brackets* for `()`.

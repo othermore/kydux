@@ -261,7 +261,7 @@ test.describe("a lesson's reply in the answer's card (D380)", () => {
     await context.close();
   });
 
-  test('a level of chapter 3 answers a failed run as before: no reply', async ({ browser }) => {
+  test('a level of chapter 3 answers a failed run with no reply and no offer', async ({ browser }) => {
     const { context, page } = await newGame(browser);
     await open(page, 'the-doors-corridor');
     for (let turn = 0; turn < 3; turn += 1) {

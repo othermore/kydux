@@ -45,13 +45,18 @@ A chapter opens and closes with a story, told on the scene itself: the
 characters walk and talk in speech bubbles, and a narrator speaks under
 the picture. *Next*, or the Enter key, goes on. Between the stories come
 lessons and levels. Every story, lesson and level is numbered in its
-chapter: *Ch. 1 · Story 1*, *Ch. 1 · Lesson 1*, and so on. A lesson is a few short pages, taught
-by a character of the story, who stands beside the words. Each page
-explains one idea, with an example. A page with code lets you run it, and
-the first time you read the lesson it goes on once you have tried what it
-asks; if you have not, the page says what is missing. On the last page,
-*Try it* opens the level that comes next, where
-you write your own program. Most levels are practices, a screen to
+chapter: *Ch. 1 · Story 1*, *Ch. 1 · Lesson 1*, and so on. A lesson is taught
+by a character of the story, who stands beside the words. In the first two
+chapters, a lesson comes short: one page with its idea and how it is written.
+Its code can be run on the page. The first time you read it, *Let's play!*
+goes on once you have run it. *Read the whole lesson* opens all its pages.
+A whole lesson is a few short pages. Each page explains one idea, with an
+example. A page with code lets you run it. On the last page, *Try it* opens
+the level that comes next, where you write your own program. From the third
+chapter on, every lesson is read whole, and the first time you read it, it
+goes on once you have tried what each page asks; if you have not, the page
+says what is missing. In the settings, *Lessons: Long* has every lesson of
+your game read whole, in this way, and *Short* brings the short ones back. Most levels are practices, a screen to
 solve. A *fix* level gives you a program that does not work, to repair. An
 *improve* level gives you one that works, to make better.
 
@@ -77,7 +82,11 @@ level fits. *Run* starts the
 level again and makes the wizard do what your code says, on the left. A
 round mark that beats on the ground shows where your wizard must get to.
 The goals, in the corner, tick themselves off as you reach them. If a run goes wrong, the game says
-why, and *Hint* gives you a clue. The first level shows you each part of
+why, and *Hint* gives you a clue. In the first two chapters, a lesson often
+adds a short explanation under it, with a link to the page of the lesson it
+comes from. It comes open the first time and folded after: a click opens it
+again. If your runs keep failing, the game offers to go over the lesson, and
+then reminds you of *Hint*. The first level shows you each part of
 the screen, one at a time; its start card shows it again. *Notebook*
 lists what your wizard can do, each with an example to click. Once you
 have learned some of Python's own words and signs, its tab *Python*

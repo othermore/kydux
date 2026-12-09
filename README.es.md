@@ -47,13 +47,19 @@ escena: los personajes caminan y hablan en bocadillos, y un narrador habla
 bajo la imagen. *Siguiente*, o la tecla Intro, sigue adelante. Entre las
 historias vienen lecciones y niveles. Cada historia, lección y nivel va
 numerado dentro de su capítulo: *Cap. 1 · Historia 1*, *Cap. 1 ·
-Lección 1*, y así. Una lección son
-unas pocas páginas cortas, que enseña un personaje de la historia, de pie
-junto al texto. Cada página explica una idea, con un ejemplo. Una página
-con código te deja ejecutarlo, y la primera vez que lees la lección sigue
-cuando ya has probado lo que pide; si no, la página dice lo que falta. En
-la última página, *Probar* abre el
-nivel que viene después, donde escribes tu propio programa. La
+Lección 1*, y así. Una lección la enseña un personaje de la historia, de
+pie junto al texto. En los dos primeros capítulos, una lección viene corta:
+una página con su idea y cómo se escribe. Su código se puede ejecutar en la
+página. La primera vez que la lees, *¡A jugar!* sigue cuando ya lo has
+ejecutado. *Leer la lección entera* abre todas sus páginas. Una lección
+entera son unas pocas páginas cortas. Cada página explica una idea, con un
+ejemplo. Una página con código te deja ejecutarlo. En la última página,
+*Probar* abre el nivel que viene después, donde escribes tu propio programa.
+Desde el tercer capítulo, cada lección se lee entera, y la primera vez que
+la lees sigue cuando ya has probado lo que pide cada página; si no, la
+página dice lo que falta. En los ajustes, *Lecciones: Largas* hace que todas
+las lecciones de tu partida se lean enteras, así, y *Cortas* vuelve a traer
+las cortas. La
 mayoría de los niveles son prácticas, una pantalla que resolver. Un
 *arreglo* te da un programa que no funciona, para repararlo. Una *mejora*
 te da uno que funciona, para hacerlo mejor.
@@ -83,7 +89,12 @@ el nivel otra vez y hace que tu personaje haga lo que dice tu código, a la
 izquierda. Una marca redonda que late en el suelo enseña a dónde debe
 llegar tu personaje. Los objetivos, en la esquina, se marcan solos cuando
 los cumples. Si algo sale
-mal, el juego dice por qué, y *Pista* te da una ayuda. El primer nivel te
+mal, el juego dice por qué, y *Pista* te da una ayuda. En los dos primeros
+capítulos, una lección suele añadir debajo una explicación corta, con un
+enlace a la página de la lección de la que viene. Sale abierta la primera
+vez y plegada después: un clic la vuelve a abrir. Si tus intentos siguen
+fallando, el juego te ofrece repasar la lección, y después te recuerda
+*Pista*. El primer nivel te
 enseña cada parte de la pantalla, una a una; su tarjeta de inicio lo
 enseña otra vez. *Cuaderno* enseña lo que sabe hacer tu personaje, cada
 cosa con un ejemplo que se puede pulsar. Cuando ya has aprendido alguna

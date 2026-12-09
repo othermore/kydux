@@ -134,6 +134,78 @@ Each later chapter's design is checked against this before its texts are
 briefed: every lesson names the level that needs it, and what in that
 level would fail without the idea.
 
+## A lesson read short, and its replies
+
+A lesson's directory holds `lesson.json` (what it teaches, who teaches it) and its
+pages, `<lang>.md` (D33). A lesson of the pilot, chapters 1 and 2, holds two more things
+in every language (D379, D380):
+
+- `short.<lang>.md`, its short form: the line `# <title>`, the lesson's own title, and one
+  page of 80 words at most outside its code, with one block at most, run on the page when
+  it is fenced to try (D354). It says what the level after it cannot be started without:
+  the idea in a sentence or two and how it is written. A game that reads its lessons
+  short, as a new game does, shows it before the level, the whole lesson one press away;
+  a game that reads them long shows the whole lesson, its blocks tried.
+- `replies.<lang>.json`, the words of its replies: a title of 8 words at most, a text of
+  45 at most in one paragraph, code or none, and one line after the code where the code
+  alone would leave the child without the next thing to do.
+
+`lesson.json`'s `replies` names each reply, the signals of a run it answers, and the page
+of the whole lesson its link opens (D381). A signal with a `*` holds in the lesson's
+levels and every level after them; without, in the lesson's levels alone. A failed run
+brings one reply at most, picked by the world; the answer's card shows it under the
+game's own sentence, open the first time a level shows it and folded after. A level
+takes replies only when a lesson of its own holds some: the levels of chapters 3 to 5,
+whose lessons hold none, are answered by the game's own sentence alone. Every wrong
+program of a level of the pilot says in `wrong/replies.json` the reply it brings.
+
+| Lesson | Reply | Page | Signals |
+| --- | --- | --- | --- |
+| `what-a-program-is` | `empty` | 1 | `new:empty_program*` |
+| `what-a-program-is` | `exact` | 2 | `bump:wall` |
+| `objects-and-actions` | `parens` | 2 | `error:not_called*` |
+| `objects-and-actions` | `notebook` | 2 | `error:unknown_action*` |
+| `objects-and-actions` | `shape` | 2 | `error:syntax`, `error:unknown_name*` |
+| `notes` | `level_notes` | 3 | `late:given_unchanged.notes*` |
+| `how-much` | `fewer_lines` | 1 | `goal:lines_under` |
+| `how-much` | `count` | 2 | `goal:no_bumps` |
+| `how-much` | `own_arguments` | 2 | `error:arguments*` |
+| `words` | `exact` | 1 | `new:word_capitals*` |
+| `words` | `quotes` | 2 | `new:bare_word*`, `error:unclosed*` |
+| `words` | `heard` | 2 | `blocked:password*`, `new:door_wants_word*` |
+| `things-to-carry` | `beside` | 1 | `blocked:nothing*`, `blocked:too_high*` |
+| `your-first-spell` | `cast_not_say` | 1 | `new:spell_said*` |
+| `your-first-spell` | `where` | 2 | `new:cast_nothing.zelim*` |
+| `your-first-spell` | `sealed` | 2 | `blocked:sealed*`, `noted:unheard*`, `goal:open` |
+| `the-right-place` | `place` | 2 | `blocked:no_bed` |
+| `the-right-place` | `free` | 2 | `blocked:bed_taken`, `blocked:not_my_dormitory` |
+| `a-name-for-a-value` | `once` | 5 | `goal:move_by_variable` |
+| `a-name-for-a-value` | `same_name` | 4 | `error:unknown_name*` |
+| `a-name-for-a-value` | `naming` | 4 | `new:unreadable_assignment*` |
+| `each-thing-its-methods` | `whose` | 3 | `error:method_elsewhere*`, `error:attribute_elsewhere*` |
+| `each-thing-its-methods` | `beside` | 2 | `blocked:far*` |
+| `each-thing-its-methods` | `ask` | 2 | `goal:open` |
+| `finding-things` | `keep` | 2 | `advice:found_not_kept*` |
+| `finding-things` | `game_word` | 3 | `new:find_unknown_word*`, `error:search_word*`, `error:search_word_kept*`, `advice:variable_not_own*` |
+| `finding-things` | `its_methods` | 4 | `error:method_elsewhere` |
+| `finding-things` | `reveal_it` | 4 | `goal:uses` |
+| `finding-things` | `not_carried` | 1 | `goal:collect.found*` |
+| `giving-things` | `new_program` | 1 | `error:unknown_name`, `error:search_word`, `error:search_word_kept` |
+| `giving-things` | `in_hands` | 2 | `error:arguments` |
+| `giving-things` | `beside` | 3 | `blocked:nobody*` |
+| `keys-and-doors` | `locked` | 1 | `blocked:locked*` |
+| `keys-and-doors` | `hidden` | 2 | `goal:collect` |
+| `the-distance` | `changes` | 4 | `blocked:nothing` |
+| `counting-with-names` | `order` | 2 | `error:arguments` |
+| `counting-with-names` | `rest` | 3 | `blocked:far` |
+| `fendra` | `reach` | 2 | `blocked:out_of_reach*`, `blocked:nothing_near*` |
+| `fendra` | `high` | 1 | `blocked:too_high` |
+| `fendra` | `hands` | 2 | `blocked:not_carried*` |
+
+A child whose runs fail twice in a row with nothing to answer them, or three times on the
+same thing, is offered the lesson again, and at the third run nothing answers, the hint
+(D383, D385).
+
 ## Chapter 1 — Arrival (`01-arrival`)
 
 It opens with the game's opening, `story:the-letter`: the letter of

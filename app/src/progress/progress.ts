@@ -297,7 +297,7 @@ export function lessonLength(): LessonLength {
   return store.load().lessonLength;
 }
 
-/** The game's lessons read short or long from now on (D379). */
+/** How the game being played reads its lessons, kept at once (D379). */
 export function setLessonLength(value: LessonLength): void {
   change((progress) => {
     progress.lessonLength = value;

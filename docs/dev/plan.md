@@ -812,7 +812,15 @@ What the owner's UAT of 2026-10-22 taught, which every chapter follows
     chip of theirs writing its word in the program (D375); and, in `sprint-64.md`, the
     screen's guide that tells at a new game's first failed run what a failed run needs
     (D376) and the two lists at the first name that does not exist (D377), and a member
-    an object lacks answered with who has it (D378).
+    an object lacks answered with who has it (D378); and, in `sprint-65.md`, the first
+    pilot of lessons read short that reply when a run fails, in chapters 1 and 2: a
+    lesson's short form, titled as the lesson, and a game that reads its lessons short or
+    long, a lesson with no short form asking for its blocks in both (D379, D384, D386); a
+    lesson's reply to a failed run in the answer's card (D380), picked by the world from
+    the run's signals in one order (D381), with nine things a program does told apart
+    and what its finds gave kept (D382); and the lesson offered to a child stuck, then
+    the hint while it can be had (D383, D385). A second pilot makes the start cards
+    shorter once the owner has tried this one; then chapters 3 to 5 have both.
 5.8 Challenges: ten levels with no lesson, each combining more, with bonus
     goals, extended over time.
 5.9 Each level with `solution.py`, three or more `wrong/`, hints, both

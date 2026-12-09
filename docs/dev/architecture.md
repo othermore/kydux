@@ -6445,9 +6445,9 @@ one overturns stays, marked as superseded.
   lessons short, a whole lesson asks for no block where the child chose to read it whole
   over its short form (D379); a lesson that has no short form is read whole because it has
   nothing else, and asks for its blocks on a first reading as D354 says, in a game that
-  reads short as in one that reads long. Until chapters 3 to 5 have their short forms,
-  their lessons are read as before the pilot. Rules out a game that reads short and so
-  passes every block of the chapters the pilot has not reached.
+  reads short as in one that reads long: the lessons of chapters 3 to 5, which have no
+  short form, are read whole and tried in either length. Rules out a game that reads
+  short and so passes every block of the chapters the pilot has not reached.
 - **D385 — The hint is offered to a child stuck only while it can be had.** Decided
   2026-12-02 by the owner, asked while sprint 65 was built. At the third failed run in a
   row that nothing answers (D383), the card says that *Pista* can help and the button

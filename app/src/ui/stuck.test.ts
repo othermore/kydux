@@ -43,7 +43,7 @@ describe('a child stuck (D383, D385)', () => {
     expect(stuckOffer(after('none', 'words/heard', 'none'), true)).toEqual({ lesson: false, hint: false });
   });
 
-  it('is no longer stuck once a run wins', () => {
+  it('is not stuck once a run wins', () => {
     expect(after('none', 'none', 'won')).toBeUndefined();
     expect(stuckOffer(after('none', 'none', 'won', 'none'), true)).toEqual({ lesson: false, hint: false });
   });

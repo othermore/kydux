@@ -480,9 +480,14 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
   // The screen's guide (D68), its `steps`, with the notebook opened for its step about it.
   // It opens once the level is shown, so that every step outlines a part that is there;
   // `done` is what its close does, and `unread` what words that cannot be read leave to
-  // do.
+  // do. A guide that `may` not open once its words are read is left as one unread.
   let guide: Guide | null = null;
-  const showGuide = (steps: readonly GuideStep[], done: () => void, unread: () => void = () => {}) => {
+  const showGuide = (
+    steps: readonly GuideStep[],
+    done: () => void,
+    unread: () => void = () => {},
+    may: () => boolean = () => true,
+  ) => {
     if (guiding || !parts.loadGuide) return;
     guiding = true;
     let openedNotebook = false;
@@ -495,7 +500,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     const open = () =>
       void words.then((text) => {
         if (destroyed || guide) return;
-        if (!text) {
+        if (!text || !may()) {
           guiding = false;
           unread();
           return;
@@ -783,15 +788,18 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
   // The later steps of the screen's guide (D376, D377), over the screen as it stands, at a
   // run that ended and did not win: a failed run's not seen, those its moment lets be told,
   // then, at a run that failed on a name the program does not have or was answered with
-  // who has a member, the two lists'. None opens while a guide or a card over the window
-  // is up: such a run's steps wait for the next failed run. Closed, however it closes, its
-  // steps are seen, and the editor takes the keys. The kind is asked first, of a constant
-  // of the module: the controller renders its first snapshot as the screen subscribes,
-  // Python's failure among it, before what is declared after this.
+  // who has a member, the two lists'. None opens while a guide is up, or over what covers
+  // the level, a card over the window, the map's window or the game's own dialog: such a
+  // run's steps wait for the next failed run. Closed, however it closes, its steps are
+  // seen, and the editor takes the keys. The kind is asked first, of a constant of the
+  // module: the controller renders its first snapshot as the screen subscribes, Python's
+  // failure among it, before what is declared after this.
   function showLater(snapshot: RunSnapshot): void {
     const { outcome } = snapshot;
     if (!outcome || !FAILED_RUNS.includes(outcome.kind)) return;
-    if (guiding || (shownCard?.open && shownCard.over === 'window') || destroyed || laterGuidesOff) return;
+    // Whether the level's parts are there to be lit, asked again once the words are read.
+    const uncovered = () => !(shownCard?.open && shownCard.over === 'window') && !mapShown && !asked;
+    if (guiding || !uncovered() || destroyed || laterGuidesOff) return;
     const explanation = outcome.kind === 'error' ? outcome.error.explanation : null;
     const name = Boolean(
       explanation && (NAME_KINDS.includes(explanation.kind) || answeredElsewhere(explanation, elsewhere) !== null),
@@ -805,12 +813,17 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
       toFind: toFind !== null && !toFind.hidden,
     });
     if (steps.length === 0) return;
-    showGuide(steps, () => {
-      progress.markLaterSeen(LATER_KEYS.filter((key) => steps.some((step) => step.key === key)));
-      editor.focus();
-      // The goals box folds now if it was to fold while the guide was up (D258).
-      seeGoals();
-    });
+    showGuide(
+      steps,
+      () => {
+        progress.markLaterSeen(LATER_KEYS.filter((key) => steps.some((step) => step.key === key)));
+        editor.focus();
+        // The goals box folds now if it was to fold while the guide was up (D258).
+        seeGoals();
+      },
+      undefined,
+      uncovered,
+    );
   }
 
   about.setAttribute('aria-label', t('level.about'));

@@ -132,6 +132,50 @@ test("a new game's first failed run opens a failed run's four, once; nothing run
   await noGuide(page);
 });
 
+test("a failed run that ends under the map's window or the game's own dialog opens nothing: its steps wait for the next (D376)", async ({
+  page,
+}) => {
+  await seedGame(page);
+  await open(page, 'the-hidden-key');
+  const card = page.locator('section.outcome');
+  /** A program that takes its time, started; `cover` puts something over the level
+   * before it ends, not having won. */
+  const endsUnder = async (cover: () => Promise<void>) => {
+    await page.locator('#speed').selectOption('1');
+    await page.locator('.cm-content').click();
+    await page.keyboard.press('ControlOrMeta+A');
+    await page.keyboard.insertText('wizard.move_left(2)\nwizard.move_right(2)\nwizard.move_left(2)');
+    await card.evaluate((node) => {
+      node.dataset.kind = 'before';
+    });
+    await page.locator('#run').click();
+    await expect(page.locator('#stop')).toBeEnabled({ timeout: ciTimes(30_000) });
+    await cover();
+    await expect(page.locator('#stop')).toBeEnabled();
+    await expect(card).toHaveAttribute('data-kind', 'incomplete', { timeout: ciTimes(30_000) });
+    await noGuide(page);
+    expect((await saved(page)).guides).toEqual([]);
+  };
+  await endsUnder(async () => {
+    await page.locator('#level-map').click();
+    await expect(page.locator('#map-window')).toBeVisible();
+  });
+  await page.locator('#map-close').click();
+  await expect(page.locator('#map-overlay')).toHaveCount(0);
+  await noGuide(page);
+  await endsUnder(async () => {
+    await page.locator('#original').click();
+    await expect(page.locator('#ask')).toBeVisible();
+  });
+  await page.locator('#ask-no').click();
+  await expect(page.locator('#ask')).toHaveCount(0);
+  await noGuide(page);
+  // With the level in sight, the next run that does not win opens them.
+  await page.locator('#speed').selectOption('4');
+  await run(page, 'wizard.move_left(2)');
+  await walk(page, FAILED);
+});
+
 for (const code of ['key.reveal()', 'llave.reveal()']) {
   test(`with a failed run's steps seen, ${code} opens the two lists' steps, once (D377)`, async ({ page }) => {
     await seedGame(page, { guides: FAILED });

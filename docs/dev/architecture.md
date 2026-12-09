@@ -6249,7 +6249,10 @@ one overturns stays, marked as superseded.
   (`incomplete`, `too_many_ticks`, `interrupted`, `caught`, `error`), those the game has
   not seen yet: `timeline` only when the run can be looked at (`canSeek`: a line that
   cannot be read plays nothing), `hint` only while the button is offered; a step left out
-  stays unseen and comes at a later failed run, alone when it is the last. While the
+  stays unseen and comes at a later failed run, alone when it is the last. None opens
+  over what covers the level when the run ends, a card over the window, the map's window
+  (D352) or the game's own dialog (D351, D364): the parts its steps light are not in
+  sight there, and such a run's steps wait for the next failed run. While the
   guide is open nothing runs. A guide of one step shows no count and no *Skip*. The saved
   game keeps the later steps seen (`Progress.guides`, marked as the guide closes, however
   it closes), and a game that saw the first guide before these steps were kept has seen
@@ -6263,8 +6266,9 @@ one overturns stays, marked as superseded.
   `content/guide/text.<lang>.json`, the owner's but `timeline`'s, which is Gemini's, held
   to the two lists by `tools/i18n_check.py`. Rules
   out a failed run's steps in a game already begun; a step about a part that cannot be used
-  at that moment; a guide at a run the child stopped, or at one that won; and a button
-  that plays the later steps again, each being about a moment.
+  at that moment; a guide at a run the child stopped, or at one that won; a guide over
+  the map's window or under the game's dialog; and a button that plays the later steps
+  again, each being about a moment.
 - **D377 — The two lists are told at the first name that does not exist, in every game.**
   Decided 2026-12-01 by the owner (*la primera vez que un niño intenta usar un objeto que
   no existe, se le lanza un tutorial explicando la zona de lo que tienes y lo que no

@@ -61,6 +61,13 @@ def test_the_friend_says_where_the_hidden_key_is_when_it_lights_once():
     assert len([e for e in run_code(hidden, twice).events if e.kind == "told"]) == 1
     unlit = program("the-hidden-key").replace("my_key.reveal()\n", "")
     assert not [e for e in run_code(hidden, unlit).events if e.kind == "told"]
+    # The door lit tells nothing: the friend speaks of the key (the owner's UAT, 2026-12-01).
+    assert not [e for e in run_code(hidden, "door.reveal()\n").events if e.kind == "told"]
+    door_first = "door.reveal()\n" + program("the-hidden-key")
+    result = run_code(hidden, door_first)
+    told = [event for event in result.events if event.kind == "told"]
+    lit = [e.tick for e in result.events if e.kind == "reveal" and e.data["id"] == "key"]
+    assert [e.tick for e in told] == lit
     for lang in ("es", "en"):
         text = json.loads((LEVELS / "the-hidden-key" / f"text.{lang}.json").read_text("utf-8"))
         assert text["told"]["revealed"]

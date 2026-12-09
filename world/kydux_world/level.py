@@ -379,8 +379,9 @@ class Level:
     familiar: FamiliarBlock | None = None
     #: What is said at the end of a run won, each by whom and its words' key (D264).
     told_won: tuple[tuple[str, str], ...] = ()
-    #: What is said when the run's first `reveal` lights a thing, the same way (D355).
-    told_revealed: tuple[tuple[str, str], ...] = ()
+    #: What is said when a thing first lights in a run, each by whom, its words' key and
+    #: the id of the thing it speaks of (D355).
+    told_revealed: tuple[tuple[str, str, str], ...] = ()
     #: Where someone painted into the scene speaks from, by id (D264).
     voices: dict[str, Position] = field(default_factory=dict)
     #: The explanation a fix level's given program stops with (D272), or None.
@@ -1799,14 +1800,15 @@ def _orders(
 
 
 #: The moments of a run a level's `told` names words for: the end of a run won (D264),
-#: and the first `reveal` of a run that lights a thing (D355).
+#: and the first `reveal` of a run that lights the thing the words speak of (D355).
 TOLD_MOMENTS = ("won", "revealed")
 
 
-def _told(value: Any, level: "Level") -> dict[str, tuple[tuple[str, str], ...]]:
+def _told(value: Any, level: "Level") -> dict[str, tuple[tuple[str, ...], ...]]:
     """What is said in a run, by its moment (TOLD_MOMENTS): `{"won": [["orla", "won"],
-    ...], "revealed": [["mate", "revealed"]]}`, each said by an actor of the level or a
-    voice of its scene, in that order."""
+    ...], "revealed": [["mate", "revealed", "key"]]}`, each said by an actor of the level
+    or a voice of its scene, in that order; the words for a thing that lights name the id
+    of that thing, a thing of the level (D355)."""
     if value is None:
         return {}
     level_id = level.id
@@ -1815,23 +1817,31 @@ def _told(value: Any, level: "Level") -> dict[str, tuple[tuple[str, str], ...]]:
             f"{level_id}: told is what is said when the run is won or a thing is revealed"
         )
     speakers = {actor.id for actor in level.actors} | set(level.voices)
-    told: dict[str, tuple[tuple[str, str], ...]] = {}
+    things = {thing.id for thing in level.things}
+    told: dict[str, tuple[tuple[str, ...], ...]] = {}
     for moment, said in value.items():
         if not isinstance(said, list):
             raise LevelError(f"{level_id}: told's {moment} is a list of who speaks and the key")
+        # The words for a thing that lights name the thing too.
+        size = 3 if moment == "revealed" else 2
         found = []
         for entry in said:
             if not (
                 isinstance(entry, list)
-                and len(entry) == 2
+                and len(entry) == size
                 and all(isinstance(e, str) for e in entry)
             ):
-                raise LevelError(f"{level_id}: told says who speaks and the words' key")
+                raise LevelError(
+                    f"{level_id}: told says who speaks and the words' key"
+                    + (", and the thing that lights" if size == 3 else "")
+                )
             if entry[0] not in speakers:
                 raise LevelError(
                     f"{level_id}: told's {entry[0]} is no one of the level or its scene"
                 )
-            found.append((entry[0], entry[1]))
+            if size == 3 and entry[2] not in things:
+                raise LevelError(f"{level_id}: told's {entry[2]} is no thing of the level")
+            found.append(tuple(entry))
         told[moment] = tuple(found)
     return told
 

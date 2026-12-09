@@ -5857,14 +5857,18 @@ one overturns stays, marked as superseded.
   unknown name as a level's does, in its level and with none (`run.py`). Rules out a disabled button with no word of why, and a way round the
   test in the published game (D335).
 - **D355 — A level may give a figure words for the moment a thing lights.** Decided
-  2026-11-25 by the owner's *OK* to the friend as the speaker. A level's `told` (D264)
-  has a second moment beside `won`: `"told": {"revealed": [["mate", "revealed"]]}`, who
-  speaks and the key of the words in the level's `told` texts. The world tells them in
-  the tick of the first `reveal` of a run that lights a thing, once in the run; a
-  refused `reveal` tells nothing, and the program goes on while the words are read
-  (D367). `the-hidden-key` says it: the friend sees where the key shines and says the
-  way in between the two bookcases. Rules out the hint that only shows when asked for,
-  for what a child standing there would say aloud.
+  2026-11-25 by the owner's *OK* to the friend as the speaker, and the thing they speak of
+  by the owner's UAT of 2026-12-01 (*"door.reveal()" activa el mensaje de que la llave
+  está entre las estanterías. Eso solo debería aparecer con key.reveal()*). A level's
+  `told` (D264) has a second moment beside `won`: `"told": {"revealed": [["mate",
+  "revealed", "key"]]}`, who speaks, the key of the words in the level's `told` texts,
+  and the id of the thing they speak of. The world tells them in the tick that thing
+  first lights in a run, by whatever variable it is kept in, once in the run; another
+  thing lit tells them nothing, a refused `reveal` tells nothing, and the program goes on
+  while the words are read (D367). `the-hidden-key` says it: the friend sees where the
+  key shines and says the way in between the two bookcases. Rules out the hint that only
+  shows when asked for, for what a child standing there would say aloud, and words about
+  one thing said when another lights.
 - **D356 — A saved game on a course that has grown keeps what it won, and nothing it had
   open closes.** Decided 2026-11-25 by the owner's *OK* to the designer's proposal. A
   stop is open when the stop before it is done, and also when some stop after it in the

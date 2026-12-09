@@ -123,12 +123,15 @@ def test_events_outside_the_child_s_code_have_no_line():
 
 
 def lit_level(told=None):
-    """A level with a key behind a shelf and a friend, whose words for the moment a thing
-    lights are `told` (D355)."""
+    """A level with a key behind a shelf, a book and a friend, whose words for the moment
+    a thing lights are `told` (D355)."""
     data = {
         "id": "lit",
-        "map": ["S.F.", "=k.."],
-        "things": [{"kind": "key", "id": "key", "marker": "k"}],
+        "map": ["S.Fb", "=k.."],
+        "things": [
+            {"kind": "key", "id": "key", "marker": "k"},
+            {"kind": "book", "id": "book", "marker": "b"},
+        ],
         "actors": [{"kind": "friend", "id": "mate", "marker": "F"}],
         "goals": [{"kind": "collect", "id": "key"}],
     }
@@ -142,7 +145,7 @@ def test_a_figure_s_words_are_told_in_the_tick_of_the_first_reveal_once():
     thing, once in the run; a run with no reveal tells nothing."""
     from kydux_world.run import run_code
 
-    level = lit_level({"revealed": [["mate", "revealed"]]})
+    level = lit_level({"revealed": [["mate", "revealed", "key"]]})
     code = 'mine = wizard.find_nearest("key")\nmine.reveal()\nmine.reveal()\n'
     result = run_code(level, code)
     told = [e for e in result.events if e.kind == "told"]
@@ -153,8 +156,23 @@ def test_a_figure_s_words_are_told_in_the_tick_of_the_first_reveal_once():
     assert not [e for e in run_code(lit_level(), code).events if e.kind == "told"]
 
 
+def test_a_figure_s_words_are_told_when_the_thing_they_speak_of_lights_and_no_other():
+    """D355: the words name the thing they speak of; another thing lit tells nothing, and
+    the words come when theirs lights, after it."""
+    from kydux_world.run import run_code
+
+    level = lit_level({"revealed": [["mate", "revealed", "key"]]})
+    book = 'other = wizard.find_nearest("book")\nother.reveal()\n'
+    assert not [e for e in run_code(level, book).events if e.kind == "told"]
+    result = run_code(level, book + 'mine = wizard.find_nearest("key")\nmine.reveal()\n')
+    told = [e for e in result.events if e.kind == "told"]
+    lit = [e.tick for e in result.events if e.kind == "reveal" and e.data["id"] == "key"]
+    assert [(e.data["who"], e.data["key"]) for e in told] == [("mate", "revealed")]
+    assert [e.tick for e in told] == lit
+
+
 def test_a_refused_reveal_tells_nothing():
-    level = lit_level({"revealed": [["mate", "revealed"]]})
+    level = lit_level({"revealed": [["mate", "revealed", "key"]]})
     code = (
         'mine = wizard.find_nearest("key")\nwizard.move_right()\nwizard.pick_up()\nmine.reveal()\n'
     )
@@ -166,7 +184,10 @@ def test_a_refused_reveal_tells_nothing():
 @pytest.mark.parametrize(
     "told",
     [
-        {"revealed": [["teacher", "revealed"]]},
+        {"revealed": [["teacher", "revealed", "key"]]},
+        {"revealed": [["mate", "revealed"]]},
+        {"revealed": [["mate", "revealed", "door"]]},
+        {"won": [["mate", "won", "key"]]},
         {"opened": [["mate", "opened"]]},
         {},
         {"won": "mate"},

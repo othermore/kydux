@@ -34,7 +34,7 @@
     },
     "restart": {
       "title": "Restart and Original",
-      "text": "*Restart* puts the level back as it was at the start, so that you can see where it begins. Then you can run your program again. *Original* puts back the program that was there at the start, erasing your program."
+      "text": "*Restart* puts your character back where it was at the start, so that you can see the starting point. Then you can run your program again. *Original* puts back the program that was there at the start, erasing your program."
     },
     "timeline": {
       "title": "Your program, step by step",

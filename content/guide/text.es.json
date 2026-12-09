@@ -34,7 +34,7 @@
     },
     "restart": {
       "title": "Reiniciar y Original",
-      "text": "*Reiniciar* vuelve a poner el nivel como al principio, para que veas el punto de partida. Luego puedes volver a ejecutar tu programa. *Original* vuelve a poner el programa que había al principio, borrando tu programa."
+      "text": "*Reiniciar* pone a tu personaje donde estaba al principio, para que veas el punto de partida. Luego puedes volver a ejecutar tu programa. *Original* vuelve a poner el programa que había al principio, borrando tu programa."
     },
     "timeline": {
       "title": "El programa, paso a paso",

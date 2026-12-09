@@ -106,10 +106,12 @@ In full in `docs/dev/architecture.md`.
   alone.** The first guide keeps seven steps. The first run of a new game that does not
   win opens four more over the screen as it stands: trying again, *Restart* and
   *Original*, the bar of the run, *Hint*. A game begun before them never sees them.
-- **D377 — The two lists are told at the first name that does not exist.** A run that
-  fails on a name the program does not have, whatever the name, opens the step of
-  *Tienes* and, where the level shows it, the step of *Por encontrar*. They come before
-  the steps of D376 when both are due.
+- **D377 — The two lists are told at the first name that does not exist, in every game.**
+  A run that fails on a name the program does not have, whatever the name, or that is
+  answered with who has a member (D378), opens the step of *Tienes* and, where the level
+  shows it, the step of *Por encontrar*: once in a game, one begun before as a new one.
+  They come after the steps of D376: when both are due the failed run's open, and these
+  wait for the next run that fails so.
 - **D378 — A member asked of an object that lacks it is answered with who has it.** When
   something the program has, or can find, has a member by that name, the answer is the
   owner's sentence: what was tried on what, and where that method is. It takes the place
@@ -127,8 +129,9 @@ In full in `docs/dev/architecture.md`.
   seen (D376, D377). `defaultProgress()` gives `guides: []`.
 - `readProgress`: when the document holds a list under `guides`, the `LATER_KEYS` it
   names, in `LATER_KEYS`' order (anything else in it is dropped); when it holds none,
-  every one of `LATER_KEYS` if `guided === true`, and none otherwise. So a game that
-  saw the first guide before this sprint has seen them all, and never opens one; a new
+  the four of a failed run (`again`, `restart`, `timeline`, `hint`) if `guided === true`,
+  and none otherwise. So a game that saw the first guide before this sprint never opens
+  the failed run's steps, and sees `have` and `to_find` once, as a new game does; a new
   game is written with `guides: []` from its first save, and a game made but not yet at
   its first level counts as new. `PROGRESS_VERSION` stays.
 
@@ -174,7 +177,7 @@ In full in `docs/dev/architecture.md`.
 
   ```ts
   export interface LaterState {
-    /** The run failed on a name the program does not have. */
+    /** The run failed on a name the program does not have, or its answer says who has a member (D378). */
     name: boolean;
     seen: readonly LaterStep[];
     canSeek: boolean;
@@ -184,11 +187,11 @@ In full in `docs/dev/architecture.md`.
   export function laterStepsDue(state: LaterState): GuideStep[]
   ```
 
-  The names' steps first: when `name`, `have` and, with `toFind`, `to_find`, those not in
-  `seen`; if any is left, they are the answer. Otherwise the failed run's: `again`,
-  `restart`, `timeline` with `canSeek`, `hint` with `hint`, those not in `seen`. An empty
-  list when nothing is due. A step left out by its condition stays unseen and comes at a
-  later failed run, alone if it is the last.
+  The failed run's steps first: `again`, `restart`, `timeline` with `canSeek`, `hint` with
+  `hint`, those not in `seen`; if any is left, they are the answer. Otherwise the lists':
+  when `name`, `have` and, with `toFind`, `to_find`, those not in `seen`. An empty list
+  when nothing is due. A step left out by its condition stays unseen and comes at a later
+  failed run, alone if it is the last.
 - `export const GUIDES_OFF = 'kydux.guides-off'` and `laterGuidesOff`, read once as the
   page opens, as `TIPS_OFF` is in `ui/waiting.ts` (D214): while the browser keeps `'1'`
   under that key no later guide opens and nothing is marked seen. It is for the specs,
@@ -228,7 +231,8 @@ hold:
   (`shownCard?.open && shownCard.over === 'window'`), the screen is not destroyed, and
   `laterGuidesOff` is false;
 - `laterStepsDue` gives at least one step, for `name`: the outcome is an error whose
-  explanation's kind is one of `NAME_KINDS`; `seen`: `progress.laterSeen()`; `canSeek`:
+  explanation's kind is one of `NAME_KINDS`, or whose answer is the owner's sentence of
+  2.6 (the card's `elsewhere` answered for its `object` and `name`); `seen`: `progress.laterSeen()`; `canSeek`:
   `snapshot.canSeek`; `hint`: `!hint.hidden && !hint.disabled`; `toFind`: the section
   `#to-find` is in the page and not hidden.
 
@@ -245,15 +249,18 @@ lesson's code box, which has no such parts.
 
 So, in a new game:
 
-- the first failed run opens *Try again*, *Restart and Original*, *Your program, step by
-  step* and *The Hint button*, `1 of 4`; when that run played nothing (a line that
-  cannot be read, a name wrong on the first line), the three others, and the bar's step
-  comes alone at the first failed run that can be looked at;
-- the first failed run on a name the program does not have opens *What you have* in
-  chapter 1, where *Por encontrar* is not shown, and *What you have* and *What to find*
-  from `the-fallen-book` on; a game that saw the first in chapter 1 sees *What to find*
-  alone at its first such run where the list shows. The failed run's steps, if still
-  unseen, come at the failed run after it.
+- the first failed run, whatever it failed on, opens *Try again*, *Restart and Original*,
+  *Your program, step by step* and *The Hint button*, `1 of 4`; when that run played
+  nothing (a line that cannot be read, a name wrong on the first line), the three
+  others, and the bar's step comes alone at the first failed run that can be looked at;
+- with those seen, the first failed run on a name the program does not have, or
+  answered with who has a member, opens *What you have* in chapter 1, where *Por
+  encontrar* is not shown, and *What you have* and *What to find* from `the-fallen-book`
+  on; a game that saw the first in chapter 1 sees *What to find* alone at its first such
+  run where the list shows.
+
+In a game begun before this sprint, a failed run opens nothing, and the first run that
+fails on a name or is answered with who has a member opens the lists' steps, as above.
 
 ### 2.5 The world says the name the program wrote
 
@@ -348,8 +355,8 @@ export function membersElsewhere(
 The answer is said again in the language of the moment at `relabel`, as every answer is.
 A lesson's code box (`lessonrun.ts`) gives no `elsewhere`: its answers are today's.
 
-This answer opens no guide of the names (it is no `NAME_KINDS`); as a failed run it
-opens the failed run's steps while they are unseen.
+A run answered so is one of those that open the lists' steps (2.4): its owners are the
+names of those two boxes.
 
 What a child reads, in Spanish:
 
@@ -368,15 +375,16 @@ What a child reads, in Spanish:
 ### 2.7 The tests
 
 - `app/src/progress/store.test.ts`: `guides` read from a document without it and
-  `guided: true` (all six), without it and not guided (none), with a list (kept, in
+  `guided: true` (the four of a failed run), without it and not guided (none), with a list (kept, in
   `LATER_KEYS`' order, an unknown string and a non-string dropped), with something that
   is no list (as absent); `defaultProgress()` has none; and, through `progress` as that
   file's tests use it, `markLaterSeen` adds a key once and `laterSeen` reads it back.
 - `app/src/ui/guide.test.ts`: `LATER_STEPS`' keys are `LATER_KEYS`; `laterStepsDue` for
-  a first failed run (four), one that played nothing (three, then `timeline` alone), a
-  name in chapter 1 (`have`), a name where the list shows (`have`, `to_find`), a name
-  with both seen (the failed run's), a name with `have` seen and the list shown
-  (`to_find` alone), everything seen (none).
+  a first failed run (four), the same on a name (the same four), one that played nothing
+  (three, then `timeline` alone; on a name, three, then `have`), and, with the four
+  seen, a name in chapter 1 (`have`), a name where the list shows (`have`, `to_find`), a
+  name with `have` seen and the list shown (`to_find` alone), a run with no name (none),
+  everything seen (none).
 - `app/src/ui/elsewhere.test.ts`: the rows of the table of "What was tried before
   planning", on the levels' own `level.json` and the table as `notebook.test.ts` has
   it; the receiver left out of `have`; a list as its own receiver; `position` never an
@@ -400,17 +408,23 @@ What a child reads, in Spanish:
      by its last button, the saved game holds the four in `guides` and `guided` as it
      was; a second failed run opens nothing. A shot of each step in
      `e2e/shots/guides/`.
-  2. `the-hidden-key`, `key.reveal()`, then `llave.reveal()` in a game of its own: each
+  2. A game seeded with `guides: ['again', 'restart', 'timeline', 'hint']`, at
+     `the-hidden-key`, `key.reveal()`, then `llave.reveal()` in a game of its own: each
      opens `have` then `to_find`, `1 of 2`, lighting `#have` and `#to-find`; skipped, both
-     are kept as seen; the failed run after it opens the failed run's steps. Shots.
-  3. `the-gate`, `mago.move_right()`: `have` alone, with no count and no *Skip*.
+     are kept as seen; the same run again opens nothing. Shots.
+  3. The same seed at `the-gate`, `mago.move_right()`: `have` alone, with no count and no
+     *Skip*. And at `wennas-door`, `wizard.open()`: `have` alone, under the sentence of
+     2.6.
   4. A game seeded with `guides: ['again', 'restart', 'timeline', 'hint', 'have']` at
      `the-hidden-key`, `key.reveal()`: `to_find` alone.
-  5. `the-gate`, `wizard.move_up(`: three steps (`again`, `restart`, `hint`), `1 of 3`;
-     then `wizard.say("hola")`: `timeline` alone.
+  5. A new game at `the-gate`, `wizard.move_up(`: three steps (`again`, `restart`,
+     `hint`), `1 of 3`; then `wizard.say("hola")`: `timeline` alone. In a game of its
+     own, `mago.move_right()`: the same three, and no `have`; the same run again:
+     `have` alone.
   6. A game begun before: seeded `{ version: 1, wizard, guided: true }` with the key
-     removed: a failed run and a name open nothing, and the document read back by the
-     page has the six.
+     removed, at `the-gate`: `wizard.move_up()` opens nothing, and the document read back
+     by the page has the four; then `mago.move_right()` opens `have` alone, and the same
+     run again opens nothing.
   7. With the key set (the config's state), a new game's failed run opens nothing and
      `guides` stays empty.
   8. `wennas-door`, `wizard.open()`, and `the-three-doors`, `wizard.open()`, in Spanish:
@@ -433,12 +447,19 @@ On the development server, `https://localhost:5173/play/`.
 3. Write `wizard.move_up()` and press *Ejecutar*. The run fails, and a guide of four
    steps opens: trying again, *Reiniciar* and *Original*, the bar, *Pista*.
 4. Fail again. No guide opens.
-5. Write `mago.move_right()` and run. One step opens, on the box *Tienes*.
+5. Write `mago.move_right()` and run. One step opens, on the box *Tienes*. Run it again:
+   nothing opens.
 6. In chapter 2, at *La llave escondida*, write `llave.reveal()` and run. One step
    opens, on *Por encontrar*.
 7. There, write `wizard.reveal()`. The answer says that `reveal` is in `door` and in
    what is found with `"key"`.
-8. Open a game made before today and fail a run. No guide opens.
+8. Start another new game, and make its first run `mago.move_right()`. The guide of the
+   failed run opens, not the one of *Tienes*; run it again, and the step of *Tienes*
+   opens.
+9. Open a game made before today and fail a run with `wizard.move_up()`. No guide opens.
+   Then run `mago.move_right()`: the step of *Tienes* opens, once. In a game that has
+   not seen it, `wizard.open()` at *La puerta de Wenna* opens that step too, under the
+   answer that says whose `open` is.
 
 ### 2.9 What is left out, and why
 
@@ -499,7 +520,8 @@ read and corrected by the designer: the two files are
 they are (64.4). `scene`, `goals`, `editor`, `notebook`, `about`, `method` and `hint` are
 today's words, character for character; `run` is today's first sentence. Two were
 corrected: `have`, which said that a name not in the box does not exist (`print` and
-`range` are not in it), says what the program has; `to_find` lost one exclamation.
+`range` are not in it), says what the program has, and does not say what the run failed
+on, which the answer above it says; `to_find` lost one exclamation.
 
 | key | Spanish | English |
 | --- | --- | --- |
@@ -508,7 +530,7 @@ corrected: `have`, which said that a name not in the box does not exist (`print`
 | `restart` | **Reiniciar y Original.** *Reiniciar* vuelve a poner el nivel como estaba al principio sin ejecutar nada, y deja tu programa tal como lo escribiste. *Original* recupera el programa con el que empezó el nivel y borra lo que has escrito, ¡pero pregunta antes de borrar! | **Restart and Original.** *Restart* puts the level back as it was at the start without running anything, and leaves the program exactly as you wrote it. *Original* brings back the program the level began with, erasing what you have written, but it asks before it erases! |
 | `timeline` | **El programa, paso a paso.** Arrastrar esta barra muestra todo lo que hizo el programa, paso a paso, hacia delante y hacia atrás. ¡Úsala para encontrar el momento en el que pasó algo que no querías! | **Your program, step by step.** Dragging this bar shows everything the program did, step by step, forwards and backwards. Use it to find the moment where something happened that you did not want! |
 | `hint` | **El botón Pista.** Después de un intento que no funcionó, el botón *Pista* te da una ayuda. Una pista cuesta una de las estrellas del nivel. | **The Hint button.** After a run that did not work, the *Hint* button gives you a clue. A clue costs one of the level's stars. |
-| `have` | **Lo que tienes.** ¡Tu programa ha usado un nombre que aún no existe! Esta caja muestra lo que tu programa tiene ahora mismo, cada cosa con su nombre: lo que no está aquí, tu programa todavía no lo tiene. Al hacer clic en un nombre, se escribe en tu programa. Escribe un punto después, y el editor te muestra lo que puede hacer, para elegir. | **What you have.** Your program used a name that does not exist yet! This box shows what your program has right now, each thing with its name: what is not here, your program does not have yet. Clicking a name writes it in your program. Type a dot after it, and the editor shows you what it can do, to choose from. |
+| `have` | **Lo que tienes.** Esta caja muestra lo que tu programa tiene ahora mismo, cada cosa con su nombre: lo que no está aquí, tu programa todavía no lo tiene. Al hacer clic en un nombre, se escribe en tu programa. Escribe un punto después, y el editor te muestra lo que puede hacer, para elegir. | **What you have.** This box shows what your program has right now, each thing with its name: what is not here, your program does not have yet. Clicking a name writes it in your program. Type a dot after it, and the editor shows you what it can do, to choose from. |
 | `to_find` | **Por encontrar.** Aquí está lo que el nivel tiene para que encuentres, que tu programa aún no tiene. Cada cosa muestra su palabra entre comillas, y al hacer clic en una, se escribe en tu programa. Encuéntrala con esa palabra y guárdala en una variable con un nombre que elijas; a partir de entonces estará en *Tienes* con ese nombre, y tu programa podrá usarla. | **What to find.** Here is what the level holds for you to find, that your program does not have yet. Each one shows its word in quotes, and clicking one writes it in your program. Find it with that word and keep it in a variable with a name you choose; from then on it is in *You have* under that name, and your program can use it. |
 
 The answer's sentences are the designer's, too small to brief; the first is the owner's
@@ -534,8 +556,9 @@ You are CLAUDE-programmer of Kydux (/home/other/Projects/kydux). Build sprint 64
 
 What the sprint is: the screen's guide tells later what a child needs later. The first
 guide keeps seven steps; the first failed run of a new game opens the steps of trying
-again, Restart and Original, the bar of the run and Hint; the first name a program does
-not have opens the steps of the two lists; a game begun before never sees them. And a
+again, Restart and Original, the bar of the run and Hint, which a game begun before
+never sees; after them, in every game, the first name a program does not have, or the
+first member answered with who has it, opens the steps of the two lists, once. And a
 member asked of an object that lacks it is answered with who has it, among what the
 program has and what it can find.
 

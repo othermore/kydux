@@ -6251,33 +6251,40 @@ one overturns stays, marked as superseded.
   guide is open nothing runs. A guide of one step shows no count and no *Skip*. The saved
   game keeps the later steps seen (`Progress.guides`, marked as the guide closes, however
   it closes), and a game that saw the first guide before these steps were kept has seen
-  them all: such a child has pressed those buttons for weeks. *Show me the screen* (D248)
+  these four: such a child has failed runs and pressed those buttons for weeks. They come
+  before the lists' steps (D377) when both are due: a child has to know first that each
+  *Run* starts the level again (the owner, 2026-12-01: *algunos … borran el código
+  anterior porque creen que se continúa por donde iba*). *Show me the screen* (D248)
   plays the first guide alone. A key of the browser that no setting shows
   (`kydux.guides-off`) keeps the later steps from opening, for the specs, which fail
   runs on purpose (as D214 keeps the tips from them). The words are Gemini's, in
   `content/guide/text.<lang>.json`, held to the two lists by `tools/i18n_check.py`. Rules
-  out the later steps in a game already begun; a step about a part that cannot be used
+  out a failed run's steps in a game already begun; a step about a part that cannot be used
   at that moment; a guide at a run the child stopped, or at one that won; and a button
   that plays the later steps again, each being about a moment.
-- **D377 — The two lists are told at the first name that does not exist.** Decided
-  2026-12-01 by the owner (*la primera vez que un niño intenta usar un objeto que no
-  existe, se le lanza un tutorial explicando la zona de lo que tienes y lo que no tienes
-  pero puedes encontrar. Así antes de eso no se cuenta*; *si lo que ponen no se llama key
-  sino cualquier nombre (porque las variables pueden tener cualquier nombre) también hay
-  que avisar*). Two of the later steps of D376 are the lists' (D346, D375): `have` lights
-  *Tienes* and says that the program used a name it does not have, that the box shows
-  what it has, each thing with its name, and that a name pressed is written in the
-  program, a dot after it offering what it can do; `to_find` lights *Por encontrar* and
-  says that those things are the level's to find, each with its word, and that a thing
-  found and kept in a variable of the child's own naming stands in *Tienes* from then on.
-  They open at a run that fails on a name the program does not have, whatever the name:
-  the world's `unknown_name`, and `search_word` and `search_word_kept`, a search word
-  written as a name (D349). `to_find` is told only where the level shows that list, so a
-  game meets `have` in chapter 1 and `to_find` from chapter 2 on. When these steps and a
-  failed run's are both due, these come, and the others wait for the next failed run: the
-  name is what that answer is about. The first guide has no step for the lists. Rules
-  out telling the lists before a child has a name to look for, and a step for a list the
-  level does not show.
+- **D377 — The two lists are told at the first name that does not exist, in every game.**
+  Decided 2026-12-01 by the owner (*la primera vez que un niño intenta usar un objeto que
+  no existe, se le lanza un tutorial explicando la zona de lo que tienes y lo que no
+  tienes pero puedes encontrar. Así antes de eso no se cuenta*; *si lo que ponen no se
+  llama key sino cualquier nombre (porque las variables pueden tener cualquier nombre)
+  también hay que avisar*; *La del nombre que no existe y el método que no está en ese
+  objeto sí deben verla (solo una vez, es decir, cada niño solo lo ve una vez)*). Two of
+  the later steps of D376 are the lists' (D346, D375): `have` lights *Tienes* and says
+  that the box shows what the program has, each thing with its name, and that a name
+  pressed is written in the program, a dot after it offering what it can do; `to_find`
+  lights *Por encontrar* and says that those things are the level's to find, each with
+  its word, and that a thing found and kept in a variable of the child's own naming
+  stands in *Tienes* from then on. They open at a run that fails on a name the program
+  does not have, whatever the name (the world's `unknown_name`, and `search_word` and
+  `search_word_kept`, a search word written as a name, D349), and at a run answered with
+  who has a member (D378), whose owners are in those two lists. `to_find` is told only
+  where the level shows that list, so a game meets `have` in chapter 1 and `to_find` from
+  chapter 2 on. Each is seen once in a game, a game begun before these steps as a new
+  one: the lists were told to it in the first guide, before it had a name to look for.
+  When these steps and a failed run's are both due, the failed run's come, and these wait
+  for the next run that fails so. The first guide has no step for the lists. Rules out
+  telling the lists before a child has a name to look for, a step for a list the level
+  does not show, and these steps ahead of the failed run's.
 - **D378 — A member asked of an object that lacks it is answered with who has it.**
   Decided 2026-12-01 by the owner (*el error que se diga cuando un niño intenta usar un
   método sobre un objeto y ese objeto no tiene ese método, si ese método es un método

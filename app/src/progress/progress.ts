@@ -7,6 +7,8 @@ import type { KeptFamiliar } from '../content/familiar';
 import {
   automaticName,
   gameName as keptGameName,
+  LATER_KEYS,
+  type LaterStep,
   type LevelProgress,
   type Progress,
   type ProgressStore,
@@ -236,6 +238,18 @@ export function guided(): boolean {
 export function markGuided(): void {
   change((progress) => {
     progress.guided = true;
+  });
+}
+
+/** The later steps of the screen's guide this game has seen (D376, D377). */
+export function laterSeen(): readonly LaterStep[] {
+  return store.load().guides;
+}
+
+/** Later steps of the screen's guide seen: each the game lacks is added. */
+export function markLaterSeen(keys: readonly LaterStep[]): void {
+  change((progress) => {
+    progress.guides = LATER_KEYS.filter((key) => progress.guides.includes(key) || keys.includes(key));
   });
 }
 

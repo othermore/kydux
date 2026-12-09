@@ -9,6 +9,14 @@ import { isLook } from '../engine/looks';
  * version, or none, is read as the defaults. */
 export const PROGRESS_VERSION = 1;
 
+/** The later steps of the screen's guide, told when the game first has a use for them
+ * (D376, D377): a failed run's four, then the two lists'. */
+export const LATER_KEYS = ['again', 'restart', 'timeline', 'hint', 'have', 'to_find'] as const;
+export type LaterStep = (typeof LATER_KEYS)[number];
+/** The later steps of a failed run (D376), which a game that saw the first guide before
+ * the later steps were kept has seen. */
+const FAILED_RUN_KEYS: readonly LaterStep[] = ['again', 'restart', 'timeline', 'hint'];
+
 export interface Settings {
   speed: 1 | 2 | 4;
   /** The editor's text size, in pixels: one of FONT_SIZES. */
@@ -59,6 +67,8 @@ export interface Progress {
   stories: Record<string, { read?: boolean }>;
   /** Whether the screen's guide has been shown, done or skipped (D68). */
   guided: boolean;
+  /** The later steps of the screen's guide this game has seen (D376, D377). */
+  guides: LaterStep[];
   levels: Record<string, LevelProgress>;
   /** The item of the course last opened: `level:<id>` or `lesson:<id>`. */
   current: string | null;
@@ -110,6 +120,7 @@ export function defaultProgress(): Progress {
     lessons: {},
     stories: {},
     guided: false,
+    guides: [],
     levels: {},
     current: null,
   };
@@ -240,6 +251,11 @@ export function readProgress(value: unknown): Progress | null {
   }
   if (typeof value.current === 'string' && ITEM.test(value.current)) progress.current = value.current;
   progress.guided = value.guided === true;
+  // A game that kept no later steps seen began before they were kept: having seen the
+  // first guide, it has failed runs and pressed their buttons, and the lists' steps are
+  // still to tell it (D376, D377).
+  const seen = Array.isArray(value.guides) ? (value.guides as unknown[]) : progress.guided ? FAILED_RUN_KEYS : [];
+  progress.guides = LATER_KEYS.filter((key) => seen.includes(key));
   const familiar = readFamiliar(value.familiar);
   if (familiar) progress.familiar = familiar;
   const program = value.program;

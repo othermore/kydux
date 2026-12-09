@@ -30,6 +30,20 @@ export const GUIDE_STEPS: readonly GuideStep[] = [
   { key: 'method', targets: [] },
 ];
 
+/** The key of the browser that keeps the later steps of the guide from opening (D376):
+ * for the specs, which fail runs on purpose; no setting shows it. */
+export const GUIDES_OFF = 'kydux.guides-off';
+
+/** Whether the later steps are kept from opening in this page, read once as it opens; the
+ * first guide does not read it. */
+export const laterGuidesOff = (() => {
+  try {
+    return globalThis.localStorage?.getItem(GUIDES_OFF) === '1';
+  } catch {
+    return false;
+  }
+})();
+
 const SVG = 'http://www.w3.org/2000/svg';
 
 export interface GuideText {

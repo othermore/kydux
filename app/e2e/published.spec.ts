@@ -3,7 +3,7 @@ import { createServer, type Server } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { type BrowserContext, expect, type Page, test } from '@playwright/test';
-import { TIPS_OFF } from './helpers';
+import { GUIDES_OFF, TIPS_OFF } from './helpers';
 import { ciTimes } from './support';
 
 // The published game (D328, D329): the build served as plain files, with no header of
@@ -125,11 +125,26 @@ test.use({
   },
 });
 
+/** The published host's storage as every spec's: the tips and the later steps of the
+ * screen's guide off (D214, D376), on this host's own origin. */
+const QUIET = {
+  cookies: [],
+  origins: [
+    {
+      origin: ORIGIN,
+      localStorage: [
+        { name: TIPS_OFF, value: '1' },
+        { name: GUIDES_OFF, value: '1' },
+      ],
+    },
+  ],
+};
+
 test.describe('on the published host, served as plain files', () => {
   test.use({
     locale: 'en-US',
     baseURL: `${ORIGIN}/`,
-    storageState: { cookies: [], origins: [{ origin: ORIGIN, localStorage: [{ name: TIPS_OFF, value: '1' }] }] },
+    storageState: QUIET,
   });
 
   let server: Server;
@@ -285,7 +300,7 @@ test.describe('on the published host, served as plain files', () => {
       locale: 'es-ES',
       viewport: { width: 1280, height: 800 },
       baseURL: `${ORIGIN}/`,
-      storageState: { cookies: [], origins: [{ origin: ORIGIN, localStorage: [{ name: TIPS_OFF, value: '1' }] }] },
+      storageState: QUIET,
     });
     await catchCounting(context);
     const page = await context.newPage();

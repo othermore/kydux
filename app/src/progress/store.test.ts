@@ -124,6 +124,34 @@ describe('LocalProgressStore', () => {
   });
 });
 
+describe('the later steps of the guide seen (D376, D377)', () => {
+  const read = (fields: object) => readProgress({ version: PROGRESS_VERSION, ...fields })?.guides;
+
+  it("are a failed run's four in a game that saw the first guide and kept none", () => {
+    expect(read({ guided: true })).toEqual(['again', 'restart', 'timeline', 'hint']);
+  });
+
+  it('are none in a game that kept none and did not see the first guide', () => {
+    expect(read({})).toEqual([]);
+    expect(read({ guided: false })).toEqual([]);
+  });
+
+  it("are the list kept, in the steps' order, with anything else in it dropped", () => {
+    expect(read({ guided: true, guides: ['have', 'again', 'nonsense', 7, null, 'have'] })).toEqual(['again', 'have']);
+    expect(read({ guided: false, guides: ['to_find'] })).toEqual(['to_find']);
+    expect(read({ guided: true, guides: [] })).toEqual([]);
+  });
+
+  it('are read as none kept from something that is no list', () => {
+    expect(read({ guided: true, guides: 'again' })).toEqual(['again', 'restart', 'timeline', 'hint']);
+    expect(read({ guides: { again: true } })).toEqual([]);
+  });
+
+  it("are none in a new game's document", () => {
+    expect(defaultProgress().guides).toEqual([]);
+  });
+});
+
 describe('export and import', () => {
   it('give back the same document', () => {
     const saved = defaultProgress();
@@ -207,6 +235,14 @@ describe('the helpers', () => {
     expect(progress.levelProgress('a')).toEqual({ hints: 2, tried: true });
     progress.setSetting('speed', 4);
     expect(progress.settings().speed).toBe(4);
+  });
+
+  it('keep the later steps of the guide seen, each once (D376, D377)', () => {
+    expect(progress.laterSeen()).toEqual([]);
+    progress.markLaterSeen(['have']);
+    progress.markLaterSeen(['again', 'have']);
+    expect(progress.laterSeen()).toEqual(['again', 'have']);
+    expect(progress.load().guides).toEqual(['again', 'have']);
   });
 
   it('keep the language for i18n', () => {

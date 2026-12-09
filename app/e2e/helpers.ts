@@ -11,6 +11,9 @@ export async function skipGuide(page: Page): Promise<void> {
 
 /** The key that turns the tips off (ui/waiting.ts), read once as the page opens. */
 export const TIPS_OFF = 'kydux.tips-off';
+/** The key that keeps the later steps of the screen's guide from opening (ui/guide.ts,
+ * D376), read once as the page opens. */
+export const GUIDES_OFF = 'kydux.guides-off';
 
 export interface SeededWizard {
   name: string;
@@ -33,11 +36,11 @@ export async function gotoTesting(page: Page, hash: string): Promise<void> {
 export async function seedWizard(
   target: Page | BrowserContext,
   wizard: SeededWizard = MARTA,
-  { tips = false }: { tips?: boolean } = {},
+  { tips = false, guides = false }: { tips?: boolean; guides?: boolean } = {},
 ): Promise<void> {
   const document = JSON.stringify({ version: 1, wizard });
   await target.addInitScript(
-    ({ kept, off, key }) => {
+    ({ kept, off, key, guidesOff, guidesKey }) => {
       if (!localStorage.getItem('kydux.games') && !localStorage.getItem('kydux.progress')) {
         localStorage.setItem('kydux.progress', kept);
       }
@@ -45,8 +48,12 @@ export async function seedWizard(
       // the one on waiting turns the tips off, with a key no setting shows.
       if (off) localStorage.setItem(key, '1');
       else localStorage.removeItem(key);
+      // A failed run would open the later steps of the guide (D376): every spec but the
+      // ones on them keeps them off, with a key no setting shows.
+      if (guidesOff) localStorage.setItem(guidesKey, '1');
+      else localStorage.removeItem(guidesKey);
     },
-    { kept: document, off: !tips, key: TIPS_OFF },
+    { kept: document, off: !tips, key: TIPS_OFF, guidesOff: !guides, guidesKey: GUIDES_OFF },
   );
 }
 

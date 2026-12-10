@@ -6856,8 +6856,11 @@ one overturns stays, marked as superseded.
   (`reply.given`); a run stopped by an error or by too many steps, *Tu programa ha fallado*
   (`reply.failed`); any other run with a reply, *Todavía no lo has conseguido*
   (`reply.not_yet`), which lights the goals' box beside the window and the answer, since its
-  answer counts them. Rules out telling a child whose program ran to its end with goals
-  unmet that it failed, which sends them looking for an error that is not there.
+  answer counts them; that window lies at the scene's foot, so that the box, at the scene's
+  top, shows above it as far as the reply's length leaves it room, and over the notebook,
+  which covers the box, no box is lit. Rules out telling a child whose program ran to its
+  end with goals unmet that it failed, which sends them looking for an error that is not
+  there.
 - **D409 — A text the owner dictates stands as dictated, past a limit of words.** Decided
   2026-12-10, on the owner's corrections of the short forms and the replies of chapters 3
   to 5, three of which pass a limit in the owner's own words; the way, by the designer.

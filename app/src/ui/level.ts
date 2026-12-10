@@ -636,11 +636,9 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
   // does nothing else. Closed, however it closes, the editor takes the keys and the line
   // the answer names is brought into its sight.
   const openReply = (shown: ShownReply) => {
-    const lit = [
-      '#reply-window',
-      'section.outcome',
-      ...(replyHeading(shown.outcome.kind, shown.reply.by).goals ? ['.goals-slot'] : []),
-    ];
+    // The goals' box is lit where it is in sight: the notebook, open, lies over it.
+    const goals = replyHeading(shown.outcome.kind, shown.reply.by).goals && !notebook.open;
+    const lit = ['#reply-window', 'section.outcome', ...(goals ? ['.goals-slot'] : [])];
     const dimmed = shade();
     const layer = element('div', { className: 'reply-dim' }, [dimmed.svg, dimmed.spots]);
     const draw = () => dimmed.draw(lit);
@@ -655,6 +653,8 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
       if (shownLines[1] !== null) editor.showLine(shownLines[1]);
     });
     layer.addEventListener('click', () => opened.close());
+    // Beside a goals' box that is lit, the window lies at the scene's foot (D408).
+    opened.node.classList.toggle('under-goals', goals);
     showCard(opened);
     node.append(layer);
     addEventListener('resize', draw);

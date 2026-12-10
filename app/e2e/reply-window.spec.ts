@@ -207,7 +207,18 @@ test.describe("a lesson's reply in its window (D406 to D408)", () => {
     await expect(page.locator('#reply-heading')).toHaveText('Todavía no lo has conseguido');
     expect(await lit(page, '.goals-slot')).toBe(true);
     expect(await lit(page, 'section.outcome')).toBe(true);
+    // The window at the scene's foot, the goals' box whole above it.
+    const goals = (await page.locator('.goals-slot').boundingBox())!;
+    expect((await replyBox(page).boundingBox())!.y).toBeGreaterThanOrEqual(goals.y + goals.height);
     await page.screenshot({ path: 'e2e/shots/window/4-not-yet.png' });
+    // Over the notebook, which covers the goals' box, the window lights no box.
+    await page.keyboard.press('Escape');
+    await page.locator('#notebook-open').click();
+    await page.locator('#reply-open').click();
+    await expect(replyBox(page)).toBeVisible();
+    expect(await lit(page, '.goals-slot')).toBe(false);
+    await page.keyboard.press('Escape');
+    await page.locator('#notebook-open').click();
     await open(page, 'the-check');
     await run(page, null);
     await expect(replyBox(page)).toBeVisible({ timeout: ciTimes(10_000) });

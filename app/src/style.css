@@ -823,6 +823,16 @@ footer .build {
   text-align: left;
 }
 
+/* A window that lights the goals' box (D408) lies at the scene's foot, so that the box, at
+   the scene's top, shows above it as far as the reply's length leaves it room. */
+.reply-overlay.under-goals {
+  align-items: flex-end;
+}
+
+.under-goals .card.reply-window {
+  margin-bottom: 8px;
+}
+
 .reply-window h2 {
   margin: 0 0 8px;
   font-size: 22px;

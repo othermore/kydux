@@ -48,18 +48,17 @@ bajo la imagen. *Siguiente*, o la tecla Intro, sigue adelante. Entre las
 historias vienen lecciones y niveles. Cada historia, lección y nivel va
 numerado dentro de su capítulo: *Cap. 1 · Historia 1*, *Cap. 1 ·
 Lección 1*, y así. Una lección la enseña un personaje de la historia, de
-pie junto al texto. En los dos primeros capítulos, una lección viene corta:
-una página con su idea y cómo se escribe. Su código se puede ejecutar en la
-página. La primera vez que la lees, *¡A jugar!* sigue cuando ya lo has
-ejecutado. *Leer la lección entera* abre todas sus páginas. Una lección
-entera son unas pocas páginas cortas. Cada página explica una idea, con un
-ejemplo. Una página con código te deja ejecutarlo. En la última página,
-*Probar* abre el nivel que viene después, donde escribes tu propio programa.
-Desde el tercer capítulo, cada lección se lee entera, y la primera vez que
-la lees sigue cuando ya has probado lo que pide cada página; si no, la
-página dice lo que falta. En los ajustes, *Lecciones: Largas* hace que todas
-las lecciones de tu partida se lean enteras, así, y *Cortas* vuelve a traer
-las cortas; debajo, una frase dice lo que hace lo que has elegido. La
+pie junto al texto. Una lección viene corta: una página con su idea y cómo
+se escribe. Su código se puede ejecutar en la página. La primera vez que la
+lees, *¡A jugar!* sigue cuando ya lo has ejecutado. *Leer la lección entera*
+abre todas sus páginas. Una lección entera son unas pocas páginas cortas.
+Cada página explica una idea, con un ejemplo. Una página con código te deja
+ejecutarlo. En la última página, *Probar* abre el nivel que viene después,
+donde escribes tu propio programa. En los ajustes, *Lecciones: Largas* hace
+que todas las lecciones de tu partida se lean enteras. La primera vez que
+lees una así, sigue cuando ya has probado lo que pide cada página; si no, la
+página dice lo que falta. *Cortas* vuelve a traer las cortas. Debajo de las
+dos, una frase dice lo que hace lo que has elegido. La
 mayoría de los niveles son prácticas, una pantalla que resolver. Un
 *arreglo* te da un programa que no funciona, para repararlo. Una *mejora*
 te da uno que funciona, para hacerlo mejor.
@@ -89,8 +88,8 @@ el nivel otra vez y hace que tu personaje haga lo que dice tu código, a la
 izquierda. Una marca redonda que late en el suelo enseña a dónde debe
 llegar tu personaje. Los objetivos, en la esquina, se marcan solos cuando
 los cumples. Si algo sale
-mal, el juego dice por qué, y *Pista* te da una ayuda. En los dos primeros
-capítulos, una lección suele añadir debajo una explicación corta, con un
+mal, el juego dice por qué, y *Pista* te da una ayuda. Una lección suele
+añadir debajo una explicación corta, con un
 enlace a la página de la lección de la que viene. Es parte de la respuesta,
 y se pliega con ella. Si tus intentos siguen
 fallando, el juego te ofrece repasar la lección o la pantalla, y después

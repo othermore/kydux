@@ -2,14 +2,15 @@
 // how it is played and that it is free, with the game's header and foot around it, as
 // the build writes it from a language's catalogue into app/index.html (vite.config.ts,
 // welcomePages). Its words are in the page a server sends, so that a search engine reads
-// them, and its head says what the game is to who does not open it. This module is pure:
+// them, and its head says what the game is to who does not open it. Its frame, the
+// header and the foot, is also the lessons' pages' (lessons.ts, D404). This module is pure:
 // no DOM, nothing of the browser and nothing of the game but the mark's shapes, so that
 // the build's configuration runs it in Node. Every text is escaped, and a key the
 // catalogue lacks stops the build.
 
 import { MARK_SHAPES } from '../ui/mark.ts';
 import type { NoticeWords } from '../ui/notice.ts';
-import { ROOT_LANGUAGE, welcomeAddress } from './address.ts';
+import { lessonAddress, lessonsAddress, ROOT_LANGUAGE, welcomeAddress } from './address.ts';
 
 /** A language's catalogue, as i18n/<lang>.json holds it. */
 export type Messages = { [key: string]: string | Messages };
@@ -28,7 +29,7 @@ export interface WelcomePage {
 }
 
 /** Where a button to play leads: the game (D369). */
-const PLAY = '/play/';
+export const PLAY = '/play/';
 /** The languages the pictures of the game were taken in; another reads the English ones. */
 const PICTURED = ['en', 'es'];
 const PARTS = ['level', 'story', 'lesson'] as const;
@@ -66,6 +67,11 @@ export function escaped(text: string): string {
     .replace(/'/g, '&#39;');
 }
 
+/** A text with what it writes between backquotes as code. */
+export function coded(text: string): string {
+  return escaped(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
 /** An element as HTML: its attributes escaped, `true` for one with no value; its
  * children HTML already. */
 export function el(name: string, attributes: Record<string, string | true | undefined> = {}, children: string[] = []): string {
@@ -78,7 +84,7 @@ export function el(name: string, attributes: Record<string, string | true | unde
 
 /** Data in a script element, which a browser neither draws nor runs: every `<` written
  * `\u003c`, so that nothing in it ends the element. */
-function data(type: string, value: unknown, id?: string): string {
+export function data(type: string, value: unknown, id?: string): string {
   return el('script', { type, id }, [JSON.stringify(value).replace(/</g, '\\u003c')]);
 }
 
@@ -265,16 +271,26 @@ function aboutScreen(page: WelcomePage, t: Words): string {
   ]);
 }
 
-/** The page's body, in `#app`: the header with the mark, the name, the link to Kidux
- * OS and the languages, each a link to its page (D339); the note for a hand-held device,
- * hidden until the page's script shows it (D370); the welcome; and the foot with the
- * version and the build, and no link (D365). The classes and ids are the game's own, so
- * that the stylesheet draws the page as it draws the game's screens. */
-export function body(page: WelcomePage, t: Words): string {
-  const own = welcomeAddress(page.lang);
+/** What a page's frame says of the page: each language's address for it, which the
+ * header's languages lead to, and whether the game's name is the page's heading or the
+ * page has a heading of its own. */
+export interface FrameLinks {
+  language: (lang: string) => string;
+  brand: 'h1' | 'p';
+}
+
+/** A page of the welcome page's kind (D370, D404) in `#app`: the header with the mark,
+ * the name, the link to Kidux OS and the languages, each a link to its page (D339); the
+ * note for a hand-held device, hidden until the page's script shows it; `inside` in
+ * `main.content`; and the foot with the version and the build, and no link (D365). The
+ * name leads to the welcome page of the page's language, which its first script leaves
+ * in place at `#about` (D369). The classes and ids are the game's own, so that the
+ * stylesheet draws the page as it draws the game's screens. */
+export function frame(page: WelcomePage, t: Words, inside: string, links: FrameLinks): string {
+  const home = el('a', { href: `${welcomeAddress(page.lang)}#about`, id: 'home' }, [mark(), escaped(t('app.title'))]);
   const header = el('header', { class: 'top' }, [
     el('div', { class: 'brand' }, [
-      el('h1', {}, [el('a', { href: `${own}#about`, id: 'home' }, [mark(), escaped(t('app.title'))])]),
+      links.brand === 'h1' ? el('h1', {}, [home]) : el('p', { class: 'brand-name' }, [home]),
       el('span', { class: 'tagline' }, [escaped(t('app.tagline'))]),
     ]),
     el('div', { class: 'top-links' }, [
@@ -288,7 +304,7 @@ export function body(page: WelcomePage, t: Words): string {
           el(
             'a',
             {
-              href: `${welcomeAddress(lang)}#about`,
+              href: links.language(lang),
               lang,
               hreflang: lang,
               'aria-current': lang === page.lang ? 'page' : undefined,
@@ -307,7 +323,13 @@ export function body(page: WelcomePage, t: Words): string {
     el('span', {}, [escaped(t('app.version', { version: page.version }))]),
     el('span', { id: 'build', class: 'build' }, [escaped(page.build)]),
   ]);
-  return [header, note, el('main', { class: 'content' }, [aboutScreen(page, t)]), foot].join('\n');
+  return [header, note, el('main', { class: 'content' }, [inside]), foot].join('\n');
+}
+
+/** The welcome page's body, in its frame: the game's name is its heading, and each
+ * language leads to that language's welcome page. */
+export function body(page: WelcomePage, t: Words): string {
+  return frame(page, t, aboutScreen(page, t), { language: (lang) => `${welcomeAddress(lang)}#about`, brand: 'h1' });
 }
 
 /** What a search engine is told of the site: its pages may be read, the levels' files
@@ -317,21 +339,28 @@ export function robots(origin: string): string {
 }
 
 /** The pages the site puts forward: the welcome pages, each with its language's address
- * and the same alternates as its head, and the game, one address for every language. */
-export function sitemap(langs: readonly string[], origin: string): string {
-  const page = (lang: string) => `${origin}${welcomeAddress(lang)}`;
-  const alternates = [
-    ...langs.map((lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${escaped(page(lang))}"/>`),
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${escaped(page(ROOT_LANGUAGE))}"/>`,
-  ];
+ * and the same alternates as its head; the game, one address for every language (D399);
+ * then the lessons' index and each lesson's page, `lessons` in the course's order, each in
+ * every language with its alternates (D403). */
+export function sitemap(langs: readonly string[], origin: string, lessons: readonly string[] = []): string {
   const first = [ROOT_LANGUAGE, ...langs.filter((lang) => lang !== ROOT_LANGUAGE)];
+  /** A page in every language, each with every language's address of it. */
+  const everyLanguage = (address: (lang: string) => string) => {
+    const alternates = [
+      ...langs.map((lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${escaped(`${origin}${address(lang)}`)}"/>`),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${escaped(`${origin}${address(ROOT_LANGUAGE)}`)}"/>`,
+    ];
+    return first.flatMap((lang) => ['  <url>', `    <loc>${escaped(`${origin}${address(lang)}`)}</loc>`, ...alternates, '  </url>']);
+  };
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-    ...first.flatMap((lang) => ['  <url>', `    <loc>${escaped(page(lang))}</loc>`, ...alternates, '  </url>']),
+    ...everyLanguage(welcomeAddress),
     '  <url>',
     `    <loc>${escaped(`${origin}${PLAY}`)}</loc>`,
     '  </url>',
+    ...(lessons.length > 0 ? everyLanguage(lessonsAddress) : []),
+    ...lessons.flatMap((id) => everyLanguage((lang) => lessonAddress(lang, id))),
     '</urlset>',
     '',
   ].join('\n');

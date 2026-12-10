@@ -787,6 +787,17 @@
     "free_text": "Kydux is free software, under the GNU General Public License. It is in English and in Spanish, and it is played in a web browser. It belongs to the Kidux family, a system for a child's first computer.",
     "kidux_link": "Meet Kidux"
   },
+  "lesson_page": {
+    "try": "To try how it works, start your own game",
+    "play": "To practise it by playing, start your own game",
+    "title": "{title} — A Python lesson from Kydux",
+    "all": "All the lessons",
+    "previous": "Previous lesson: {title}",
+    "next": "Next lesson: {title}",
+    "index_title": "Kydux's Python lessons",
+    "index_text": "These are the lessons of Kydux's course. You can read them here, but if you want to learn to program, start a game: in the game, you can try what each lesson teaches and practise to get through a level of the castle.",
+    "index_play": "Start your own game"
+  },
   "waiting": {
     "loading": "Loading…"
   },

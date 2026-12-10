@@ -30,6 +30,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { itemNumbers } from './numbers.mjs';
 import { artSettings, isRecord } from './published.mjs';
 import { worldStamp } from './stamp.mjs';
 import { tmpdir } from 'node:os';
@@ -154,14 +155,13 @@ const chapters = existsSync(chaptersDir)
 // notebook's second tab, as `known` is for the API.
 // The concepts known on reaching each level (D60): every `concept:<name>` the
 // lessons before it teach, as arguments or comments, which the notebook follows.
-// And each item's number within its chapter and its kind (D56): Lesson 3,
-// Practice 4, so that no text carries a number.
+// And each item's number within its chapter and its kind (D56, numbers.mjs).
 const readJson = (...path) => JSON.parse(readFileSync(join(repo, 'content', ...path), 'utf8'));
 const known = {};
 const spellsKnown = {};
 const wordsKnown = {};
 const concepts = {};
-const numbers = {};
+const numbers = itemNumbers(chapters, (id) => readJson('levels', id, 'level.json').kind ?? 'practice');
 /** The scene each level and story is played on (D221). */
 const scenes = {};
 /** The theme a story opens to where it names its own (D314), so that the page plays it
@@ -174,7 +174,6 @@ const spells = new Set();
 const words = new Set();
 const ideas = new Set();
 for (const chapter of chapters) {
-  const counted = {};
   for (const item of chapter.items) {
     const [kind, id] = item.split(':');
     if (kind === 'lesson') {
@@ -182,11 +181,6 @@ for (const chapter of chapters) {
         if (name.startsWith('concept:')) ideas.add(name.slice('concept:'.length));
       }
     }
-    // Every item is numbered by its kind within its chapter, stories too (D78), and
-    // says its chapter's number.
-    const numbered = kind === 'level' ? (readJson('levels', id, 'level.json').kind ?? 'practice') : kind;
-    counted[numbered] = (counted[numbered] ?? 0) + 1;
-    numbers[item] = { kind: numbered, n: counted[numbered], chapter: chapters.indexOf(chapter) + 1 };
     if (kind === 'story' && readJson('stories', id, 'story.json').opening === true) opening = item;
     // The scene it is played on, a story's first (D221).
     if (kind !== 'lesson') {

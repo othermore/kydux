@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pageParts, readLesson } from './lessons';
+import { pageParts, readLesson } from './lessonparts';
 
 describe("a lesson's blocks to try (D142, D354)", () => {
   it('reads the test each of the four fences says', () => {

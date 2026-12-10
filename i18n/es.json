@@ -787,6 +787,17 @@
     "free_text": "Kydux es software libre, bajo la Licencia Pública General de GNU. Está en español y en inglés, y se juega en el navegador. Es de la familia de Kidux, un sistema para el primer ordenador de un niño.",
     "kidux_link": "Conoce Kidux"
   },
+  "lesson_page": {
+    "try": "Para probar cómo funciona, empieza tu propia partida",
+    "play": "Para practicarlo jugando, empieza tu propia partida",
+    "title": "{title} — Lección de Python de Kydux",
+    "all": "Todas las lecciones",
+    "previous": "Lección anterior: {title}",
+    "next": "Lección siguiente: {title}",
+    "index_title": "Las lecciones de Python de Kydux",
+    "index_text": "Estas son las lecciones del curso de Kydux. Aunque puedes leerlas aquí, si quieres aprender a programar, empieza una partida: en el juego, puedes probar lo que se enseña en cada lección y practicar para pasarte un nivel del castillo.",
+    "index_play": "Empieza tu propia partida"
+  },
   "waiting": {
     "loading": "Cargando…"
   },

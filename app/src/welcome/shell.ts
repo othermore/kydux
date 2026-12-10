@@ -7,7 +7,7 @@
 // Node (vite.config.ts, welcomePages).
 
 import { ROOT_LANGUAGE, welcomeAddress } from './address.ts';
-import { described, el, escaped, mark, type Words } from './page.ts';
+import { coded, described, el, escaped, mark, type Words } from './page.ts';
 
 /** A chapter of the course: its id, and its title in each language. */
 export interface Chapter {
@@ -32,11 +32,6 @@ function ordered(langs: readonly string[]): string[] {
 /** The id of a language's part of the page, which the page's own links lead to. */
 function partId(lang: string): string {
   return `unscripted-${lang}`;
-}
-
-/** A text with what it writes between backquotes as code. */
-function coded(text: string): string {
-  return escaped(text).replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
 /** The page's head: what it says of itself, in the root's language. */

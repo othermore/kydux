@@ -72,8 +72,8 @@ its short form at its own address (D392). A spec that reads such a lesson whole
 there calls `readLessonsLong` from `helpers.ts`, which makes the game it loads read long;
 `lesson.spec.ts` does it for each of its tests. `replies.spec.ts` plays new games in
 Spanish, and in English where a test says so: the short form and the whole lesson, the
-lengths, a lesson's reply in the answer's card, folded with the card alone, with its link
-to the lesson's page (D380, D387), the reply to a name written alone (D389), the replies
+lengths, a lesson's reply behind the answer's button and read in its window, with its link
+to the lesson's page (D380, D406), the reply to a name written alone (D389), the replies
 of chapters 3 to 5, a level to fix run as given and osto's own sentence (D392 to D396),
 the lesson and the screen's help offered to a child stuck, the help's questions, and then
 the hint (D383, D385, D391). `walkthrough.spec.ts` plays the game as a new game is, short.
@@ -91,6 +91,20 @@ are off in every page a spec opens too: `playwright.config.ts` sets the key
 `kydux.guides-off` in the browser's storage, and `seedWizard` sets it, unless
 it is called with `{ guides: true }`. The first guide does not read the key, and
 nor does the screen's help, which a child asks for (D391).
+
+The same key keeps a lesson's reply's window from opening by itself (D407): a spec
+that fails runs on purpose would find the screen dimmed under a window at each new
+reply. A spec that reads a reply opens its window with the button under the answer,
+*See the help again*, and closes it with Escape before it runs again.
+`reply-window.spec.ts` takes the key away and checks the window in each of its cases:
+a first reply opens it, with its heading, lit with the answer and the rest dimmed; it
+closes by its button, by Escape and by a click outside it, which does nothing else;
+the same failure again leaves it closed, and the third opens it with the lesson and the
+screen's help; another failure opens it; a level not won yet lights the goals too; a
+level to fix run as given says so; another language draws it again, open; at 1024 by
+700 the longest reply is read to its end; a run that nothing answers opens nothing; and
+in a new game the guide comes first. It saves a screenshot of each case in
+`shots/window/`.
 `later-guides.spec.ts` turns them on and checks each: the four steps of a new
 game's first failed run, the goals' step at its second failed run in a row that
 nothing answers, the two lists' steps at a name that does not exist, a game

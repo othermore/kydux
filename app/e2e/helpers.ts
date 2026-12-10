@@ -12,7 +12,8 @@ export async function skipGuide(page: Page): Promise<void> {
 /** The key that turns the tips off (ui/waiting.ts), read once as the page opens. */
 export const TIPS_OFF = 'kydux.tips-off';
 /** The key that keeps the later steps of the screen's guide from opening (ui/guide.ts,
- * D376), read once as the page opens. */
+ * D376), and a lesson's reply's window from opening by itself (D407), read once as the
+ * page opens. */
 export const GUIDES_OFF = 'kydux.guides-off';
 
 export interface SeededWizard {
@@ -48,8 +49,9 @@ export async function seedWizard(
       // the one on waiting turns the tips off, with a key no setting shows.
       if (off) localStorage.setItem(key, '1');
       else localStorage.removeItem(key);
-      // A failed run would open the later steps of the guide (D376): every spec but the
-      // ones on them keeps them off, with a key no setting shows.
+      // A failed run would open the later steps of the guide (D376), and a lesson's reply
+      // its window (D407): every spec but the ones on them keeps them off, with a key no
+      // setting shows.
       if (guidesOff) localStorage.setItem(guidesKey, '1');
       else localStorage.removeItem(guidesKey);
     },

@@ -8,7 +8,10 @@ import { type Connect, minifySync, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { isRecord, levelsNamed, mentions, withoutComments } from './scripts/published.mjs';
 import { SITE } from './src/analytics/site.ts';
-import { ROOT_LANGUAGE } from './src/welcome/address.ts';
+import type { FamiliarTable } from './src/content/familiar.ts';
+import { lessonsAddress, ROOT_LANGUAGE } from './src/welcome/address.ts';
+import { readCourse } from './src/welcome/course.ts';
+import { indexBody, indexHead, type LessonCourse, lessonBody, lessonHead } from './src/welcome/lessons.ts';
 import { body, head, type Messages, robots, sitemap, words } from './src/welcome/page.ts';
 import { type Chapter, shellBody, shellHead } from './src/welcome/shell.ts';
 
@@ -52,10 +55,13 @@ function buildName(): string {
 
 // The welcome pages (D368): one for each language with a catalogue in i18n/, `/` in
 // English and `/<lang>/` in every other, written from the catalogue into the welcome
-// page's shell, app/index.html, by src/welcome/page.ts. The game's own shell,
-// app/play/index.html, is filled once, by src/welcome/shell.ts, with its head and with
-// what it shows where JavaScript does not run, in every language (D374). The addresses
-// in a page's head are the published host's on every host.
+// page's shell, app/index.html, by src/welcome/page.ts. The lessons' pages (D401): the
+// index and each lesson of the course, at `/lessons/` and `/<lang>/lessons/`, written
+// into the same shell without its first script, which would send a visitor on (D404), by
+// src/welcome/lessons.ts. The game's own shell, app/play/index.html, is filled once, by
+// src/welcome/shell.ts, with its head and with what it shows where JavaScript does not
+// run, in every language (D374). The addresses in a page's head are the published host's
+// on every host.
 //
 // Each shell states the page's Content-Security-Policy where the server sends none, the
 // published game's (D329): the game's own origin, and the hosts its visits are counted
@@ -83,6 +89,46 @@ function fill(shell: string, lang: string): string {
     .replace('<html lang="en">', `<html lang="${lang}">`)
     .replace('<!--welcome-head-->', head(page, t))
     .replace('<!--welcome-body-->', body(page, t));
+}
+
+/** The world's stamp, which the game asks its content's files by: a lesson's page asks
+ * its teacher's portrait by it too. */
+const STAMP = worldStamp();
+
+/** The course as the lessons' pages are made from it, with the familiars' table the pack
+ * wrote before Vite starts (predev, prebuild): read at each page made on the development
+ * server, so that a lesson changed shows at the next load of its page, and once at the
+ * build. */
+function course(): LessonCourse {
+  const path = fileURLToPath(new URL('public/familiars.json', import.meta.url));
+  const familiars = JSON.parse(readFileSync(path, 'utf8')) as FamiliarTable;
+  return readCourse(repoRoot, LANGS, familiars, STAMP);
+}
+
+/** The welcome page's first script, which sends on who did not come to read the page
+ * (D369), as the shell writes it. */
+const FIRST = '<script src="/first.js"></script>';
+
+/** The shell without its first script, for the lessons' pages, which send nobody on
+ * (D404): a shell that does not write it as this stops the build, so that a change of the
+ * shell cannot bring it back unseen. */
+function withoutFirst(shell: string): string {
+  const kept = shell.split('\n').filter((line) => line.trim() !== FIRST);
+  if (kept.length === shell.split('\n').length || kept.some((line) => line.includes(FIRST))) {
+    throw new Error(`The welcome page's shell has no line ${FIRST} to take out of the lessons' pages.`);
+  }
+  return kept.join('\n');
+}
+
+/** The shell, without its first script, with the lessons' index of a language in it, or
+ * with a lesson's page where `id` names one. */
+function fillLessons(shell: string, lang: string, id: string | null, lessons: LessonCourse): string {
+  const page = { lang, langs: LANGS, origin: ORIGIN, version, build: buildName() };
+  const t = words(catalogue(lang));
+  return shell
+    .replace('<html lang="en">', `<html lang="${lang}">`)
+    .replace('<!--welcome-head-->', id === null ? indexHead(page, t, lessons) : lessonHead(page, t, lessons, id))
+    .replace('<!--welcome-body-->', id === null ? indexBody(page, t, lessons) : lessonBody(page, t, lessons, id));
 }
 
 /** The course's chapters in order, as pack-world.mjs reads them, each with its title in
@@ -116,12 +162,24 @@ function languageOf(path: string): string | null {
   return match && match[1] !== ROOT_LANGUAGE && LANGS.includes(match[1]!) ? match[1]! : null;
 }
 
-/** An address of a folder asked for without its last slash, `/play` or `/es`, is sent on
- * to the one with it, as the published host answers it (D369). */
+/** The lessons' page at an address (D401): the index of a language, or a lesson's page
+ * where `id` names one; null for an address that is no lessons' page. */
+function lessonsPageOf(path: string): { lang: string; id: string | null } | null {
+  const match = /^(?:\/([a-z-]+))?\/lessons\/(?:([a-z0-9][a-z0-9-]*)\/)?(?:index\.html)?$/.exec(path);
+  if (!match) return null;
+  const folder = match[1];
+  if (folder !== undefined && (folder === ROOT_LANGUAGE || !LANGS.includes(folder))) return null;
+  return { lang: folder ?? ROOT_LANGUAGE, id: match[2] ?? null };
+}
+
+/** An address of a folder asked for without its last slash, `/play`, `/es`, `/lessons` or
+ * `/es/lessons/lists`, is sent on to the one with it, as the published host answers it
+ * (D369). */
 function slashed(request: Connect.IncomingMessage, response: ServerResponse, next: Connect.NextFunction): void {
   const [path = '', query] = (request.url ?? '').split('?');
   const folder = path.slice(1);
-  if (folder !== 'play' && (folder === ROOT_LANGUAGE || !LANGS.includes(folder))) {
+  const welcome = folder !== ROOT_LANGUAGE && LANGS.includes(folder);
+  if (folder !== 'play' && !welcome && lessonsPageOf(`${path}/`) === null) {
     next();
     return;
   }
@@ -130,30 +188,57 @@ function slashed(request: Connect.IncomingMessage, response: ServerResponse, nex
   response.end();
 }
 
+/** An address of a lesson's page that names no lesson of the course is not found, as on
+ * the published host: the servers' own answer to an address they do not know is the
+ * welcome page. `known` says whether a lesson's page is there. */
+function noLesson(known: (lang: string, id: string) => boolean): Connect.NextHandleFunction {
+  return (request, response, next) => {
+    const wanted = lessonsPageOf((request.url ?? '').split('?')[0] ?? '');
+    if (!wanted || wanted.id === null || known(wanted.lang, wanted.id)) {
+      next();
+      return;
+    }
+    response.statusCode = 404;
+    response.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    response.end('Not found');
+  };
+}
+
 function welcomePages(): Plugin {
   let shell = '';
   return {
     name: 'kydux-welcome-pages',
     configureServer(server) {
       server.middlewares.use(slashed);
+      server.middlewares.use(noLesson((_lang, id) => course().lessons.some((lesson) => lesson.id === id)));
+      // A welcome page of a language other than the root's, and the lessons' pages, made
+      // from the shell as it is on disk when asked for.
       server.middlewares.use((request, response, next) => {
         const path = (request.url ?? '').split('?')[0] ?? '';
         const lang = languageOf(path);
-        if (lang === null || lang === ROOT_LANGUAGE) return next();
+        const lessons = lessonsPageOf(path);
+        if ((lang === null || lang === ROOT_LANGUAGE) && lessons === null) return next();
         const raw = readFileSync(fileURLToPath(new URL('index.html', import.meta.url)), 'utf8');
-        server.transformIndexHtml(`/${lang}/index.html`, raw).then((html) => {
+        const asked = lessons
+          ? server.transformIndexHtml(`${lessonsAddress(lessons.lang)}${lessons.id ? `${lessons.id}/` : ''}index.html`, withoutFirst(raw))
+          : server.transformIndexHtml(`/${lang}/index.html`, raw);
+        asked.then((html) => {
           response.setHeader('Content-Type', 'text/html; charset=utf-8');
           response.end(html);
         }, next);
       });
     },
     configurePreviewServer(server) {
+      const site = resolve(server.config.root, server.config.build.outDir);
       server.middlewares.use(slashed);
+      server.middlewares.use(noLesson((lang, id) => existsSync(join(site, `${lessonsAddress(lang).slice(1)}${id}`, 'index.html'))));
     },
     transformIndexHtml: {
       order: 'post',
       handler(html, context) {
         if (GAME.test(context.path)) return fillGame(html);
+        const lessons = lessonsPageOf(context.path);
+        if (lessons) return fillLessons(html, lessons.lang, lessons.id, course());
         const lang = languageOf(context.path);
         if (lang === null) return html;
         if (lang === ROOT_LANGUAGE) shell = html; // kept, with its hashed files, for the others
@@ -167,8 +252,24 @@ function welcomePages(): Plugin {
           if (lang === ROOT_LANGUAGE) continue;
           this.emitFile({ type: 'asset', fileName: `${lang}/index.html`, source: fill(shell, lang) });
         }
+        // The lessons' index and every lesson's page in each language (D401), from the
+        // shell without its first script (D404).
+        const lessons = course();
+        const lessonShell = withoutFirst(shell);
+        for (const lang of LANGS) {
+          const folder = lessonsAddress(lang).slice(1);
+          this.emitFile({ type: 'asset', fileName: `${folder}index.html`, source: fillLessons(lessonShell, lang, null, lessons) });
+          for (const lesson of lessons.lessons) {
+            this.emitFile({
+              type: 'asset',
+              fileName: `${folder}${lesson.id}/index.html`,
+              source: fillLessons(lessonShell, lang, lesson.id, lessons),
+            });
+          }
+        }
         this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots(ORIGIN) });
-        this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(LANGS, ORIGIN) });
+        const ids = lessons.lessons.map((lesson) => lesson.id);
+        this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(LANGS, ORIGIN, ids) });
       },
     },
   };
@@ -291,7 +392,7 @@ function debugSolutions(): Plugin {
 export default defineConfig({
   plugins: [debugSolutions(), welcomePages(), publishedSite()],
   define: {
-    __WORLD_STAMP__: JSON.stringify(worldStamp()),
+    __WORLD_STAMP__: JSON.stringify(STAMP),
     __PYODIDE_VERSION__: JSON.stringify(pyodideVersion()),
     __BUILD__: JSON.stringify(buildName()),
   },

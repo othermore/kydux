@@ -785,7 +785,8 @@
     "level_alt": "Un nivel: la escena a la izquierda y el programa a la derecha",
     "free_title": "Libre, y de la familia Kidux",
     "free_text": "Kydux es software libre, bajo la Licencia Pública General de GNU. Está en español y en inglés, y se juega en el navegador. Es de la familia de Kidux, un sistema para el primer ordenador de un niño.",
-    "kidux_link": "Conoce Kidux"
+    "kidux_link": "Conoce Kidux",
+    "lessons_link": "Lee las lecciones del curso"
   },
   "lesson_page": {
     "try": "Para probar cómo funciona, empieza tu propia partida",

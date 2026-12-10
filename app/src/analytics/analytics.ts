@@ -137,15 +137,15 @@ export function start(gameLanguage: () => string): void {
   see(location.hash);
 }
 
-/** The counting started on the welcome page (D370), a page of one screen, once the notice
- * about cookies is answered: it is counted as /about, in the page's language, and again
- * when the browser brings it back from its history. */
-export function welcomed(pageLanguage: string): void {
+/** The counting started on a page of plain HTML, a page of one screen, once the notice
+ * about cookies is answered: the welcome page counted as /about (D370), a lesson's page as
+ * /lessons/<id> and the lessons' index as /lessons (D404), as `page` says, in the page's
+ * language, and again when the browser brings it back from its history. */
+export function welcomed(pageLanguage: string, page: Page = { path: '/about', title: 'about' }): void {
   if (started || !published()) return;
   started = true;
   language = () => pageLanguage;
   if (accepted()) loadGoogle();
-  const page = { path: '/about', title: 'about' };
   window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
     lastPath = null;

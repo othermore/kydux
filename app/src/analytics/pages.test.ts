@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { errorKind, goatUrl, LevelVisit, pageOf } from './pages';
+import { errorKind, goatUrl, LevelVisit, pageOf, staticPage } from './pages';
 import { published, SITE } from './site';
 
 describe('the page a screen is counted as (D328)', () => {
@@ -30,6 +30,38 @@ describe('the page a screen is counted as (D328)', () => {
     expect(pageOf('#level/Marta%20la%20maga').path).toBe('/start');
     expect(pageOf('#story/<script>').path).toBe('/start');
     expect(pageOf('#map/Marta').path).toBe('/start');
+  });
+});
+
+describe('the page a page of plain HTML is counted as (D370, D404)', () => {
+  it('counts the welcome page as /about, in every language', () => {
+    expect(staticPage('/')).toEqual({ path: '/about', title: 'about' });
+    expect(staticPage('/es/')).toEqual({ path: '/about', title: 'about' });
+    expect(staticPage('/index.html')).toEqual({ path: '/about', title: 'about' });
+  });
+
+  it("counts the lessons' index and a lesson's page by their own paths, the language's folder off", () => {
+    expect(staticPage('/lessons/')).toEqual({ path: '/lessons', title: 'lessons' });
+    expect(staticPage('/es/lessons/')).toEqual({ path: '/lessons', title: 'lessons' });
+    expect(staticPage('/lessons/index.html')).toEqual({ path: '/lessons', title: 'lessons' });
+    expect(staticPage('/lessons/lists/')).toEqual({ path: '/lessons/lists', title: 'lessons lists' });
+    expect(staticPage('/es/lessons/lists/')).toEqual({ path: '/lessons/lists', title: 'lessons lists' });
+    expect(staticPage('/es/lessons/lists/index.html')).toEqual({ path: '/lessons/lists', title: 'lessons lists' });
+  });
+
+  it('counts an address without its last slash as the page it is', () => {
+    expect(staticPage('/es/lessons/lists')).toEqual({ path: '/lessons/lists', title: 'lessons lists' });
+    expect(staticPage('/lessons')).toEqual({ path: '/lessons', title: 'lessons' });
+  });
+
+  it("counts an address that is no page's as the welcome page, and never words that are not an id", () => {
+    expect(staticPage('/somewhere/else/')).toEqual({ path: '/about', title: 'about' });
+    expect(staticPage('/lessons/Marta%20la%20maga/')).toEqual({ path: '/about', title: 'about' });
+    expect(staticPage('/lessons/lists/more/')).toEqual({ path: '/about', title: 'about' });
+  });
+
+  it("is told apart from the game's lesson screen by the s", () => {
+    expect(staticPage('/lessons/lists/').path).not.toBe(pageOf('#lesson/lists').path);
   });
 });
 

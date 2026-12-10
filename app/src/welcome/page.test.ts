@@ -123,6 +123,11 @@ describe('the welcome page, for each language (D368)', () => {
       // The note for a hand-held device waits hidden for the page's script (D370).
       expect(/<p id="handheld-note"[^>]* hidden>/.test(said)).toBe(true);
       expect(attribute(said, /class="about-hero-picture"/, 'fetchpriority')).toBe('high');
+      // Under How it is played, the way to the lessons' index of the page's language (D403).
+      const how = /<section class="about-section" id="about-how">([\s\S]*?)<\/section>/.exec(said)?.[1] ?? '';
+      expect(how).toContain(
+        `<p class="about-lessons"><a id="about-lessons" href="${lang === 'en' ? '/lessons/' : `/${lang}/lessons/`}">${html(t('about.lessons_link'))}</a></p>`,
+      );
     });
 
     it(`in ${lang}, it reads every choice for the wizard as a child with no wizard does`, () => {

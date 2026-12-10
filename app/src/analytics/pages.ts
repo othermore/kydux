@@ -29,6 +29,20 @@ export function pageOf(hash: string): Page {
   return { path: `/${screen}`, title: screen };
 }
 
+/** The page a page of plain HTML of the site is counted as, by its address: a lesson's
+ * page as `/lessons/<id>` and the lessons' index as `/lessons` (D404), in every language,
+ * the language's folder taken off; any other, the welcome page, as `/about` (D370). The
+ * game's own lesson screen is `/lesson/<id>`: the two are told apart by the `s`. */
+export function staticPage(pathname: string): Page {
+  const about = { path: '/about', title: 'about' };
+  const path = pathname.replace(/\/index\.html$/, '/');
+  const lessons = /^(?:\/[a-z]{2,3}(?:-[a-z0-9]+)?)?\/lessons(?:\/([^/]+))?\/?$/.exec(path);
+  if (!lessons) return about;
+  const id = lessons[1];
+  if (id === undefined) return { path: '/lessons', title: 'lessons' };
+  return ID.test(id) ? { path: `/lessons/${id}`, title: `lessons ${id}` } : about;
+}
+
 export interface GoatHit {
   /** The path counted, the site's prefix before it. */
   path: string;

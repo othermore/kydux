@@ -118,9 +118,11 @@ def scratch(tmp_path: Path) -> Path:
     (built / "assets").mkdir(parents=True)
     (built / "play").mkdir()
     (built / "es").mkdir()
+    (built / "lessons").mkdir()
     (built / "index.html").write_text("<!doctype html>\n")
     (built / "play" / "index.html").write_text("<!doctype html>\n")
     (built / "es" / "index.html").write_text("<!doctype html>\n")
+    (built / "lessons" / "index.html").write_text("<!doctype html>\n")
     (built / "first.js").write_text("// first\n")
     (built / "robots.txt").write_text("User-agent: *\n")
     (built / "sitemap.xml").write_text("<urlset/>\n")
@@ -171,6 +173,7 @@ def test_a_publication_is_the_build_with_its_name_and_no_maps_or_solutions(scrat
         "es/index.html",
         "first.js",
         "index.html",
+        "lessons/index.html",
         "play/index.html",
         "robots.txt",
         "sitemap.xml",
@@ -201,6 +204,13 @@ def test_a_publication_goes_on_top_of_the_branchs_last(scratch: Path) -> None:
 
 def test_a_build_without_the_game_is_not_published(scratch: Path) -> None:
     (scratch.parent / "dist" / "play" / "index.html").unlink()
+    done = publish(scratch)
+    assert done.returncode == 2
+    assert "holds no built game" in done.stderr
+
+
+def test_a_build_without_the_lessons_is_not_published(scratch: Path) -> None:
+    (scratch.parent / "dist" / "lessons" / "index.html").unlink()
     done = publish(scratch)
     assert done.returncode == 2
     assert "holds no built game" in done.stderr

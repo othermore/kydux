@@ -55,8 +55,9 @@ else
     (cd app && npm run --silent build)
     dist=app/dist
 fi
-# The welcome page at the root and the game under it (D369): a build holds both.
-if [ ! -f "$dist/index.html" ] || [ ! -f "$dist/play/index.html" ]; then
+# The welcome page at the root, the game under it (D369) and the lessons' pages
+# (D401): a build holds them all.
+if [ ! -f "$dist/index.html" ] || [ ! -f "$dist/play/index.html" ] || [ ! -f "$dist/lessons/index.html" ]; then
     echo "$0: $dist holds no built game" >&2
     exit 2
 fi

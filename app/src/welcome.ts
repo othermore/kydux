@@ -1,13 +1,16 @@
-// The welcome page's script (D370). The page is plain HTML, written at the build for each
-// language (welcome/page.ts), and drawn before this runs; the script does three things,
-// and nothing of the game: no catalogue, no course, no sound, nothing of Python, and no
-// service worker. It keeps the language read, so that the game opens in it and the
-// site's root shows it at the next visit (D369); it shows the note for a hand-held
-// device; and on the published host it counts the page as /about, the notice about the
-// cookies first where the browser holds no answer, over the page and in its language.
+// The script of the welcome page (D370) and of the lessons' pages (D404). Each page is
+// plain HTML, written at the build for each language (welcome/page.ts, welcome/lessons.ts),
+// and drawn before this runs; the script does three things, and nothing of the game: no
+// catalogue, no course, no sound, nothing of Python, and no service worker. It keeps the
+// language read, so that the game opens in it and the site's root shows it at the next
+// visit (D369); it shows the note for a hand-held device; and on the published host it
+// counts the page, the welcome page as /about, a lesson's page as /lessons/<id> and the
+// index as /lessons, the notice about the cookies first where the browser holds no
+// answer, over the page and in its language.
 
 import * as analytics from './analytics/analytics';
 import { answered } from './analytics/consent';
+import { staticPage } from './analytics/pages';
 import { published } from './analytics/site';
 import * as progress from './progress/progress';
 import { closed, handheld, keepClosed } from './ui/device';
@@ -74,7 +77,7 @@ function askFirst(app: HTMLElement): void {
       layer.remove();
       app.inert = false;
       root.classList.remove('asking');
-      analytics.welcomed(lang);
+      analytics.welcomed(lang, page);
     },
   );
   layer.append(notice.node);
@@ -84,6 +87,7 @@ function askFirst(app: HTMLElement): void {
   layer.focus();
 }
 
+const page = staticPage(location.pathname);
 const app = document.querySelector<HTMLElement>('#app');
 if (app && published() && !answered()) askFirst(app);
-else analytics.welcomed(lang);
+else analytics.welcomed(lang, page);

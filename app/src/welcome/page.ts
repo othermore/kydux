@@ -251,6 +251,10 @@ function aboutScreen(page: WelcomePage, t: Words): string {
           ]),
         ),
       ),
+      // The way to the lessons' pages (D403), for a parent and for a search engine.
+      el('p', { class: 'about-lessons' }, [
+        el('a', { id: 'about-lessons', href: lessonsAddress(page.lang) }, [escaped(t('about.lessons_link'))]),
+      ]),
     ]),
     '\n',
     sectionWith(

@@ -6,7 +6,7 @@
       "code": "def greet(name):\n    print(\"Hello\", name)\n\ngreet(\"Teku\")"
     },
     "for_every_pair": {
-      "title": "For every pair",
+      "title": "Pass the rings two by two",
       "text": "Every line of your program counts time, and besides, if you skip a ring, that counts time too. With one function you can pass all the pairs, and you can put the distances between the pairs as its arguments."
     }
   }

@@ -12,7 +12,7 @@
     "object_not_class": {
       "title": "Llama al objeto",
       "text": "*minka* llama a una criatura, no a su descripción. Haz un objeto con el nombre de la clase y paréntesis, guárdalo en una variable, y dale esa variable al hechizo.",
-      "code": "vesso = Crow()\n\nwizard.cast(\"minka\", vesso)"
+      "code": "vesso = Crow()\nwizard.cast(\"minka\", vesso)"
     }
   }
 }

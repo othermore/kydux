@@ -1195,7 +1195,7 @@ def words(text: str) -> int:
 #: The owner's own words, kept as dictated past a limit (D409): a lesson's short form
 #: by the lesson, a reply by `<lesson>/<reply>`, and the words each holds at most.
 OWNERS_WORDS = {
-    "a-kind-of-thing": 115,
+    "a-kind-of-thing": 113,
     "the-two-coordinates/computed": 53,
     "less-or-greater/from_positions": 47,
 }

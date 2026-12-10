@@ -12,7 +12,7 @@
     "object_not_class": {
       "title": "Call the object",
       "text": "*minka* calls a creature, not its description. Make an object with the class's name and parentheses, keep it in a variable, and give the spell that variable.",
-      "code": "vesso = Crow()\n\nwizard.cast(\"minka\", vesso)"
+      "code": "vesso = Crow()\nwizard.cast(\"minka\", vesso)"
     }
   }
 }

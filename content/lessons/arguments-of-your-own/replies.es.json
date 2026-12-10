@@ -6,7 +6,7 @@
       "code": "def saludar(nombre):\n    print(\"Hola\", nombre)\n\nsaludar(\"Teku\")"
     },
     "for_every_pair": {
-      "title": "Para cada par",
+      "title": "Pasar aros de dos en dos",
       "text": "Cada línea de tu programa cuenta tiempo, y además si te saltas un aro, también te cuenta tiempo. Con una sola función puedes pasar todas las parejas, y puedes poner como argumento las distancias entre las parejas."
     }
   }

@@ -6,7 +6,7 @@
       "code": "if left_door.locked:\n    print(\"We go through the right door\")\nelse:\n    print(\"We go through the left door\")"
     },
     "ask_the_door": {
-      "title": "Ask the door",
+      "title": "Check how the door is",
       "text": "The door that is open can be a different one each time. You have to check it with its attribute `locked`, which is `True` if the door is locked. The `if` checks it and chooses the right door, and the `else` chooses the other door.",
       "code": "print(left_door.locked)"
     }

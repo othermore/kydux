@@ -4,7 +4,8 @@
 // who has played and every address of the game sent on to /play/; Start playing opening
 // the game in the page's language; the page silent, and asking for nothing of the game;
 // its painting, its people (D294), for whom, its three pictures of the game in their
-// order, and the game's header and foot around it (D339, D365).
+// order, the line under them to the lessons' index of its language (D403), and the game's
+// header and foot around it (D339, D365).
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -115,6 +116,12 @@ test.describe('with JavaScript off, as a search engine may read it', () => {
       await expect(page.locator('#about-who p')).toContainText(age);
       await expect(page.locator('#about-play')).toHaveAttribute('href', '/play/');
       await expect(page.locator('#about-play span:visible')).toHaveText(said.about?.start ?? '');
+      // Under How it is played, the way to the lessons, which a search engine follows (D403).
+      const lessons = page.locator('#about-how #about-lessons');
+      await expect(lessons).toHaveText(said.about?.lessons_link ?? '');
+      await lessons.click();
+      await expect(page).toHaveURL(new RegExp(`${at.replace(/\//g, '\\/')}lessons\\/$`));
+      await expect(page.locator('h1')).toHaveText(said.lesson_page?.index_title ?? '');
     });
   }
 

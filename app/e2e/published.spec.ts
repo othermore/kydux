@@ -1,8 +1,9 @@
-import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { type BrowserContext, expect, type Page, test } from '@playwright/test';
+import { levelsNamed, mentions } from '../scripts/published.mjs';
 import { GUIDES_OFF, TIPS_OFF } from './helpers';
 import { ciTimes } from './support';
 
@@ -11,7 +12,8 @@ import { ciTimes } from './support';
 // is this machine and that its plain HTTP is a secure context, as the real host's HTTPS
 // is. Nothing reaches Google or GoatCounter: every request to them is answered here and
 // kept, and the test reads what the game sent. The welcome page (D370) asks about the
-// cookies as the game does, over itself, and counts itself as /about.
+// cookies as the game does, over itself, and counts itself as /about; a lesson's page
+// (D404) does the same and counts itself as /lessons/<id>, the index as /lessons.
 
 const HOST = 'kydux.kidux.org';
 const PORT = 4175;
@@ -317,6 +319,60 @@ test.describe('on the published host, served as plain files', () => {
     await context.close();
   });
 
+  test("a lesson's page asks about the cookies over itself, in its language, and counts itself as /lessons/<id> (D404)", async ({
+    page,
+    context,
+  }) => {
+    const sent = await catchCounting(context);
+    await page.goto('/es/lessons/lists/');
+    const layer = page.locator('.cookie-overlay');
+    await expect(layer.locator('#cookie-notice')).toBeVisible();
+    await expect(page.locator('#app')).toHaveAttribute('inert');
+    await expect(page.locator('#app h1')).toHaveText('Las listas');
+    await expect(page).toHaveTitle('Las listas — Lección de Python de Kydux');
+    await expect(page.locator('#cookies-title')).toHaveText(ES.cookies?.title ?? '');
+    await expect.poll(() => goatPaths(sent)).toEqual(['/kydux/cookies']);
+    // The notice's other language is the same lesson in that language.
+    await page.locator('.cookie-languages a[data-language="en"]').click();
+    await expect(page).toHaveURL(new RegExp(`:${PORT}/lessons/lists/$`));
+    await expect(page.locator('.cookie-overlay #cookies-title')).toHaveText(EN.cookies?.title ?? '');
+    await expect(page.locator('#app h1')).toHaveText('Lists');
+    await page.locator('.cookie-languages a[data-language="es"]').click();
+    await expect(page).toHaveURL(new RegExp(`:${PORT}/es/lessons/lists/$`));
+    // Once it is answered, the page is counted as the lesson's page, in its language.
+    await page.locator('#cookies-accept').click();
+    await expect(layer).toHaveCount(0);
+    await expect(page.locator('#app')).not.toHaveAttribute('inert');
+    await expect.poll(() => sent.tag).toEqual(['https://www.googletagmanager.com/gtag/js?id=G-LHD6DKXB9P']);
+    expect(await events(page, 'page_view')).toEqual([
+      { page_location: `https://${HOST}/lessons/lists`, page_title: 'lessons lists', game_language: 'es' },
+    ]);
+    await expect.poll(() => goatPaths(sent).at(-1)).toBe('/kydux/lessons/lists');
+    // The index is counted as /lessons, the notice answered before.
+    await page.goto('/lessons/');
+    await expect(layer).toHaveCount(0);
+    await expect.poll(() => goatPaths(sent).at(-1)).toBe('/kydux/lessons');
+  });
+
+  test("the notice over a lesson's page in Spanish (D404)", async ({ browser }) => {
+    const context = await browser.newContext({
+      locale: 'es-ES',
+      viewport: { width: 1280, height: 800 },
+      baseURL: `${ORIGIN}/`,
+      storageState: QUIET,
+    });
+    await catchCounting(context);
+    const page = await context.newPage();
+    await page.goto('/es/lessons/lists/');
+    await expect(page.locator('.cookie-overlay #cookie-notice')).toBeVisible();
+    const picture = page.locator('.cookie-picture');
+    await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    const teacher = page.locator('#lesson-teacher img');
+    await expect.poll(() => teacher.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    await page.screenshot({ path: 'e2e/shots/lesson-notice-es-ES.png' });
+    await context.close();
+  });
+
   test('a browser that answered on one page of the site is not asked on another', async ({ page, context }) => {
     await catchCounting(context);
     // Answered on the welcome page: the game its button opens asks nothing.
@@ -553,6 +609,25 @@ test.describe('on the published host, served as plain files', () => {
     expect(sent.tag).toHaveLength(1);
     expect((await context.cookies()).filter((cookie) => cookie.name.startsWith('_ga'))).toEqual([]);
   });
+});
+
+test("the built site's pages, the lessons' among them, say nothing of how the project is made and name no level (D400, D405)", () => {
+  /** Every page of the build, by its place in it. */
+  function* pages(folder: string, under = ''): Generator<string> {
+    for (const name of readdirSync(join(DIST, folder)).sort()) {
+      const path = `${under}${name}`;
+      if (path === 'pyodide' || path === '__debug' || path === 'content' || path === 'assets') continue;
+      if (statSync(join(DIST, folder, name)).isDirectory()) yield* pages(join(folder, name), `${path}/`);
+      else if (name.endsWith('.html')) yield path;
+    }
+  }
+  const all = [...pages('')];
+  expect(all.filter((path) => /^(?:es\/)?lessons\/(?:[a-z0-9-]+\/)?index\.html$/.test(path))).toHaveLength(82);
+  for (const path of [...all, 'sitemap.xml']) {
+    const text = readFileSync(join(DIST, path), 'utf8');
+    expect(mentions(path, text), path).toEqual([]);
+    expect(levelsNamed(path, text), path).toEqual([]);
+  }
 });
 
 test.describe('on any other host', () => {

@@ -89,14 +89,17 @@ app/            the web app: Vite, TypeScript, plain DOM for the shell
                 and the one that goes on from it in place (story.ts, D74, D320),
                 the settings (settings.ts), and the level
                 screen, a view of the run controller (controller.ts), with its
-                goals panel, outcome card, start and win cards (cards.ts), the
+                goals panel, outcome card, start and win cards and a lesson's
+                reply's window (cards.ts, D406), the count of a child stuck and
+                when the reply's window opens by itself (stuck.ts, D383, D407), the
                 fold of the hints' box and of the answer (fold.ts, D363), the
                 zoom box over the scene (zoom.ts), the
                 wizard's notebook with its spells and words (notebook.ts, D80),
                 the naughty child's map open on the scene's plan, drawn in ink as the
                 scene draws it (plan.ts, D134, D143, D151), a lesson's code run on its page (lessonrun.ts, D142),
                 a level's words with their code shown as code (words.ts, D140),
-                the stars (stars.ts), the screen's guide (guide.ts, D68), and
+                the stars (stars.ts), the screen's guide and its dim, which a
+                reply's window lights itself with too (guide.ts, D68, D406), and
                 the note on a phone or a tablet that the game is made for a
                 computer (handheld.ts, with device.ts, which the welcome page
                 reads too, D370), the notice about the cookies, one for the game
@@ -131,28 +134,35 @@ app/            the web app: Vite, TypeScript, plain DOM for the shell
                 game asks about the cookies (ui/cookies.ts, D328)
   src/analytics/ the published game's counting of its use (D328): where it is
                 published and counted (site.ts), the page a screen is counted
-                as and what a visit to a level, a run and a hint tell
-                (pages.ts, D334), the answer
-                given to the cookies (consent.ts), and the counting itself, of
-                the game's screens and of the welcome page (analytics.ts, D370)
+                as, the page a page of plain HTML is counted as (D404), and what
+                a visit to a level, a run and a hint tell (pages.ts, D334), the
+                answer given to the cookies (consent.ts), and the counting itself,
+                of the game's screens and of the pages of plain HTML (analytics.ts,
+                D370, D404)
   src/welcome/  the welcome pages (D368): the page of a language written from
-                its catalogue, its head, its body, robots.txt and the sitemap
-                (page.ts, run by the build in Node), where each language's
-                page is (address.ts), and the game's page as the build fills
+                its catalogue, its head, its body in the frame the lessons' pages
+                share, robots.txt and the sitemap (page.ts, run by the build in
+                Node), where each language's pages are (address.ts), each lesson
+                as a page of plain HTML and the lessons' index (lessons.ts, D401
+                to D404), the course as those pages are made from it, read from
+                content/ (course.ts), and the game's page as the build fills
                 it: its head, and what it shows where JavaScript does not run
-                (shell.ts, D374); src/welcome.ts is the welcome page's script,
-                which keeps the language read, shows the note for a hand-held
-                device, and counts the page, the notice about the cookies over
-                it first (D369, D370)
+                (shell.ts, D374); src/welcome.ts is the script of the welcome
+                page and of the lessons' pages, which keeps the language read,
+                shows the note for a hand-held device, and counts the page, the
+                notice about the cookies over it first (D369, D370, D404)
   index.html    the welcome page's shell, which the build fills for each
-                language (welcomePages in vite.config.ts, D368); play/index.html
+                language (welcomePages in vite.config.ts, D368), and, without
+                first.js, for each lesson and the lessons' index (D404); play/index.html
                 is the game's (D369), which the build fills once, for every
                 language (D374); public/first.js is what the welcome page
                 does before it is drawn: an address of the game sent on to it,
                 a child who has played to the game, and a first visit at the
                 root to the page of its language (D369)
   src/content/  loading a level's level.json and its text.<lang>.json, a lesson
-                and its pages (lessons.ts), a story and its steps as the scene's
+                and its pages (lessons.ts), the Markdown of a lesson taken apart,
+                pure, which the build reads lessons with too (lessonparts.ts,
+                D401), a story and its steps as the scene's
                 events, who leaves and who comes in by a way out or in with them,
                 and the theme, or the movement of one, in force at a step
                 (stories.ts, D314, D316, D319, D322), the
@@ -174,7 +184,8 @@ app/            the web app: Vite, TypeScript, plain DOM for the shell
                 it, and the theme each story that names one opens to, D314), each
                 level and story on a scene with its world built in, and
                 write the world's table as api.json and the first year's
-                familiars as familiars.json (D260); what the built site leaves
+                familiars as familiars.json (D260); each item's number in its
+                chapter (numbers.mjs, D56); what the built site leaves
                 out, and what its reading stops at (published.mjs, D400)
   e2e/          the browser tests (Playwright), beside the node_modules they need;
                 the loop's screenshots in e2e/shots/ (D39), and a chapter played whole
@@ -6103,8 +6114,8 @@ one overturns stays, marked as superseded.
   address opens the letter for a child who has never played (D61) and the start screen
   for one who has. Its shell (`app/play/index.html`) carries the same policy as the
   welcome page's (D329) and nothing that keeps a search engine out (owner: */Play se
-  puede indexar*): `robots.txt` lets in the whole site, and `sitemap.xml` names the
-  welcome pages and the game's (D399).
+  puede indexar*): `robots.txt` lets in the whole site but the levels' files (D405), and
+  `sitemap.xml` names the welcome pages, the game's (D399) and the lessons' (D403).
 
   The welcome page sends on who did not come to read it, before it is drawn
   (`app/public/first.js`, a plain script in the head, which reads the saved games as
@@ -6347,26 +6358,25 @@ one overturns stays, marked as superseded.
   a reply's link opens, at the reply's page. Rules out a short form that takes the
   place of the lesson's pages, which stay as they are; the length as a setting of the
   machine, which a brother's game would take; and a short form with more than one page.
-- **D380 — A lesson replies to a failed run, in the answer's card.** Decided 2026-12-01 by
+- **D380 — A lesson replies to a failed run.** Decided 2026-12-01 by
   the owner (the same words, and of what it costs, *gratis: OK a todo*). A reply is a
   title and a text of 45 words at most, with code or without, and with one line after the
   code where the code alone would leave the child without the next thing to do
   (`replies.<lang>.json`), and `lesson.json` says, for each of its lesson's replies, the
   signals of a run it answers and the lesson's page it comes from (D381). A run that fails
   brings one reply at most, picked by the world (`kydux_world.replies`, given back as the
-  run's `reply`): the card shows it under the game's own sentence (D22, D349, D378), which
-  stays the card's first words, with the lesson's name, the reply and a link that opens
-  the lesson at that page and comes back to the level with the program kept. A reply is a
-  part of the answer, whole in the card and folded with it (D387), and costs no star and
-  no hint. An error or a told word that has no reply is answered by the game's sentence
-  alone: no reply is looked for further. A member asked of an object that lacks it,
-  answered with who has it (D378), brings the reply for that mistake when one holds. A
-  level takes replies only when a lesson of its own (the lesson before it, and those right
-  before that one with no level between) holds some, and every lesson of the course does
-  (D392). Rules out more than one reply a run; a reply in place of the game's sentence; a
-  reply that opens a window over the level; a reply that costs a star; and a reply kept
-  from an earlier lesson in a level whose own lesson has none, where it answers what the
-  level did not ask.
+  run's `reply`): the answer's card keeps the game's own sentence (D22, D349, D378), and the
+  reply is shown in a window over the scene, opened from the card (D406, D407), with the
+  lesson's name, the reply and a link that opens the lesson at that page and comes back to
+  the level with the program kept. A reply costs no star and no hint. An error or a told
+  word that has no reply is answered by the game's sentence alone: no reply is looked for
+  further. A member asked of an object that lacks it, answered with who has it (D378),
+  brings the reply for that mistake when one holds. A level takes replies only when a
+  lesson of its own (the lesson before it, and those right before that one with no level
+  between) holds some, and every lesson of the course does (D392). Rules out more than one
+  reply a run; a reply in place of the game's sentence; a reply that costs a star; and a
+  reply kept from an earlier lesson in a level whose own lesson has none, where it answers
+  what the level did not ask.
 - **D381 — A reply answers a signal of the run, and the signals are asked in one order.**
   Decided 2026-12-01. A signal is `family:value`, read by the world from the run alone:
   `new` (a check of D382, D389 and D393 to D395), `error` (the kind of the error's
@@ -6430,10 +6440,11 @@ one overturns stays, marked as superseded.
   by the owner (on the runs no reply fits: the proposal's rule, accepted). The game
   keeps, for a level, what the last failed run failed on (its reply, the game's own
   sentence for an error, or nothing) and how many runs in a row failed on it. After two
-  failed runs in a row that nothing answers, or three on the same thing, the answer's
-  card offers *¿Repasamos la lección?*, which opens the level's lesson whole; after
-  three in a row that nothing answers, it also says that the *Pista* button can help,
-  and the button shows a ring until it is pressed or the program runs again. A run won
+  failed runs in a row that nothing answers, or three on the same thing, the game offers
+  *¿Repasamos la lección?*, which opens the level's lesson whole: in the answer's card
+  where nothing replies to the run, and in the reply's window where a lesson does (D406);
+  after three in a row that nothing answers, it also says that the *Pista* button can
+  help, and the button shows a ring until it is pressed or the program runs again. A run won
   ends the count; a run the child stopped does not count. The runs nothing answers are
   the programs written well that count the cells wrong, which no rule reads: the offer
   is their answer. The same in a game that reads its lessons long. Rules out a hint
@@ -6459,18 +6470,18 @@ one overturns stays, marked as superseded.
   has; the top of the screen (the lesson's number, who teaches it, the map) is the whole
   lesson's. Rules out a short form with no title, a page that does not say which lesson
   it is.
-- **D387 — A lesson's reply folds with the answer, and has no fold of its own.** Decided
+- **D387 — The answer has one fold, and what is in it folds with it.** Decided
   2026-12-02 by the owner, reviewing sprint 65 (*He visto un doble plegado anidado* […]
   *y no me gusta. Quiero repensar eso para que no haya dos plegados anidados, es
-  demasiado complejo*); the way, by the designer. The reply (D380) is a part of the
-  answer. The card unfolded shows the game's sentence, what the code printed, the reply
-  whole and what is offered a child stuck (D383); folded by its one button, it is its
-  first words (D363), and a click on it brings all of it back. A reply a level brings
-  again comes whole again: a child who fails the same way reads the same help, the
-  lesson is offered at the third such run (D383), and the fold stays the child's, as
-  D363 has it. The saved game keeps no reply shown. Rules out a fold inside a fold; a
-  reply that comes folded by itself, which hides what the run is answered with; and a
-  reply in a box of its own beside the answer, a second thing to fold under the editor.
+  demasiado complejo*); the way, by the designer. The answer's card unfolded shows the
+  game's sentence, what the code printed, and either the button that opens a lesson's
+  reply in its window, where a lesson replies (D406), or what is offered a child stuck
+  (D383); folded by its one button, it is its first words (D363), and a click on it brings
+  all of it back. The reply itself is in its window, which has no fold (D406), and a reply
+  a level brings again is read whole again there, the window opening by itself at the
+  third such run (D407); the fold stays the child's, as D363 has it. The saved game keeps
+  no reply shown. Rules out a fold inside a fold, and a box of its own beside the answer,
+  a second thing to fold under the editor.
 - **D388 — The settings say, under the lessons' length, what the length chosen does.**
   Decided 2026-12-02 by the owner (*en los ajustes, debajo de lecciones cortas/largas
   debe haber un breve texto en letra pequeña explicando, según lo seleccionado*), in the
@@ -6530,9 +6541,9 @@ one overturns stays, marked as superseded.
   podríamos tener un mecanismo para, además de poder repasar la lección, poder ver las
   cosas fundamentales otra vez (el tutorial: no sabes que hacer -> objetivos y panel, tu
   programa falla -> slider para ver donde, no sabes que usar -> lo que tienes, no sabes
-  cómo usarlo -> cuaderno)*). Where the answer's card offers the lesson (D383), it offers
-  under it *¿Repasamos la pantalla?* (`stuck.screen`), a button that opens the screen's
-  help: a third list of the guide, `HELP_STEPS`, four steps each titled with a question a
+  cómo usarlo -> cuaderno)*). Where the lesson is offered (D383), in the answer's card or
+  in the reply's window (D406), *¿Repasamos la pantalla?* (`stuck.screen`) is offered under
+  it, a button that opens the screen's help, the window closed first: a third list of the guide, `HELP_STEPS`, four steps each titled with a question a
   child stuck may be asking, shown by the guide's own card and lit parts. `lost`, *¿No
   sabes qué hacer?*, is D390's step: the goals box and `?`. `where`, *¿Tu programa
   falla?*, lights the bar under the scene, which is dragged to find the step where
@@ -6664,9 +6675,9 @@ one overturns stays, marked as superseded.
   out *brackets* alone for any of the three, and *round brackets* for `()`.
 - **D399 — The sitemap names the game's page beside the welcome pages.** Decided
   2026-12-10 by the owner (*añadamos play al sitemap para que haya más páginas
-  indexadas*). `sitemap.xml` holds three addresses: the welcome page of each language,
-  each with its alternates (D368), and `/play/`, which is one address for every language
-  and so names no alternate. The game's page says what the game is where JavaScript does
+  indexadas*). `sitemap.xml` holds, first, three addresses: the welcome page of each
+  language, each with its alternates (D368), and `/play/`, which is one address for every
+  language and so names no alternate; after them, the lessons' pages (D403). The game's page says what the game is where JavaScript does
   not run (D374), which is what a search engine reads of it. The game's screens are
   states of that one page, at `#` addresses, and a sitemap names pages: none of them is
   in it. Rules out a `#` address in the sitemap, and alternates of language for an
@@ -6694,6 +6705,82 @@ one overturns stays, marked as superseded.
   site kept clean by care alone, with no reading at the build; comments taken out of the
   sources to keep them off the site; and a record or a note published because the
   folder it lies in is copied whole.
+- **D401 — Every lesson is also a page of plain HTML, written at the build from the
+  lesson's own files.** Decided 2026-12-10 by the owner (*me pregunto si podría tener
+  sentido añadir las lecciones al sitemap para que se puedan encontrar en google (no los
+  niveles, que están cerrados)*; *podríamos hacer una versión estática de las lecciones*).
+  A lesson is a screen of the game, drawn by its script, and has no address of its own
+  outside the game's page (D374): a search engine reads no word of it. So each lesson of
+  the course has a page at `/lessons/<id>/` in the root's language and `/<lang>/lessons/<id>/`
+  in every other, with the index at `/lessons/` and `/<lang>/lessons/` (`lessonsAddress`,
+  `lessonAddress`, `src/welcome/address.ts`); `<id>` is the lesson's id in the course, as in
+  the game's own `#lesson/<id>`, and every address ends in a slash, the one without it sent
+  on to it. The build writes the pages and the indexes, 82 with two languages, from
+  `content/lessons/`, `content/chapters/` and the catalogues (`welcomePages`,
+  `app/vite.config.ts`), each time: no page is kept in the repository. The renderer is pure,
+  as the welcome page's (`src/welcome/lessons.ts`), and runs in Node with the course read
+  from `content/` (`src/welcome/course.ts`); the development server writes the page asked for
+  when it is asked for, and answers an address that names no lesson as not found, as the
+  published host does. A page is the whole lesson, its pages one under another with no
+  count, no Back and no Next, read as a game with no wizard and no familiar reads it, by the
+  game's own functions: every choice at its first side, the friend and the classmate of a
+  game not begun, the table's default familiar (`personal()`, `familiarWords()`). The
+  lesson's Markdown is taken apart by the same pure parts in the game and in the build
+  (`src/content/lessonparts.ts`), and drawn by marked as the game draws it, with the game's
+  own classes: the teacher's portrait and name beside the words (D67), the lesson's title
+  the page's one `h1`, its label the game's own (*Cap. 4 · Lección 2*, `kinds.in_chapter`,
+  the number a unit test holds to `course.json`'s, `scripts/numbers.mjs`), and the lessons
+  before and after it in the course's order. A unit test renders every lesson in every
+  language, and `e2e/lessons.spec.ts` holds three lessons' words to the game's. Rules out
+  a page copied by hand, a level or a story as a page (D405: levels are reached by
+  playing), the short form as a page, and a lesson told for a girl.
+- **D402 — On a lesson's page the code is read, not run: each block the game runs, and
+  the lesson's end, lead to the game.** Decided 2026-12-10 by the owner (*el código python
+  no es ejecutable y el botón cambia a "para probar cómo funciona, empieza tu propia
+  partida", que te lleva a empezar la partida. Igualmente, el final de la lección donde te
+  lleva a la partida, tiene un botón similar*). A block the game runs is plain code, with a
+  button under it to the game (`lesson_page.try`); the lesson's end has the big button, on
+  a line of its own (`lesson_page.play`), the same for every lesson. A plain block of
+  Python has no button, as in the game. Every button leads to `/play/`, which opens the
+  game's start for a first visit and the saved games for a child who has played, in the
+  language the page was read in. The page loads no Pyodide, no worker, no editor and
+  nothing of the game's script. Rules out code run on the page, which would bring the
+  game to a page whose worth is that it holds none of it; a button to a level or to the
+  lesson in the game; other words for a child who has played; and a link from the game to
+  these pages, which would take a child out of a game.
+- **D403 — A search engine is told of the lessons.** Decided 2026-12-10 by the owner (the
+  same words). A lesson's page's head is written as the welcome page's (`described`): its
+  title (`lesson_page.title`), its description, the first paragraph of the lesson's short
+  form as plain text, its choices at their first side and its marks taken off, cut to 160
+  characters at a sentence's end between 80 and 160, else at a whole word (`summary`); its
+  canonical address and each language's page of the lesson, the root's as `x-default`; the
+  words and the picture of a link shared, the site's; and the lesson described as a
+  `LearningResource`. The index's head is the same with its own title and words and the
+  lessons as an `ItemList`. The sitemap names, after the three pages of D399, the index and
+  every lesson in each language, each with its alternates: 85 addresses. The welcome page
+  has one line under *How it is played*, a plain link to the index of its language
+  (`about.lessons_link`), so that a search engine that follows links reaches the lessons
+  from the site's first page, and a parent sees what the course teaches. `robots.txt` is
+  D405's. Rules out a picture of its own for each lesson when shared, and a `robots` tag on
+  a page that is for anyone to read.
+- **D404 — A lesson's page is a page of the welcome page's kind, and sends nobody on.**
+  Decided 2026-12-10 by the owner (the same words). A lesson's page and the index are the
+  welcome page's shell with its policy (D329), its favicon, its stylesheet and its script,
+  with a head and a body of their own, and without the welcome page's first script
+  (`first.js`, D369), which sends a child who has played on to the game: on a lesson's page
+  it would take a child who looked something up away from it. The build takes that line
+  out of the shell and stops where it does not find it as written. The header and the
+  foot are the welcome page's, from one function (`frame`, `src/welcome/page.ts`): the
+  game's name, a paragraph on these pages, leads to the welcome page of the page's
+  language, and the languages to the same lesson in each. The script is the welcome
+  page's (`src/welcome.ts`): it keeps the language read, shows the note for a hand-held
+  device, and on the published host shows the game's own notice about the cookies over the
+  page (D370), then counts the page as `staticPage()` says (`src/analytics/pages.ts`): a
+  lesson's page as `/lessons/<id>` and the index as `/lessons`, in every language, the
+  welcome page as `/about`. The game's own lesson screen is `/lesson/<id>`: the two are
+  told apart by the `s`. The styles are the lesson screen's, with the page as wide as the
+  window lets it be and its buttons wrapping their words. Rules out a page that sends its
+  reader on, and a notice of its own.
 - **D405 — No page of the site puts a level before a search engine.** Decided 2026-12-10
   by the owner (*Está OK siempre y cuando esas urls no se indexen ni se vean en ningún
   sitio. Evitemos la indexación de los niveles*). A level is reached by playing, and what
@@ -6710,6 +6797,67 @@ one overturns stays, marked as superseded.
   sitemap or in a link of a page; a `robots` tag or header for the levels' files, which
   a file of JSON cannot carry and GitHub Pages cannot send; and the game's page closed to
   a search engine to keep the levels from it.
+- **D406 — A lesson's reply to a failed run opens in a window over the scene, and the
+  answer's card keeps the game's sentence.** Decided 2026-12-10 by the owner (*Cuando
+  presentamos un error del programa y un fragmento de la lección, está todo muy apiñado
+  abajo y los niños no lo leen. Creo que en su lugar, estaría bien hacer algún tipo de pop
+  up. Poner debajo del código solo el error, y poner una especie de ventana modal que diga
+  "Tu programa ha fallado" y ponga debajo el fragmento de la lección. Y podemos hacer que se
+  ilumine (no se oscurezca) solo la ventana modal y el error*), with the designer's way of
+  each case. Under the editor the answer's card says what the run came to and no more: the
+  game's sentence (D22, D349, D378), what the code printed, the button that loads the page
+  again where Python could not start, and its fold (D363). Where the run brings a reply whose
+  words are found (D380), the card ends with *Ver la ayuda otra vez* (`reply.open`), which
+  opens the window for the answer shown and folds with the card; where nothing replies, what
+  is offered a child stuck stays in the card (D383, D391). The window is a card of the
+  level's kind over the scene, inside its frame, as the win card (`replyWindow`,
+  `src/ui/cards.ts`): `#reply-window`, a dialog named by its heading (D408), then the reply
+  as the lesson writes it (the lesson's name, the reply's title, its text, its code and the
+  line after it), the link that opens the lesson at the reply's page and comes back to the
+  level with the program kept, what the count of a child stuck offers at that run, and *Got
+  it* (`reply.close`), which takes the keyboard as the window opens at its top (D222). A long
+  reply scrolls inside the window; at 1024 by 700 the longest is read to its end. While it
+  is open the screen is dimmed by the guide's own dim (`shade`, `src/ui/guide.ts`), a hole
+  for the window and the answer, and for the goals' box where the run did not win yet
+  (D408). It closes by its button, by Escape, at a click anywhere outside it, which does
+  nothing else, at a run started, a restart, the level's start card, the map and the level
+  left; closed, the editor takes the keys and the line the answer names is in sight.
+  Another language draws it again in that language, open. Rules out a reply drawn under
+  the editor, where the child does not read it; a window for a run that nothing answers,
+  whose sentence is under the code already; a window for a run that wins, which the win
+  card is; a reply's text changed for the window; and a second way to dim.
+- **D407 — The window opens by itself at a reply not opened yet and at each third run in a
+  row that fails the same way; the guide comes before it, and the button under the answer
+  opens it at any time.** Decided 2026-12-10 by the owner (*Veo bien lo de "Ver ayuda otra
+  vez" para no repetir la ventana, salvo que repita mucho los fallos*; *la guía tiene
+  prioridad y lo de la ventana lo mostraremos cuando ya no vayamos a mostrar la guía*). The
+  level's screen remembers, for the visit, the key of the reply the window last opened
+  with by itself (`<lesson>/<id>`); a run that wins forgets it, and the saved game keeps
+  nothing of it. At a run judged that brings a reply, once the answer is shown and after
+  the count of a child stuck and the guide's later steps were asked, the window does not
+  open by itself where a guide opened for the run or is up, over what covers the level (a
+  card over the window, the map's window, the game's dialog), nor where the browser's key
+  that keeps the later steps from the specs is set (D376); otherwise it opens where the
+  reply is not the one it last opened with, and where the runs in a row that failed on it
+  (D383) are three, six, nine: the run at which the lesson is offered, and each third after
+  it (`windowOpens`, `src/ui/stuck.ts`). Opened by the button, it changes nothing of that
+  key. So a child who fails twice the same way reads the help once and is not made to close
+  it twice; one who fails in a new way reads the new help; one who fails a third time the
+  same way gets it again with the lesson and the screen's help offered in it. In a new
+  game the first failed run opens the guide's later steps, and its reply waits behind the
+  button; the next run that fails the same way opens the window. A run drawn again opens
+  nothing. Rules out the window opened at every failed run, the window over the guide, and
+  the replies opened kept with the saved game.
+- **D408 — The window's heading says what the run was: a program that failed, a level not
+  won yet, or a given program to fix.** Decided 2026-12-10 by the owner (*Tu programa ha
+  fallado* is the owner's; the rest the designer's, approved). By the outcome's kind and the
+  reply's signal (`replyHeading`, `src/ui/outcome.ts`): the given program of a level to fix
+  run as given (`new:fix_unchanged`, D393), asked first, *Este programa hay que arreglarlo*
+  (`reply.given`); a run stopped by an error or by too many steps, *Tu programa ha fallado*
+  (`reply.failed`); any other run with a reply, *Todavía no lo has conseguido*
+  (`reply.not_yet`), which lights the goals' box beside the window and the answer, since its
+  answer counts them. Rules out telling a child whose program ran to its end with goals
+  unmet that it failed, which sends them looking for an error that is not there.
 - **D409 — A text the owner dictates stands as dictated, past a limit of words.** Decided
   2026-12-10, on the owner's corrections of the short forms and the replies of chapters 3
   to 5, three of which pass a limit in the owner's own words; the way, by the designer.
@@ -6722,3 +6870,10 @@ one overturns stays, marked as superseded.
   positions* of *Smaller or greater*, 47. Every other text keeps its limit. Rules out
   the owner's words cut to fit a number, and a limit raised for every text to hold
   three.
+- **D410 — The lessons' index heads each chapter with the game's label.** Decided
+  2026-12-10 by the owner, asked while sprint 68 was built: the catalogue has no words for
+  a chapter's number beside its title, and the map names a chapter by its title alone. The
+  index (D403) heads each chapter with the label the game says an item's chapter with,
+  `kinds.in_chapter` with the chapter's title in place of the item (*Cap. 4 · La escoba*,
+  *Ch. 4 · The broom*), and lists its lessons in order. Rules out a text of its own for a
+  chapter's heading.

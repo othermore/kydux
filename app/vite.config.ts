@@ -422,8 +422,9 @@ export default defineConfig({
     // Phaser is one library of about 1.4 MB that cannot be split; it is loaded
     // on its own, after the page, so the warning would only ever be about it.
     chunkSizeWarningLimit: 1600,
-    // Two pages: the welcome page at the root, made into one for each language
-    // (welcomePages), and the game at /play/ (D369).
+    // Two pages: the welcome page at the root, made into one for each language and,
+    // without its first script, into the lessons' pages (welcomePages), and the game at
+    // /play/ (D369).
     rollupOptions: {
       input: {
         welcome: fileURLToPath(new URL('index.html', import.meta.url)),

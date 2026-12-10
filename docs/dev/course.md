@@ -156,8 +156,10 @@ them; the world's check names each one (D409).
 `lesson.json`'s `replies` names each reply, the signals of a run it answers, and the page
 of the whole lesson its link opens (D381). A signal with a `*` holds in the lesson's
 levels and every level after them; without, in the lesson's levels alone. A failed run
-brings one reply at most, picked by the world; the answer's card shows it under the
-game's own sentence, whole, and folds it with the answer (D387). Every level takes
+brings one reply at most, picked by the world; the answer's card keeps the game's own
+sentence, and the reply opens whole in a window over the scene (D406), by itself at a
+reply not opened yet and at each third run in a row on the same one, the guide's steps
+first (D407), its heading saying what the run was (D408). Every level takes
 replies, its own lessons holding some, and every wrong program of a level says in
 `wrong/replies.json` the reply it brings, or `null` where it brings none: a program well
 written that walks or counts wrong, which the offer to a child stuck answers, or a run

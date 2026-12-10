@@ -27,7 +27,9 @@ La primera vez, el juego se abre en su página de bienvenida. Cuenta qué
 es el juego, para quién es y cómo se juega, con imágenes del juego. Su
 botón grande, *Empieza a jugar*, empieza el juego. El enlace *Qué es
 Kydux*, arriba en cada pantalla, vuelve a abrirla después. A su lado, un
-enlace abre la web de Kidux.
+enlace abre la web de Kidux. Las lecciones del curso también se pueden leer
+en páginas propias: *Lee las lecciones del curso*, en la página de
+bienvenida, las lista.
 
 El juego empieza con una historia. Una carta te invita a
 Arvelia, un colegio de magia, y viajas hasta su puerta. Después creas tu
@@ -89,9 +91,11 @@ izquierda. Una marca redonda que late en el suelo enseña a dónde debe
 llegar tu personaje. Los objetivos, en la esquina, se marcan solos cuando
 los cumples. Si algo sale
 mal, el juego dice por qué, y *Pista* te da una ayuda. Una lección suele
-añadir debajo una explicación corta, con un
-enlace a la página de la lección de la que viene. Es parte de la respuesta,
-y se pliega con ella. Si tus intentos siguen
+añadir una explicación corta, en una ventana sobre la escena, con un
+enlace a la página de la lección de la que viene. La ventana se abre sola
+con un error nuevo, y otra vez cada tres intentos seguidos con el mismo error.
+*Ver la ayuda otra vez*, debajo de la respuesta, la abre cuando quieras.
+Si tus intentos siguen
 fallando, el juego te ofrece repasar la lección o la pantalla, y después
 te recuerda *Pista*. Repasar la pantalla te hace cuatro preguntas, cada
 una sobre la parte de la pantalla que la responde. El primer nivel te

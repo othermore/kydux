@@ -164,7 +164,7 @@ stamp of the world the page was made with, and the stamp of the world
 running; the two stamps are the same. The page's footer shows the build
 too, beside the version.
 
-The site has two kinds of page. The welcome page says what Kydux is, and
+The site has three kinds of page. The welcome page says what Kydux is, and
 there is one for each language: `https://localhost:5173/` in English and
 `https://localhost:5173/es/` in Spanish. The game itself is under `/play/`:
 
@@ -172,9 +172,22 @@ there is one for each language: `https://localhost:5173/` in English and
 https://localhost:5173/play/
 ```
 
+Each lesson of the course has a page of its own too, to be read without
+playing. The index of the lessons is at `/lessons/` in English and at
+`/es/lessons/` in Spanish:
+
+```
+https://localhost:5173/es/lessons/
+```
+
+A lesson's page is at `/lessons/<id>/`, or `/es/lessons/<id>/`, by the
+lesson's id: `https://localhost:5173/es/lessons/lists/` is *Las listas*.
+
 The welcome page is plain HTML, written from `i18n/<lang>.json` by
-`app/src/welcome/page.ts`. A text changed there shows at the next load of
-the page. If `https://localhost:5173/es/` shows the page in English after
+`app/src/welcome/page.ts`. A lesson's page is plain HTML too, written from
+the lesson's files in `content/lessons/` by `app/src/welcome/lessons.ts`. A
+text changed in either place shows at the next load of the page. If
+`https://localhost:5173/es/` shows the page in English after
 `app/vite.config.ts` changes, start the server again.
 
 The hash in the game's address says which screen it shows. You can type
@@ -824,10 +837,11 @@ which are under `content/levels/`. The build checks the pages and the
 sitemap too. It stops if one names a level, and shows the words it found.
 
 The build is the whole site. The welcome page is at its root in English,
-`index.html`, and in Spanish under `es/`. The game is under `play/`. Beside
-them are `robots.txt` and `sitemap.xml`, which tell a search engine what
-the site has, and `first.js`, which the welcome page runs before it is
-drawn.
+`index.html`, and in Spanish under `es/`. The game is under `play/`. The
+lessons' pages are under `lessons/` in English and under `es/lessons/` in
+Spanish, the index and a folder for each lesson. Beside them are
+`robots.txt` and `sitemap.xml`, which tell a search engine what the site
+has, and `first.js`, which the welcome page runs before it is drawn.
 
 One script builds the game and puts the build on that branch. Run it on
 the release's commit, after you have pushed it:
@@ -847,11 +861,14 @@ Then look at the site's addresses, to see that each is there:
 https://kydux.kidux.org/
 https://kydux.kidux.org/es/
 https://kydux.kidux.org/play/
+https://kydux.kidux.org/lessons/
+https://kydux.kidux.org/es/lessons/
 https://kydux.kidux.org/robots.txt
 https://kydux.kidux.org/sitemap.xml
 ```
 
-The first two show the welcome page, the third the game. Last, open
+The first two show the welcome page, the third the game, and the next two
+the index of the lessons. Last, open
 `https://kydux.kidux.org/` in a private window: the notice about the
 cookies stands over the welcome page.
 
@@ -865,8 +882,9 @@ The script is careful about five things:
   the last, named `Publish version <version> (<commit>)`.
 - It leaves out what is not for the players. The source maps stay behind,
   and so does `__debug/`, the folder with the levels' solutions.
-- It publishes a whole build. It refuses a build without the welcome page
-  or without the game's page, `play/index.html`.
+- It publishes a whole build. It refuses a build without the welcome page,
+  without the game's page, `play/index.html`, or without the lessons' index,
+  `lessons/index.html`.
 
 To see what it would publish without publishing it:
 

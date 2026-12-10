@@ -818,7 +818,7 @@ What the owner's UAT of 2026-10-22 taught, which every chapter follows
     pilot of lessons read short that reply when a run fails, in chapters 1 and 2: a
     lesson's short form, titled as the lesson, and a game that reads its lessons short or
     long, a lesson with no short form asking for its blocks in both (D379, D384, D386); a
-    lesson's reply to a failed run in the answer's card (D380), picked by the world from
+    lesson's reply to a failed run (D380), picked by the world from
     the run's signals in one order (D381), with nine things a program does told apart
     and what its finds gave kept (D382); and the lesson offered to a child stuck, then
     the hint while it can be had (D383, D385); and, in `sprint-66.md`, a name written
@@ -830,7 +830,15 @@ What the owner's UAT of 2026-10-22 taught, which every chapter follows
     answered first when its program is run as given (D393), the mistakes of chapters 3
     to 5 told apart (D394), a name that does not exist told apart by how it is written
     (D395), each spell that does nothing or is refused answered in its own words (D396),
-    and every start card in 40 words or fewer (D397).
+    and every start card in 40 words or fewer (D397); and, in `sprint-68.md`, every
+    lesson also a page of plain HTML at `/lessons/<id>/`, written at the build from its
+    own files, with the index at `/lessons/` (D401), its code read with buttons to the
+    game (D402), told to a search engine by its head, the sitemap and a line of the
+    welcome page (D403), a page of the welcome page's kind that sends nobody on (D404),
+    the index's chapters under the game's label (D410); and a lesson's reply to a failed
+    run in a window over the scene, the screen dimmed but the window and the answer
+    (D406), which opens by itself at a new reply and at each third run in a row on the
+    same one, after the guide (D407), its heading saying what the run was (D408).
 5.8 Challenges: ten levels with no lesson, each combining more, with bonus
     goals, extended over time.
 5.9 Each level with `solution.py`, three or more `wrong/`, hints, both

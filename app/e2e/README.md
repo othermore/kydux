@@ -12,6 +12,16 @@ that it asks for nothing of the game and makes no sound ready (D370). It reads
 the game's page with JavaScript off as well: what the game is, that it needs
 JavaScript, and what is learned in each chapter, in every language (D374).
 
+`lessons.spec.ts` reads the lessons' pages (D401 to D404): a lesson and the index
+with JavaScript off, as a search engine may; the words of three lessons in both
+languages, held to the game's own lesson read page by page in a new game; the
+buttons, which open the game in the page's language; the languages, which lead to
+the same lesson; a phone's width with nothing to scroll sideways; no first script,
+so that a child who has played stays on the page; and an address without its slash,
+and one that names no lesson. Its last test saves pictures of the pages in `shots/`.
+`published.spec.ts` sees the notice about the cookies over a lesson's page, and the
+page counted.
+
 They run with every other check:
 
 ```sh

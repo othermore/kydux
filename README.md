@@ -27,7 +27,8 @@ The first time, the game opens on its welcome page. It tells what the
 game is, who it is for and how it is played, with pictures of the game.
 Its big *Start playing* button begins the game. The *About* link, at the
 top of every screen, opens the welcome page again later. Beside it, a
-link opens Kidux's website.
+link opens Kidux's website. The course's lessons can also be read on pages
+of their own: the welcome page's *Read the course's lessons* lists them.
 
 The game begins with a story. A letter invites you to
 Arvelia, a school of magic, and you travel to its gate. Then you make your
@@ -83,8 +84,10 @@ level again and makes the wizard do what your code says, on the left. A
 round mark that beats on the ground shows where your wizard must get to.
 The goals, in the corner, tick themselves off as you reach them. If a run goes wrong, the game says
 why, and *Hint* gives you a clue. A lesson often
-adds a short explanation under it, with a link to the page of the lesson it
-comes from. It is a part of the answer, and folds with it. If your runs keep
+adds a short explanation, in a window over the scene, with a link to the page
+of the lesson it comes from. The window opens by itself at a new mistake,
+and again every three runs in a row with the same mistake. *See the help again*,
+under the answer, opens it whenever you want. If your runs keep
 failing, the game offers to go over the lesson or the screen, and
 then reminds you of *Hint*. Going over the screen asks four questions,
 each over the part of the screen that answers it. The first level shows

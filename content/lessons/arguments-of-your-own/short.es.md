@@ -1,6 +1,6 @@
 # Argumentos propios
 
-Entre los paréntesis del `def` van variables, los argumentos de la función. La llamada les da sus valores, en el mismo orden. Así una sola función sirve para cosas parecidas pero no iguales.
+Podemos poner variables entre los paréntesis del `def`. Esos son los argumentos de la función. Al llamarla, podemos poner el valor de cada argumento, en el mismo orden. Así una sola función sirve para cosas parecidas pero no iguales.
 
 ```python try
 def saludar(nombre):

@@ -82,7 +82,6 @@
   },
   "lowered": [
     {
-      "about": "Touched by store_door's open leaf, the figure drawn away from it (D157).",
       "cells": [
         [
           8,
@@ -97,7 +96,6 @@
       "leaf": "store_door"
     },
     {
-      "about": "Touched by store_door's open leaf, the figure drawn away from it (D157).",
       "cells": [
         [
           9,
@@ -112,7 +110,6 @@
       "leaf": "store_door"
     },
     {
-      "about": "Behind the lower wall's top, a figure drawn a little higher, so that its head shows.",
       "cells": [
         [
           0,
@@ -128,7 +125,6 @@
   ],
   "nudged": [
     {
-      "about": "Round the door (D149).",
       "cells": [
         [
           9,
@@ -152,9 +148,7 @@
           13
         ]
       ],
-      "by": -0.1,
-      "about": "Column 10 a little toward the door's middle, clear of its open leaf."
+      "by": -0.1
     }
-  ],
-  "source": "SOURCE.md"
+  ]
 }

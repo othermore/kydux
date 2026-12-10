@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://*.googletagmanager.com; worker-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://kidux.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'">
+    <title>Un nombre para un valor — Lección de Python de Kydux</title>
+    <meta name="description" content="Un programa puede guardar un valor y darle un nombre, lo que los programadores llaman una variable.">
+    <link rel="canonical" href="https://kydux.kidux.org/es/lessons/a-name-for-a-value/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kydux">
+    <meta property="og:title" content="Un nombre para un valor — Lección de Python de Kydux">
+    <meta property="og:description" content="Un programa puede guardar un valor y darle un nombre, lo que los programadores llaman una variable.">
+    <meta property="og:url" content="https://kydux.kidux.org/es/lessons/a-name-for-a-value/">
+    <meta property="og:image" content="https://kydux.kidux.org/about/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El castillo de Arvelia, en lo alto de su colina junto al lago, al anochecer, con el pueblo a sus pies">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/a-name-for-a-value/">
+    <link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/a-name-for-a-value/">
+    <link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/a-name-for-a-value/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Un nombre para un valor","description":"Un programa puede guardar un valor y darle un nombre, lo que los programadores llaman una variable.","inLanguage":"es","url":"https://kydux.kidux.org/es/lessons/a-name-for-a-value/","learningResourceType":"lesson","isAccessibleForFree":true,"teaches":"Python","isPartOf":"https://kydux.kidux.org/es/"}</script>
+    <script type="application/json" id="cookie-words">{"title":"Usamos cookies para mejorar el juego","accept":"Aceptar","refuse":"Rechazar","why_title":"Por qué usamos cookies","text":"Queremos saber dónde se atasca quien juega y qué niveles llevan más tiempo, para poder mejorar el juego. Para ello contamos qué historias, lecciones y niveles se abren, cuánto se tarda en un nivel, cuántas veces se ejecuta un programa, las pistas leídas y las estrellas ganadas. Nunca enviamos los programas que escribes, el nombre de tu personaje ni quién eres, y nunca pedimos un nombre, una dirección ni una cuenta.","detail":"El recuento lo lleva Google Analytics, que guarda cookies en el navegador. Una cookie es una pequeña nota que el navegador se queda para que podamos saber que una visita de hoy y una de mañana llegan del mismo navegador. Sin las cookies se puede jugar igual, pero nos será más difícil saber qué niveles hay que mejorar. Si eres menor y necesitas ayuda, pide a un adulto que lea esto contigo y decida; la respuesta se puede cambiar en cualquier momento en la página de ajustes.","sure":"¿Seguro que quieres rechazarlas?","accept_them":"Aceptar las cookies","refuse_sure":"Sí, rechazarlas","picture_alt":"El castillo de Arvelia, en lo alto de su colina junto al lago, al anochecer, con el pueblo a sus pies"}</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <script type="module" crossorigin src="/assets/welcome-CFF56qLn.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/notice-B3I3iFQg.js">
+    <link rel="stylesheet" crossorigin href="/assets/notice-CkmlWHWW.css">
+  </head>
+  <body>
+    <div id="app"><header class="top"><div class="brand"><p class="brand-name"><a href="/es/#about" id="home"><svg viewBox="0 0 34 32" width="28" height="28" class="mark" aria-hidden="true"><path d="M6.5 24.5 L14.6 3.2 Q15.6 1.6 16.6 3.4 L21.5 24.5 Z" fill="#2b2533"></path><path d="M7.6 20.6 L20.6 20.6 L21.3 23.6 L6.7 23.6 Z" fill="#d49b2a"></path><ellipse cx="14" cy="25.4" rx="12.5" ry="3.2" fill="#2b2533"></ellipse><path d="M22.4 30 L29.2 15.6" stroke="#a06c38" stroke-width="2.4" stroke-linecap="round"></path><path d="M22.4 30 L24.4 25.8" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"></path><path d="M29.6 9.2 L30.6 12.4 L33.8 13.4 L30.6 14.4 L29.6 17.6 L28.6 14.4 L25.4 13.4 L28.6 12.4 Z" fill="#d49b2a"></path></svg>Kydux</a></p><span class="tagline">Un juego para aprender Python</span></div><div class="top-links"><a id="kidux-link" href="https://kidux.org/es/" target="_blank" rel="noopener">Conoce Kidux OS</a><nav class="languages" aria-label="Idioma"><a href="/lessons/a-name-for-a-value/" lang="en" hreflang="en">English</a><a href="/es/lessons/a-name-for-a-value/" lang="es" hreflang="es" aria-current="page">Español</a></nav></div></header>
+<p id="handheld-note" class="handheld-note" role="note" hidden><span>Kydux está pensado para un ordenador con teclado y ratón. En un móvil o una tableta, puede que algunas cosas no funcionen bien.</span><button id="handheld-close" type="button" class="quiet-button">Entendido</button></p>
+<main class="content"><div class="lesson-screen taught lesson-static"><div class="lesson-top"><span id="lesson-number" class="item-number">Cap. 2 · Lección 2</span><a class="quiet-button small" href="/es/lessons/">Todas las lecciones</a></div><div class="lesson-body"><figure id="lesson-teacher" class="lesson-teacher"><img class="portrait large" src="/content/art/portraits/wenna.webp?v=c0349b9179ee" alt="" width="512" height="512"><figcaption>Wenna</figcaption></figure><article class="lesson-page"><h1>Un nombre para un valor</h1><p>Un programa puede guardar un valor y darle un nombre. ¡Pero primero vamos a ver cómo se muestra un valor! Para verlo, usamos <code>print</code>. Es la forma que tiene Python de mostrar un valor, justo debajo del editor donde escribes tu código.</p>
+<p><code>print</code> muestra cualquier valor. Muestra un número, como el 7. Muestra una suma: Python la calcula primero y escribe el resultado. Y muestra una cadena, las palabras entre comillas, que aparece sin las comillas. Cada <code>print</code> escribe su propia línea. ¡Prueba a cambiar los números o la palabra, y vuelve a ejecutarlo!</p>
+<pre><code>print(7)
+print(2 + 3)
+print(&quot;Hola&quot;)</code></pre><p class="lesson-try"><a class="quiet-button" href="/play/">Para probar cómo funciona, empieza tu propia partida</a></p><h2>Una variable</h2>
+<p>Para guardar un valor, le damos un nombre, algo que los programadores llaman una variable. Una variable puede guardar cualquier cosa. Por ejemplo, un número o una cadena.</p>
+<p>Para crear una variable, la definimos. Eso lo hacemos con <code>=</code>: el nombre de la variable a la izquierda y el valor a la derecha, como en <code>edad = 9</code> y <code>nombre = &quot;Marta&quot;</code>.</p>
+<p>Si usamos <code>print</code> con una variable, muestra lo que guarda: el 9 o Marta, no la palabra <code>edad</code> ni <code>nombre</code>. ¡Prueba a cambiar el número y la palabra!</p>
+<pre><code>edad = 9
+nombre = &quot;Marta&quot;
+print(edad)
+print(nombre)</code></pre><p class="lesson-try"><a class="quiet-button" href="/play/">Para probar cómo funciona, empieza tu propia partida</a></p><h2>Puede cambiar</h2>
+<p>¿Por qué se llama variable? Porque lo que guarda puede variar, es decir, cambiar. Si el programa define otra vez la misma variable con otro valor, la variable guarda el nuevo y olvida el anterior.</p>
+<pre><code>edad = 9
+print(edad)
+edad = 10
+print(edad)</code></pre><p class="lesson-try"><a class="quiet-button" href="/play/">Para probar cómo funciona, empieza tu propia partida</a></p><p>El programa imprime primero 9 y después 10. Es la misma variable, pero su valor ha cambiado. ¡Prueba a poner otro número en la tercera línea!</p>
+<h2>El nombre lo eliges tú</h2>
+<p>El nombre de una variable lo elige quien escribe el programa; a Python le da igual cuál sea, solo le importa que se escriba igual cada vez. Un nombre usa letras, números y la línea baja <code>_</code>, sin espacios, y nunca empieza por un número. ¡Un buen nombre dice qué es el valor!</p>
+<p>Ejecuta este código. Luego, cambia el nombre en <strong>una sola</strong> línea por uno tuyo y mira qué responde el juego. El programa solo conoce un valor por el nombre de la variable donde se guardó. Después, cámbialo en <strong>las dos</strong> líneas y vuelve a ejecutarlo: imprime lo mismo que al principio.</p>
+<pre><code>caramelos = 12
+print(caramelos)</code></pre><p class="lesson-try"><a class="quiet-button" href="/play/">Para probar cómo funciona, empieza tu propia partida</a></p><h2>Una variable entre los paréntesis</h2>
+<p>Una variable que guarda un número puede ir en cualquier sitio donde iría un número, ¡también como argumento de un movimiento!</p>
+<pre><code class="language-python">pasos = 2
+wizard.move_left(pasos)
+</code></pre>
+<p>Con estas dos líneas, tu mago camina dos pasos a la izquierda. ¿Para qué sirve? Cuando varios movimientos necesitan el mismo número, el programa dice el número una sola vez. Y si el número debe cambiar algún día, ¡se cambia en un solo lugar! La sala de lectura que tenemos delante es el lugar perfecto para probarlo.</p>
+</article></div><div class="lesson-end"><a id="lesson-play" class="big-button" href="/play/">Para practicarlo jugando, empieza tu propia partida</a></div><nav class="lesson-nav"><a class="quiet-button" rel="prev" href="/es/lessons/the-right-place/">Lección anterior: Cada cosa en su sitio</a><a class="quiet-button" rel="next" href="/es/lessons/each-thing-its-methods/">Lección siguiente: Cada objeto, sus métodos</a></nav></div></main>
+<footer><span>Versión 0.4.1</span><span id="build" class="build">6ec111b9 2026-12-10</span></footer></div>
+  </body>
+</html>

@@ -2,7 +2,7 @@
   "replies": {
     "same_lines": {
       "title": "Menos trabajo",
-      "text": "Las líneas que se repiten igual se escriben una vez, metidas hacia dentro debajo de un `for`, y el número en `range` dice cuántas veces se ejecutan.",
+      "text": "Si metes las líneas que se repiten dentro de un `for`, no tienes que escribirlas varias veces. El número en `range` dice cuántas veces se ejecutan.",
       "code": "for vuelta in range(3):"
     },
     "turns": {

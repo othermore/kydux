@@ -7,7 +7,7 @@
     },
     "as_many": {
       "title": "As many as asked",
-      "text": "The data go between the class's parentheses, one for each argument of `__init__` after `self`. `self` is not given: Python puts it there.",
+      "text": "The data go between the class's parentheses, one for each argument of `__init__` after `self`. `self` does not have to be written when calling the function: Python puts it there.",
       "code": "vesso = Crow(\"Vesso\", \"black\")"
     },
     "in_order": {

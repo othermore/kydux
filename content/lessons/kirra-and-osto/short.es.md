@@ -1,6 +1,6 @@
 # Luz y trampas
 
-En estos pasadizos hay agujeros que se abren en el suelo, cerrados unos pocos ticks y abiertos otros tantos. El agujero sabe cómo está: `hole.open` es `True` mientras está abierto, y `hole.closed` mientras el suelo lo tapa. Un `while` con una espera debajo aguarda en el borde, y cuando el bucle acaba se puede cruzar.
+En estos pasadizos hay agujeros que se abren y se cierran en el suelo. Puedes mirar si un agujero está abierto o cerrado: `hole.open` es `True` mientras está abierto, y `hole.closed` mientras está cerrado. Un `while` con una espera debajo hace que tu {mago|maga} espere en el borde a que el agujero esté cerrado, antes de cruzar.
 
 ```python
 while hole.open:

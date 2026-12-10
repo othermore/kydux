@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://*.googletagmanager.com; worker-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://kidux.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'">
+    <title>A spell that reaches — A Python lesson from Kydux</title>
+    <meta name="description" content="A spell can cross empty space. The spell fendra, cast with the wand, draws a thing to your wizard&#39;s own tile.">
+    <link rel="canonical" href="https://kydux.kidux.org/lessons/fendra/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kydux">
+    <meta property="og:title" content="A spell that reaches — A Python lesson from Kydux">
+    <meta property="og:description" content="A spell can cross empty space. The spell fendra, cast with the wand, draws a thing to your wizard&#39;s own tile.">
+    <meta property="og:url" content="https://kydux.kidux.org/lessons/fendra/">
+    <meta property="og:image" content="https://kydux.kidux.org/about/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The castle of Arvelia on top of its hill by the lake at dusk, with the village at its foot">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/fendra/">
+    <link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/fendra/">
+    <link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/fendra/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"A spell that reaches","description":"A spell can cross empty space. The spell fendra, cast with the wand, draws a thing to your wizard's own tile.","inLanguage":"en","url":"https://kydux.kidux.org/lessons/fendra/","learningResourceType":"lesson","isAccessibleForFree":true,"teaches":"Python","isPartOf":"https://kydux.kidux.org/"}</script>
+    <script type="application/json" id="cookie-words">{"title":"We use cookies to make the game better","accept":"Accept","refuse":"Refuse","why_title":"Why we use cookies","text":"We want to know where players get stuck and which levels take the longest, so that we can make the game better. To do this, we count which stories, lessons and levels are opened, how long a level takes, how many times a program is run, the hints read and the stars earned. We never send the programs you write, your wizard's name or who you are, and we never ask for a name, an address or an account.","detail":"The count is kept by Google Analytics, which saves cookies in the browser. A cookie is a small note the browser keeps so that we can tell that a visit today and one tomorrow come from the same browser. You can play just the same without the cookies, but it will be harder for us to know which levels to make better. If you are a child and need help, ask a grown-up to read this with you and decide; the answer can be changed at any time on the settings page.","sure":"Are you sure you want to refuse them?","accept_them":"Accept the cookies","refuse_sure":"Yes, refuse them","picture_alt":"The castle of Arvelia on top of its hill by the lake at dusk, with the village at its foot"}</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <script type="module" crossorigin src="/assets/welcome-CFF56qLn.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/notice-B3I3iFQg.js">
+    <link rel="stylesheet" crossorigin href="/assets/notice-CkmlWHWW.css">
+  </head>
+  <body>
+    <div id="app"><header class="top"><div class="brand"><p class="brand-name"><a href="/#about" id="home"><svg viewBox="0 0 34 32" width="28" height="28" class="mark" aria-hidden="true"><path d="M6.5 24.5 L14.6 3.2 Q15.6 1.6 16.6 3.4 L21.5 24.5 Z" fill="#2b2533"></path><path d="M7.6 20.6 L20.6 20.6 L21.3 23.6 L6.7 23.6 Z" fill="#d49b2a"></path><ellipse cx="14" cy="25.4" rx="12.5" ry="3.2" fill="#2b2533"></ellipse><path d="M22.4 30 L29.2 15.6" stroke="#a06c38" stroke-width="2.4" stroke-linecap="round"></path><path d="M22.4 30 L24.4 25.8" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"></path><path d="M29.6 9.2 L30.6 12.4 L33.8 13.4 L30.6 14.4 L29.6 17.6 L28.6 14.4 L25.4 13.4 L28.6 12.4 Z" fill="#d49b2a"></path></svg>Kydux</a></p><span class="tagline">A game for learning Python</span></div><div class="top-links"><a id="kidux-link" href="https://kidux.org" target="_blank" rel="noopener">Meet Kidux OS</a><nav class="languages" aria-label="Language"><a href="/lessons/fendra/" lang="en" hreflang="en" aria-current="page">English</a><a href="/es/lessons/fendra/" lang="es" hreflang="es">Español</a></nav></div></header>
+<p id="handheld-note" class="handheld-note" role="note" hidden><span>Kydux is made for a computer, with a keyboard and a mouse. On a phone or a tablet, some things may not work well.</span><button id="handheld-close" type="button" class="quiet-button">Got it</button></p>
+<main class="content"><div class="lesson-screen taught lesson-static"><div class="lesson-top"><span id="lesson-number" class="item-number">Ch. 2 · Lesson 9</span><a class="quiet-button small" href="/lessons/">All the lessons</a></div><div class="lesson-body"><figure id="lesson-teacher" class="lesson-teacher"><img class="portrait large" src="/content/art/portraits/wenna.webp?v=c0349b9179ee" alt="" width="512" height="512"><figcaption>Wenna</figcaption></figure><article class="lesson-page"><h1>A spell that reaches</h1><p>A spell can reach across empty space! The spell <em>fendra</em>, cast with the wand, draws a thing to your wizard&#39;s own cell.</p>
+<p>Because the library&#39;s high shelves are full of books, the spell needs to know exactly which one you want. You must give it the variable your program keeps the thing in, as its second argument: <code>wizard.cast(&quot;fendra&quot;, other_book)</code>.</p>
+<h2>Flying over things</h2>
+<p>The spell reaches up to three cells away in a straight line, in any of the four ways. It flies over shelves and bookcases, but it cannot pass through walls or closed doors.</p>
+<p>It cannot reach past a doorway, either: a thing inside a room is reached from the room&#39;s doorway, or from inside it, but never from in front of the room through its door, even an open one.</p>
+<p>If the thing you name is out of its reach, nothing comes, and your wizard will say so.</p>
+<p>Remember that a spell moves things, but your hands carry them. You must pick the thing up once it has come down to you.</p>
+</article></div><div class="lesson-end"><a id="lesson-play" class="big-button" href="/play/">To practise it by playing, start your own game</a></div><nav class="lesson-nav"><a class="quiet-button" rel="prev" href="/lessons/counting-with-names/">Previous lesson: Counting with variables</a><a class="quiet-button" rel="next" href="/lessons/the-cells/">Next lesson: The cells</a></nav></div></main>
+<footer><span>Version 0.4.1</span><span id="build" class="build">6ec111b9 2026-12-10</span></footer></div>
+  </body>
+</html>

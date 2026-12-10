@@ -2,11 +2,11 @@
   "replies": {
     "dark_only": {
       "title": "Only in the dark",
-      "text": "*kirra* lights the dark room your wizard is in. Where there is light already it does nothing, so it is cast once, on coming into the dark."
+      "text": "*kirra* lights the dark room your wizard is in. If there is light already it does nothing, so it is cast once, on coming into the dark."
     },
     "light_first": {
       "title": "Light first",
-      "text": "In the dark nothing can be found. Light the room first, and look for the thing after.",
+      "text": "If it is dark, you see nothing. Light the room first, and look for the thing after.",
       "code": "wizard.cast(\"kirra\")"
     },
     "no_spell_needed": {

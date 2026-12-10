@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://*.googletagmanager.com; worker-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://kidux.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'">
+    <title>Lists — A Python lesson from Kydux</title>
+    <meta name="description" content="Lists serve to keep several values in order. They are written between square brackets and with commas. len tells how many elements the list has.">
+    <link rel="canonical" href="https://kydux.kidux.org/lessons/lists/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kydux">
+    <meta property="og:title" content="Lists — A Python lesson from Kydux">
+    <meta property="og:description" content="Lists serve to keep several values in order. They are written between square brackets and with commas. len tells how many elements the list has.">
+    <meta property="og:url" content="https://kydux.kidux.org/lessons/lists/">
+    <meta property="og:image" content="https://kydux.kidux.org/about/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The castle of Arvelia on top of its hill by the lake at dusk, with the village at its foot">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/lists/">
+    <link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/lists/">
+    <link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/lists/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lists","description":"Lists serve to keep several values in order. They are written between square brackets and with commas. len tells how many elements the list has.","inLanguage":"en","url":"https://kydux.kidux.org/lessons/lists/","learningResourceType":"lesson","isAccessibleForFree":true,"teaches":"Python","isPartOf":"https://kydux.kidux.org/"}</script>
+    <script type="application/json" id="cookie-words">{"title":"We use cookies to make the game better","accept":"Accept","refuse":"Refuse","why_title":"Why we use cookies","text":"We want to know where players get stuck and which levels take the longest, so that we can make the game better. To do this, we count which stories, lessons and levels are opened, how long a level takes, how many times a program is run, the hints read and the stars earned. We never send the programs you write, your wizard's name or who you are, and we never ask for a name, an address or an account.","detail":"The count is kept by Google Analytics, which saves cookies in the browser. A cookie is a small note the browser keeps so that we can tell that a visit today and one tomorrow come from the same browser. You can play just the same without the cookies, but it will be harder for us to know which levels to make better. If you are a child and need help, ask a grown-up to read this with you and decide; the answer can be changed at any time on the settings page.","sure":"Are you sure you want to refuse them?","accept_them":"Accept the cookies","refuse_sure":"Yes, refuse them","picture_alt":"The castle of Arvelia on top of its hill by the lake at dusk, with the village at its foot"}</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <script type="module" crossorigin src="/assets/welcome-CFF56qLn.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/notice-B3I3iFQg.js">
+    <link rel="stylesheet" crossorigin href="/assets/notice-CkmlWHWW.css">
+  </head>
+  <body>
+    <div id="app"><header class="top"><div class="brand"><p class="brand-name"><a href="/#about" id="home"><svg viewBox="0 0 34 32" width="28" height="28" class="mark" aria-hidden="true"><path d="M6.5 24.5 L14.6 3.2 Q15.6 1.6 16.6 3.4 L21.5 24.5 Z" fill="#2b2533"></path><path d="M7.6 20.6 L20.6 20.6 L21.3 23.6 L6.7 23.6 Z" fill="#d49b2a"></path><ellipse cx="14" cy="25.4" rx="12.5" ry="3.2" fill="#2b2533"></ellipse><path d="M22.4 30 L29.2 15.6" stroke="#a06c38" stroke-width="2.4" stroke-linecap="round"></path><path d="M22.4 30 L24.4 25.8" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"></path><path d="M29.6 9.2 L30.6 12.4 L33.8 13.4 L30.6 14.4 L29.6 17.6 L28.6 14.4 L25.4 13.4 L28.6 12.4 Z" fill="#d49b2a"></path></svg>Kydux</a></p><span class="tagline">A game for learning Python</span></div><div class="top-links"><a id="kidux-link" href="https://kidux.org" target="_blank" rel="noopener">Meet Kidux OS</a><nav class="languages" aria-label="Language"><a href="/lessons/lists/" lang="en" hreflang="en" aria-current="page">English</a><a href="/es/lessons/lists/" lang="es" hreflang="es">Español</a></nav></div></header>
+<p id="handheld-note" class="handheld-note" role="note" hidden><span>Kydux is made for a computer, with a keyboard and a mouse. On a phone or a tablet, some things may not work well.</span><button id="handheld-close" type="button" class="quiet-button">Got it</button></p>
+<main class="content"><div class="lesson-screen taught lesson-static"><div class="lesson-top"><span id="lesson-number" class="item-number">Ch. 4 · Lesson 2</span><a class="quiet-button small" href="/lessons/">All the lessons</a></div><div class="lesson-body"><figure id="lesson-teacher" class="lesson-teacher"><img class="portrait large" src="/content/art/portraits/nuri.webp?v=c0349b9179ee" alt="" width="512" height="512"><figcaption>Nuri</figcaption></figure><article class="lesson-page"><h1>Lists</h1><p>We have to check all the brooms, but how many are there? And how do we find them? There&#39;s a way to find all the things of the same kind. I&#39;ll show you.</p>
+<p>Sometimes we want a variable to keep several values at once, all in order. We put them inside square brackets and separate them with commas, like this: <code>names = [&quot;Teku&quot;, &quot;Nuri&quot;, &quot;Bimo&quot;]</code>. If you tell the computer to <code>print(names)</code>, it shows the whole group!</p>
+<p>Programmers call this a list.</p>
+<h2>Find them all</h2>
+<p>How do we know how many values a list has? <code>len(names)</code> says the number.</p>
+<p>Just like <code>find_nearest</code> gave us one thing, <code>wizard.find_all(&quot;broom&quot;)</code> gives us the list of every broom you can find from where you stand, nearest first. Remember that by the wall you&#39;ll find the hanging ones, and in the straw the ones lying on the floor! Each value in that list is a broom object, with its own attributes like <code>position</code>.</p>
+<pre><code>names = [&quot;Teku&quot;, &quot;Nuri&quot;, &quot;Bimo&quot;]
+print(names)
+print(len(names))</code></pre><p class="lesson-try"><a class="quiet-button" href="/play/">To try how it works, start your own game</a></p><h2>Just one of them</h2>
+<p>And what if we just want one of the values of the list? Each value in a list is an element.</p>
+<p>We can get an element of the list by its place, which programmers call an index. <code>names[0]</code> is the first one, since a list counts from 0, just like the cells of the grid. The third one would be <code>names[2]</code>!</p>
+<p>Using an index the list doesn&#39;t have, like <code>names[3]</code> in a list of three, is an error, and the game will tell you: &quot;The list doesn&#39;t have that many: it has 3, and you wanted number 4.&quot;</p>
+<pre><code>names = [&quot;Teku&quot;, &quot;Nuri&quot;, &quot;Bimo&quot;]
+print(names[0])
+print(names[2])</code></pre><p class="lesson-try"><a class="quiet-button" href="/play/">To try how it works, start your own game</a></p></article></div><div class="lesson-end"><a id="lesson-play" class="big-button" href="/play/">To practise it by playing, start your own game</a></div><nav class="lesson-nav"><a class="quiet-button" rel="prev" href="/lessons/the-broom/">Previous lesson: The broom and its knot</a><a class="quiet-button" rel="next" href="/lessons/for-each/">Next lesson: For each one</a></nav></div></main>
+<footer><span>Version 0.4.1</span><span id="build" class="build">6ec111b9 2026-12-10</span></footer></div>
+  </body>
+</html>

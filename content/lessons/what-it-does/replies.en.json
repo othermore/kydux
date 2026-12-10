@@ -16,16 +16,16 @@
     },
     "pieces_positions": {
       "title": "The exact position",
-      "text": "The pieces of thread lie in different cells each time, and each piece knows its own: its `position.x` and its `position.y` are the two numbers to give `go_to`.",
+      "text": "The pieces of thread lie in different cells each time. Look at each piece's position with its `position.x` and its `position.y`, and so you can give those numbers to the method `go_to`.",
       "code": "print(piece.position.x, piece.position.y)"
     },
     "seen_from_the_room": {
       "title": "From inside",
-      "text": "The pieces are found only once your familiar is in the room: ask `find_all` for the list after the `go_to` that takes it in."
+      "text": "The pieces of thread are found only once your familiar is in the room. Ask `find_all` for the list after taking the familiar into the room."
     },
     "bring_back": {
       "title": "Bring them back",
-      "text": "Your familiar picks up a piece with `pick_up()`, standing on its cell; and what it carries reaches you when *minka* calls it back to your side."
+      "text": "Your familiar picks up a piece of thread with `pick_up()`, standing on the cell where the thread is. When the familiar comes back to your side, your wizard will have all the things it has picked up."
     }
   }
 }

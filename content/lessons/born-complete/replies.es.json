@@ -7,7 +7,7 @@
     },
     "as_many": {
       "title": "Tantos como pide",
-      "text": "Los datos van entre los paréntesis de la clase, uno por cada argumento de `__init__` después de `self`. `self` no se da: Python lo pone ahí.",
+      "text": "Los datos van entre los paréntesis de la clase, uno por cada argumento de `__init__` después de `self`. `self` no hay que escribirlo al llamar a la función: Python lo pone ahí.",
       "code": "vesso = Crow(\"Vesso\", \"black\")"
     },
     "in_order": {

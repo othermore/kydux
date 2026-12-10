@@ -2,11 +2,11 @@
   "replies": {
     "dark_only": {
       "title": "Solo en la oscuridad",
-      "text": "*kirra* ilumina la habitación oscura en la que está tu {mago|maga}. Donde ya hay luz no hace nada, así que se lanza una sola vez, al entrar en la oscuridad."
+      "text": "*kirra* ilumina la habitación oscura en la que está tu {mago|maga}. Si ya hay luz no hace nada, así que se lanza una sola vez, al entrar en la oscuridad."
     },
     "light_first": {
       "title": "Ilumina primero",
-      "text": "En la oscuridad no se puede encontrar nada. Ilumina primero la habitación y busca la cosa después.",
+      "text": "Si está oscuro, no ves nada. Ilumina primero la habitación y busca la cosa después.",
       "code": "wizard.cast(\"kirra\")"
     },
     "no_spell_needed": {

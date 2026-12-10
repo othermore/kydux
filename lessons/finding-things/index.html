@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://*.googletagmanager.com; worker-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://kidux.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'">
+    <title>Finding things — A Python lesson from Kydux</title>
+    <meta name="description" content="Some methods give you something back, a value. wizard.find_nearest(&quot;book&quot;) gives back the nearest book, and we keep it in a variable with the name you choose.">
+    <link rel="canonical" href="https://kydux.kidux.org/lessons/finding-things/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kydux">
+    <meta property="og:title" content="Finding things — A Python lesson from Kydux">
+    <meta property="og:description" content="Some methods give you something back, a value. wizard.find_nearest(&quot;book&quot;) gives back the nearest book, and we keep it in a variable with the name you choose.">
+    <meta property="og:url" content="https://kydux.kidux.org/lessons/finding-things/">
+    <meta property="og:image" content="https://kydux.kidux.org/about/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The castle of Arvelia on top of its hill by the lake at dusk, with the village at its foot">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/finding-things/">
+    <link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/finding-things/">
+    <link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/finding-things/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Finding things","description":"Some methods give you something back, a value. wizard.find_nearest(\"book\") gives back the nearest book, and we keep it in a variable with the name you choose.","inLanguage":"en","url":"https://kydux.kidux.org/lessons/finding-things/","learningResourceType":"lesson","isAccessibleForFree":true,"teaches":"Python","isPartOf":"https://kydux.kidux.org/"}</script>
+    <script type="application/json" id="cookie-words">{"title":"We use cookies to make the game better","accept":"Accept","refuse":"Refuse","why_title":"Why we use cookies","text":"We want to know where players get stuck and which levels take the longest, so that we can make the game better. To do this, we count which stories, lessons and levels are opened, how long a level takes, how many times a program is run, the hints read and the stars earned. We never send the programs you write, your wizard's name or who you are, and we never ask for a name, an address or an account.","detail":"The count is kept by Google Analytics, which saves cookies in the browser. A cookie is a small note the browser keeps so that we can tell that a visit today and one tomorrow come from the same browser. You can play just the same without the cookies, but it will be harder for us to know which levels to make better. If you are a child and need help, ask a grown-up to read this with you and decide; the answer can be changed at any time on the settings page.","sure":"Are you sure you want to refuse them?","accept_them":"Accept the cookies","refuse_sure":"Yes, refuse them","picture_alt":"The castle of Arvelia on top of its hill by the lake at dusk, with the village at its foot"}</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <script type="module" crossorigin src="/assets/welcome-CFF56qLn.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/notice-B3I3iFQg.js">
+    <link rel="stylesheet" crossorigin href="/assets/notice-CkmlWHWW.css">
+  </head>
+  <body>
+    <div id="app"><header class="top"><div class="brand"><p class="brand-name"><a href="/#about" id="home"><svg viewBox="0 0 34 32" width="28" height="28" class="mark" aria-hidden="true"><path d="M6.5 24.5 L14.6 3.2 Q15.6 1.6 16.6 3.4 L21.5 24.5 Z" fill="#2b2533"></path><path d="M7.6 20.6 L20.6 20.6 L21.3 23.6 L6.7 23.6 Z" fill="#d49b2a"></path><ellipse cx="14" cy="25.4" rx="12.5" ry="3.2" fill="#2b2533"></ellipse><path d="M22.4 30 L29.2 15.6" stroke="#a06c38" stroke-width="2.4" stroke-linecap="round"></path><path d="M22.4 30 L24.4 25.8" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"></path><path d="M29.6 9.2 L30.6 12.4 L33.8 13.4 L30.6 14.4 L29.6 17.6 L28.6 14.4 L25.4 13.4 L28.6 12.4 Z" fill="#d49b2a"></path></svg>Kydux</a></p><span class="tagline">A game for learning Python</span></div><div class="top-links"><a id="kidux-link" href="https://kidux.org" target="_blank" rel="noopener">Meet Kidux OS</a><nav class="languages" aria-label="Language"><a href="/lessons/finding-things/" lang="en" hreflang="en" aria-current="page">English</a><a href="/es/lessons/finding-things/" lang="es" hreflang="es">Español</a></nav></div></header>
+<p id="handheld-note" class="handheld-note" role="note" hidden><span>Kydux is made for a computer, with a keyboard and a mouse. On a phone or a tablet, some things may not work well.</span><button id="handheld-close" type="button" class="quiet-button">Got it</button></p>
+<main class="content"><div class="lesson-screen taught lesson-static"><div class="lesson-top"><span id="lesson-number" class="item-number">Ch. 2 · Lesson 4</span><a class="quiet-button small" href="/lessons/">All the lessons</a></div><div class="lesson-body"><figure id="lesson-teacher" class="lesson-teacher"><img class="portrait large" src="/content/art/portraits/wenna.webp?v=c0349b9179ee" alt="" width="512" height="512"><figcaption>Wenna</figcaption></figure><article class="lesson-page"><h1>Finding things</h1><p>Some methods do something in the world, like moving or picking things up. Others give something back to you, a value!</p>
+<p>For example, <code>wizard.find_nearest(&quot;book&quot;)</code> gives you the nearest book, even if it lies far away.</p>
+<h2>Not kept, it is lost</h2>
+<p>A line that is only <code>wizard.find_nearest(&quot;book&quot;)</code> finds the book and forgets it at once: the program has not kept it in any variable, and on the next line it can no longer use it.</p>
+<p>To keep it, we put a variable and <code>=</code> in front: <code>treasure = wizard.find_nearest(&quot;book&quot;)</code>. You can give it any name you like. I, for one, call it <code>treasure</code> because, to a librarian, every book is a treasure!</p>
+<h2>The game&#39;s word and the variable</h2>
+<p>In that line, one word is the game&#39;s and the other is not. <code>&quot;book&quot;</code>, in quotes, is the game&#39;s word: it says what kind of thing to look for, and must be written exactly so, with its quotes.</p>
+<p>But <code>treasure</code> is the variable, and its name is chosen by whoever writes the program: <code>dusty_one</code> or <code>my_find</code> would do just as well. From that line on, the book is in that variable and we can use it in other places.</p>
+<h2>The methods of what you find</h2>
+<p>When we use <code>find_nearest</code> and keep what it finds in a variable, what was found is an object, and like the door it has methods of its own. For example, <code>treasure.reveal()</code> makes it glow, so that it is seen wherever it lies.</p>
+<p>The variable goes before the dot, exactly as <code>door</code> does in <code>door.open()</code>. That is why we cannot write <code>wizard.reveal(treasure)</code>: <code>reveal</code> is the thing&#39;s method, not your wizard&#39;s.</p>
+<h2>Try it</h2>
+<p>The nearest book is this one on the floor. Run the code to see how the program prints <code>&lt;book at 3, 15&gt;</code>. This is the game&#39;s way of writing a thing: its kind and the cell where it lies (you will learn to read those two numbers later).</p>
+<p>Now, change the variable&#39;s name in both lines to one of your own and run it again. It finds the same book!</p>
+<pre><code>treasure = wizard.find_nearest(&quot;book&quot;)
+print(treasure)</code></pre><p class="lesson-try"><a class="quiet-button" href="/play/">To try how it works, start your own game</a></p></article></div><div class="lesson-end"><a id="lesson-play" class="big-button" href="/play/">To practise it by playing, start your own game</a></div><nav class="lesson-nav"><a class="quiet-button" rel="prev" href="/lessons/each-thing-its-methods/">Previous lesson: Each thing its methods</a><a class="quiet-button" rel="next" href="/lessons/giving-things/">Next lesson: Giving things</a></nav></div></main>
+<footer><span>Version 0.4.1</span><span id="build" class="build">6ec111b9 2026-12-10</span></footer></div>
+  </body>
+</html>

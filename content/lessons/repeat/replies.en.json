@@ -2,7 +2,7 @@
   "replies": {
     "same_lines": {
       "title": "Less work",
-      "text": "Lines that are repeated just the same are written once, moved in under a `for`, and the number in `range` says how many times they run.",
+      "text": "If you put the lines that are repeated inside a `for`, you do not have to write them several times. The number in `range` says how many times they run.",
       "code": "for turn in range(3):"
     },
     "turns": {

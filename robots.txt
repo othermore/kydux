@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /content/levels/
 Sitemap: https://kydux.kidux.org/sitemap.xml

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://*.googletagmanager.com; worker-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://kidux.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'">
+    <title>Si — Lección de Python de Kydux</title>
+    <meta name="description" content="Un programa puede hacer algo solo a veces, con una condición: if, una expresión y dos puntos.">
+    <link rel="canonical" href="https://kydux.kidux.org/es/lessons/if/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kydux">
+    <meta property="og:title" content="Si — Lección de Python de Kydux">
+    <meta property="og:description" content="Un programa puede hacer algo solo a veces, con una condición: if, una expresión y dos puntos.">
+    <meta property="og:url" content="https://kydux.kidux.org/es/lessons/if/">
+    <meta property="og:image" content="https://kydux.kidux.org/about/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El castillo de Arvelia, en lo alto de su colina junto al lago, al anochecer, con el pueblo a sus pies">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/if/">
+    <link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/if/">
+    <link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/if/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Si","description":"Un programa puede hacer algo solo a veces, con una condición: if, una expresión y dos puntos.","inLanguage":"es","url":"https://kydux.kidux.org/es/lessons/if/","learningResourceType":"lesson","isAccessibleForFree":true,"teaches":"Python","isPartOf":"https://kydux.kidux.org/es/"}</script>
+    <script type="application/json" id="cookie-words">{"title":"Usamos cookies para mejorar el juego","accept":"Aceptar","refuse":"Rechazar","why_title":"Por qué usamos cookies","text":"Queremos saber dónde se atasca quien juega y qué niveles llevan más tiempo, para poder mejorar el juego. Para ello contamos qué historias, lecciones y niveles se abren, cuánto se tarda en un nivel, cuántas veces se ejecuta un programa, las pistas leídas y las estrellas ganadas. Nunca enviamos los programas que escribes, el nombre de tu personaje ni quién eres, y nunca pedimos un nombre, una dirección ni una cuenta.","detail":"El recuento lo lleva Google Analytics, que guarda cookies en el navegador. Una cookie es una pequeña nota que el navegador se queda para que podamos saber que una visita de hoy y una de mañana llegan del mismo navegador. Sin las cookies se puede jugar igual, pero nos será más difícil saber qué niveles hay que mejorar. Si eres menor y necesitas ayuda, pide a un adulto que lea esto contigo y decida; la respuesta se puede cambiar en cualquier momento en la página de ajustes.","sure":"¿Seguro que quieres rechazarlas?","accept_them":"Aceptar las cookies","refuse_sure":"Sí, rechazarlas","picture_alt":"El castillo de Arvelia, en lo alto de su colina junto al lago, al anochecer, con el pueblo a sus pies"}</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <script type="module" crossorigin src="/assets/welcome-CFF56qLn.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/notice-B3I3iFQg.js">
+    <link rel="stylesheet" crossorigin href="/assets/notice-CkmlWHWW.css">
+  </head>
+  <body>
+    <div id="app"><header class="top"><div class="brand"><p class="brand-name"><a href="/es/#about" id="home"><svg viewBox="0 0 34 32" width="28" height="28" class="mark" aria-hidden="true"><path d="M6.5 24.5 L14.6 3.2 Q15.6 1.6 16.6 3.4 L21.5 24.5 Z" fill="#2b2533"></path><path d="M7.6 20.6 L20.6 20.6 L21.3 23.6 L6.7 23.6 Z" fill="#d49b2a"></path><ellipse cx="14" cy="25.4" rx="12.5" ry="3.2" fill="#2b2533"></ellipse><path d="M22.4 30 L29.2 15.6" stroke="#a06c38" stroke-width="2.4" stroke-linecap="round"></path><path d="M22.4 30 L24.4 25.8" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"></path><path d="M29.6 9.2 L30.6 12.4 L33.8 13.4 L30.6 14.4 L29.6 17.6 L28.6 14.4 L25.4 13.4 L28.6 12.4 Z" fill="#d49b2a"></path></svg>Kydux</a></p><span class="tagline">Un juego para aprender Python</span></div><div class="top-links"><a id="kidux-link" href="https://kidux.org/es/" target="_blank" rel="noopener">Conoce Kidux OS</a><nav class="languages" aria-label="Idioma"><a href="/lessons/if/" lang="en" hreflang="en">English</a><a href="/es/lessons/if/" lang="es" hreflang="es" aria-current="page">Español</a></nav></div></header>
+<p id="handheld-note" class="handheld-note" role="note" hidden><span>Kydux está pensado para un ordenador con teclado y ratón. En un móvil o una tableta, puede que algunas cosas no funcionen bien.</span><button id="handheld-close" type="button" class="quiet-button">Entendido</button></p>
+<main class="content"><div class="lesson-screen taught lesson-static"><div class="lesson-top"><span id="lesson-number" class="item-number">Cap. 3 · Lección 5</span><a class="quiet-button small" href="/es/lessons/">Todas las lecciones</a></div><div class="lesson-body"><figure id="lesson-teacher" class="lesson-teacher"><img class="portrait large" src="/content/art/portraits/nuri.webp?v=c0349b9179ee" alt="" width="512" height="512"><figcaption>Nuri</figcaption></figure><article class="lesson-page"><h1>Si</h1><p>Saber la respuesta a una expresión está muy bien, ¡pero hacer algo solo cuando la respuesta es sí es aún mejor! Los programadores llaman a esto una condición. La escribimos con la palabra <code>if</code>.</p>
+<p>Escribimos <code>if</code>, luego nuestra expresión, y al final dos puntos. Debajo, metemos nuestras líneas hacia dentro dejando cuatro espacios. El ordenador solo ejecutará estas líneas con espacios si la respuesta es <code>True</code>.</p>
+<h2>Una condición</h2>
+<p>La primera línea es la condición. La línea de debajo, metida hacia dentro con cuatro espacios, solo se ejecuta cuando la condición es <code>True</code>. La última línea no está metida hacia dentro, así que se ejecuta siempre, e imprime la palabra y la casilla de tu mago. Al darle a <code>print</code> dos valores, separados por una coma, escribe ambos con un espacio entre ellos.</p>
+<p>Dask mira hacia arriba ahora mismo, así que este programa imprime ambas líneas. Cambia <code>&quot;up&quot;</code> por <code>&quot;down&quot;</code> y ejecútalo de nuevo, y solo se imprimirá la casilla, porque la condición ya no es <code>True</code>.</p>
+<pre><code>if dask.facing == &quot;up&quot;:
+    print(&quot;Mirando hacia arriba&quot;)
+print(&quot;Posición:&quot;, wizard.position)</code></pre><p class="lesson-try"><a class="quiet-button" href="/play/">Para probar cómo funciona, empieza tu propia partida</a></p><h2>Meter líneas hacia dentro</h2>
+<p>Los cuatro espacios antes de una línea son la forma que tiene Python de saber que la línea está dentro del <code>if</code>.</p>
+<p>La tecla Tab pone cuatro espacios a la vez para meter una línea hacia dentro, y que así no tengas que escribir los cuatro espacios tú. Es una tecla a la izquierda del teclado, encima de la tecla de bloqueo de mayúsculas. A veces tiene dibujadas una o dos flechas hacia los lados.</p>
+<p>Una vez que estás escribiendo dentro del <code>if</code>, cada vez que pulsas Intro se añaden los espacios solos, para seguir dentro.</p>
+<p>La tecla de borrar, que está encima del Intro y suele tener una flecha hacia la izquierda, borra los cuatro espacios, para volver a escribir fuera del <code>if</code>.</p>
+<p>Puedes probarlo tú mismo. Prueba a poner el cursor al principio de la última línea y pulsar Tab. Verás que la línea se mueve dentro del <code>if</code>, y si lo ejecutas ya no se imprimirá. Si borras los espacios y vuelves a ejecutar, la línea sí se imprimirá.</p>
+<pre><code>if dask.facing == &quot;down&quot;:
+    print(&quot;Dask mira hacia abajo&quot;)
+print(&quot;Esta línea está fuera del if&quot;)</code></pre><p class="lesson-try"><a class="quiet-button" href="/play/">Para probar cómo funciona, empieza tu propia partida</a></p></article></div><div class="lesson-end"><a id="lesson-play" class="big-button" href="/play/">Para practicarlo jugando, empieza tu propia partida</a></div><nav class="lesson-nav"><a class="quiet-button" rel="prev" href="/es/lessons/true-or-false/">Lección anterior: Verdadero o falso</a><a class="quiet-button" rel="next" href="/es/lessons/else/">Lección siguiente: Si no</a></nav></div></main>
+<footer><span>Versión 0.4.1</span><span id="build" class="build">6ec111b9 2026-12-10</span></footer></div>
+  </body>
+</html>

@@ -43,7 +43,6 @@
   "things": {},
   "nudged": [
     {
-      "about": "Round the top arch, whose opening lies between the two columns (D149).",
       "cells": [
         [
           8,
@@ -70,7 +69,6 @@
       "by": -0.2
     },
     {
-      "about": "Round the arch below the crossing.",
       "cells": [
         [
           8,
@@ -97,7 +95,6 @@
       "by": -0.2
     },
     {
-      "about": "Round the arch at the foot of the wide corridor.",
       "cells": [
         [
           14,
@@ -134,6 +131,5 @@
       "to": 13.8,
       "most": 0.6
     }
-  ],
-  "source": "SOURCE.md"
+  ]
 }

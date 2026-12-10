@@ -1,6 +1,6 @@
 # If
 
-A program can decide: `if`, an expression and a colon. The lines under it, moved in four spaces, run only when the expression is `True`. The first line that is not moved in runs always.
+A program can do something only at times, with a condition: `if`, an expression and a colon. The lines under it, moved in four spaces, run only when what comes after the `if` is `True`. After the `if`, the program goes on with the first line that is not moved in.
 
 ```python try
 if dask.facing == "up":

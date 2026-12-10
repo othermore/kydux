@@ -2,7 +2,7 @@
   "replies": {
     "look_first": {
       "title": "Mira primero",
-      "text": "La propia escoba lo sabe: su atributo `knotted` es `True` solo mientras el nudo está puesto. Un `if` dentro del bucle le pregunta, y `untie` va debajo de ese `if`, metido ocho espacios.",
+      "text": "Puedes mirar si una escoba tiene el nudo puesto: su atributo `knotted` es `True` solo si el nudo está puesto. Un `if` dentro del bucle puede comprobarlo, y así puedes usar `untie` solo si tiene nudo, poniéndolo debajo de ese `if`, metido ocho espacios.",
       "code": "if escoba.knotted:"
     }
   }

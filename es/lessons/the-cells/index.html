@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://*.googletagmanager.com; worker-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://kidux.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'">
+    <title>Las casillas — Lección de Python de Kydux</title>
+    <meta name="description" content="El mapa que te dio Nuri es el mapa del niño travieso, y se abre lanzando el hechizo orvim.">
+    <link rel="canonical" href="https://kydux.kidux.org/es/lessons/the-cells/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kydux">
+    <meta property="og:title" content="Las casillas — Lección de Python de Kydux">
+    <meta property="og:description" content="El mapa que te dio Nuri es el mapa del niño travieso, y se abre lanzando el hechizo orvim.">
+    <meta property="og:url" content="https://kydux.kidux.org/es/lessons/the-cells/">
+    <meta property="og:image" content="https://kydux.kidux.org/about/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El castillo de Arvelia, en lo alto de su colina junto al lago, al anochecer, con el pueblo a sus pies">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-cells/">
+    <link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-cells/">
+    <link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-cells/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Las casillas","description":"El mapa que te dio Nuri es el mapa del niño travieso, y se abre lanzando el hechizo orvim.","inLanguage":"es","url":"https://kydux.kidux.org/es/lessons/the-cells/","learningResourceType":"lesson","isAccessibleForFree":true,"teaches":"Python","isPartOf":"https://kydux.kidux.org/es/"}</script>
+    <script type="application/json" id="cookie-words">{"title":"Usamos cookies para mejorar el juego","accept":"Aceptar","refuse":"Rechazar","why_title":"Por qué usamos cookies","text":"Queremos saber dónde se atasca quien juega y qué niveles llevan más tiempo, para poder mejorar el juego. Para ello contamos qué historias, lecciones y niveles se abren, cuánto se tarda en un nivel, cuántas veces se ejecuta un programa, las pistas leídas y las estrellas ganadas. Nunca enviamos los programas que escribes, el nombre de tu personaje ni quién eres, y nunca pedimos un nombre, una dirección ni una cuenta.","detail":"El recuento lo lleva Google Analytics, que guarda cookies en el navegador. Una cookie es una pequeña nota que el navegador se queda para que podamos saber que una visita de hoy y una de mañana llegan del mismo navegador. Sin las cookies se puede jugar igual, pero nos será más difícil saber qué niveles hay que mejorar. Si eres menor y necesitas ayuda, pide a un adulto que lea esto contigo y decida; la respuesta se puede cambiar en cualquier momento en la página de ajustes.","sure":"¿Seguro que quieres rechazarlas?","accept_them":"Aceptar las cookies","refuse_sure":"Sí, rechazarlas","picture_alt":"El castillo de Arvelia, en lo alto de su colina junto al lago, al anochecer, con el pueblo a sus pies"}</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <script type="module" crossorigin src="/assets/welcome-CFF56qLn.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/notice-B3I3iFQg.js">
+    <link rel="stylesheet" crossorigin href="/assets/notice-CkmlWHWW.css">
+  </head>
+  <body>
+    <div id="app"><header class="top"><div class="brand"><p class="brand-name"><a href="/es/#about" id="home"><svg viewBox="0 0 34 32" width="28" height="28" class="mark" aria-hidden="true"><path d="M6.5 24.5 L14.6 3.2 Q15.6 1.6 16.6 3.4 L21.5 24.5 Z" fill="#2b2533"></path><path d="M7.6 20.6 L20.6 20.6 L21.3 23.6 L6.7 23.6 Z" fill="#d49b2a"></path><ellipse cx="14" cy="25.4" rx="12.5" ry="3.2" fill="#2b2533"></ellipse><path d="M22.4 30 L29.2 15.6" stroke="#a06c38" stroke-width="2.4" stroke-linecap="round"></path><path d="M22.4 30 L24.4 25.8" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"></path><path d="M29.6 9.2 L30.6 12.4 L33.8 13.4 L30.6 14.4 L29.6 17.6 L28.6 14.4 L25.4 13.4 L28.6 12.4 Z" fill="#d49b2a"></path></svg>Kydux</a></p><span class="tagline">Un juego para aprender Python</span></div><div class="top-links"><a id="kidux-link" href="https://kidux.org/es/" target="_blank" rel="noopener">Conoce Kidux OS</a><nav class="languages" aria-label="Idioma"><a href="/lessons/the-cells/" lang="en" hreflang="en">English</a><a href="/es/lessons/the-cells/" lang="es" hreflang="es" aria-current="page">Español</a></nav></div></header>
+<p id="handheld-note" class="handheld-note" role="note" hidden><span>Kydux está pensado para un ordenador con teclado y ratón. En un móvil o una tableta, puede que algunas cosas no funcionen bien.</span><button id="handheld-close" type="button" class="quiet-button">Entendido</button></p>
+<main class="content"><div class="lesson-screen taught lesson-static"><div class="lesson-top"><span id="lesson-number" class="item-number">Cap. 3 · Lección 1</span><a class="quiet-button small" href="/es/lessons/">Todas las lecciones</a></div><div class="lesson-body"><figure id="lesson-teacher" class="lesson-teacher"><img class="portrait large" src="/content/art/portraits/nuri.webp?v=c0349b9179ee" alt="" width="512" height="512"><figcaption>Nuri</figcaption></figure><article class="lesson-page"><h1>Las casillas</h1><p>Este mapa que te he dado es el mapa del niño travieso. Es un plano de todo el castillo, y siempre nos muestra lo que necesitamos ver en ese momento, si decimos el hechizo correcto.</p>
+<p>Funciona con un sistema de coordenadas: cada casilla del plano se nombra con dos números. El primero es la x y el segundo la y, y se escriben (x, y). La x cuenta desde la izquierda hacia la derecha, y la y desde arriba hacia abajo. Y, muy importante: empiezan en el 0.</p>
+<p>Así que la casilla de arriba a la izquierda siempre será la (0, 0). La que está justo a su derecha es la (1, 0) y la que está justo debajo es la (0, 1).</p>
+<h2>Contar los pasos</h2>
+<p>Lo importante es que esos números nos dicen cuántos pasos hay entre dos casillas. Por ejemplo, entre la (0, 0) y la (2, 0) hay dos pasos. Un paso a la derecha suma uno a la x. Un paso hacia abajo suma uno a la y. Si damos un paso a la izquierda restamos uno a la x, y si damos un paso hacia arriba restamos uno a la y.</p>
+<p>Así que para ir desde la casilla (5, 12) hasta la (9, 9), tu mago tiene que caminar cuatro pasos a la derecha y tres arriba. Solo tienes que contar cuántos pasos hay de un número a otro.</p>
+<h2>La palabra del mapa</h2>
+<p>El mapa solo funciona con la palabra que está escrita en su esquina, <em>orvim</em>.</p>
+<p>Si la lanzas con la varita, se abrirá el plano de este pasillo, con nuestras tres figuras en él, y se mantendrá abierto hasta que lo cierres.</p>
+</article></div><div class="lesson-end"><a id="lesson-play" class="big-button" href="/play/">Para practicarlo jugando, empieza tu propia partida</a></div><nav class="lesson-nav"><a class="quiet-button" rel="prev" href="/es/lessons/fendra/">Lección anterior: Un hechizo que alcanza</a><a class="quiet-button" rel="next" href="/es/lessons/where-i-am/">Lección siguiente: Dónde estoy</a></nav></div></main>
+<footer><span>Versión 0.4.1</span><span id="build" class="build">6ec111b9 2026-12-10</span></footer></div>
+  </body>
+</html>

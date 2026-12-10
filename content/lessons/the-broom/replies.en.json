@@ -2,7 +2,7 @@
   "replies": {
     "where": {
       "title": "From another place",
-      "text": "`find_nearest` gives the broom nearest to where your wizard stands when the program asks. And a knot only comes off with your wizard standing on that broom."
+      "text": "`find_nearest` gives back the broom nearest to where your wizard is. And to take a knot off, the wizard has to go first to where that broom is."
     }
   }
 }

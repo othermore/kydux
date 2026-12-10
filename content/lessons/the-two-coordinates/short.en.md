@@ -1,6 +1,6 @@
 # The two coordinates
 
-The spell *kirra*, cast with `wizard.cast("kirra")`, lights the dark room you are in, so that what lies there can be found. Also, a position keeps two numbers, its attributes `x` and `y`, and the steps from one cell to another are the difference of those numbers.
+The spell *kirra*, cast with `wizard.cast("kirra")`, lights the dark room you are in, so that what lies there can be found. Also, the position has two numbers, its attributes `x` and `y`. The steps from one cell to another are computed by subtracting those numbers.
 
 ```python try
 my_cell = wizard.position

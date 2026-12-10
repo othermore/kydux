@@ -1,6 +1,6 @@
 # Waiting
 
-Sometimes the right thing is to stay still. `wizard.wait()` makes your wizard wait one tick, and a tick is a moment of the game in which everything else goes on moving. With a number between the parentheses, your wizard waits that many ticks.
+Sometimes you need to stay still, waiting. `wizard.wait()` makes your wizard wait one tick, while everything else goes on moving. If you want to wait more than one tick, you can write the number between the parentheses.
 
 ```python
 wizard.wait()

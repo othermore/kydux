@@ -2,7 +2,7 @@
   "replies": {
     "computed": {
       "title": "Calcula los pasos",
-      "text": "La llave cambia de sitio cada noche, así que los pasos no se escriben a mano. Los pasos a la derecha son la `x` de la llave menos la de tu {mago|maga}, y los pasos abajo, la `y` de la llave menos la tuya.",
+      "text": "La llave está cada vez en un sitio distinto, así que no puedes escribir los pasos a mano, tienes que calcularlos restando las dos posiciones. Los pasos a la derecha son la `x` de la llave menos la de tu {mago|maga}, y los pasos abajo, la `y` de la llave menos la tuya.",
       "code": "derecha = mi_llave.position.x - wizard.position.x"
     }
   }

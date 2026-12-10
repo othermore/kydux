@@ -44,7 +44,6 @@
   },
   "lowered": [
     {
-      "about": "The floor row right under a wall's foot (D149).",
       "cells": [
         [
           0,
@@ -60,7 +59,6 @@
   ],
   "nudged": [
     {
-      "about": "Round the tunnel's arch, toward its opening's middle (D149).",
       "cells": [
         [
           14,
@@ -97,6 +95,5 @@
       "to": 3.8,
       "most": 0.88
     }
-  ],
-  "source": "SOURCE.md"
+  ]
 }

@@ -31,7 +31,6 @@
   "things": {},
   "nudged": [
     {
-      "about": "Round the top arch (D149).",
       "cells": [
         [
           9,
@@ -58,7 +57,6 @@
       "by": -0.3
     },
     {
-      "about": "Round the bottom arch.",
       "cells": [
         [
           9,
@@ -84,6 +82,5 @@
       ],
       "by": -0.3
     }
-  ],
-  "source": "SOURCE.md"
+  ]
 }

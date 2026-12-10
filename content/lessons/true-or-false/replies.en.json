@@ -2,7 +2,7 @@
   "replies": {
     "two_equals": {
       "title": "Two equals signs",
-      "text": "One `=` keeps a value in a variable. To ask whether two values are the same, two are written, `==`.",
+      "text": "One `=` keeps a value in a variable. To check whether two values are the same, two are written, `==`.",
       "code": "dask.facing == \"up\""
     },
     "quoted": {

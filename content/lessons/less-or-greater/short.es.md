@@ -1,6 +1,6 @@
 # Menor o mayor
 
-`<` pregunta si un número es menor que otro, y `>` si es mayor. Una `x` menor está más a la izquierda, y una `y` menor está más arriba. Un movimiento nunca da pasos bajo cero, así que los pasos son el número mayor menos el menor, y un `if` con su `else` elige el lado.
+`<` comprueba si un número es menor que otro, y `>` si es mayor. Una `x` menor está más a la izquierda, y una `y` menor está más arriba. No podemos dar pasos negativos, así que tenemos que ver qué número es mayor antes de restarlos, y decidir la dirección del movimiento con un `if` con su `else`.
 
 ```python try
 mi_x = 9

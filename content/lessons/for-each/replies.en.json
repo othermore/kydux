@@ -2,12 +2,12 @@
   "replies": {
     "walk_to_each": {
       "title": "Walk to each one",
-      "text": "Inside the loop, each broom is a different one and stands somewhere else: first walk the steps that its `distance_to` gives, and then take its knot off.",
+      "text": "In each turn of the loop, the broom is a different one: first walk the steps that its `distance_to` gives, and then take its knot off.",
       "code": "steps = each_broom.distance_to(wizard)"
     },
     "as_many_turns": {
       "title": "As many turns as brooms",
-      "text": "A `for` over the list itself gives one turn for each element, as many as there are, with no number to type.",
+      "text": "You can make a `for` over the list. So the loop gives one turn for each element in the list, with no need to write the number.",
       "code": "for each_broom in brooms:"
     }
   }

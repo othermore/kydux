@@ -12,4 +12,499 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/"/>
   </url>
+  <url>
+    <loc>https://kydux.kidux.org/play/</loc>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/what-a-program-is/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/what-a-program-is/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/what-a-program-is/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/what-a-program-is/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/what-a-program-is/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/what-a-program-is/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/what-a-program-is/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/what-a-program-is/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/objects-and-actions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/objects-and-actions/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/objects-and-actions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/objects-and-actions/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/objects-and-actions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/objects-and-actions/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/objects-and-actions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/objects-and-actions/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/notes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/notes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/notes/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/notes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/notes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/notes/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/how-much/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/how-much/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/how-much/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/how-much/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/how-much/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/how-much/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/how-much/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/how-much/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/words/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/words/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/words/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/words/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/words/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/words/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/words/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/words/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/things-to-carry/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/things-to-carry/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/things-to-carry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/things-to-carry/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/things-to-carry/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/things-to-carry/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/things-to-carry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/things-to-carry/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/your-first-spell/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/your-first-spell/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/your-first-spell/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/your-first-spell/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/your-first-spell/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/your-first-spell/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/your-first-spell/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/your-first-spell/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/the-right-place/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-right-place/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-right-place/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-right-place/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/the-right-place/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-right-place/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-right-place/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-right-place/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/a-name-for-a-value/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/a-name-for-a-value/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/a-name-for-a-value/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/a-name-for-a-value/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/a-name-for-a-value/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/a-name-for-a-value/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/a-name-for-a-value/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/a-name-for-a-value/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/each-thing-its-methods/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/each-thing-its-methods/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/each-thing-its-methods/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/each-thing-its-methods/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/each-thing-its-methods/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/each-thing-its-methods/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/each-thing-its-methods/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/each-thing-its-methods/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/finding-things/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/finding-things/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/finding-things/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/finding-things/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/finding-things/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/finding-things/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/finding-things/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/finding-things/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/giving-things/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/giving-things/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/giving-things/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/giving-things/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/giving-things/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/giving-things/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/giving-things/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/giving-things/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/keys-and-doors/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/keys-and-doors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/keys-and-doors/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/keys-and-doors/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/keys-and-doors/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/keys-and-doors/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/keys-and-doors/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/keys-and-doors/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/the-distance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-distance/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-distance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-distance/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/the-distance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-distance/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-distance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-distance/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/counting-with-names/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/counting-with-names/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/counting-with-names/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/counting-with-names/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/counting-with-names/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/counting-with-names/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/counting-with-names/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/counting-with-names/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/fendra/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/fendra/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/fendra/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/fendra/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/fendra/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/fendra/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/fendra/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/fendra/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/the-cells/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-cells/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-cells/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-cells/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/the-cells/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-cells/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-cells/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-cells/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/where-i-am/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/where-i-am/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/where-i-am/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/where-i-am/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/where-i-am/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/where-i-am/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/where-i-am/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/where-i-am/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/waiting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/waiting/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/waiting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/waiting/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/waiting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/waiting/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/waiting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/waiting/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/true-or-false/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/true-or-false/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/true-or-false/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/true-or-false/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/true-or-false/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/true-or-false/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/true-or-false/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/true-or-false/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/if/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/if/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/if/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/if/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/if/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/if/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/if/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/if/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/else/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/else/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/else/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/else/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/else/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/else/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/else/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/else/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/repeat/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/repeat/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/repeat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/repeat/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/repeat/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/repeat/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/repeat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/repeat/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/while/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/while/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/while/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/while/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/while/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/while/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/while/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/while/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/kirra-and-osto/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/kirra-and-osto/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/kirra-and-osto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/kirra-and-osto/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/kirra-and-osto/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/kirra-and-osto/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/kirra-and-osto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/kirra-and-osto/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/the-two-coordinates/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-two-coordinates/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-two-coordinates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-two-coordinates/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/the-two-coordinates/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-two-coordinates/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-two-coordinates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-two-coordinates/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/the-portal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-portal/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-portal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-portal/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/the-portal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-portal/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-portal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-portal/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/the-broom/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-broom/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-broom/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-broom/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/the-broom/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/the-broom/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/the-broom/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/the-broom/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/lists/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/lists/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/lists/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/lists/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/lists/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/lists/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/lists/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/lists/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/for-each/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/for-each/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/for-each/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/for-each/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/for-each/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/for-each/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/for-each/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/for-each/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/checking-each/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/checking-each/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/checking-each/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/checking-each/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/checking-each/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/checking-each/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/checking-each/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/checking-each/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/less-or-greater/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/less-or-greater/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/less-or-greater/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/less-or-greater/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/less-or-greater/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/less-or-greater/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/less-or-greater/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/less-or-greater/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/drevo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/drevo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/drevo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/drevo/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/drevo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/drevo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/drevo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/drevo/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/an-action-of-your-own/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/an-action-of-your-own/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/an-action-of-your-own/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/an-action-of-your-own/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/an-action-of-your-own/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/an-action-of-your-own/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/an-action-of-your-own/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/an-action-of-your-own/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/arguments-of-your-own/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/arguments-of-your-own/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/arguments-of-your-own/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/arguments-of-your-own/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/arguments-of-your-own/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/arguments-of-your-own/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/arguments-of-your-own/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/arguments-of-your-own/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/a-kind-of-thing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/a-kind-of-thing/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/a-kind-of-thing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/a-kind-of-thing/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/a-kind-of-thing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/a-kind-of-thing/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/a-kind-of-thing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/a-kind-of-thing/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/what-it-knows/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/what-it-knows/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/what-it-knows/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/what-it-knows/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/what-it-knows/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/what-it-knows/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/what-it-knows/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/what-it-knows/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/born-complete/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/born-complete/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/born-complete/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/born-complete/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/born-complete/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/born-complete/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/born-complete/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/born-complete/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/what-it-inherits/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/what-it-inherits/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/what-it-inherits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/what-it-inherits/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/what-it-inherits/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/what-it-inherits/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/what-it-inherits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/what-it-inherits/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/lessons/what-it-does/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/what-it-does/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/what-it-does/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/what-it-does/"/>
+  </url>
+  <url>
+    <loc>https://kydux.kidux.org/es/lessons/what-it-does/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/what-it-does/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/what-it-does/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/what-it-does/"/>
+  </url>
 </urlset>

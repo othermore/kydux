@@ -2,16 +2,16 @@
   "replies": {
     "call_it": {
       "title": "You must call it",
-      "text": "`def` only teaches the function. Its lines run when the program writes its name with its parentheses, at the edge and after the `def`.",
+      "text": "`def` only teaches the function. Its lines run when you write the function's name with its parentheses.",
       "code": "greet()"
     },
     "wrong_way": {
       "title": "The right way",
-      "text": "Every pair is flown the same: the first ring upward and the second downward. The lines of the function follow that order, and the function is called with the broom just before the pair's first ring."
+      "text": "Every pair of rings is passed the same: the first ring upward and the second downward. The lines of the function follow that order, and so you can call the function just before the first ring of each pair."
     },
     "wherever": {
       "title": "Wherever it is needed",
-      "text": "The lines of a pair are the same every time, but what is flown between one pair and the next changes, so a loop does not fit. A function is written once and called in each place, with other lines in between."
+      "text": "The lines of a pair of rings are the same every time, but what lies between the two pairs changes, so a loop does not fit. You can write a function one single time and call it in several places, with other lines in between."
     }
   }
 }

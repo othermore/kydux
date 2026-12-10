@@ -2,12 +2,12 @@
   "replies": {
     "shape": {
       "title": "The shape of else",
-      "text": "`else` asks nothing: it is written alone with its colon, at the same place as its `if`, and its lines go moved in under it.",
+      "text": "`else` checks nothing: it is written alone with its colon, at the same place as its `if`, and its lines go moved in under it.",
       "code": "if left_door.locked:\n    print(\"We go through the right door\")\nelse:\n    print(\"We go through the left door\")"
     },
     "ask_the_door": {
-      "title": "Ask the door",
-      "text": "Which door is locked changes every night, and each door knows it: its attribute `locked` is `True` when it is. The `if` looks at it, and the `else` takes the other door.",
+      "title": "Check how the door is",
+      "text": "The door that is open can be a different one each time. You have to check it with its attribute `locked`, which is `True` if the door is locked. The `if` checks it and chooses the right door, and the `else` chooses the other door.",
       "code": "print(left_door.locked)"
     }
   }

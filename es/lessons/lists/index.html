@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://*.googletagmanager.com; worker-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://kidux.goatcounter.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'">
+    <title>Las listas — Lección de Python de Kydux</title>
+    <meta name="description" content="Las listas sirven para guardar varios valores en orden. Se escriben entre corchetes y con comas. len dice cuántos elementos tiene la lista.">
+    <link rel="canonical" href="https://kydux.kidux.org/es/lessons/lists/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kydux">
+    <meta property="og:title" content="Las listas — Lección de Python de Kydux">
+    <meta property="og:description" content="Las listas sirven para guardar varios valores en orden. Se escriben entre corchetes y con comas. len dice cuántos elementos tiene la lista.">
+    <meta property="og:url" content="https://kydux.kidux.org/es/lessons/lists/">
+    <meta property="og:image" content="https://kydux.kidux.org/about/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="El castillo de Arvelia, en lo alto de su colina junto al lago, al anochecer, con el pueblo a sus pies">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="en" href="https://kydux.kidux.org/lessons/lists/">
+    <link rel="alternate" hreflang="es" href="https://kydux.kidux.org/es/lessons/lists/">
+    <link rel="alternate" hreflang="x-default" href="https://kydux.kidux.org/lessons/lists/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Las listas","description":"Las listas sirven para guardar varios valores en orden. Se escriben entre corchetes y con comas. len dice cuántos elementos tiene la lista.","inLanguage":"es","url":"https://kydux.kidux.org/es/lessons/lists/","learningResourceType":"lesson","isAccessibleForFree":true,"teaches":"Python","isPartOf":"https://kydux.kidux.org/es/"}</script>
+    <script type="application/json" id="cookie-words">{"title":"Usamos cookies para mejorar el juego","accept":"Aceptar","refuse":"Rechazar","why_title":"Por qué usamos cookies","text":"Queremos saber dónde se atasca quien juega y qué niveles llevan más tiempo, para poder mejorar el juego. Para ello contamos qué historias, lecciones y niveles se abren, cuánto se tarda en un nivel, cuántas veces se ejecuta un programa, las pistas leídas y las estrellas ganadas. Nunca enviamos los programas que escribes, el nombre de tu personaje ni quién eres, y nunca pedimos un nombre, una dirección ni una cuenta.","detail":"El recuento lo lleva Google Analytics, que guarda cookies en el navegador. Una cookie es una pequeña nota que el navegador se queda para que podamos saber que una visita de hoy y una de mañana llegan del mismo navegador. Sin las cookies se puede jugar igual, pero nos será más difícil saber qué niveles hay que mejorar. Si eres menor y necesitas ayuda, pide a un adulto que lea esto contigo y decida; la respuesta se puede cambiar en cualquier momento en la página de ajustes.","sure":"¿Seguro que quieres rechazarlas?","accept_them":"Aceptar las cookies","refuse_sure":"Sí, rechazarlas","picture_alt":"El castillo de Arvelia, en lo alto de su colina junto al lago, al anochecer, con el pueblo a sus pies"}</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <script type="module" crossorigin src="/assets/welcome-CFF56qLn.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/notice-B3I3iFQg.js">
+    <link rel="stylesheet" crossorigin href="/assets/notice-CkmlWHWW.css">
+  </head>
+  <body>
+    <div id="app"><header class="top"><div class="brand"><p class="brand-name"><a href="/es/#about" id="home"><svg viewBox="0 0 34 32" width="28" height="28" class="mark" aria-hidden="true"><path d="M6.5 24.5 L14.6 3.2 Q15.6 1.6 16.6 3.4 L21.5 24.5 Z" fill="#2b2533"></path><path d="M7.6 20.6 L20.6 20.6 L21.3 23.6 L6.7 23.6 Z" fill="#d49b2a"></path><ellipse cx="14" cy="25.4" rx="12.5" ry="3.2" fill="#2b2533"></ellipse><path d="M22.4 30 L29.2 15.6" stroke="#a06c38" stroke-width="2.4" stroke-linecap="round"></path><path d="M22.4 30 L24.4 25.8" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"></path><path d="M29.6 9.2 L30.6 12.4 L33.8 13.4 L30.6 14.4 L29.6 17.6 L28.6 14.4 L25.4 13.4 L28.6 12.4 Z" fill="#d49b2a"></path></svg>Kydux</a></p><span class="tagline">Un juego para aprender Python</span></div><div class="top-links"><a id="kidux-link" href="https://kidux.org/es/" target="_blank" rel="noopener">Conoce Kidux OS</a><nav class="languages" aria-label="Idioma"><a href="/lessons/lists/" lang="en" hreflang="en">English</a><a href="/es/lessons/lists/" lang="es" hreflang="es" aria-current="page">Español</a></nav></div></header>
+<p id="handheld-note" class="handheld-note" role="note" hidden><span>Kydux está pensado para un ordenador con teclado y ratón. En un móvil o una tableta, puede que algunas cosas no funcionen bien.</span><button id="handheld-close" type="button" class="quiet-button">Entendido</button></p>
+<main class="content"><div class="lesson-screen taught lesson-static"><div class="lesson-top"><span id="lesson-number" class="item-number">Cap. 4 · Lección 2</span><a class="quiet-button small" href="/es/lessons/">Todas las lecciones</a></div><div class="lesson-body"><figure id="lesson-teacher" class="lesson-teacher"><img class="portrait large" src="/content/art/portraits/nuri.webp?v=c0349b9179ee" alt="" width="512" height="512"><figcaption>Nuri</figcaption></figure><article class="lesson-page"><h1>Las listas</h1><p>Tenemos que revisar todas las escobas, pero ¿cuántas son? Y ¿cómo las encontramos? Hay una manera de encontrar todas las cosas del mismo tipo. Os la enseñaré.</p>
+<p>A veces queremos que una variable guarde varios valores a la vez, todos en orden. Los ponemos entre corchetes y los separamos por comas, así: <code>nombres = [&quot;Teku&quot;, &quot;Nuri&quot;, &quot;Bimo&quot;]</code>. Si le dices al ordenador que imprima con <code>print(nombres)</code>, ¡enseña todo el grupo!</p>
+<p>Los programadores llaman a esto una lista.</p>
+<h2>Encontrarlas todas</h2>
+<p>¿Cómo sabemos cuántos valores tiene una lista? <code>len(nombres)</code> dice el número.</p>
+<p>Igual que <code>find_nearest</code> nos daba una sola cosa, <code>wizard.find_all(&quot;broom&quot;)</code> nos da la lista de todas las escobas que puedes encontrar desde donde estás, la más cercana primero. ¡Recuerda que junto a la pared encontrarás las colgadas, y en la paja las tiradas! Cada valor de esa lista es un objeto escoba, con sus propios atributos como su <code>position</code>.</p>
+<pre><code>nombres = [&quot;Teku&quot;, &quot;Nuri&quot;, &quot;Bimo&quot;]
+print(nombres)
+print(len(nombres))</code></pre><p class="lesson-try"><a class="quiet-button" href="/play/">Para probar cómo funciona, empieza tu propia partida</a></p><h2>Uno de la lista</h2>
+<p>¿Y si queremos solo uno de los valores de la lista? Cada valor de una lista es un elemento.</p>
+<p>Podemos pedir un elemento de la lista por su lugar, que los programadores llaman un índice. <code>nombres[0]</code> es el primero, ya que una lista cuenta desde el 0, igual que las casillas. ¡El tercero sería <code>nombres[2]</code>!</p>
+<p>Pedir uno que la lista no tiene, como <code>nombres[3]</code> en una lista de tres, es un error, y el juego te lo dirá: «La lista no tiene tantos: tiene 3, y pediste el 4.º».</p>
+<pre><code>nombres = [&quot;Teku&quot;, &quot;Nuri&quot;, &quot;Bimo&quot;]
+print(nombres[0])
+print(nombres[2])</code></pre><p class="lesson-try"><a class="quiet-button" href="/play/">Para probar cómo funciona, empieza tu propia partida</a></p></article></div><div class="lesson-end"><a id="lesson-play" class="big-button" href="/play/">Para practicarlo jugando, empieza tu propia partida</a></div><nav class="lesson-nav"><a class="quiet-button" rel="prev" href="/es/lessons/the-broom/">Lección anterior: La escoba y su nudo</a><a class="quiet-button" rel="next" href="/es/lessons/for-each/">Lección siguiente: Para cada una</a></nav></div></main>
+<footer><span>Versión 0.4.1</span><span id="build" class="build">6ec111b9 2026-12-10</span></footer></div>
+  </body>
+</html>

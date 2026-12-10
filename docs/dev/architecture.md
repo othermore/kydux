@@ -6710,3 +6710,15 @@ one overturns stays, marked as superseded.
   sitemap or in a link of a page; a `robots` tag or header for the levels' files, which
   a file of JSON cannot carry and GitHub Pages cannot send; and the game's page closed to
   a search engine to keep the levels from it.
+- **D409 — A text the owner dictates stands as dictated, past a limit of words.** Decided
+  2026-12-10, on the owner's corrections of the short forms and the replies of chapters 3
+  to 5, three of which pass a limit in the owner's own words; the way, by the designer.
+  The 80 words of a short form (D379) and the 45 of a reply's text (D380) are for what is
+  written from a brief, where they keep a text from growing. A text the owner dictates
+  is kept whole, in the Spanish as dictated and in the English that follows it, and the
+  world's check names each one with the words it holds at most (`OWNERS_WORDS`,
+  `world/tests/test_course_content.py`): the short form of *A kind of thing*, 115; the
+  reply *Compute the steps* of *The two coordinates*, 53; the reply *Steps from
+  positions* of *Smaller or greater*, 47. Every other text keeps its limit. Rules out
+  the owner's words cut to fit a number, and a limit raised for every text to hold
+  three.

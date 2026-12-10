@@ -2,7 +2,7 @@
   "replies": {
     "where": {
       "title": "Desde otro lugar",
-      "text": "`find_nearest` da la escoba más cercana a donde está tu {mago|maga} cuando el programa pregunta. Y un nudo solo se quita con tu {mago|maga} sobre esa escoba."
+      "text": "`find_nearest` devuelve la escoba más cercana a donde está tu {mago|maga}. Y para quitar un nudo {el mago|la maga} tiene que ir antes a donde está esa escoba."
     }
   }
 }

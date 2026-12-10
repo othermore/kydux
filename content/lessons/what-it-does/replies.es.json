@@ -16,16 +16,16 @@
     },
     "pieces_positions": {
       "title": "La posición exacta",
-      "text": "Los trozos de hilo están en casillas distintas cada vez, y cada trozo sabe la suya: su `position.x` y su `position.y` son los dos números para darle a `go_to`.",
+      "text": "Los trozos de hilo están en casillas distintas cada vez. Mira la posición de cada trozo con su `position.x` y su `position.y`, y así puedes dar esos números al método `go_to`.",
       "code": "print(trozo.position.x, trozo.position.y)"
     },
     "seen_from_the_room": {
       "title": "Desde dentro",
-      "text": "Los trozos de hilo se encuentran solo una vez que tu familiar está en la habitación. Pídele la lista a `find_all` después del `go_to` que lo mete dentro."
+      "text": "Los trozos de hilo se encuentran solo una vez que tu familiar está en la habitación. Pídele la lista a `find_all` después de llevar al familiar al cuarto."
     },
     "bring_back": {
       "title": "Tráelos de vuelta",
-      "text": "Tu familiar recoge un trozo de hilo con `pick_up()`, estando en su casilla; y lo que lleva encima te alcanza cuando *minka* lo llama de vuelta a tu lado."
+      "text": "Tu familiar recoge un trozo de hilo con `pick_up()`, estando en la casilla donde está el hilo. Cuando el familiar vuelva a tu lado, tu {mago|maga} pasará a tener todos los objetos que ha recogido."
     }
   }
 }

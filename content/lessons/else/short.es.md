@@ -1,6 +1,6 @@
 # Si no
 
-Un `if` puede tener una segunda parte para cuando su expresión es `False`: `else:`, escrito en el mismo sitio que su `if`, con sus dos puntos y sus propias líneas metidas hacia dentro. De las dos partes, siempre se ejecuta una y nunca ambas.
+Un `if` puede tener una segunda parte para cuando su expresión es `False`. Esa segunda parte se llama `else:`, escrito en el mismo sitio que el `if`, con dos puntos y sus propias líneas metidas hacia dentro. De las dos partes, siempre se ejecuta una y la otra no.
 
 ```python try
 if left_door.locked:

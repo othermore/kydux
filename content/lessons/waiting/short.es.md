@@ -1,6 +1,6 @@
 # Esperar
 
-A veces lo correcto es quedarse quieto. `wizard.wait()` hace que tu {mago|maga} espere un tick, y un tick es un momento del juego en el que todo lo demás se sigue moviendo. Con un número entre los paréntesis, tu {mago|maga} espera esos ticks.
+A veces necesitas quedarte {quieto|quieta}, esperando. `wizard.wait()` hace que tu {mago|maga} espere un tick, mientras todo lo demás se sigue moviendo. Si quieres esperar más de un tick, puedes escribir el número entre los paréntesis.
 
 ```python
 wizard.wait()

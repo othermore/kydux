@@ -12,7 +12,7 @@
     },
     "look_first": {
       "title": "Mira antes de caminar",
-      "text": "Dask no mira hacia el mismo lado cada noche, así que el programa debe mirar antes de caminar. Un `if` con `dask.facing` decide, y las líneas metidas debajo solo se ejecutan cuando mira hacia ese lado."
+      "text": "Dask puede empezar mirando para cualquier sitio, así que el programa debe comprobarlo antes de caminar. Un `if` con `dask.facing` sirve para comprobar a dónde mira y decidir: las líneas metidas debajo del `if` solo se ejecutan cuando mira hacia ese lado."
     }
   }
 }

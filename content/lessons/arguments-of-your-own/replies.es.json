@@ -7,7 +7,7 @@
     },
     "for_every_pair": {
       "title": "Para cada par",
-      "text": "Cada línea volada cuesta tiempo, y un aro fallado cuesta más. Una sola función vuela cada par, con las dos distancias que cambian como sus argumentos, dados en cada llamada en el orden del `def`."
+      "text": "Cada línea de tu programa cuenta tiempo, y además si te saltas un aro, también te cuenta tiempo. Con una sola función puedes pasar todas las parejas, y puedes poner como argumento las distancias entre las parejas."
     }
   }
 }

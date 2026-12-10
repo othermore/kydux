@@ -2,12 +2,12 @@
   "replies": {
     "walk_to_each": {
       "title": "Camina hasta cada una",
-      "text": "Dentro del bucle, cada escoba es una distinta y está en otro lugar: primero camina los pasos que da su `distance_to`, y luego quítale el nudo.",
+      "text": "En cada vuelta del bucle, la escoba es una distinta: primero camina los pasos que da su `distance_to`, y luego quítale el nudo.",
       "code": "pasos = escoba.distance_to(wizard)"
     },
     "as_many_turns": {
       "title": "Tantas vueltas como escobas",
-      "text": "Un `for` sobre la propia lista da una vuelta por cada elemento, tantos como haya, sin ningún número que escribir.",
+      "text": "Puedes hacer un `for` sobre la lista. Así el bucle da una vuelta por cada elemento en la lista, sin tener que escribir el número.",
       "code": "for escoba in escobas:"
     }
   }

@@ -1,6 +1,6 @@
 # Drevo
 
-La palabra mágica *drevo* levanta en el aire la escoba que llevas. Una vez sobre ella, los métodos `move_` vuelan sobre setos, vallas, bancos y agua, y tres veces más rápido que al andar. Lanzada otra vez en el aire, posa la escoba donde esté tu {mago|maga}.
+Con el hechizo *drevo*, haces que la escoba empiece a volar. Una vez sobre ella, los métodos `move_` vuelan sobre setos, vallas, bancos y agua, y tres veces más rápido que al andar. Si vuelves a usar *drevo*, vuelves a posarte en el suelo.
 
 ```python
 wizard.cast("drevo")

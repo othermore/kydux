@@ -2,7 +2,7 @@
   "replies": {
     "computed": {
       "title": "Compute the steps",
-      "text": "The key changes place every night, so the steps cannot be typed: the program takes them from the positions. The steps to the right are the key's `x` minus your wizard's, and the steps down, the key's `y` minus your wizard's.",
+      "text": "The key is in a different place each time, so you cannot write the steps by hand: you have to compute them by subtracting the two positions. The steps to the right are the key's `x` minus your wizard's, and the steps down, the key's `y` minus your wizard's.",
       "code": "right = my_key.position.x - wizard.position.x"
     }
   }

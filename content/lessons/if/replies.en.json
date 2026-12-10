@@ -12,7 +12,7 @@
     },
     "look_first": {
       "title": "Look before walking",
-      "text": "Dask does not look the same way every night, so the program must look before it walks: an `if` with `dask.facing` decides, and the lines moved in under it run only when he looks that way."
+      "text": "Dask can start looking any way, so the program must check it before it walks. An `if` with `dask.facing` serves to check where he looks and decide: the lines moved in under the `if` run only when he looks that way."
     }
   }
 }

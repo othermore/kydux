@@ -6,11 +6,11 @@
     },
     "forever": {
       "title": "Un portal abierto",
-      "text": "Este portal nunca se cierra por sí solo, así que esperarlo no termina nunca. Lo que lo cierra es un hechizo, *osto*, lanzado desde su borde."
+      "text": "Este portal nunca se cierra por sí solo, así que esperarlo no termina nunca. Lo que lo cierra es un hechizo, *osto*."
     },
     "hold": {
       "title": "Sujeta el suelo",
-      "text": "*osto* sujeta el suelo solo un momento. Lánzalo en el borde del agujero y cruza al instante, sin hacer nada más entre medias.",
+      "text": "*osto* sujeta el suelo solo un momento. Cruza justo después de lanzarlo, sin hacer nada más entre medias.",
       "code": "wizard.cast(\"osto\")"
     }
   }

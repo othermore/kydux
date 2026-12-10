@@ -2,7 +2,7 @@
   "replies": {
     "how_long": {
       "title": "Cuánto esperar",
-      "text": "Mientras tu {mago|maga} espera, todo lo demás se sigue moviendo. Un `wizard.wait()` es un tick, y un número entre los paréntesis espera esos ticks. Arrastra la barra de debajo de la escena para ver cuántos ticks tarda Dask en pasar."
+      "text": "Mientras tu {mago|maga} espera, todo lo demás se sigue moviendo. `wizard.wait()` espera un tick, y si pones un número entre los paréntesis podrás esperar más ticks. Arrastra la barra de debajo de la escena para ver cuántos ticks tarda Dask en pasar."
     }
   }
 }

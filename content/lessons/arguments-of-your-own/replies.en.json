@@ -7,7 +7,7 @@
     },
     "for_every_pair": {
       "title": "For every pair",
-      "text": "Every line flown costs time, and a ring missed costs more. One function flies every pair, with the two distances that change as its arguments, given in each call in the order of the `def`."
+      "text": "Every line of your program counts time, and besides, if you skip a ring, that counts time too. With one function you can pass all the pairs, and you can put the distances between the pairs as its arguments."
     }
   }
 }

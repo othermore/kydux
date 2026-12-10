@@ -2,7 +2,7 @@
   "replies": {
     "look_first": {
       "title": "Look first",
-      "text": "The broom itself knows: its attribute `knotted` is `True` only while the knot is on. An `if` inside the loop asks it, and `untie` goes under that `if`, moved in eight spaces.",
+      "text": "You can look whether a broom has its knot on: its attribute `knotted` is `True` only if it is. An `if` inside the loop checks it, so you use `untie` only if there is a knot: put it under that `if`, moved in eight spaces.",
       "code": "if each_broom.knotted:"
     }
   }

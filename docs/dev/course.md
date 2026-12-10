@@ -150,6 +150,9 @@ language (D379, D380, D392):
   45 at most in one paragraph, code or none, and one line after the code where the code
   alone would leave the child without the next thing to do.
 
+A text the owner dictated holds more words than its limit where the owner's words need
+them; the world's check names each one (D409).
+
 `lesson.json`'s `replies` names each reply, the signals of a run it answers, and the page
 of the whole lesson its link opens (D381). A signal with a `*` holds in the lesson's
 levels and every level after them; without, in the lesson's levels alone. A failed run

@@ -1192,11 +1192,21 @@ def words(text: str) -> int:
     return len(re.sub(r"\{([^|{}]*)\|[^{}]*\}", r"\1", text).split())
 
 
+#: The owner's own words, kept as dictated past a limit (D409): a lesson's short form
+#: by the lesson, a reply by `<lesson>/<reply>`, and the words each holds at most.
+OWNERS_WORDS = {
+    "a-kind-of-thing": 115,
+    "the-two-coordinates/computed": 53,
+    "less-or-greater/from_positions": 47,
+}
+
+
 @pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.name)
 def test_a_lesson_s_replies_say_their_words_in_every_language(path):
     """D380: replies.<lang>.json holds the lesson's replies and no other, in every
     language: a title of 8 words at most, a text of 45 at most in one paragraph, code or
-    none, and one line of 15 words at most after the code, only where there is code."""
+    none, and one line of 15 words at most after the code, only where there is code. A
+    text the owner dictated holds the words `OWNERS_WORDS` gives it (D409)."""
     replies = json.loads((path / "lesson.json").read_text(encoding="utf-8")).get("replies", [])
     for lang in LANGUAGES:
         file = path / f"replies.{lang}.json"
@@ -1211,7 +1221,8 @@ def test_a_lesson_s_replies_say_their_words_in_every_language(path):
             assert {"title", "text"} <= set(reply) <= {"title", "text", "code", "after"}, where
             assert all(isinstance(value, str) and value.strip() for value in reply.values()), where
             assert words(reply["title"]) <= 8, f"{where}: its title has more than 8 words"
-            assert words(reply["text"]) <= 45, f"{where}: its text has more than 45 words"
+            limit = OWNERS_WORDS.get(f"{path.name}/{reply_id}", 45)
+            assert words(reply["text"]) <= limit, f"{where}: its text has more than {limit} words"
             assert "\n" not in reply["text"].strip(), f"{where}: its text is one paragraph"
             if "after" in reply:
                 assert "code" in reply, f"{where}: a line after code it does not have"
@@ -1237,7 +1248,8 @@ FENCE = re.compile(r"```([^\n]*)\n(.*?)```", re.S)
 def test_a_lesson_s_short_form_is_one_page_with_the_lesson_s_title(path):
     """D379: short.<lang>.md in every language or in none: the lesson's own title, one
     page, 80 words at most outside its code, one block at most, fenced alike in every
-    language, and no HTML."""
+    language, and no HTML. A short form the owner dictated holds the words `OWNERS_WORDS`
+    gives it (D409)."""
     shorts = short_forms(path)
     if not shorts:
         return
@@ -1252,7 +1264,8 @@ def test_a_lesson_s_short_form_is_one_page_with_the_lesson_s_title(path):
         assert len(blocks) <= 1, f"{where} has {len(blocks)} blocks"
         fences.add(tuple(fence for fence, _ in blocks))
         prose = FENCED.sub("", text).split("\n", 1)[1]
-        assert words(prose) <= 80, f"{where} has {words(prose)} words outside its code"
+        limit = OWNERS_WORDS.get(path.name, 80)
+        assert words(prose) <= limit, f"{where} has {words(prose)} words outside its code"
         assert not HTML.search(INLINE.sub("", prose)), f"{where} has HTML in it"
     assert len(fences) == 1, f"{path.name}'s short forms are fenced differently: {fences}"
 

@@ -37,7 +37,12 @@
   },
   "reply": {
     "from": "De la lección «{lesson}»",
-    "read": "Leer esta parte de la lección"
+    "read": "Leer esta parte de la lección",
+    "failed": "Tu programa ha fallado",
+    "not_yet": "Todavía no lo has conseguido",
+    "given": "Este programa hay que arreglarlo",
+    "open": "Ver la ayuda otra vez",
+    "close": "Entendido"
   },
   "stuck": {
     "lesson": "¿Repasamos la lección?",

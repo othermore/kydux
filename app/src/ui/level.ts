@@ -7,7 +7,10 @@
 // each button calls the controller. The start card opens the level every time its
 // screen opens (D248), after the screen's guide the first time the first level opens
 // (D258). The card comes with no sound where the run's end sounded as its
-// playback ended, and with its sound where there was no playback (D247).
+// playback ended, and with its sound where there was no playback (D247). A lesson's
+// reply to a failed run opens in a window over the scene, the screen dimmed but the window
+// and the answer (D406): by itself at a reply it has not opened with yet and at each third
+// run in a row that fails the same way, after the guide, which comes first (D407).
 
 import * as analytics from '../analytics/analytics';
 import { checkedFamiliar, familiarTable, isPractice, keptAfter, withFamiliar } from '../content/familiar';
@@ -26,7 +29,7 @@ import * as progress from '../progress/progress';
 import { DEFAULT_SETTINGS, LATER_KEYS, SPLIT_MAX, SPLIT_MIN } from '../progress/store';
 import type { Runtime, RuntimeStatus } from '../runtime/runtime';
 import { onPlayed, play } from '../engine/sfx';
-import { type Card, startCard, winCard } from './cards';
+import { type Card, replyWindow, startCard, winCard } from './cards';
 import { RunController, type RunSnapshot } from './controller';
 import {
   FIRST_STEPS,
@@ -38,9 +41,10 @@ import {
   laterStepsDue,
   NAME_KINDS,
   openGuide,
+  shade,
 } from './guide';
 import { judge, type Verdict } from './stars';
-import { lostAt, stuckAfter, stuckOffer } from './stuck';
+import { lostAt, stuckAfter, stuckOffer, windowOpens } from './stuck';
 import { zoomBox } from './zoom';
 import { element } from './dom';
 import { membersElsewhere } from './elsewhere';
@@ -58,7 +62,11 @@ import {
   type Outcome,
   type OutcomeCard,
   outcomeCard,
+  replyHeading,
+  replyKey,
+  type ShownReply,
   shownReply,
+  type StuckOffer,
 } from './outcome';
 import { openPlan, type PlanWindow } from './plan';
 import { portraitOf } from './portraits';
@@ -317,8 +325,8 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     membersElsewhere(loaded.level, parts.table, readVariables(ranCode ?? editor.getDoc(), loaded.level), object, name);
   // The card words a stop with the level's own words for it, as the scene does (D264),
   // and answers a member an object lacks with who has it (D378).
-  // A level whose own lessons reply shows a failed run's reply under the card's words
-  // (D380), the replies' words fetched when first needed.
+  // A level whose own lessons reply offers a failed run's reply in its window (D380, D406),
+  // the replies' words fetched when first needed.
   const card: OutcomeCard = outcomeCard(
     () => text.changed,
     () => text.told ?? {},
@@ -328,6 +336,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
           words: (lesson) => loadReplies(lesson, currentLanguage()),
           title: (lesson) => parts.lessonTitle?.(lesson) ?? lesson,
           level: loaded.id,
+          open: (shown) => openReply(shown),
         }
       : undefined,
   );
@@ -621,6 +630,44 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
       foldedByPage = true;
     }, FOLD_AFTER);
   };
+  // A lesson's reply in its window over the scene (D406): the screen dimmed as the guide
+  // dims it but the window, the answer and, for a level not won yet, the goals' box (D408);
+  // what is offered a child stuck at this run is in it. A click on the dim closes it and
+  // does nothing else. Closed, however it closes, the editor takes the keys and the line
+  // the answer names is brought into its sight.
+  const openReply = (shown: ShownReply) => {
+    const lit = [
+      '#reply-window',
+      'section.outcome',
+      ...(replyHeading(shown.outcome.kind, shown.reply.by).goals ? ['.goals-slot'] : []),
+    ];
+    const dimmed = shade();
+    const layer = element('div', { className: 'reply-dim' }, [dimmed.svg, dimmed.spots]);
+    const draw = () => dimmed.draw(lit);
+    const sized = new ResizeObserver(draw);
+    const opened = replyWindow({ shown, stuck: stuckShown, onScreen: showHelp }, () => {
+      layer.remove();
+      sized.disconnect();
+      removeEventListener('resize', draw);
+      removeEventListener('scroll', draw, true);
+      if (destroyed) return;
+      editor.focus();
+      if (shownLines[1] !== null) editor.showLine(shownLines[1]);
+    });
+    layer.addEventListener('click', () => opened.close());
+    showCard(opened);
+    node.append(layer);
+    addEventListener('resize', draw);
+    addEventListener('scroll', draw, true);
+    for (const part of [opened.node.querySelector('.card'), card.node]) if (part) sized.observe(part);
+    draw();
+  };
+  /** Whether a reply's window is open. */
+  const replyOpen = () => Boolean(shownCard?.open && shownCard.node.querySelector('#reply-window'));
+  /** Closes the reply's window where it is open: a run started, a restart, the map. */
+  const closeReply = () => {
+    if (replyOpen()) shownCard?.close();
+  };
   const showWin = (verdict: Verdict, kept: number) =>
     showCard(
       winCard({
@@ -643,6 +690,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
   let judged = true;
   const runCode = () => {
     if (guiding || !controller.snapshot.canRun) return;
+    closeReply();
     progress.countRun(loaded.id);
     analytics.ran(loaded.id);
     if (!judged) runsHere -= 1;
@@ -784,6 +832,8 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
         renderHints();
       }
       if (!force && snapshot.outcome?.kind === 'won' && snapshot.world) {
+        // A run that wins forgets the reply the window opened with (D407).
+        replyOpenedWith = null;
         // The runs before this one in this visit cost the first-try star (D57).
         const verdict = judge({ world: snapshot.world, hintsShown, misses: Math.max(0, runsHere - 1) });
         const kept = progress.levelProgress(loaded.id).stars ?? 0;
@@ -806,8 +856,17 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
       if (!force && snapshot.outcome) judgeStuck(snapshot.outcome);
       shownOutcome = snapshot.outcome;
       // The later steps of the guide a failed run opens, asked once for each outcome, as
-      // it is first shown (D376, D377).
-      if (!force && snapshot.outcome) showLater(snapshot);
+      // it is first shown (D376, D377); then the reply's window, which the guide comes
+      // before (D407). Drawn again in another language, an open window is drawn again in
+      // it, open; a run drawn again opens nothing.
+      if (!force && snapshot.outcome) {
+        showLater(snapshot);
+        replyAfter(snapshot.outcome);
+      } else if (force && replyOpen()) {
+        void card.replied.then((shown) => {
+          if (shown && replyOpen() && !destroyed) openReply(shown);
+        });
+      }
     }
     if (snapshot.runningLine !== shownLines[0] || snapshot.errorLine !== shownLines[1]) {
       editor.setRunningLine(snapshot.runningLine);
@@ -823,6 +882,13 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
   // Whether the run judged last shows a child who does not know what to do (D390), which
   // the later steps asked right after it read.
   let lostRun = false;
+  // What the count of a child stuck offers at the run judged last, which the card shows
+  // where nothing replies and the reply's window where a lesson does (D406).
+  let stuckShown: StuckOffer | null = null;
+  // The key of the reply the window last opened with by itself in this visit (D407): a run
+  // that fails on another opens it, and so does each third in a row on the same one. The
+  // button under the answer opens it and changes nothing of this.
+  let replyOpenedWith: string | null = null;
   // A child stuck (D383, D385): each run judged counts what it failed on, and the card
   // offers the level's lesson after two failed runs in a row that nothing answers or three
   // on the same thing, and after three that nothing answers the hint too, its button
@@ -837,7 +903,8 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     lostRun = lostAt(stuck, failure);
     const offer = stuckOffer(stuck, !hint.hidden && !hint.disabled);
     const lesson = parts.lesson;
-    card.offer(lesson && offer.lesson ? { lesson, screen: showHelp, hint: offer.hint } : null);
+    stuckShown = lesson && offer.lesson ? { lesson, screen: showHelp, hint: offer.hint } : null;
+    card.offer(stuckShown);
     hint.classList.toggle('nudged', Boolean(lesson && offer.lesson && offer.hint));
   }
 
@@ -857,7 +924,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     const { outcome } = snapshot;
     if (!outcome || !FAILED_RUNS.includes(outcome.kind)) return;
     // Whether the level's parts are there to be lit, asked again once the words are read.
-    const uncovered = () => !(shownCard?.open && shownCard.over === 'window') && !mapShown && !asked;
+    const uncovered = () => !covered();
     if (guiding || !uncovered() || destroyed || laterGuidesOff) return;
     const explanation = outcome.kind === 'error' ? outcome.error.explanation : null;
     const name = Boolean(
@@ -884,6 +951,38 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
       undefined,
       uncovered,
     );
+  }
+
+  /** Whether something covers the level, so that its parts are not there to be lit: a
+   * card over the window, the map's window or the game's own dialog. */
+  function covered(): boolean {
+    return Boolean(shownCard?.open && shownCard.over === 'window') || mapShown !== null || asked !== null;
+  }
+
+  // A run judged that brings a reply opens its window by itself once its words are found,
+  // after the count of a child stuck and the guide's later steps were asked (D407): not
+  // where a guide opened for this run or is up, nor over what covers the level, nor with
+  // the specs' key set; else at a reply it has not opened with last, and at each third run
+  // in a row on the same one. Otherwise the reply waits behind the card's button.
+  function replyAfter(outcome: Outcome): void {
+    if (!FAILED_RUNS.includes(outcome.kind)) return;
+    const guided = guiding;
+    void card.replied.then((shown) => {
+      if (!shown || destroyed || card.current !== outcome) return;
+      const key = replyKey(shown.reply);
+      const stuck = progress.levelProgress(loaded.id).stuck;
+      const opens = windowOpens({
+        key,
+        last: replyOpenedWith,
+        runs: stuck?.on === key ? stuck.runs : 0,
+        guided: guided || guiding,
+        covered: covered(),
+        off: laterGuidesOff,
+      });
+      if (!opens) return;
+      replyOpenedWith = key;
+      openReply(shown);
+    });
   }
 
   about.setAttribute('aria-label', t('level.about'));
@@ -918,6 +1017,7 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
   };
   const openMap = async () => {
     if (mapShown || !parts.openMap) return;
+    closeReply();
     const make = await parts.openMap();
     if (destroyed || mapShown) return;
     const screen = make({
@@ -987,7 +1087,10 @@ export function levelScreen(parts: LevelScreenParts): LevelScreen {
     if (shownCard?.node.querySelector('.win-card')) shownCard.close();
     controller.seek(Number(timeline.value));
   });
-  restart.addEventListener('click', () => controller.restart());
+  restart.addEventListener('click', () => {
+    closeReply();
+    controller.restart();
+  });
   speed.addEventListener('change', () => {
     progress.setSetting('speed', Number(speed.value) as Speed);
     controller.setSpeed(Number(speed.value) as Speed);

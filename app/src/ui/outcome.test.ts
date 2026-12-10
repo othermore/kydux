@@ -1,7 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { initLanguage } from '../i18n';
 import type { Elsewhere } from './elsewhere';
-import { explanationText, type Outcome, outcomeCard, outcomeText, shownReply } from './outcome';
+import {
+  explanationText,
+  headingText,
+  type Outcome,
+  outcomeCard,
+  outcomeText,
+  replyHeading,
+  type ShownReply,
+  shownReply,
+} from './outcome';
 
 const english = { languages: ['en'], storage: null };
 const spanish = { languages: ['es'], storage: null };
@@ -513,5 +522,130 @@ describe('what the card offers a child stuck (D383, D391)', () => {
     card.hide();
     expect(offered(card)).toBeNull();
     expect((card.node as unknown as FakeElement).byId('stuck-screen')).toBeNull();
+  });
+});
+
+describe("the answer's card and a lesson's reply (D406)", () => {
+  const page = globalThis as { document?: unknown };
+  beforeEach(() => {
+    initLanguage(spanish);
+    page.document = {
+      createElement: (tag: string) => new FakeElement(tag),
+      createElementNS: (_space: string, tag: string) => new FakeElement(tag),
+      documentElement: { lang: 'es' },
+      dispatchEvent: () => true,
+    };
+  });
+  afterEach(() => {
+    delete page.document;
+  });
+
+  const twoEquals = { lesson: 'true-or-false', id: 'two_equals', page: 3, by: 'error:syntax' };
+  const failed: Outcome = {
+    kind: 'error',
+    error: { type: 'SyntaxError', message: 'invalid syntax', line: 1, explanation: { kind: 'syntax', params: {} } },
+    reply: twoEquals,
+    failure: 'true-or-false/two_equals',
+  };
+  const words = { title: 'Dos signos de igual', text: 'Un solo `=` guarda un valor.', code: 'dask.facing == "up"' };
+  const lesson = '#lesson/if/from/by-the-statues';
+  /** A card whose replies' words are `found`, and what its button opened. */
+  const made = (found: Record<string, typeof words> | null = { two_equals: words }) => {
+    const opened: ShownReply[] = [];
+    const card = outcomeCard(undefined, undefined, undefined, {
+      words: () => Promise.resolve(found),
+      title: () => 'Verdadero o falso',
+      level: 'by-the-statues',
+      open: (shown) => opened.push(shown),
+    });
+    return { card, node: card.node as unknown as FakeElement, opened };
+  };
+  /** The ids and classes of the card's parts, in their order. */
+  const partsOf = (node: FakeElement) =>
+    node.children.map((child) => (typeof child === 'string' ? child : child.id || child.className));
+
+  it('holds the game\'s sentence and a button to the reply, never the reply itself', async () => {
+    const { card, node, opened } = made();
+    card.show(failed);
+    const shown = await card.replied;
+    expect(shown).toEqual({
+      outcome: failed,
+      reply: twoEquals,
+      words,
+      lesson: 'Verdadero o falso',
+      read: '#lesson/true-or-false/page/3/from/by-the-statues',
+    });
+    expect(partsOf(node)).toEqual(['outcome-text', 'outcome-printed', 'reply-open', 'reload', 'outcome-fold']);
+    const open = node.byId('reply-open');
+    expect(open?.textContent).toBe('Ver la ayuda otra vez');
+    expect(node.textContent).not.toContain('Dos signos de igual');
+    open?.click();
+    expect(opened).toEqual([shown]);
+  });
+
+  it('offers what a child stuck is offered in the reply\'s window, not in the card, where a reply comes', async () => {
+    const { card, node } = made();
+    card.show(failed);
+    card.offer({ lesson, screen: () => {}, hint: false });
+    await card.replied;
+    expect(node.byId('outcome-stuck')).toBeNull();
+    expect(node.byId('reply-open')).not.toBeNull();
+  });
+
+  it('offers it in the card, with no button, where no reply comes or its words are not found', async () => {
+    const none = made();
+    none.card.show({ kind: 'incomplete', met: 0, total: 1, failure: 'none' });
+    none.card.offer({ lesson, screen: () => {}, hint: false });
+    expect(await none.card.replied).toBeNull();
+    expect(none.node.byId('outcome-stuck')).not.toBeNull();
+    expect(none.node.byId('reply-open')).toBeNull();
+    const lost = made(null);
+    lost.card.show(failed);
+    lost.card.offer({ lesson, screen: () => {}, hint: false });
+    expect(await lost.card.replied).toBeNull();
+    expect(lost.node.byId('outcome-stuck')).not.toBeNull();
+    expect(lost.node.byId('reply-open')).toBeNull();
+  });
+
+  it('takes its button away with the answer, and from an answer that has no reply', async () => {
+    const { card, node } = made();
+    card.show(failed);
+    await card.replied;
+    card.hide();
+    expect(node.byId('reply-open')).toBeNull();
+    expect(await card.replied).toBeNull();
+    card.show(failed);
+    await card.replied;
+    card.show({ kind: 'caught', failure: 'none' });
+    expect(node.byId('reply-open')).toBeNull();
+  });
+});
+
+describe("a reply's window's heading (D408)", () => {
+  it('says a given program of a level to fix run as given, whatever it ends in', () => {
+    expect(replyHeading('error', 'new:fix_unchanged.notes')).toEqual({ said: 'given', goals: false });
+    expect(replyHeading('incomplete', 'new:fix_unchanged.plain')).toEqual({ said: 'given', goals: false });
+  });
+
+  it('says a program that failed for a run stopped by an error or by too many steps', () => {
+    expect(replyHeading('error', 'error:syntax')).toEqual({ said: 'failed', goals: false });
+    expect(replyHeading('too_many_ticks', 'status:too_many_ticks')).toEqual({ said: 'failed', goals: false });
+  });
+
+  it('says a level not won yet for any other run with a reply, and lights the goals', () => {
+    expect(replyHeading('incomplete', 'goal:reach')).toEqual({ said: 'not_yet', goals: true });
+    expect(replyHeading('caught', 'status:caught')).toEqual({ said: 'not_yet', goals: true });
+    expect(replyHeading('interrupted', 'blocked:no_wand')).toEqual({ said: 'not_yet', goals: true });
+  });
+
+  it('is said in each language', () => {
+    initLanguage(spanish);
+    expect(['failed', 'not_yet', 'given'].map((said) => headingText(said as 'failed'))).toEqual([
+      'Tu programa ha fallado',
+      'Todavía no lo has conseguido',
+      'Este programa hay que arreglarlo',
+    ]);
+    initLanguage(english);
+    expect(headingText('failed')).toBe('Your program has failed');
   });
 });

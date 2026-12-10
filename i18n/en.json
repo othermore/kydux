@@ -37,7 +37,12 @@
   },
   "reply": {
     "from": "From the lesson “{lesson}”",
-    "read": "Read this part of the lesson"
+    "read": "Read this part of the lesson",
+    "failed": "Your program has failed",
+    "not_yet": "You are not there yet",
+    "given": "This program needs fixing",
+    "open": "See the help again",
+    "close": "Got it"
   },
   "stuck": {
     "lesson": "Shall we go over the lesson again?",

@@ -2,12 +2,12 @@
 // is data; the card says it in the language of the moment. The card folds to its first
 // words by a button at its corner, and the answer of another run comes unfolded (D363).
 // A member an object lacks is answered with who has it, where the screen says (D378).
-// Under the game's own sentence, a failed run's lesson's reply, with the lesson's name and
-// a link to the lesson's page (D380): a part of the answer, whole in the unfolded card and
-// folded with it (D387); under it, what is offered a child stuck: the lesson, the screen's
-// help beside it, and the hint (D383, D385, D391).
+// The card says what the run came to and no more (D406): the game's sentence, what the
+// code printed, and, where a lesson replies to the run (D380), a button that opens the
+// reply in a window over the scene (cards.ts, replyWindow), whose heading says what the
+// run was (D408). Where nothing replies, what is offered a child stuck is in the card:
+// the lesson, the screen's help beside it, and the hint (D383, D385, D391).
 
-import { marked } from 'marked';
 import type { ReplyWords } from '../content/lessons';
 import { searchWord } from '../editor/variables';
 import { blockedText, toldText, toldWhole } from '../engine/words';
@@ -160,6 +160,29 @@ export function replyKey(reply: PickedReply): string {
   return `${reply.lesson}/${reply.id}`;
 }
 
+/** What a reply's window says the run was (D408), and whether it lights the goals' box
+ * beside itself and the answer: the given program of a level to fix, run as given, asked
+ * first, since such a run is not the child's program failing; a run stopped by an error or
+ * by too many steps, a program that failed; any other, a level not won yet, whose answer
+ * counts the goals. */
+export function replyHeading(kind: Outcome['kind'], by: string): { said: 'given' | 'failed' | 'not_yet'; goals: boolean } {
+  if (by.startsWith('new:fix_unchanged')) return { said: 'given', goals: false };
+  if (kind === 'error' || kind === 'too_many_ticks') return { said: 'failed', goals: false };
+  return { said: 'not_yet', goals: true };
+}
+
+/** A reply's window's heading in the language of the moment. */
+export function headingText(said: ReturnType<typeof replyHeading>['said']): string {
+  switch (said) {
+    case 'given':
+      return t('reply.given');
+    case 'failed':
+      return t('reply.failed');
+    default:
+      return t('reply.not_yet');
+  }
+}
+
 /** The owner's sentence (D378): what was tried on what, and where that member is, the
  * names of Tienes, then each list's elements, then what a search word finds; and, where
  * none of them is in the program yet, to find it and keep it first. */
@@ -256,8 +279,23 @@ export interface OutcomeCard {
   readonly folded: boolean;
   /** What the card offers a child stuck (D383, D391): the lesson, at its address, the
    * screen's help beside it, which `screen` opens, and the hint where `hint` says; null for
-   * nothing. Kept until the card is hidden. */
+   * nothing. Drawn while the run shown brings no reply, whose window offers it instead
+   * (D406); kept until the card is hidden. */
   offer(stuck: StuckOffer | null): void;
+  /** The reply of the run shown with its words, once they are found; null where the run
+   * brings none, or its words are not found (D406). */
+  readonly replied: Promise<ShownReply | null>;
+}
+
+/** A lesson's reply as its window shows it (D380, D406): the run it answers, the reply the
+ * world picked, its words and its lesson's title in the language of the moment, and the
+ * address of the lesson's page it comes from, which comes back to the level. */
+export interface ShownReply {
+  outcome: Outcome;
+  reply: PickedReply;
+  words: ReplyWords;
+  lesson: string;
+  read: string;
 }
 
 /** What the card offers a child stuck: the lesson's address, what opens the screen's help,
@@ -268,19 +306,20 @@ export interface StuckOffer {
   hint: boolean;
 }
 
-/** What the card needs to show a lesson's reply (D380): the words of a lesson's replies
- * in the language of the moment, the lesson's title in it, and the level the reply's link
- * comes back to. */
+/** What the card needs to offer a lesson's reply (D380, D406): the words of a lesson's
+ * replies in the language of the moment, the lesson's title in it, the level the reply's
+ * link comes back to, and what opens the reply's window. */
 export interface ReplyParts {
   words: (lesson: string) => Promise<Record<string, ReplyWords> | null>;
   title: (lesson: string) => string;
   level: string;
+  open: (shown: ShownReply) => void;
 }
 
 /** The card; `different` gives the level's words for what is different this time, in
  * the language of the moment (D204), `elsewhere` who has a member an object lacks
- * (D378), and `replies` what a lesson's reply needs, in a level whose lessons reply
- * (D380). */
+ * (D378), and `replies` what the button to a lesson's reply's window needs, in a level
+ * whose lessons reply (D380, D406). */
 export function outcomeCard(
   different: () => string | undefined = () => undefined,
   own: () => Record<string, string> = () => ({}),
@@ -308,57 +347,56 @@ export function outcomeCard(
     reload,
     fold.node,
   ]);
-  // The lesson's reply (D380): in the card only while a reply is shown, under what the
-  // code printed, whole; it has no fold of its own, the card's folds it (D387).
-  const replyBox = element('div', { id: 'outcome-reply', className: 'outcome-reply' });
+  // The button that opens the lesson's reply in its window (D406): at the card's end while
+  // the run shown brings a reply whose words are found; it folds with the card.
+  const open = element('button', { id: 'reply-open', type: 'button', className: 'quiet-button small' });
+  let shown: ShownReply | null = null;
+  open.addEventListener('click', () => {
+    if (shown) replies?.open(shown);
+  });
+  // Whether the run shown brings a reply, and whether its words are found: what is offered a
+  // child stuck is drawn in the card where none is, the reply's window offering it otherwise.
+  let replyState: 'none' | 'waiting' | 'found' = 'none';
+  let replied: Promise<ShownReply | null> = Promise.resolve(null);
   // The words asked last: an answer whose words come after another's is not drawn.
   let replyAsked = 0;
-  const showReply = (outcome: Outcome) => {
+  const askReply = (outcome: Outcome): Promise<ShownReply | null> => {
     const reply = replies ? shownReply(outcome, elsewhere).reply : null;
     const asked = ++replyAsked;
+    shown = null;
+    if (open.parentNode) open.remove();
     if (!reply || !replies) {
-      if (replyBox.parentNode) replyBox.remove();
-      return;
+      replyState = 'none';
+      return Promise.resolve(null);
     }
-    void replies.words(reply.lesson).then((words) => {
+    replyState = 'waiting';
+    return replies.words(reply.lesson).then((words) => {
       const said = words?.[reply.id];
-      if (asked !== replyAsked || current !== outcome) return;
+      if (asked !== replyAsked || current !== outcome) return null;
       if (!said) {
-        replyBox.remove();
-        return;
+        replyState = 'none';
+        drawOffer();
+        return null;
       }
-      const parts: HTMLElement[] = [
-        element('p', { className: 'reply-from' }, [t('reply.from', { lesson: replies.title(reply.lesson) })]),
-        element('p', { className: 'reply-title' }, [said.title]),
-      ];
-      // The text and the line after the code are Markdown, as a lesson's page is; the
-      // project's own, with no HTML in them (a content check refuses it).
-      const textBox = element('div', { className: 'reply-text' });
-      textBox.innerHTML = marked.parse(said.text, { async: false });
-      parts.push(textBox);
-      if (said.code !== undefined) {
-        parts.push(element('pre', { className: 'reply-code' }, [element('code', {}, [said.code])]));
-        if (said.after !== undefined) {
-          const after = element('p', { className: 'reply-after' });
-          after.innerHTML = marked.parseInline(said.after, { async: false });
-          parts.push(after);
-        }
-      }
-      const read = element(
-        'a',
-        { id: 'reply-read', href: `#lesson/${reply.lesson}/page/${reply.page}/from/${replies.level}` },
-        [t('reply.read')],
-      );
-      replyBox.replaceChildren(...parts, read);
-      node.insertBefore(replyBox, stuckBox.parentNode ? stuckBox : reload);
+      replyState = 'found';
+      shown = {
+        outcome,
+        reply,
+        words: said,
+        lesson: replies.title(reply.lesson),
+        read: `#lesson/${reply.lesson}/page/${reply.page}/from/${replies.level}`,
+      };
+      open.textContent = t('reply.open');
+      node.insertBefore(open, reload);
+      return shown;
     });
   };
-  // What is offered a child stuck (D383, D391), under the reply: the lesson, the screen's
-  // help beside it, and the hint; a part of the card, which folds with it.
+  // What is offered a child stuck (D383, D391), where the run brings no reply: the lesson,
+  // the screen's help beside it, and the hint; a part of the card, which folds with it.
   const stuckBox = element('div', { id: 'outcome-stuck', className: 'outcome-stuck' });
   let offered: StuckOffer | null = null;
   const drawOffer = () => {
-    if (!offered) {
+    if (!offered || replyState !== 'none') {
       if (stuckBox.parentNode) stuckBox.remove();
       return;
     }
@@ -403,7 +441,7 @@ export function outcomeCard(
       setFolded(folded);
       node.dataset.kind = outcome.kind;
       node.hidden = false;
-      showReply(outcome);
+      replied = askReply(outcome);
       drawOffer();
     },
     hide() {
@@ -412,7 +450,10 @@ export function outcomeCard(
       node.hidden = true;
       delete node.dataset.kind;
       replyAsked += 1;
-      if (replyBox.parentNode) replyBox.remove();
+      replyState = 'none';
+      replied = Promise.resolve(null);
+      shown = null;
+      if (open.parentNode) open.remove();
       offered = null;
       drawOffer();
     },
@@ -425,6 +466,9 @@ export function outcomeCard(
     },
     get folded() {
       return folded;
+    },
+    get replied() {
+      return replied;
     },
   };
 }

@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { WorldEvent, WorldGoal, WorldResult } from '../runtime/protocol';
 import { initLanguage } from '../i18n';
-import { changesLines, saidParagraphs } from './cards';
+import { changesLines, replyWindow, saidParagraphs } from './cards';
+import type { Outcome, ShownReply } from './outcome';
 import { judge } from './stars';
 import { codeParts } from './words';
 
@@ -97,5 +98,177 @@ describe('the won card shows code as code', () => {
         }
       }
     }
+  });
+});
+
+/** A stand-in for the browser's elements, enough for a card to be made and pressed: their
+ * children, classes, attributes, Markdown drawn as text, and click listeners. */
+class FakeElement {
+  readonly children: (FakeElement | string)[] = [];
+  parentNode: FakeElement | null = null;
+  readonly dataset: Record<string, string> = {};
+  readonly attributes = new Map<string, string>();
+  innerHTML = '';
+  scrollTop = 0;
+  focused = false;
+  private listeners: (() => void)[] = [];
+
+  constructor(readonly tagName: string) {}
+
+  get className(): string {
+    return this.attributes.get('class') ?? '';
+  }
+
+  set className(value: string) {
+    this.attributes.set('class', value);
+  }
+
+  get id(): string {
+    return this.attributes.get('id') ?? '';
+  }
+
+  set id(value: string) {
+    this.attributes.set('id', value);
+  }
+
+  get textContent(): string {
+    return this.children.map((child) => (typeof child === 'string' ? child : child.textContent)).join('') + this.innerHTML;
+  }
+
+  append(...nodes: (FakeElement | string)[]): void {
+    for (const node of nodes) if (typeof node !== 'string') node.parentNode = this;
+    this.children.push(...nodes);
+  }
+
+  remove(): void {
+    const parent = this.parentNode;
+    if (parent) parent.children.splice(parent.children.indexOf(this), 1);
+    this.parentNode = null;
+  }
+
+  setAttribute(name: string, value: unknown): void {
+    this.attributes.set(name, String(value));
+  }
+
+  getAttribute(name: string): string | null {
+    return this.attributes.get(name) ?? null;
+  }
+
+  addEventListener(type: string, listener: () => void): void {
+    if (type === 'click') this.listeners.push(listener);
+  }
+
+  click(): void {
+    for (const listener of this.listeners) listener();
+  }
+
+  focus(): void {
+    this.focused = true;
+  }
+
+  /** The first element of this one's tree with a class (`.name`) or an id (`#name`). */
+  querySelector(selector: string): FakeElement | null {
+    const name = selector.slice(1);
+    const here = selector.startsWith('#') ? this.id === name : this.className.split(' ').includes(name);
+    if (here) return this;
+    for (const child of this.children) {
+      const found = typeof child === 'string' ? null : child.querySelector(selector);
+      if (found) return found;
+    }
+    return null;
+  }
+}
+
+describe("a lesson's reply in its window (D406, D408)", () => {
+  const page = globalThis as { document?: unknown };
+  let keys: ((event: { key: string }) => void)[] = [];
+  beforeEach(() => {
+    initLanguage({ languages: ['es'], storage: null });
+    keys = [];
+    page.document = {
+      createElement: (tag: string) => new FakeElement(tag),
+      addEventListener: (_type: string, listener: (event: { key: string }) => void) => keys.push(listener),
+      removeEventListener: (_type: string, listener: (event: { key: string }) => void) => {
+        keys = keys.filter((kept) => kept !== listener);
+      },
+    };
+  });
+  afterEach(() => {
+    delete page.document;
+  });
+
+  const reply = { lesson: 'true-or-false', id: 'two_equals', page: 3, by: 'error:syntax' };
+  const failed: Outcome = {
+    kind: 'error',
+    error: { type: 'SyntaxError', message: '', line: 1, explanation: { kind: 'syntax', params: {} } },
+    reply,
+  };
+  const shown: ShownReply = {
+    outcome: failed,
+    reply,
+    words: { title: 'Dos signos de igual', text: 'Un solo `=` guarda un valor.', code: 'dask.facing == "up"', after: 'Y vuelve a *ejecutar*.' },
+    lesson: 'Verdadero o falso',
+    read: '#lesson/true-or-false/page/3/from/by-the-statues',
+  };
+  const stuck = { lesson: '#lesson/if/from/by-the-statues', screen: () => {}, hint: false };
+  /** The window's panel and its parts' ids and classes, in their order. */
+  const opened = (parts: Parameters<typeof replyWindow>[0], onClose = () => {}) => {
+    const card = replyWindow(parts, onClose);
+    const panel = (card.node as unknown as FakeElement).querySelector('.card');
+    if (!panel) throw new Error('no panel');
+    const names = panel.children.map((child) => (typeof child === 'string' ? child : child.id || child.className));
+    return { card, panel, names };
+  };
+
+  it('holds its heading, the reply, the way to the lesson and Got it, in that order, over the scene', () => {
+    const { card, panel, names } = opened({ shown, stuck: null, onScreen: () => {} });
+    expect(names).toEqual(['reply-heading', 'reply-from', 'reply-title', 'reply-text', 'reply-code', 'reply-after', 'reply-read', 'reply-close']);
+    expect(card.over).toBe('scene');
+    expect((card.node as unknown as FakeElement).className).toBe('card-overlay reply-overlay');
+    expect(panel.id).toBe('reply-window');
+    expect(panel.getAttribute('role')).toBe('dialog');
+    expect(panel.getAttribute('aria-labelledby')).toBe('reply-heading');
+    expect(panel.querySelector('#reply-heading')?.textContent).toBe('Tu programa ha fallado');
+    expect(panel.querySelector('.reply-from')?.textContent).toBe('De la lección «Verdadero o falso»');
+    expect((panel.querySelector('#reply-read') as unknown as { href: string }).href).toBe('#lesson/true-or-false/page/3/from/by-the-statues');
+    expect(panel.querySelector('#reply-close')?.textContent).toBe('Entendido');
+  });
+
+  it('says what the run was in its heading (D408)', () => {
+    const heading = (outcome: Outcome, by: string) =>
+      opened({ shown: { ...shown, outcome, reply: { ...reply, by } }, stuck: null, onScreen: () => {} }).panel.querySelector('#reply-heading')
+        ?.textContent;
+    expect(heading({ kind: 'incomplete', met: 0, total: 1 }, 'goal:reach')).toBe('Todavía no lo has conseguido');
+    expect(heading(failed, 'new:fix_unchanged.notes')).toBe('Este programa hay que arreglarlo');
+  });
+
+  it('has no code and no line after it for a reply without them', () => {
+    const { names } = opened({ shown: { ...shown, words: { title: 'T', text: 'Words.' } }, stuck: null, onScreen: () => {} });
+    expect(names).toEqual(['reply-heading', 'reply-from', 'reply-title', 'reply-text', 'reply-read', 'reply-close']);
+  });
+
+  it("offers a child stuck the lesson and the screen's help, which closes it first", () => {
+    let closed = 0;
+    let screens = 0;
+    const { panel, names } = opened({ shown, stuck: { ...stuck, hint: true }, onScreen: () => (screens += 1) }, () => (closed += 1));
+    expect(names.at(-2)).toBe('reply-stuck');
+    const offered = panel.querySelector('.reply-stuck')?.children.map((child) => (typeof child === 'string' ? child : child.id));
+    expect(offered).toEqual(['stuck-lesson', 'stuck-screen', 'stuck-hint']);
+    panel.querySelector('#stuck-screen')?.click();
+    expect([closed, screens]).toEqual([1, 1]);
+  });
+
+  it('closes by its button and by Escape, once, and gives Got it the keyboard as it opens', async () => {
+    let closed = 0;
+    const { card, panel } = opened({ shown, stuck: null, onScreen: () => {} }, () => (closed += 1));
+    await Promise.resolve();
+    expect(panel.querySelector('#reply-close')?.focused).toBe(true);
+    for (const listener of keys) listener({ key: 'Escape' });
+    expect([closed, card.open]).toEqual([1, false]);
+    panel.querySelector('#reply-close')?.click();
+    expect(closed).toBe(1);
+    const again = opened({ shown, stuck: null, onScreen: () => {} }, () => (closed += 1));
+    again.panel.querySelector('#reply-close')?.click();
+    expect(closed).toBe(2);
   });
 });

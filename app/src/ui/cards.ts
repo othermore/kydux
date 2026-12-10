@@ -1,11 +1,16 @@
 // The cards that open and close a level. The start card shows the level's goals
 // before the child begins, over the whole window (D228); the win card shows the stars
-// a winning run earned and leads to the next level, over the scene.
+// a winning run earned and leads to the next level, over the scene. A lesson's reply to
+// a failed run opens in a window over the scene too (D406): its heading says what the run
+// was (D408), then the reply, the way to the lesson's page, what is offered a child stuck
+// where the count offers it (D383, D391), and the button that closes it.
 
+import { marked } from 'marked';
 import { t } from '../i18n';
 import { MAX_STARS } from '../progress/store';
 import { element } from './dom';
 import { portrait } from './portraits';
+import { headingText, replyHeading, type ShownReply, type StuckOffer } from './outcome';
 import type { Verdict } from './stars';
 import { withCode } from './words';
 
@@ -30,17 +35,21 @@ function takeKeyboard(node: HTMLElement, button: HTMLElement): void {
 
 /** A card over the scene, or over the whole window: a dialog the child closes with its
  * button or Escape. Over the window its dim takes no click, so that a button of the
- * page beside the card works under it (D222, D228). */
+ * page beside the card works under it (D222, D228). `layer` names a layer of its own,
+ * drawn by the style in place of the scene's dim. */
 function overlay(
   className: string,
   children: (Node | string)[],
   onClose: () => void,
   over: Card['over'] = 'scene',
+  layer = '',
 ): Card {
   const panel = element('div', { className: `card ${className}` }, children);
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'false');
-  const node = element('div', { className: over === 'window' ? 'card-overlay over-window' : 'card-overlay' }, [panel]);
+  const node = element('div', {
+    className: [over === 'window' ? 'card-overlay over-window' : 'card-overlay', layer].filter(Boolean).join(' '),
+  }, [panel]);
   let open = true;
   const onKey = (event: KeyboardEvent) => {
     if (event.key === 'Escape') card.close();
@@ -260,5 +269,70 @@ export function winCard({ verdict, kept, next, onAgain, onNext, said, learned }:
   });
   if (next) after.addEventListener('click', () => onNext(next));
   takeKeyboard(card.node, next ? (after as HTMLButtonElement) : again);
+  return card;
+}
+
+/** What a reply's window does beyond closing: the screen's help, offered a child stuck. */
+export interface ReplyWindowParts {
+  shown: ShownReply;
+  /** What the count of a child stuck offers at this run, or null (D383, D385, D391). */
+  stuck: StuckOffer | null;
+  /** Opens the screen's help, the window closed first. */
+  onScreen: () => void;
+}
+
+/** A lesson's reply in a window over the scene (D406): `#reply-window`, a dialog named by
+ * its heading, which says what the run was (D408); the lesson's name, the reply's title,
+ * its text, its code and the line after it, Markdown drawn as a lesson's page is; the link
+ * that opens the lesson at the reply's page and comes back to the level; what is offered a
+ * child stuck; and Got it, which takes the keyboard as the window opens at its top (D222).
+ * It closes by its button and by Escape; the level closes it at a click outside it. */
+export function replyWindow({ shown, stuck, onScreen }: ReplyWindowParts, onClose: () => void): Card {
+  const { words } = shown;
+  const heading = element('h2', { id: 'reply-heading' }, [headingText(replyHeading(shown.outcome.kind, shown.reply.by).said)]);
+  // The text and the line after the code are Markdown, as a lesson's page is; the
+  // project's own, with no HTML in them (a content check refuses it).
+  const text = element('div', { className: 'reply-text' });
+  text.innerHTML = marked.parse(words.text, { async: false });
+  const parts: HTMLElement[] = [
+    heading,
+    element('p', { className: 'reply-from' }, [t('reply.from', { lesson: shown.lesson })]),
+    element('p', { className: 'reply-title' }, [words.title]),
+    text,
+  ];
+  if (words.code !== undefined) {
+    parts.push(element('pre', { className: 'reply-code' }, [element('code', {}, [words.code])]));
+    if (words.after !== undefined) {
+      const after = element('p', { className: 'reply-after' });
+      after.innerHTML = marked.parseInline(words.after, { async: false });
+      parts.push(after);
+    }
+  }
+  parts.push(element('p', { className: 'reply-read' }, [element('a', { id: 'reply-read', href: shown.read }, [t('reply.read')])]));
+  if (stuck) {
+    const screen = element('button', { id: 'stuck-screen', type: 'button' }, [t('stuck.screen')]);
+    parts.push(
+      element('div', { className: 'reply-stuck' }, [
+        element('a', { id: 'stuck-lesson', href: stuck.lesson }, [t('stuck.lesson')]),
+        screen,
+        ...(stuck.hint ? [element('p', { id: 'stuck-hint' }, withCode(t('stuck.hint')))] : []),
+      ]),
+    );
+    screen.addEventListener('click', () => {
+      card.close();
+      onScreen();
+    });
+  }
+  const close = element('button', { id: 'reply-close', type: 'button', className: 'big-button' }, [t('reply.close')]);
+  parts.push(close);
+  const card = overlay('reply-window', parts, onClose, 'scene', 'reply-overlay');
+  const panel = card.node.querySelector<HTMLElement>('.card');
+  if (panel) {
+    panel.id = 'reply-window';
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-labelledby', 'reply-heading');
+  }
+  close.addEventListener('click', () => card.close());
+  takeKeyboard(card.node, close);
   return card;
 }

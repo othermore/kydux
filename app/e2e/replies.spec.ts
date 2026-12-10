@@ -1,8 +1,10 @@
 // A lesson read short, and its replies when a run fails (D379 to D383, D389, D392 to
 // D396), in every chapter of the course. Each test plays a new game, Marta's, in Spanish
 // unless it says otherwise, the first guide seen and the later steps of the guide seen too but where a
-// test is about them, the tips off. The key that keeps the later steps off in the other
-// specs is taken away: these games have seen them, or are about them.
+// test is about them, the tips off. A reply is read in its window over the scene (D406),
+// opened by the button under the answer: the key that keeps the later steps off in the
+// other specs keeps the window from opening by itself too, and is set but where a test is
+// about the later steps.
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -14,14 +16,15 @@ const LATER = ['again', 'restart', 'timeline', 'hint', 'lost', 'have', 'to_find'
 
 /** A new game's page, in Spanish unless `locale` says: Marta's wizard, the first guide
  * seen, the later steps seen unless `guides` says which, and `more` of the document; the
- * later steps on, as a game has them, unless `off` sets the specs' key; the tips off. */
+ * specs' key set, which keeps the later steps and a reply's window from opening by
+ * themselves, unless `off` is false, as a game has them; the tips off. */
 async function newGame(
   browser: Browser,
   {
     guides = LATER,
     more = {},
     locale = 'es-ES',
-    off = false,
+    off = true,
   }: { guides?: string[]; more?: object; locale?: string; off?: boolean } = {},
 ): Promise<{ context: BrowserContext; page: Page }> {
   const context = await browser.newContext({ locale });
@@ -168,8 +171,11 @@ async function open(page: Page, id: string): Promise<void> {
   await page.locator('#speed').selectOption('4');
 }
 
-/** The child's code typed and run, until this run's answer is shown. */
+/** The child's code typed and run, until this run's answer is shown; a reply's window
+ * open is closed first, as Escape closes it. */
 async function run(page: Page, code: string): Promise<void> {
+  if (await page.locator('#reply-window').isVisible()) await page.keyboard.press('Escape');
+  await expect(page.locator('#reply-window')).toHaveCount(0);
   await page.locator('.cm-content').click();
   await page.keyboard.press('ControlOrMeta+A');
   if (code === '') await page.keyboard.press('Delete');
@@ -183,33 +189,43 @@ async function run(page: Page, code: string): Promise<void> {
   await expect(card).toBeVisible({ timeout: ciTimes(30_000) });
 }
 
-const reply = (page: Page) => page.locator('#outcome-reply');
+/** A reply's window over the scene (D406). */
+const reply = (page: Page) => page.locator('#reply-window');
 
-test.describe("a lesson's reply in the answer's card (D380)", () => {
-  test('an empty program at the gate: the reply under the sentence, folded with the card alone, and its page', async ({
+/** The reply's window opened by the button under the answer, where it is not open. */
+async function readReply(page: Page): Promise<void> {
+  if (!(await reply(page).isVisible())) await page.locator('#reply-open').click();
+  await expect(reply(page)).toBeVisible();
+}
+
+test.describe("a lesson's reply, behind the answer's button (D380, D406)", () => {
+  test('an empty program at the gate: the sentence and the button under the code, the reply in its window, and its page', async ({
     browser,
   }) => {
     const { context, page } = await newGame(browser);
     await open(page, 'the-gate');
     await run(page, '# hola');
     const empty = replyWords('what-a-program-is', 'empty');
-    // The game's own sentence first, the reply under it, whole.
+    // The game's own sentence under the code, and the button to the reply, no more.
     await expect(page.locator('.outcome-text')).toContainText('Todavía no');
-    await expect(reply(page)).toBeVisible();
-    await expect(page.locator('.reply-from')).toHaveText('De la lección «Qué es un programa»');
-    await expect(page.locator('.reply-title')).toHaveText(empty.title);
-    await expect(page.locator('.reply-text')).toHaveText(shown(empty.text).replace(/\{([^|}]*)\|([^}]*)\}/g, '$2'));
-    await expect(page.locator('.reply-code')).toHaveText(empty.code ?? '');
-    // The reply has no fold of its own (D387): the card's one button folds the answer and
-    // the reply with it, and a click on the folded card brings both back.
+    await expect(page.locator('section.outcome #reply-open')).toHaveText('Ver la ayuda otra vez');
+    await expect(page.locator('section.outcome .reply-title')).toHaveCount(0);
+    await expect(reply(page)).toHaveCount(0);
+    // The button folds with the card.
     await expect(page.locator('section.outcome .fold')).toHaveCount(1);
     await page.locator('#outcome-fold').click();
-    await expect(page.locator('.outcome-text')).toBeVisible();
-    await expect(reply(page)).toBeHidden();
+    await expect(page.locator('#reply-open')).toBeHidden();
     await page.locator('.outcome-text').click();
-    await expect(reply(page)).toBeVisible();
-    // Run again: the same reply comes whole again.
+    await expect(page.locator('#reply-open')).toBeVisible();
+    // The reply, whole, in its window.
+    await readReply(page);
+    await expect(reply(page).locator('.reply-from')).toHaveText('De la lección «Qué es un programa»');
+    await expect(reply(page).locator('.reply-title')).toHaveText(empty.title);
+    await expect(reply(page).locator('.reply-text')).toHaveText(shown(empty.text).replace(/\{([^|}]*)\|([^}]*)\}/g, '$2'));
+    await expect(reply(page).locator('.reply-code')).toHaveText(empty.code ?? '');
+    // Run again: the same reply, whole again.
     await run(page, '# hola');
+    await readReply(page);
     await expect(page.locator('.reply-title')).toHaveText(empty.title);
     await expect(page.locator('.reply-text')).toBeVisible();
     await expect(page.locator('.reply-code')).toBeVisible();
@@ -244,6 +260,7 @@ test.describe("a lesson's reply in the answer's card (D380)", () => {
     const whose = replyWords('each-thing-its-methods', 'whose');
     // The card says whose the method is (D378).
     await expect(page.locator('.outcome-text')).toContainText('door');
+    await readReply(page);
     await expect(page.locator('.reply-from')).toHaveText('De la lección «Cada objeto, sus métodos»');
     await expect(page.locator('.reply-title')).toHaveText(whose.title);
     await expect(page.locator('.reply-code')).toHaveText(whose.code ?? '');
@@ -257,25 +274,32 @@ test.describe("a lesson's reply in the answer's card (D380)", () => {
     const { context, page } = await newGame(browser);
     await open(page, 'the-password');
     await run(page, 'wizard.say("Ambrel")\nwizard.move_up(6)');
+    await readReply(page);
     await expect(page.locator('.reply-title')).toHaveText(replyWords('words', 'exact').title);
     await expect(page.locator('.reply-text')).toBeVisible();
     await run(page, 'wizard.move_up(6)');
+    await readReply(page);
     await expect(page.locator('.reply-title')).toHaveText(replyWords('words', 'heard').title);
     await expect(page.locator('.reply-text')).toBeVisible();
     await context.close();
   });
 
-  test("a new game's first failed run opens the later guide, and the reply is in the card when it closes", async ({
+  test("a new game's first failed run opens the later guide and no window; the button opens it, and the same failure next opens it by itself (D407)", async ({
     browser,
   }) => {
-    const { context, page } = await newGame(browser, { guides: [] });
+    const { context, page } = await newGame(browser, { guides: [], off: false });
     await open(page, 'the-gate');
     await run(page, '');
     await expect(page.locator('.guide')).toBeVisible({ timeout: ciTimes(10_000) });
     await page.locator('#guide-skip').click();
     await expect(page.locator('.guide')).toHaveCount(0);
-    await expect(reply(page)).toBeVisible();
-    await expect(page.locator('.reply-title')).toHaveText(replyWords('what-a-program-is', 'empty').title);
+    await page.waitForTimeout(1000);
+    await expect(reply(page)).toHaveCount(0);
+    await page.locator('#reply-open').click();
+    await expect(reply(page).locator('.reply-title')).toHaveText(replyWords('what-a-program-is', 'empty').title);
+    await run(page, '');
+    await expect(reply(page)).toBeVisible({ timeout: ciTimes(10_000) });
+    await expect(page.locator('.guide')).toHaveCount(0);
     await context.close();
   });
 
@@ -290,6 +314,7 @@ test.describe("a lesson's reply in the answer's card (D380)", () => {
       await open(page, 'the-gate');
       await run(page, 'wizard');
       const first = replyWords('what-a-program-is', 'alone', lang);
+      await readReply(page);
       await expect(page.locator('.reply-title')).toHaveText(gate);
       expect(first.title).toBe(gate);
       await expect(page.locator('.reply-text')).toHaveText(shown(first.text).replace(/\{([^|}]*)\|([^}]*)\}/g, '$2'));
@@ -297,6 +322,7 @@ test.describe("a lesson's reply in the answer's card (D380)", () => {
       await open(page, 'the-corridor');
       await run(page, 'wizard.move_down()\nwizard');
       const second = replyWords('objects-and-actions', 'alone', lang);
+      await readReply(page);
       await expect(page.locator('.reply-title')).toHaveText(corridor);
       expect(second.title).toBe(corridor);
       await expect(page.locator('.reply-text')).toHaveText(shown(second.text));
@@ -330,10 +356,11 @@ async function runAsGiven(page: Page): Promise<void> {
   await expect(card).toBeVisible({ timeout: ciTimes(30_000) });
 }
 
-/** The reply in the answer's card is a lesson's, by its title, and its code where it has some. */
+/** The reply of the run is a lesson's, by its title, and its code where it has some, read in
+ * its window. */
 async function replied(page: Page, lesson: string, id: string): Promise<void> {
   const words = replyWords(lesson, id);
-  await expect(reply(page)).toBeVisible();
+  await readReply(page);
   await expect(page.locator('.reply-title')).toHaveText(words.title);
   if (words.code) await expect(page.locator('.reply-code')).toHaveText(words.code);
   else await expect(page.locator('.reply-code')).toHaveCount(0);
@@ -362,8 +389,8 @@ test.describe("every lesson's short form and replies, chapters 3 to 5 among them
     const { context, page } = await newGame(browser);
     await open(page, 'by-the-statues');
     await run(page, wrong('by-the-statues', 'one_equals'));
-    await expect(page.locator('.reply-from')).toHaveText('De la lección «Verdadero o falso»');
     await replied(page, 'true-or-false', 'two_equals');
+    await expect(page.locator('.reply-from')).toHaveText('De la lección «Verdadero o falso»');
     await context.close();
   });
 
@@ -402,10 +429,10 @@ test.describe("every lesson's short form and replies, chapters 3 to 5 among them
     await open(page, 'the-tunnel-exit');
     const short = wrong('the-tunnel-exit', 'stops_short');
     await run(page, short);
-    await expect(reply(page)).toHaveCount(0);
+    await expect(page.locator('#reply-open')).toHaveCount(0);
     await expect(page.locator('#outcome-stuck')).toHaveCount(0);
     await run(page, short);
-    await expect(reply(page)).toHaveCount(0);
+    await expect(page.locator('#reply-open')).toHaveCount(0);
     await expect(page.locator('#stuck-lesson')).toHaveAttribute('href', '#lesson/waiting/from/the-tunnel-exit');
     await expect(page.locator('#stuck-screen')).toBeVisible();
     await context.close();
@@ -452,10 +479,10 @@ test.describe('a child stuck (D383, D385, D391)', () => {
     await open(page, 'the-corridor');
     const oneShort = ONE_SHORT;
     await run(page, oneShort);
-    await expect(reply(page)).toHaveCount(0);
+    await expect(page.locator('#reply-open')).toHaveCount(0);
     await expect(page.locator('#outcome-stuck')).toHaveCount(0);
     await run(page, oneShort);
-    await expect(reply(page)).toHaveCount(0);
+    await expect(page.locator('#reply-open')).toHaveCount(0);
     await expect(page.locator('#stuck-lesson')).toHaveText('¿Repasamos la lección?');
     await expect(page.locator('#stuck-lesson')).toHaveAttribute('href', '#lesson/objects-and-actions/from/the-corridor');
     await expect(page.locator('#stuck-screen')).toHaveText('¿Repasamos la pantalla?');
@@ -489,13 +516,15 @@ test.describe('a child stuck (D383, D385, D391)', () => {
     await context.close();
   });
 
-  test('the same reply three times offers the lesson, and no hint', async ({ browser }) => {
+  test("the same reply three times offers the lesson in the reply's window, and no hint", async ({ browser }) => {
     const { context, page } = await newGame(browser);
     await open(page, 'the-gate');
     for (let turn = 1; turn <= 3; turn += 1) {
       await run(page, '');
+      await readReply(page);
       await expect(page.locator('.reply-title')).toBeVisible();
-      await expect(page.locator('#stuck-lesson')).toHaveCount(turn === 3 ? 1 : 0);
+      await expect(reply(page).locator('#stuck-lesson')).toHaveCount(turn === 3 ? 1 : 0);
+      await expect(page.locator('section.outcome #stuck-lesson')).toHaveCount(0);
     }
     await expect(page.locator('#stuck-hint')).toHaveCount(0);
     await context.close();
@@ -555,12 +584,15 @@ test.describe('a child stuck (D383, D385, D391)', () => {
     browser,
   }) => {
     const failed = ['again', 'restart', 'timeline', 'hint'];
-    const { context, page } = await newGame(browser, { guides: failed });
+    const { context, page } = await newGame(browser, { guides: failed, off: false });
     await open(page, 'the-corridor');
-    // The same reply three times offers the lesson, and the help with it.
+    // The same reply three times offers the lesson, and the help with it, in the reply's
+    // window, which opens by itself at the third.
     for (let turn = 0; turn < 3; turn += 1) await run(page, 'wizard.move_down');
     await expect(page.locator('.guide')).toHaveCount(0);
-    await page.locator('#stuck-screen').click();
+    await expect(reply(page)).toBeVisible({ timeout: ciTimes(10_000) });
+    await reply(page).locator('#stuck-screen').click();
+    await expect(reply(page)).toHaveCount(0);
     await expect(page.locator('.guide')).toHaveAttribute('data-step', 'lost', { timeout: ciTimes(10_000) });
     await page.keyboard.press('Escape');
     await expect(page.locator('.guide')).toHaveCount(0);
@@ -578,6 +610,7 @@ test.describe('a child stuck (D383, D385, D391)', () => {
     await open(page, 'the-corridor');
     for (let turn = 0; turn < 3; turn += 1) await run(page, 'wizard.move_down(');
     await expect(page.locator('#timeline')).toBeDisabled();
+    if (await page.locator('#reply-open').isVisible()) await readReply(page);
     await page.locator('#stuck-screen').click();
     const guide = page.locator('.guide');
     for (const [index, step] of ['lost', 'which', 'how'].entries()) {

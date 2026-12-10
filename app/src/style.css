@@ -786,17 +786,51 @@ footer .build {
   background: #fff4e6;
 }
 
-/* A lesson's reply in the answer's card (D380): a lesson's page set in the card, in the
-   card's own colours, with a line at its left. It is whole in the card and has no fold
-   of its own: with the card folded, it is not shown (D387). */
-.outcome-reply {
-  margin-top: 10px;
-  padding: 2px 0 2px 12px;
-  border-left: 3px solid var(--ink-line);
+/* The button under the answer that opens a lesson's reply in its window (D406): a quiet
+   button at the card's end, folded with the card. */
+.outcome > #reply-open {
+  display: block;
+  margin-top: 8px;
 }
 
-.outcome.folded > .outcome-reply {
+.outcome.folded > #reply-open {
   display: none;
+}
+
+/* A lesson's reply in a window over the scene (D406): a card of the level's kind, its
+   words to the left, with no dim of its own over the scene: the screen is dimmed as the
+   guide dims it, a hole for the window, the answer and, for a level not won yet, the
+   goals' box (D408). The dim takes every click outside the window; the window lies over
+   it. A long reply scrolls inside the scene's frame, from its top (D222). */
+.reply-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+}
+
+.card-overlay.reply-overlay {
+  z-index: 9;
+  background: none;
+  pointer-events: none;
+}
+
+.reply-overlay .card {
+  pointer-events: auto;
+}
+
+.card.reply-window {
+  max-width: min(520px, 92%);
+  text-align: left;
+}
+
+.reply-window h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.reply-window #reply-close {
+  display: block;
+  margin: 14px auto 2px;
 }
 
 .reply-from {
@@ -825,23 +859,32 @@ footer .build {
   font: 15px/1.4 var(--mono);
 }
 
-.outcome .reply-code code {
+.reply-window code {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 7%);
+  font-family: var(--mono);
+  font-size: 0.95em;
+}
+
+.reply-window .reply-code code {
   padding: 0;
   background: none;
   font-size: inherit;
 }
 
-.outcome-reply > a {
-  display: inline-block;
-  margin: 2px 0 4px;
-  font-size: 14px;
+.reply-read {
+  margin: 6px 0 0;
+  font-size: 15px;
 }
 
 /* What is offered a child stuck (D383, D391): the lesson and the screen's help, one
-   under the other where the card is narrow, and a word on the hint, under the reply;
-   folded with the card. The hint's button takes a ring that beats three times, still
-   where the system asks for less motion. */
-.outcome-stuck {
+   under the other where the room is narrow, and a word on the hint; under the answer
+   where nothing replies, folded with the card, and in the reply's window where a lesson
+   does (D406). The hint's button takes a ring that beats three times, still where the
+   system asks for less motion. */
+.outcome-stuck,
+.reply-stuck {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 14px;
@@ -867,6 +910,10 @@ footer .build {
   color: var(--link);
   text-decoration: underline;
   cursor: pointer;
+}
+
+#stuck-screen:not(:focus-visible) {
+  box-shadow: none;
 }
 
 .buttons button#hint.nudged {

@@ -439,22 +439,30 @@ test.describe('the code stays in sight under the hints and the answer (D363)', (
     await expect(cardFold).toHaveAttribute('title', 'Unfold the answer');
   });
 
-  test("at 1024×700, in the-check, the given program's answer with its reply", async ({ page }) => {
-    // An answer with its reply is taller than the room a low window leaves it: the code
-    // keeps its five lines, and the editor's column scrolls inside the level (D363).
+  test("at 1024×700, in the-check, the given program's answer, and its reply whole in its window", async ({ page }) => {
+    // The answer under the code is the game's sentence and the reply's button (D406): the
+    // code keeps its five lines and the page the window's height (D363). The reply, in its
+    // window over the scene, opens at its top and is read to its end inside the window.
     await page.setViewportSize({ width: 1024, height: 700 });
     await openReady(page, 'the-check');
     await runAndAnswer(page);
-    await expect(page.locator('#outcome-reply')).toBeVisible();
+    await expect(page.locator('#reply-open')).toBeVisible();
     expect(await editorLines(page)).toBeGreaterThanOrEqual(5);
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(700);
     expect(await page.locator('.outcome').evaluate((card) => card.scrollHeight - card.clientHeight)).toBe(0);
-    const column = page.locator('.workbench');
-    expect(await column.evaluate((node) => node.scrollHeight - node.clientHeight)).toBeGreaterThan(0);
-    await column.evaluate((node) => {
+    expect(inside(await box(page, '.outcome'), { x: 0, y: 0, width: 1024, height: 700 })).toBe(true);
+    await page.locator('#reply-open').click();
+    const opened = page.locator('#reply-window');
+    await expect(opened).toBeVisible();
+    await expect(page.locator('#reply-close')).toBeFocused();
+    expect(await opened.evaluate((node) => node.scrollTop)).toBe(0);
+    await opened.evaluate((node) => {
       node.scrollTop = node.scrollHeight;
     });
-    expect(inside(await box(page, '#reply-read'), { x: 0, y: 0, width: 1024, height: 700 })).toBe(true);
+    const room = await box(page, '#reply-window');
+    expect(inside(room, { x: 0, y: 0, width: 1024, height: 700 })).toBe(true);
+    expect(inside(await box(page, '#reply-read'), room)).toBe(true);
+    expect(inside(await box(page, '#reply-close'), room)).toBe(true);
     await page.screenshot({ path: 'e2e/shots/workbench-reply-1024x700.png' });
   });
 

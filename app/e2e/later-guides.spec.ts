@@ -66,6 +66,9 @@ async function open(page: Page, id: string): Promise<void> {
 /** The child's code typed into the editor and run, until its answer is shown: the answer
  * of this run, not the one before it, which the card marks as it goes. */
 async function run(page: Page, code: string): Promise<void> {
+  // A lesson's reply may have opened its window by itself (D407): Escape closes it.
+  if (await page.locator('#reply-window').isVisible()) await page.keyboard.press('Escape');
+  await expect(page.locator('#reply-window')).toHaveCount(0);
   await page.locator('.cm-content').click();
   await page.keyboard.press('ControlOrMeta+A');
   await page.keyboard.insertText(code);
@@ -334,7 +337,7 @@ test.describe('a child who does not know what to do, in Spanish (D390)', () => {
     await run(page, 'wizard.move_down');
     await noGuide(page);
     await run(page, 'wizard.move_down');
-    await expect(page.locator('.reply-title')).toBeVisible();
+    await expect(page.locator('#reply-open')).toBeVisible();
     await noGuide(page);
     expect((await saved(page)).guides).toEqual(FAILED);
   });

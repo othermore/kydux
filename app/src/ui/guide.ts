@@ -7,7 +7,9 @@
 // over the screen as it stands: a failed run's (D376), the goals and the level's card to a
 // child who does not know what to do (D390), then the two lists' (D377). The screen's
 // help is four questions a child stuck asks for from the answer's card (D391). Its words
-// are content/guide/text.<lang>.json; they may hold Markdown's italics and code.
+// are content/guide/text.<lang>.json; they may hold Markdown's italics and code. Its dim,
+// the screen dark but a hole for each part shown, is also the one a lesson's reply lights
+// its window and the answer with (D406, shade).
 
 import { marked } from 'marked';
 import { t } from '../i18n';
@@ -101,8 +103,9 @@ export function laterStepsDue(state: LaterState): GuideStep[] {
   return (['have', 'to_find'] as const).filter(due).map(step);
 }
 
-/** The key of the browser that keeps the later steps of the guide from opening (D376):
- * for the specs, which fail runs on purpose; no setting shows it. */
+/** The key of the browser that keeps the later steps of the guide from opening (D376),
+ * and a lesson's reply's window from opening by itself (D407): for the specs, which fail
+ * runs on purpose; no setting shows it. */
 export const GUIDES_OFF = 'kydux.guides-off';
 
 /** Whether the later steps are kept from opening in this page, read once as it opens; the
@@ -198,21 +201,70 @@ export function placeCard(
   return { side, left, top, arrow };
 }
 
-/** Opens the guide over `root`, at the first of its `steps`. A guide of one step shows
- * no count and no Skip: its one button closes it. */
-export function openGuide(root: HTMLElement, text: GuideText, steps: readonly GuideStep[], hooks: GuideHooks): Guide {
-  // The dim over the screen, with a hole for each part shown, and the arrows from
-  // the card to the parts after the first; the parts' outlines over it.
-  const shade = document.createElementNS(SVG, 'svg');
-  shade.classList.add('guide-shade');
-  shade.innerHTML =
+/** The guide's dim: the screen dark but a hole for each part shown, a ring round each,
+ * and the arrows the guide draws over it. A lesson's reply lights its window and the
+ * answer with it (D406): there is one way to dim. */
+export interface Shade {
+  /** The dim over the whole window, which holds the arrows too. */
+  svg: SVGSVGElement;
+  /** The rings round the parts shown. */
+  spots: HTMLElement;
+  /** Dims the screen but the parts `targets` names that are shown and have a size, each a
+   * little larger than itself, and rings them; gives their boxes, in the order named. */
+  draw(targets: readonly string[]): DOMRect[];
+}
+
+/** A dim, drawn with nothing lit until `draw` says what is. */
+export function shade(): Shade {
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.classList.add('guide-shade');
+  svg.innerHTML =
     '<defs><marker id="guide-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7"' +
     ' markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>';
   const dim = document.createElementNS(SVG, 'path');
   dim.classList.add('guide-dim');
   dim.setAttribute('fill-rule', 'evenodd');
-  shade.append(dim);
+  svg.append(dim);
   const spots = element('div', { className: 'guide-spots' });
+  return {
+    svg,
+    spots,
+    draw(targets) {
+      const boxes = targets
+        .map((target) => document.querySelector<HTMLElement>(target))
+        .filter((target): target is HTMLElement => target !== null && !target.hidden)
+        .map((target) => target.getBoundingClientRect())
+        .filter((box) => box.width > 0 && box.height > 0)
+        .map((box) => new DOMRect(box.left - 4, box.top - 4, box.width + 8, box.height + 8));
+      svg.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`);
+      dim.setAttribute(
+        'd',
+        `M0,0H${innerWidth}V${innerHeight}H0Z` +
+          boxes.map((b) => `M${b.left},${b.top}h${b.width}v${b.height}h${-b.width}Z`).join(''),
+      );
+      spots.replaceChildren(
+        ...boxes.map((b) => {
+          const spot = element('div', { className: 'guide-spot' });
+          Object.assign(spot.style, {
+            left: `${b.left}px`,
+            top: `${b.top}px`,
+            width: `${b.width}px`,
+            height: `${b.height}px`,
+          });
+          return spot;
+        }),
+      );
+      return boxes;
+    },
+  };
+}
+
+/** Opens the guide over `root`, at the first of its `steps`. A guide of one step shows
+ * no count and no Skip: its one button closes it. */
+export function openGuide(root: HTMLElement, text: GuideText, steps: readonly GuideStep[], hooks: GuideHooks): Guide {
+  // The dim over the screen, with a hole for each part shown, and the arrows from
+  // the card to the parts after the first; the parts' outlines over it.
+  const dimmed = shade();
   const title = element('h3', { id: 'guide-title' });
   const words = element('p', { id: 'guide-text' });
   const count = element('p', { id: 'guide-count', className: 'guide-count' });
@@ -229,42 +281,19 @@ export function openGuide(root: HTMLElement, text: GuideText, steps: readonly Gu
   card.setAttribute('aria-labelledby', 'guide-title');
   count.hidden = steps.length === 1;
   skip.hidden = steps.length === 1;
-  const node = element('div', { className: 'guide' }, [spots, card]);
-  node.prepend(shade);
+  const node = element('div', { className: 'guide' }, [dimmed.spots, card]);
+  node.prepend(dimmed.svg);
   let index = 0;
   let closed = false;
 
   const place = () => {
     const step = steps[index];
     if (!step) return;
-    const boxes = step.targets
-      .map((target) => document.querySelector<HTMLElement>(target))
-      .filter((target): target is HTMLElement => target !== null && !target.hidden)
-      .map((target) => target.getBoundingClientRect())
-      .filter((box) => box.width > 0 && box.height > 0)
-      .map((box) => new DOMRect(box.left - 4, box.top - 4, box.width + 8, box.height + 8));
+    const boxes = dimmed.draw(step.targets);
     node.dataset.step = step.key;
     node.dataset.shown = String(boxes.length);
     card.classList.remove('left', 'right', 'below', 'above', 'middle');
-    shade.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`);
-    dim.setAttribute(
-      'd',
-      `M0,0H${innerWidth}V${innerHeight}H0Z` +
-        boxes.map((b) => `M${b.left},${b.top}h${b.width}v${b.height}h${-b.width}Z`).join(''),
-    );
-    spots.replaceChildren(
-      ...boxes.map((b) => {
-        const spot = element('div', { className: 'guide-spot' });
-        Object.assign(spot.style, {
-          left: `${b.left}px`,
-          top: `${b.top}px`,
-          width: `${b.width}px`,
-          height: `${b.height}px`,
-        });
-        return spot;
-      }),
-    );
-    shade.querySelectorAll('.guide-arrow').forEach((arrow) => arrow.remove());
+    dimmed.svg.querySelectorAll('.guide-arrow').forEach((arrow) => arrow.remove());
     const box = boxes[0];
     if (!box) {
       // No part of the screen: the card in the middle, everything dimmed.
@@ -293,7 +322,7 @@ export function openGuide(root: HTMLElement, text: GuideText, steps: readonly Gu
       arrow.setAttribute('x2', String(toX));
       arrow.setAttribute('y2', String(toY));
       arrow.setAttribute('marker-end', 'url(#guide-head)');
-      shade.append(arrow);
+      dimmed.svg.append(arrow);
     }
   };
 

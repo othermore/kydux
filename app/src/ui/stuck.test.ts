@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lostAt, type Stuck, stuckAfter, stuckOffer } from './stuck';
+import { lostAt, type Stuck, stuckAfter, stuckOffer, type WindowState, windowOpens } from './stuck';
 
 /** The count after a run of each failure, from none. */
 function after(...failures: (string | 'won' | 'stopped')[]): Stuck | undefined {
@@ -75,5 +75,42 @@ describe('a child who does not know what to do (D390)', () => {
     expect(lostAt({ on: 'none', runs: 2 }, null)).toBe(false);
     expect(lostAt({ on: 'none', runs: 2 }, undefined)).toBe(false);
     expect(lostAt(undefined, 'none')).toBe(false);
+  });
+});
+
+describe("when a reply's window opens by itself (D407)", () => {
+  const key = 'true-or-false/two_equals';
+  const at = (state: Partial<WindowState>) =>
+    windowOpens({ key, last: null, runs: 1, guided: false, covered: false, off: false, ...state });
+
+  it('opens at a first reply', () => {
+    expect(at({ last: null, runs: 1 })).toBe(true);
+  });
+
+  it('stays closed at the same reply again, the second, the fourth and the fifth time', () => {
+    for (const runs of [2, 4, 5, 7]) expect(at({ last: key, runs }), String(runs)).toBe(false);
+  });
+
+  it('opens at the third run in a row on the same reply, and at the sixth and the ninth', () => {
+    for (const runs of [3, 6, 9]) expect(at({ last: key, runs }), String(runs)).toBe(true);
+  });
+
+  it('opens at a reply other than the one it opened with last', () => {
+    expect(at({ last: 'if/colon', runs: 1 })).toBe(true);
+    expect(at({ last: 'if/colon', runs: 2 })).toBe(true);
+  });
+
+  it('never opens where a guide opened for the run or is up: the guide comes first', () => {
+    expect(at({ guided: true })).toBe(false);
+    expect(at({ guided: true, last: key, runs: 3 })).toBe(false);
+  });
+
+  it('never opens over what covers the level, nor with the specs\' key set', () => {
+    expect(at({ covered: true })).toBe(false);
+    expect(at({ off: true })).toBe(false);
+  });
+
+  it('opens again after a win, which forgets the reply it opened with', () => {
+    expect(at({ last: null, runs: 1 })).toBe(true);
   });
 });

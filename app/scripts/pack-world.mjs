@@ -1,8 +1,9 @@
 // Pack kydux_world into public/world.zip, which the worker unpacks into Pyodide's
 // file system, and copy the levels into public/content/ for the page to fetch:
 // what the game needs of a level, never its solution or its wrong answers,
-// which are the tests'. The solutions go apart, for the tester's button under
-// ?debug alone (public/__debug/solution/).
+// which are the tests', nor the records and the notes of how the content is made
+// (published.mjs). The solutions go apart, for the tester's button under ?debug
+// alone (public/__debug/solution/).
 //
 // The content is made in a folder of its own, then brought into public/content/
 // file by file: a file unchanged is left alone, a file changed is written over,
@@ -29,6 +30,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { artSettings, isRecord } from './published.mjs';
 import { worldStamp } from './stamp.mjs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, sep } from 'node:path';
@@ -120,10 +122,15 @@ const content = mkdtempSync(join(tmpdir(), 'kydux-content-'));
 process.on('exit', () => rmSync(content, { recursive: true, force: true }));
 const shipped = (path) => {
   const name = relative(join(repo, 'content'), path).split(sep);
+  if (isRecord(name.at(-1))) return false;
   return !(name.includes('wrong') || name.includes('solutions') || name.at(-1) === 'solution.py');
 };
 if (existsSync(join(repo, 'content'))) {
   cpSync(join(repo, 'content'), content, { recursive: true, filter: shipped });
+}
+// A scene's art settings go without their notes (published.mjs).
+for (const path of walk(content)) {
+  if (path.endsWith(`${sep}art.json`)) writeFileSync(path, artSettings(readFileSync(path, 'utf8')));
 }
 
 // The course: its chapters in order, each with its items, lessons and levels

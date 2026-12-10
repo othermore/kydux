@@ -174,7 +174,8 @@ app/            the web app: Vite, TypeScript, plain DOM for the shell
                 it, and the theme each story that names one opens to, D314), each
                 level and story on a scene with its world built in, and
                 write the world's table as api.json and the first year's
-                familiars as familiars.json (D260)
+                familiars as familiars.json (D260); what the built site leaves
+                out, and what its reading stops at (published.mjs, D400)
   e2e/          the browser tests (Playwright), beside the node_modules they need;
                 the loop's screenshots in e2e/shots/ (D39), and a chapter played whole
                 for the owner (walkthrough.spec.ts, by `npm run walkthrough`)
@@ -6103,7 +6104,7 @@ one overturns stays, marked as superseded.
   for one who has. Its shell (`app/play/index.html`) carries the same policy as the
   welcome page's (D329) and nothing that keeps a search engine out (owner: */Play se
   puede indexar*): `robots.txt` lets in the whole site, and `sitemap.xml` names the
-  welcome pages, which are the pages written to be found.
+  welcome pages and the game's (D399).
 
   The welcome page sends on who did not come to read it, before it is drawn
   (`app/public/first.js`, a plain script in the head, which reads the saved games as
@@ -6661,3 +6662,51 @@ one overturns stays, marked as superseded.
   signs with the same word; a test holds it for the texts of `content/` and the English
   catalogue. The Spanish texts say *paréntesis* for `()` and *corchetes* for `[]`. Rules
   out *brackets* alone for any of the three, and *round brackets* for `()`.
+- **D399 — The sitemap names the game's page beside the welcome pages.** Decided
+  2026-12-10 by the owner (*añadamos play al sitemap para que haya más páginas
+  indexadas*). `sitemap.xml` holds three addresses: the welcome page of each language,
+  each with its alternates (D368), and `/play/`, which is one address for every language
+  and so names no alternate. The game's page says what the game is where JavaScript does
+  not run (D374), which is what a search engine reads of it. The game's screens are
+  states of that one page, at `#` addresses, and a sitemap names pages: none of them is
+  in it. Rules out a `#` address in the sitemap, and alternates of language for an
+  address that has one page.
+- **D400 — The built site says nothing of how the project is made.** Decided 2026-12-10
+  by the owner (*Elimina cualquier referencia en la página web a las decisiones del
+  proyecto y ese tipo de cosas, incluso en comentarios*). A file of the site is read by
+  anyone, and a search engine shows a page's source among what it keeps of it. So the
+  files of the build hold what the game needs and no word of the project's making: no
+  comment in a page, in a drawing or in a script served as it is written; no record of
+  where a picture or a theme comes from (`SOURCE.md`, `README.md`); no note of a
+  setting's reason (`about` in a scene's `art.json`, and `source`, the record's name);
+  and no decision or document of the repository named in a text or in a message. The
+  sources keep their comments and the content its records, which are for who reads the
+  repository, where the licence's rule of an origin recorded beside each asset holds.
+  `app/scripts/published.mjs` says what the site leaves out. `pack-world.mjs` leaves the
+  records and the notes out of the content it copies. The build's last step
+  (`publishedSite`, `app/vite.config.ts`) takes the comments out of the pages, of
+  `favicon.svg` and of the two scripts served as written (`first.js`, `isolate.js`),
+  removes a record `public/` holds, then reads every text file of the site and fails,
+  naming the file, at a comment, a decision's number or a document's name left. A
+  message the page can show names no decision. The world's Python goes in `world.zip` as
+  the repository has it: its docstrings are read while the game runs, for the notebook's
+  table and its examples, and the archive is no page a search engine reads. Rules out a
+  site kept clean by care alone, with no reading at the build; comments taken out of the
+  sources to keep them off the site; and a record or a note published because the
+  folder it lies in is copied whole.
+- **D405 — No page of the site puts a level before a search engine.** Decided 2026-12-10
+  by the owner (*Está OK siempre y cuando esas urls no se indexen ni se vean en ningún
+  sitio. Evitemos la indexación de los niveles*). A level is reached by playing, and what
+  a search engine keeps of the site is what it puts forward: the welcome pages and the
+  game's page (D399). A level's screen is a state of the game's one page, at a `#`
+  address, which a search engine does not keep apart from `/play/`. No page of the site
+  links to a level's screen or names a level's files, and the sitemap names none: the
+  build's last step reads every page and the sitemap and fails, naming the file, where
+  one does (`levelsNamed`, `app/scripts/published.mjs`). The game fetches a level's
+  settings and words as files, from `content/levels/`, and a file served is a file a
+  search engine may read: `robots.txt` forbids that folder to it (`robots`,
+  `app/src/welcome/page.ts`). The rest of the content stays open to it, since the game's
+  page and the welcome page are drawn with it. Rules out a level's address in the
+  sitemap or in a link of a page; a `robots` tag or header for the levels' files, which
+  a file of JSON cannot carry and GitHub Pages cannot send; and the game's page closed to
+  a search engine to keep the levels from it.

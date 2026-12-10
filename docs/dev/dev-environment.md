@@ -808,6 +808,21 @@ serves it. GitHub Pages serves the files of one branch of the repository,
 `gh-pages`. That branch holds the built game and nothing else: no source,
 no documents, no solution of a level.
 
+The files of the build say nothing of how the project is made. A page has
+no comment. No file records where a picture comes from, and no text names
+a decision or a document of the repository. The build takes those out by
+itself. Then it reads every file it wrote, and stops if one still holds
+such a mention. When it stops, it names each file and shows the words it
+found. Take them out of the text the game shows, or of the file the site
+serves, and build again. What the site leaves out is written in
+`app/scripts/published.mjs`.
+
+No page of the site leads a search engine to a level. A level is reached
+by playing. So no page links to a level's screen, and the sitemap names
+none. `robots.txt` asks a search engine not to read the levels' files,
+which are under `content/levels/`. The build checks the pages and the
+sitemap too. It stops if one names a level, and shows the words it found.
+
 The build is the whole site. The welcome page is at its root in English,
 `index.html`, and in Spanish under `es/`. The game is under `play/`. Beside
 them are `robots.txt` and `sitemap.xml`, which tell a search engine what

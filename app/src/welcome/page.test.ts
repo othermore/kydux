@@ -186,25 +186,27 @@ describe('the welcome page, for each language (D368)', () => {
   });
 });
 
-describe('what a search engine is told of the site (D368, D369)', () => {
-  it('has the sitemap name each welcome page with its alternates', () => {
+describe('what a search engine is told of the site (D368, D369, D399)', () => {
+  it('has the sitemap name each welcome page with its alternates, and the game', () => {
     const map = sitemap(LANGS, ORIGIN);
     expect(map.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n')).toBe(true);
     expect(map).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
     expect(map).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
     const pages = [...map.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((found) => found[1] ?? '');
-    expect(pages.map((url) => /<loc>([^<]+)<\/loc>/.exec(url)?.[1])).toEqual([`${ORIGIN}/`, `${ORIGIN}/es/`]);
+    const address = (url: string) => /<loc>([^<]+)<\/loc>/.exec(url)?.[1];
+    expect(pages.map(address)).toEqual([`${ORIGIN}/`, `${ORIGIN}/es/`, `${ORIGIN}/play/`]);
     for (const url of pages) {
-      expect([...url.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((found) => found.slice(1))).toEqual([
-        ['en', `${ORIGIN}/`],
-        ['es', `${ORIGIN}/es/`],
-        ['x-default', `${ORIGIN}/`],
-      ]);
+      // The game is one address in every language: it names no other.
+      const alternates = address(url) === `${ORIGIN}/play/` ? [] : [['en', `${ORIGIN}/`], ['es', `${ORIGIN}/es/`], ['x-default', `${ORIGIN}/`]];
+      expect([...url.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((found) => found.slice(1))).toEqual(alternates);
     }
-    expect(map).not.toContain('/play/');
   });
 
-  it('has robots.txt let the whole site be read, and name the sitemap', () => {
-    expect(robots(ORIGIN)).toBe(`User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+  it('has robots.txt let the pages be read, keep the levels\' files unread, and name the sitemap', () => {
+    expect(robots(ORIGIN)).toBe(`User-agent: *\nAllow: /\nDisallow: /content/levels/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+  });
+
+  it('names no level in the sitemap', () => {
+    expect(sitemap(['en', 'es'], ORIGIN)).not.toMatch(/level/);
   });
 });

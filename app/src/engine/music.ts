@@ -402,7 +402,7 @@ export function readTheme(value: unknown): Theme {
   for (const [name, voice] of Object.entries(theme.voices ?? {})) {
     if (!VOICE_KINDS.includes(voice.kind)) throw new Error(`${theme.id}: ${name} is of no kind the page sounds`);
   }
-  if ('arrangements' in theme) throw new Error(`${theme.id}: a theme has one set of voices, no arrangements (D210)`);
+  if ('arrangements' in theme) throw new Error(`${theme.id}: a theme has one set of voices, no arrangements`);
   if (!Array.isArray(theme.sections) || theme.sections.length === 0) throw new Error(`${theme.id}: it has sections`);
   for (const section of theme.sections) {
     const tempo = section.tempo ?? theme.tempo;

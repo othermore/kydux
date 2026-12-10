@@ -1,11 +1,12 @@
 import { execFileSync } from 'node:child_process';
 import type { ServerResponse } from 'node:http';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir, hostname } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Connect, Plugin } from 'vite';
+import { type Connect, minifySync, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { isRecord, levelsNamed, mentions, withoutComments } from './scripts/published.mjs';
 import { SITE } from './src/analytics/site.ts';
 import { ROOT_LANGUAGE } from './src/welcome/address.ts';
 import { body, head, type Messages, robots, sitemap, words } from './src/welcome/page.ts';
@@ -55,6 +56,11 @@ function buildName(): string {
 // app/play/index.html, is filled once, by src/welcome/shell.ts, with its head and with
 // what it shows where JavaScript does not run, in every language (D374). The addresses
 // in a page's head are the published host's on every host.
+//
+// Each shell states the page's Content-Security-Policy where the server sends none, the
+// published game's (D329): the game's own origin, and the hosts its visits are counted
+// on (D328). A server of the game's own sends the stricter policy, and the stricter of
+// the two holds.
 const LANGS = readdirSync(join(repoRoot, 'i18n'))
   .filter((file) => file.endsWith('.json'))
   .map((file) => file.slice(0, -5))
@@ -168,6 +174,62 @@ function welcomePages(): Plugin {
   };
 }
 
+/** The built site's files, each by its place in it with `/` between its folders, but
+ * Pyodide's, which are another project's, the levels' solutions and the source maps,
+ * which are never published (ci/publish.sh). */
+function* siteFiles(folder: string, under = ''): Generator<string> {
+  for (const name of readdirSync(folder).sort()) {
+    const path = `${under}${name}`;
+    if (path === 'pyodide' || path === '__debug' || name.endsWith('.map')) continue;
+    if (statSync(join(folder, name)).isDirectory()) yield* siteFiles(join(folder, name), `${path}/`);
+    else yield path;
+  }
+}
+
+// The built site says nothing of how the project is made (D400, scripts/published.mjs).
+// When a build is written: the records copied from public/ are taken out, the pages and
+// the drawings lose their comments, and a script copied as it is written, first.js or
+// isolate.js, is written again without its comments, its code as it was. Then every
+// file is read, and a mention left of a decision or of a document stops the build.
+function publishedSite(): Plugin {
+  let site = '';
+  return {
+    name: 'kydux-published-site',
+    apply: 'build',
+    configResolved(config) {
+      site = resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      if (!existsSync(join(site, 'index.html'))) return; // a build that failed wrote none
+      const left: string[] = [];
+      const levels: string[] = [];
+      for (const path of siteFiles(site)) {
+        const file = join(site, path);
+        if (isRecord(path)) {
+          rmSync(file);
+          continue;
+        }
+        if (!/\.(?:html|js|mjs|css|json|md|txt|svg|xml)$/.test(path)) continue;
+        const written = readFileSync(file, 'utf8');
+        let text = written;
+        if (path.endsWith('.html') || path.endsWith('.svg')) text = withoutComments(written);
+        else if (path.endsWith('.js') && !path.includes('/')) {
+          text = minifySync(path, written, { compress: false, mangle: false }).code;
+        }
+        if (text !== written) writeFileSync(file, text);
+        left.push(...mentions(path, text).map((mention) => `  ${path}: ${mention}`));
+        levels.push(...levelsNamed(path, text).map((named) => `  ${path}: ${named}`));
+      }
+      if (levels.length > 0) {
+        throw new Error(`a page of the built site names a level (scripts/published.mjs):\n${levels.join('\n')}`);
+      }
+      if (left.length > 0) {
+        throw new Error(`the built site says how the project is made (scripts/published.mjs):\n${left.join('\n')}`);
+      }
+    },
+  };
+}
+
 // HTTPS with the certificate ci/dev-cert.sh makes, when it exists: from another
 // computer only HTTPS is a secure context, and only a secure context gets the
 // isolation the interrupt needs. KYDUX_HTTP=1 serves plain HTTP regardless.
@@ -227,7 +289,7 @@ function debugSolutions(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [debugSolutions(), welcomePages()],
+  plugins: [debugSolutions(), welcomePages(), publishedSite()],
   define: {
     __WORLD_STAMP__: JSON.stringify(worldStamp()),
     __PYODIDE_VERSION__: JSON.stringify(pyodideVersion()),

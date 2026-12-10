@@ -310,14 +310,14 @@ export function body(page: WelcomePage, t: Words): string {
   return [header, note, el('main', { class: 'content' }, [aboutScreen(page, t)]), foot].join('\n');
 }
 
-/** What a search engine is told of the site: everything may be read, and where the
- * sitemap is. */
+/** What a search engine is told of the site: its pages may be read, the levels' files
+ * may not, since a level is reached by playing, and where the sitemap is. */
 export function robots(origin: string): string {
-  return ['User-agent: *', 'Allow: /', `Sitemap: ${origin}/sitemap.xml`, ''].join('\n');
+  return ['User-agent: *', 'Allow: /', 'Disallow: /content/levels/', `Sitemap: ${origin}/sitemap.xml`, ''].join('\n');
 }
 
-/** The pages the site puts forward, the welcome pages, each with its language's address
- * and the same alternates as its head. */
+/** The pages the site puts forward: the welcome pages, each with its language's address
+ * and the same alternates as its head, and the game, one address for every language. */
 export function sitemap(langs: readonly string[], origin: string): string {
   const page = (lang: string) => `${origin}${welcomeAddress(lang)}`;
   const alternates = [
@@ -329,6 +329,9 @@ export function sitemap(langs: readonly string[], origin: string): string {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...first.flatMap((lang) => ['  <url>', `    <loc>${escaped(page(lang))}</loc>`, ...alternates, '  </url>']),
+    '  <url>',
+    `    <loc>${escaped(`${origin}${PLAY}`)}</loc>`,
+    '  </url>',
     '</urlset>',
     '',
   ].join('\n');
